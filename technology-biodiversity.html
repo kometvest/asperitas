@@ -277,7 +277,7 @@
     height: var(--s, 8px);
     border-radius: 50%;
     background: var(--bx-point);
-    box-shadow: 0 0 0 4px rgba(200, 255, 77, 0.12), 0 0 18px rgba(200, 255, 77, 0.5);
+    box-shadow: 0 0 0 4px rgba(var(--bx-point-rgb), 0.12), 0 0 18px rgba(var(--bx-point-rgb), 0.5);
     transition: transform 0.3s var(--bx-ease), background 0.3s ease;
   }
   .bx-marker.sched .dot { background: transparent; border: 1.5px solid #ffffff; box-shadow: none; }
@@ -424,7 +424,7 @@
   }
   .bx-light .bx-rowhead { border-color: var(--border-color); }
   .bx-light .bx-mono { color: var(--text-muted); }
-  .bx-light .bx-rowhead .bx-idx { color: var(--accent-green); }
+  .bx-light .bx-rowhead .bx-idx { color: var(--bx-point-ink); }
   .bx-lin-intro {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -482,7 +482,7 @@
     transition: all 0.25s ease;
   }
   .bx-lin-add:hover { background: #0a0a0a; color: #ffffff; }
-  .bx-lin-add.added { background: var(--accent-green); border-color: var(--accent-green); color: #ffffff; }
+  .bx-lin-add.added { background: var(--bx-point-ink); border-color: var(--bx-point-ink); color: #ffffff; }
 
   /* ---------- 06 Request ---------- */
   .bx-req-sec { padding: 60px 0 140px; }
@@ -564,8 +564,8 @@
     align-items: center;
     gap: 8px;
     padding: 6px 8px 6px 12px;
-    background: rgba(200, 255, 77, 0.1);
-    border: 1px solid rgba(200, 255, 77, 0.45);
+    background: rgba(var(--bx-point-rgb), 0.1);
+    border: 1px solid rgba(var(--bx-point-rgb), 0.45);
     border-radius: 999px;
     font-family: var(--font-title);
     font-size: 14px;
@@ -575,7 +575,7 @@
   }
   @keyframes bx-chip-in { from { opacity: 0; transform: scale(0.85); } }
   .bx-chip button { color: inherit; font-style: normal; font-size: 14px; line-height: 1; width: 18px; height: 18px; border-radius: 50%; opacity: 0.7; }
-  .bx-chip button:hover { opacity: 1; background: rgba(200, 255, 77, 0.2); }
+  .bx-chip button:hover { opacity: 1; background: rgba(var(--bx-point-rgb), 0.2); }
   .bx-submit {
     position: relative;
     display: flex;
@@ -652,15 +652,15 @@
     display: none;
     margin-top: 18px;
     padding: 16px 18px;
-    border: 1px solid rgba(200, 255, 77, 0.4);
-    background: rgba(200, 255, 77, 0.06);
+    border: 1px solid rgba(var(--bx-point-rgb), 0.4);
+    background: rgba(var(--bx-point-rgb), 0.06);
     font-family: var(--font-body);
     font-size: 13.5px;
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.85);
   }
   .bx-sent.show { display: block; }
-  .bx-sent a { color: var(--bx-point); border-bottom: 1px solid rgba(200, 255, 77, 0.4); }
+  .bx-sent a { color: var(--bx-point); border-bottom: 1px solid rgba(var(--bx-point-rgb), 0.4); }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 1100px) {
@@ -1584,8 +1584,8 @@
       };
       const netMode = mapState.mode === 'net';
       draw(groups.base, netMode ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.13)', 1.05);
-      draw(groups.act, focusKey ? 'rgba(200,255,77,0.28)' : (netMode ? 'rgba(255,255,255,0.55)' : 'rgba(200,255,77,0.62)'), 1.3);
-      draw(groups.foc, netMode ? '#ffffff' : '#c8ff4d', 1.55);
+      draw(groups.act, focusKey ? `rgba(${window.BX.pt},0.28)` : (netMode ? 'rgba(255,255,255,0.55)' : `rgba(${window.BX.pt},0.62)`), 1.3);
+      draw(groups.foc, netMode ? '#ffffff' : `rgb(${window.BX.pt})`, 1.55);
     }
 
     function lblSide(s) { return s.lbl || 'r'; }
@@ -1663,7 +1663,7 @@
           fctx.strokeStyle = dim ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.6)';
         } else {
           fctx.setLineDash([]);
-          fctx.strokeStyle = dim ? 'rgba(200,255,77,0.06)' : (focus ? 'rgba(200,255,77,0.55)' : 'rgba(200,255,77,0.2)');
+          fctx.strokeStyle = dim ? `rgba(${window.BX.pt},0.06)` : (focus ? `rgba(${window.BX.pt},0.55)` : `rgba(${window.BX.pt},0.2)`);
         }
         fctx.lineWidth = focus === arc.key ? 1.4 : 1;
         fctx.stroke();
@@ -1677,7 +1677,7 @@
             if (tt < 0) continue;
             const p = qb(arc.a, arc.c, arc.d, tt);
             const al = (1 - j / 7) * (dim ? 0.15 : 0.95);
-            fctx.fillStyle = `rgba(200,255,77,${al.toFixed(3)})`;
+            fctx.fillStyle = `rgba(${window.BX.pt},${al.toFixed(3)})`;
             fctx.beginPath();
             fctx.arc(p[0], p[1], (1 - j / 9) * 1.7, 0, Math.PI * 2);
             fctx.fill();

@@ -5,208 +5,198 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Newsroom | Asperitas Inc.</title>
 <meta content="News and press coverage from Asperitas Inc." name="description"/>
+<script>document.documentElement.classList.add('bx-js');</script>
 <link href="css/style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
+<link href="css/bx.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <style>
-  .newsroom-hero {
-    padding: calc(var(--header-height) + 100px) 0 60px;
-    background: var(--bg-primary);
-  }
-  .newsroom-eyebrow {
-    display: block;
-    font-family: var(--font-title);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-bottom: 20px;
-  }
-  .newsroom-title {
-    font-family: var(--font-title);
-    font-size: 72px;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-    line-height: 1;
-  }
-  @media (max-width: 768px) {
-    .newsroom-title { font-size: 44px; }
-  }
+  /* Newsroom — page-specific sections. Shared motion layer: css/bx.css.
+     Press photography is not ours to republish, so every plate is a solid
+     black field carrying the outlet name. */
 
-  .newsroom-featured {
-    padding: 0 0 100px;
-    background: var(--bg-primary);
-  }
-  .newsroom-featured-grid {
+  /* ---------- Featured ---------- */
+  .nw-featured-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 72px;
     align-items: center;
   }
-  .newsroom-featured-date {
-    font-family: var(--font-title);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--text-secondary);
-    margin-bottom: 20px;
+  .nw-plate {
+    position: relative;
     display: block;
+    aspect-ratio: 16 / 11;
+    background: #000000;
+    border: 1px solid var(--bx-line-soft);
+    overflow: hidden;
   }
-  .newsroom-featured-title {
+  .nw-plate-name {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 28px;
     font-family: var(--font-title);
-    font-size: 38px;
-    font-weight: 500;
+    font-size: clamp(22px, 2.2vw, 32px);
+    font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.25;
-    color: var(--text-primary);
-    margin-bottom: 24px;
+    line-height: 1.2;
+    color: #ffffff;
+    transition: transform 0.9s var(--bx-ease);
   }
-  .newsroom-featured-desc {
+  .nw-plate::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--bx-point);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.9s var(--bx-ease);
+  }
+  .nw-plate:hover::after { transform: scaleX(1); }
+  .nw-plate:hover .nw-plate-name { transform: translateY(-8px); }
+  .nw-feat-title {
+    font-family: var(--font-title);
+    font-size: clamp(30px, 3.2vw, 50px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.16;
+    color: #ffffff;
+    margin-bottom: 28px;
+    word-break: keep-all;
+  }
+  .nw-feat-desc {
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.7;
-    color: var(--text-secondary);
-    margin-bottom: 32px;
-    max-width: 480px;
+    color: rgba(255, 255, 255, 0.66);
+    max-width: 520px;
+    margin-bottom: 36px;
   }
-  .newsroom-readmore {
+  .nw-more {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
     font-family: var(--font-body);
     font-size: 15px;
     font-weight: 600;
-    color: var(--text-primary);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .newsroom-readmore:hover { color: var(--accent-green); }
-
-  .newsroom-featured-media {
-    aspect-ratio: 16/11;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-
-  /* Shared thumbnail treatment. Press photography for these stories is not
-     ours to republish, so each plate stays a deliberate solid black field
-     carrying the outlet name, rather than borrowed or substituted imagery. */
-  .outlet-card {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    display: flex;
-    align-items: flex-end;
-    padding: 20px;
-    background: #0a0a0a;
     color: #ffffff;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    transition: color 0.3s ease, border-color 0.3s ease;
   }
-  .outlet-card span {
-    font-family: var(--font-title);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
-  }
-  .newsroom-featured-media .outlet-card { padding: 28px; }
-  .newsroom-featured-media .outlet-card span { font-size: 26px; }
-  .news-row-media .outlet-card span { font-size: 14px; }
+  .nw-more .arr { transition: transform 0.4s var(--bx-ease); }
+  .nw-more:hover { color: var(--bx-point); border-color: var(--bx-point); }
+  .nw-more:hover .arr { transform: translate(3px, -3px); }
 
-  .newsroom-all {
-    padding: 100px 0 140px;
-    background: var(--bg-primary);
-  }
-  .newsroom-all-heading {
-    font-family: var(--font-title);
-    font-size: 32px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-    margin-bottom: 30px;
-  }
-  .newsroom-search-wrapper {
-    position: relative;
-    background: #0a0a0a;
-    border-radius: 4px;
-    padding: 20px 24px;
+  /* ---------- All articles ---------- */
+  .nw-all { padding-top: 0; }
+  .nw-search {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 18px;
+    border-bottom: 1px solid var(--bx-line);
+    padding: 6px 0 18px;
+    margin-bottom: 8px;
+    transition: border-color 0.3s ease;
   }
-  .newsroom-search-wrapper svg {
-    width: 18px;
-    height: 18px;
-    stroke: rgba(255, 255, 255, 0.5);
-    flex-shrink: 0;
-  }
-  #newsroom-search {
+  .nw-search:focus-within { border-color: var(--bx-point); }
+  .nw-search svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--bx-gray); }
+  .nw-search input {
     flex: 1;
+    min-width: 0;
     background: transparent;
     border: none;
     outline: none;
     color: #ffffff;
     font-family: var(--font-title);
-    font-size: 14px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: clamp(22px, 2.4vw, 34px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
-  #newsroom-search::placeholder {
-    color: rgba(255, 255, 255, 0.45);
+  .nw-search input::placeholder { color: rgba(255, 255, 255, 0.25); }
+  .nw-count { font-variant-numeric: tabular-nums; }
+  .nw-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 130px 150px minmax(0, 1fr) 40px;
+    gap: 28px;
+    align-items: baseline;
+    padding: 34px 0;
+    border-bottom: 1px solid var(--bx-line-soft);
+    color: #ffffff;
+  }
+  .nw-row .nw-title {
+    font-family: var(--font-title);
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    word-break: keep-all;
+    transition: color 0.35s ease, transform 0.7s var(--bx-ease);
+  }
+  .nw-row .arr {
+    justify-self: end;
+    font-size: 20px;
+    color: var(--bx-gray);
+    transition: color 0.35s ease, transform 0.5s var(--bx-ease);
+  }
+  .nw-row .bx-mono { transition: color 0.35s ease; }
+  .nw-list:hover .nw-row .nw-title { color: rgba(255, 255, 255, 0.35); }
+  .nw-list .nw-row:hover .nw-title { color: #ffffff; transform: translateX(10px); }
+  .nw-row:hover .arr { color: var(--bx-point); transform: translate(4px, -4px); }
+  .nw-row:hover .bx-mono { color: #ffffff; }
+  .nw-empty { display: none; padding: 60px 0; color: var(--bx-gray); font-family: var(--font-body); font-size: 15px; }
+
+  /* Plate that follows the pointer over the list */
+  .nw-preview {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 300px;
+    aspect-ratio: 16 / 10;
+    background: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+    clip-path: inset(50% 0 50% 0);
+    transition: opacity 0.3s ease, clip-path 0.6s var(--bx-ease);
+  }
+  .nw-preview.on { opacity: 1; clip-path: inset(0 0 0 0); }
+  .nw-preview span {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 16px;
+    font-family: var(--font-title);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
   }
 
-  .news-row {
-    display: grid;
-    grid-template-columns: 1fr 280px;
-    gap: 40px;
-    align-items: center;
-    padding: 32px 0;
-    border-top: 1px solid var(--border-color);
-    text-decoration: none;
-    color: inherit;
+  @media (max-width: 900px) {
+    .nw-featured-grid { grid-template-columns: 1fr; gap: 40px; }
+    .nw-row { grid-template-columns: 1fr 24px; gap: 8px 16px; padding: 26px 0; }
+    .nw-row .bx-mono { grid-column: 1; }
+    .nw-row .nw-title { grid-column: 1; }
+    .nw-row .arr { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+    .nw-preview { display: none; }
   }
-  .news-row:last-child { border-bottom: 1px solid var(--border-color); }
-  .news-row-date {
-    display: block;
-    font-family: var(--font-title);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-bottom: 10px;
-  }
-  .news-row-title {
-    font-family: var(--font-title);
-    font-size: 24px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-    color: var(--text-primary);
-    margin-bottom: 16px;
-  }
-  .news-row-media {
-    aspect-ratio: 16/10;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  @media (max-width: 768px) {
-    .newsroom-featured-grid { grid-template-columns: 1fr; }
-    .news-row { grid-template-columns: 1fr; }
-    .news-row-media { order: -1; }
-  }
-  .newsroom-empty {
-    display: none;
-    padding: 60px 0;
-    text-align: center;
-    color: var(--text-secondary);
-    font-family: var(--font-body);
-    font-size: 15px;
-  }
+  @media (hover: none) { .nw-preview { display: none; } }
 </style>
 </head>
-<body>
+<body class="page-dark-header bx-page">
+<div aria-hidden="true" class="bx-intro" id="bx-intro">
+<div class="bx-intro-cols"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="bx-intro-meta"><span class="bx-intro-count" id="bx-intro-count">000</span></div>
+<div class="bx-intro-bar"><i id="bx-intro-bar"></i></div>
+</div>
 <header class="header">
 <div class="container header-container">
 <a class="logo-link" href="index.html">
@@ -328,91 +318,76 @@
 </div>
 </div>
 </header>
+<section class="bx-hero is-min" id="bx-hero">
+<div aria-hidden="true" class="bx-hero-field"></div>
+<div class="bx-hero-stack bx-hero-move">
+<span class="bx-mono bx-point bx-hero-eyebrow bx-fade">Newsroom</span>
+<h1 aria-label="News &amp; Insights">
+<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.3">News &amp;</span>
+<span aria-hidden="true" class="bx-hero-title bx-outline bx-split bx-fit" data-fit-vh="0.3">Insights</span>
+</h1>
+</div>
+<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
+</section>
 
-<section class="newsroom-hero">
+<div class="bx-main" id="bx-main">
+
+<section class="bx-section">
 <div class="container">
-<span class="newsroom-eyebrow">Newsroom</span>
-<h1 class="newsroom-title">News &amp; Insights</h1>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">08/05/2026</span><span class="bx-mono">Dong-A Ilbo</span></div>
+<div class="nw-featured-grid">
+<a class="nw-plate bx-r" href="https://n.news.naver.com/article/020/0003738722" rel="noopener noreferrer" target="_blank"><span class="nw-plate-name">동아일보<br/>Dong-A Ilbo</span></a>
+<div class="bx-r" style="transition-delay:0.12s">
+<h2 class="nw-feat-title">올림피아드 휩쓴 영재들 "의사보다 과학자"</h2>
+<p class="nw-feat-desc">Dong-A Ilbo covers the 2026 International Olympiad award ceremony at Seoul Metropolitan Office of Education, where Korea's student representatives — including Asperitas-affiliated science prodigies — earned 10 gold and 2 silver medals, ranking 6th overall. The medalists expressed their dream of becoming scientists rather than doctors.</p>
+<a class="nw-more" href="https://n.news.naver.com/article/020/0003738722" rel="noopener noreferrer" target="_blank">Read More <span class="arr">↗</span></a>
+</div>
+</div>
 </div>
 </section>
 
-<section class="newsroom-featured">
+<section class="bx-section nw-all">
 <div class="container">
-<div class="newsroom-featured-grid">
-<div>
-<span class="newsroom-featured-date">08/05/2026</span>
-<h2 class="newsroom-featured-title">올림피아드 휩쓴 영재들 "의사보다 과학자"</h2>
-<p class="newsroom-featured-desc">Dong-A Ilbo covers the 2026 International Olympiad award ceremony at Seoul Metropolitan Office of Education, where Korea's student representatives — including Asperitas-affiliated science prodigies — earned 10 gold and 2 silver medals, ranking 6th overall. The medalists expressed their dream of becoming scientists rather than doctors.</p>
-<a class="newsroom-readmore" href="https://n.news.naver.com/article/020/0003738722" rel="noopener noreferrer" target="_blank">Read More <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><line x1="7" x2="17" y1="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+<div class="bx-rowhead bx-r" style="justify-content:space-between"><span class="bx-mono bx-scr">All Articles</span><span class="bx-mono nw-count" id="nw-count">06</span></div>
+<label class="nw-search bx-r">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7.5"></circle><line x1="21" x2="16.4" y1="21" y2="16.4"></line></svg>
+<input aria-label="Search articles" autocomplete="off" id="nw-search" placeholder="Search" type="text"/>
+</label>
+<div class="nw-list" id="nw-list">
+<a class="nw-row bx-r" data-outlet="동아일보" data-title="올림피아드 휩쓴 영재들 의사보다 과학자 Dong-A Ilbo" href="https://n.news.naver.com/article/020/0003738722" rel="noopener noreferrer" target="_blank">
+<span class="bx-mono">08/05/2026</span><span class="bx-mono">Dong-A Ilbo</span><span class="nw-title">올림피아드 휩쓴 영재들 "의사보다 과학자"</span><span class="arr">↗</span>
+</a>
+<a class="nw-row bx-r" data-outlet="연합뉴스" data-title="국제생물올림피아드 전원 금메달…한국 과학영재 저력 Yonhap News" href="https://www.yna.co.kr/view/AKR20260721047700017" rel="noopener noreferrer" target="_blank">
+<span class="bx-mono">07/21/2026</span><span class="bx-mono">Yonhap News</span><span class="nw-title">국제생물올림피아드 전원 금메달…한국 과학영재 저력</span><span class="arr">↗</span>
+</a>
+<a class="nw-row bx-r" data-outlet="동아일보" data-title="韓 과학영재에 세계가 깜짝…생물올림피아드 출전 4명 전원 금메달 Dong-A Ilbo" href="https://www.donga.com/news/It/article/all/20260721/134336191/1" rel="noopener noreferrer" target="_blank">
+<span class="bx-mono">07/21/2026</span><span class="bx-mono">Dong-A Ilbo</span><span class="nw-title">韓 과학영재에 세계가 깜짝…생물올림피아드 출전 4명 전원 금메달</span><span class="arr">↗</span>
+</a>
+<a class="nw-row bx-r" data-outlet="한국경제" data-title="韓 과학영재, 물리 이어 생물올림피아드서도 전원 金 Hankyung" href="https://www.hankyung.com/article/2026072176751" rel="noopener noreferrer" target="_blank">
+<span class="bx-mono">07/21/2026</span><span class="bx-mono">Hankyung</span><span class="nw-title">韓 과학영재, 물리 이어 생물올림피아드서도 전원 金</span><span class="arr">↗</span>
+</a>
+<a class="nw-row bx-r" data-outlet="조선일보" data-title="국제생물올림피아드 한국 대표 전원 금메달 쾌거 Chosun Ilbo" href="https://www.chosun.com/economy/science/2026/07/21/OQN7LLECXJEJLKXXWLRJIOJRHI/" rel="noopener noreferrer" target="_blank">
+<span class="bx-mono">07/21/2026</span><span class="bx-mono">Chosun Ilbo</span><span class="nw-title">국제생물올림피아드 한국 대표 전원 금메달 쾌거</span><span class="arr">↗</span>
+</a>
+<a class="nw-row bx-r" data-outlet="동아사이언스" data-title="한 과학영재의 자체 발광 식물 연구 일기 Dongascience" href="https://www.dongascience.com/ko/news/64950" rel="noopener noreferrer" target="_blank">
+<span class="bx-mono">04/20/2024</span><span class="bx-mono">Dongascience</span><span class="nw-title">한 과학영재의 자체 발광 식물 연구 일기</span><span class="arr">↗</span>
+</a>
 </div>
-<div class="newsroom-featured-media">
-<figure class="outlet-card"><span>동아일보<br/>Dong-A Ilbo</span></figure>
-</div>
-</div>
+<p class="nw-empty" id="nw-empty">No articles match your search.</p>
 </div>
 </section>
 
-<section class="newsroom-all">
+<section class="bx-next">
 <div class="container">
-<h2 class="newsroom-all-heading">All Articles</h2>
-<div class="newsroom-search-wrapper">
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-<input id="newsroom-search" placeholder="Search" type="text"/>
-</div>
-<div id="news-list">
-<a class="news-row" data-title="올림피아드 휩쓴 영재들 의사보다 과학자" href="https://n.news.naver.com/article/020/0003738722" rel="noopener noreferrer" target="_blank">
-<div>
-<span class="news-row-date">08/05/2026 &middot; Dong-A Ilbo</span>
-<h3 class="news-row-title">올림피아드 휩쓴 영재들 "의사보다 과학자"</h3>
-<span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><line x1="7" x2="17" y1="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-</div>
-<div class="news-row-media"><figure class="outlet-card"><span>동아일보</span></figure></div>
+<a class="bx-next-link" href="leadership.html">
+<span class="bx-mono">Next</span>
+<span class="bx-next-title">Leadership <span class="arr">→</span></span>
 </a>
-<a class="news-row" data-title="국제생물올림피아드 전원 금메달…한국 과학영재 저력" href="https://www.yna.co.kr/view/AKR20260721047700017" rel="noopener noreferrer" target="_blank">
-<div>
-<span class="news-row-date">07/21/2026 &middot; Yonhap News</span>
-<h3 class="news-row-title">국제생물올림피아드 전원 금메달…한국 과학영재 저력</h3>
-<span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><line x1="7" x2="17" y1="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-</div>
-<div class="news-row-media"><figure class="outlet-card"><span>연합뉴스</span></figure></div>
-</a>
-<a class="news-row" data-title="韓 과학영재에 세계가 깜짝…생물올림피아드 출전 4명 전원 금메달" href="https://www.donga.com/news/It/article/all/20260721/134336191/1" rel="noopener noreferrer" target="_blank">
-<div>
-<span class="news-row-date">07/21/2026 &middot; Dong-A Ilbo</span>
-<h3 class="news-row-title">韓 과학영재에 세계가 깜짝…생물올림피아드 출전 4명 전원 금메달</h3>
-<span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><line x1="7" x2="17" y1="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-</div>
-<div class="news-row-media"><figure class="outlet-card"><span>동아일보</span></figure></div>
-</a>
-<a class="news-row" data-title="韓 과학영재, 물리 이어 생물올림피아드서도 전원 金" href="https://www.hankyung.com/article/2026072176751" rel="noopener noreferrer" target="_blank">
-<div>
-<span class="news-row-date">07/21/2026 &middot; Hankyung</span>
-<h3 class="news-row-title">韓 과학영재, 물리 이어 생물올림피아드서도 전원 金</h3>
-<span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><line x1="7" x2="17" y1="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-</div>
-<div class="news-row-media"><figure class="outlet-card"><span>한국경제</span></figure></div>
-</a>
-<a class="news-row" data-title="국제생물올림피아드 한국 대표 전원 금메달 쾌거" href="https://www.chosun.com/economy/science/2026/07/21/OQN7LLECXJEJLKXXWLRJIOJRHI/" rel="noopener noreferrer" target="_blank">
-<div>
-<span class="news-row-date">07/21/2026 &middot; Chosun Ilbo</span>
-<h3 class="news-row-title">국제생물올림피아드 한국 대표 전원 금메달 쾌거</h3>
-<span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><line x1="7" x2="17" y1="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-</div>
-<div class="news-row-media"><figure class="outlet-card"><span>조선일보</span></figure></div>
-</a>
-<a class="news-row" data-title="한 과학영재의 자체 발광 식물 연구 일기" href="https://www.dongascience.com/ko/news/64950" rel="noopener noreferrer" target="_blank">
-<div>
-<span class="news-row-date">04/20/2024 &middot; Dongascience</span>
-<h3 class="news-row-title">한 과학영재의 자체 발광 식물 연구 일기</h3>
-<span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><line x1="7" x2="17" y1="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-</div>
-<div class="news-row-media"><figure class="outlet-card"><span>동아사이언스</span></figure></div>
-</a>
-</div>
-<p class="newsroom-empty" id="newsroom-empty">No articles match your search.</p>
 </div>
 </section>
 
+</div>
+<div aria-hidden="true" class="nw-preview" id="nw-preview"><span></span></div>
 <footer class="footer">
 <div class="container">
 <div class="footer-grid">
@@ -458,22 +433,51 @@
 </div>
 </footer>
 <script src="js/main.js"></script>
+<script src="js/bx.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const search = document.getElementById('newsroom-search');
-    const rows = document.querySelectorAll('.news-row');
-    const empty = document.getElementById('newsroom-empty');
-    if (!search) return;
+    const { $, $$ } = window.BX;
+    const rows = $$('.nw-row');
+
+    // Search
+    const search = $('#nw-search');
+    const empty = $('#nw-empty');
+    const count = $('#nw-count');
     search.addEventListener('input', () => {
-      const term = search.value.toLowerCase();
+      const term = search.value.trim().toLowerCase();
       let visible = 0;
       rows.forEach(row => {
-        const match = row.dataset.title.toLowerCase().includes(term);
+        const match = (row.dataset.title + ' ' + row.dataset.outlet).toLowerCase().includes(term);
         row.style.display = match ? '' : 'none';
-        if (match) visible++;
+        if (match) { visible++; row.classList.add('in'); }
       });
+      count.textContent = String(visible).padStart(2, '0');
       empty.style.display = visible === 0 ? 'block' : 'none';
     });
+
+    // Outlet plate that trails the pointer over the list
+    const prev = $('#nw-preview');
+    const label = $('span', prev);
+    const list = $('#nw-list');
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+    const loop = () => {
+      cx += (x - cx) * 0.16;
+      cy += (y - cy) * 0.16;
+      prev.style.transform = `translate(${(cx + 36).toFixed(1)}px, ${(cy + 34).toFixed(1)}px)`;
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(loop) : 0;
+    };
+    list.addEventListener('mousemove', e => {
+      x = e.clientX; y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    rows.forEach(row => row.addEventListener('mouseenter', e => {
+      if (!prev.classList.contains('on')) { cx = x = e.clientX; cy = y = e.clientY; loop(); }
+      label.textContent = row.dataset.outlet;
+      prev.classList.add('on');
+    }));
+    list.addEventListener('mouseleave', () => prev.classList.remove('on'));
+    window.addEventListener('scroll', () => prev.classList.remove('on'), { passive: true });
   });
 </script>
 </body>

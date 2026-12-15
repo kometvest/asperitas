@@ -25,8 +25,13 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const BX = window.BX = window.BX || {};
+  // Accent colour, read once from css/bx.css so canvases follow the CSS.
+  const ptRaw = getComputedStyle(document.documentElement).getPropertyValue('--bx-point-rgb').trim() || '244, 185, 66';
+  const ptRgb = ptRaw.split(',').map(n => parseInt(n, 10));
   Object.assign(BX, {
     $, $$, clamp01, reduceMotion,
+    rgb: ptRgb,
+    pt: ptRgb.join(','),
     ticker: BX.ticker || null,
     fmtCoord(lat, lon) {
       return `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? 'E' : 'W'}`;
@@ -177,6 +182,29 @@
     })(t0);
   }
 
+  /* ---------- Scrub: words light up in reading order with scroll ---------- */
+  let scrubs = [];
+  function initScrub() {
+    if (reduceMotion) return;
+    scrubs = $$('.bx-scrub');
+    scrubs.forEach(el => {
+      el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+      el._w = $$('.w', el);
+    });
+  }
+  function updateScrub(el) {
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (r.bottom < -200 || r.top > vh + 200) return;
+    // Starts as the block's top passes 85% of the viewport, done by the time
+    // its bottom reaches 55%.
+    const p = clamp01((vh * 0.85 - r.top) / (r.height + vh * 0.3));
+    const lit = Math.round(p * el._w.length);
+    if (el._lit === lit) return;
+    el._lit = lit;
+    el._w.forEach((w, i) => w.classList.toggle('on', i < lit));
+  }
+
   /* ---------- Elastic condensed titles ---------- */
   let elastics = [];
   function fitElastic(el) {
@@ -211,7 +239,7 @@
     el.style.marginTop = `${extra + 32}px`;
     el.style.marginBottom = `${extra + 40 + (el._fs || 0) * 0.14}px`;
   }
-  function fitAllElastic() { elastics.forEach(fitElastic); elastics.forEach(updateElastic); }
+  function fitAllElastic() { elastics.forEach(fitElastic); elastics.forEach(updateElastic); scrubs.forEach(updateScrub); }
   BX.refit = () => { fitTitles(); fitAllElastic(); heroScroll(); };
 
   /* ---------- Boot ---------- */
@@ -223,12 +251,14 @@
       ticking = false;
       heroScroll();
       elastics.forEach(updateElastic);
+      scrubs.forEach(updateScrub);
     });
   }
 
   function boot() {
     elastics = $$('.bx-elastic');
     splitLetters();
+    initScrub();
     fitTitles();
     heroScroll();
     initTicker();

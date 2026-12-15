@@ -5,227 +5,228 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Leadership | Asperitas Inc.</title>
 <meta content="Meet the leadership team of Asperitas Inc." name="description"/>
+<script>document.documentElement.classList.add('bx-js');</script>
 <link href="css/style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
+<link href="css/bx.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <style>
-  .leadership-bg { background: #a8a99a; }
+  /* Leadership — page-specific sections. Shared motion layer: css/bx.css. */
 
-  .leadership-hero {
-    padding: calc(var(--header-height) + 90px) 0 60px;
-  }
-  .leadership-eyebrow {
-    display: block;
-    font-family: var(--font-title);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(10, 10, 10, 0.6);
-    margin-bottom: 20px;
-  }
-  .leadership-title {
-    font-family: var(--font-title);
-    font-size: 72px;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    color: #0a0a0a;
-    line-height: 1;
-  }
-  @media (max-width: 768px) {
-    .leadership-title { font-size: 44px; }
-  }
-
-  .leadership-grid {
-    padding: 0 0 120px;
+  .ld-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px 28px;
   }
-  .leadership-grid.members-grid {
-    padding-top: 0;
-  }
-  .leadership-section-header {
-    font-family: var(--font-title);
-    font-size: 72px;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    color: #0a0a0a;
-    padding-top: 20px;
-    margin-bottom: 30px;
-  }
-  @media (max-width: 768px) {
-    .leadership-section-header { font-size: 44px; }
-  }
-  .leader-card {
-    cursor: pointer;
+  .ld-card {
+    display: block;
+    width: 100%;
     background: none;
     border: none;
     padding: 0;
     text-align: left;
-    font-family: inherit;
+    font: inherit;
     color: inherit;
+    cursor: pointer;
   }
-  .leader-photo {
-    width: 100%;
-    aspect-ratio: 3/4;
-    border-radius: 4px;
+  .ld-photo {
+    position: relative;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
-    background: #1a1a1a;
-    margin-bottom: 20px;
+    background: #000000;
+    margin-bottom: 22px;
   }
-  .leader-photo img {
+  .ld-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: grayscale(1) contrast(1.05) brightness(0.86);
+    transform: scale(1.001);
+    transition: filter 0.8s ease, transform 1.2s var(--bx-ease);
   }
-  .leader-card:hover .leader-photo img {
-    transform: scale(1.04);
+  .ld-card:hover .ld-photo img,
+  .ld-card:focus-visible .ld-photo img { filter: grayscale(0) contrast(1) brightness(1); transform: scale(1.045); }
+  .ld-photo::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--bx-point);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.9s var(--bx-ease);
   }
-  .leader-caption {
+  .ld-card:hover .ld-photo::after { transform: scaleX(1); }
+  /* Clip reveal as the card scrolls in */
+  .bx-js .ld-card.bx-r { filter: none; transform: none; opacity: 1; }
+  .bx-js .ld-card.bx-r .ld-photo { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--bx-ease-io); }
+  .bx-js .ld-card.bx-r.in .ld-photo { clip-path: inset(0 0 0 0); }
+  .bx-js .ld-card.bx-r .ld-caption { opacity: 0; transform: translateY(16px); transition: opacity 1s var(--bx-ease) 0.45s, transform 1s var(--bx-ease) 0.45s; }
+  .bx-js .ld-card.bx-r.in .ld-caption { opacity: 1; transform: none; }
+  .ld-caption {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
+    gap: 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--bx-line);
   }
-  .leader-name {
+  .ld-name {
     font-family: var(--font-title);
-    font-size: 22px;
-    font-weight: 500;
-    color: #0a0a0a;
-    margin-bottom: 4px;
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 8px;
+    transition: color 0.35s ease;
   }
-  .leader-role {
-    font-family: var(--font-body);
-    font-size: 14px;
-    color: rgba(10, 10, 10, 0.65);
-  }
-  .leader-plus {
+  .ld-card:hover .ld-name { color: var(--bx-point); }
+  .ld-plus {
     flex-shrink: 0;
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: rgba(10, 10, 10, 0.12);
-    color: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
-    transition: var(--transition-fast);
-  }
-  .leader-card:hover .leader-plus {
-    background: #0a0a0a;
+    font-weight: 300;
     color: #ffffff;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.6s var(--bx-ease);
   }
+  .ld-card:hover .ld-plus { background: var(--bx-point); border-color: var(--bx-point); color: #050505; transform: rotate(90deg); }
+  .ld-members { padding-top: 0; }
+  .ld-members .bx-elastic { margin-top: 0; }
 
-  @media (max-width: 900px) {
-    .leadership-grid { grid-template-columns: 1fr; }
-  }
-
-  /* Slide-in bio panel */
-  .leader-overlay {
+  /* ---------- Bio panel ---------- */
+  .ld-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
+    z-index: 1200;
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.35s ease;
-    z-index: 1200;
+    transition: opacity 0.45s ease;
   }
-  .leader-overlay.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .leader-panel {
-    position: fixed;
+  .ld-overlay.open { opacity: 1; pointer-events: auto; }
+  .ld-panel {
+    position: absolute;
     top: 0;
     right: 0;
     height: 100%;
-    width: min(720px, 100%);
-    background: #a8a99a;
-    transform: translateX(100%);
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    width: min(760px, 100%);
+    background: #0a0a0a;
+    border-left: 1px solid var(--bx-line);
     overflow-y: auto;
-    z-index: 1201;
-    padding: 80px 60px 60px;
+    transform: translateX(100%);
+    transition: transform 0.7s var(--bx-ease-io);
+    padding: 34px 48px 48px;
   }
-  .leader-overlay.open .leader-panel {
-    transform: translateX(0);
+  .ld-overlay.open .ld-panel { transform: translateX(0); }
+  .ld-panel-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--bx-line);
+    margin-bottom: 40px;
   }
-  .leader-panel-close {
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    width: 40px;
-    height: 40px;
+  .ld-panel-nav { display: flex; gap: 10px; }
+  .ld-btn {
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: rgba(10, 10, 10, 0.12);
-    color: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: transparent;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
   }
-  .leader-panel-photo {
-    width: 100%;
-    max-width: 320px;
-    aspect-ratio: 3/4;
-    border-radius: 4px;
-    overflow: hidden;
-    background: #1a1a1a;
-    margin-bottom: 30px;
+  .ld-btn:hover { background: var(--bx-point); border-color: var(--bx-point); color: #050505; }
+  .ld-btn.close { font-size: 22px; font-weight: 300; }
+  .ld-panel-body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
   }
-  .leader-panel-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .leader-panel-name {
+  .ld-panel-photo { aspect-ratio: 3 / 4; overflow: hidden; background: #000000; }
+  .ld-panel-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ld-panel-name {
     font-family: var(--font-title);
-    font-size: 36px;
-    font-weight: 500;
-    color: #0a0a0a;
-    margin-bottom: 6px;
+    font-size: clamp(32px, 3.4vw, 50px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #ffffff;
+    margin-bottom: 14px;
   }
-  .leader-panel-role {
+  .ld-panel-role { display: block; margin-bottom: 34px; }
+  .ld-panel-bio {
+    font-family: var(--font-title);
+    font-size: 19px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.86);
+    margin-bottom: 22px;
+    min-height: 3em;
+  }
+  .ld-panel-note {
     font-family: var(--font-body);
-    font-size: 16px;
-    color: rgba(10, 10, 10, 0.65);
-    margin-bottom: 30px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--bx-gray);
+    margin-bottom: 34px;
   }
-  .leader-panel-bio {
-    font-family: var(--font-body);
-    font-size: 17px;
-    line-height: 1.7;
-    color: #0a0a0a;
-    max-width: 520px;
-    margin-bottom: 18px;
-  }
-  .leader-panel-note {
-    font-family: var(--font-body);
-    font-size: 14px;
-    font-style: italic;
-    color: rgba(10, 10, 10, 0.55);
-    max-width: 520px;
-    margin-bottom: 24px;
-  }
-  .leader-panel-linkedin {
+  .ld-panel-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     font-family: var(--font-body);
     font-size: 14px;
     font-weight: 600;
-    color: #0a0a0a;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    color: #ffffff;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+  .ld-panel-link:hover { color: var(--bx-point); border-color: var(--bx-point); }
+  /* Content steps in after the panel lands, and again on each swap */
+  .ld-panel-body > * { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.9s var(--bx-ease); }
+  .ld-overlay.open .ld-panel-body.show > * { opacity: 1; transform: none; }
+  .ld-overlay.open .ld-panel-body.show > :nth-child(1) { transition-delay: 0.25s; }
+  .ld-overlay.open .ld-panel-body.show > :nth-child(2) { transition-delay: 0.36s; }
+
+  @media (max-width: 900px) {
+    .ld-grid { grid-template-columns: 1fr 1fr; gap: 40px 16px; }
+    .ld-panel { padding: 24px 24px 40px; }
+    .ld-panel-body { grid-template-columns: 1fr; gap: 28px; }
+    .ld-panel-photo { max-width: 260px; }
+  }
+  @media (max-width: 560px) {
+    .ld-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
-<body>
+<body class="page-dark-header bx-page">
+<div aria-hidden="true" class="bx-intro" id="bx-intro">
+<div class="bx-intro-cols"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="bx-intro-meta"><span class="bx-intro-count" id="bx-intro-count">000</span></div>
+<div class="bx-intro-bar"><i id="bx-intro-bar"></i></div>
+</div>
 <header class="header">
 <div class="container header-container">
 <a class="logo-link" href="index.html">
@@ -347,87 +348,85 @@
 </div>
 </div>
 </header>
+<section class="bx-hero is-min" id="bx-hero">
+<div aria-hidden="true" class="bx-hero-field"></div>
+<div class="bx-hero-stack bx-hero-move">
+<span class="bx-mono bx-point bx-hero-eyebrow bx-fade">Asperitas</span>
+<h1 aria-label="Leadership"><span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.36">Leadership</span></h1>
+</div>
+<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
+</section>
 
-<div class="leadership-bg">
-<section class="leadership-hero">
+<div class="bx-main" id="bx-main">
+
+<section class="bx-section">
 <div class="container">
-<span class="leadership-eyebrow">Asperitas</span>
-<h1 class="leadership-title">Leadership</h1>
+<div class="ld-grid">
+<button class="ld-card bx-r" data-leader="minseo" type="button">
+<div class="ld-photo"><img alt="Minseo Kim" src="assets/minseo.jpeg"/></div>
+<div class="ld-caption"><div><div class="ld-name">Minseo Kim</div><div class="bx-mono">Founder &amp; CEO</div></div><span aria-hidden="true" class="ld-plus">+</span></div>
+</button>
+<button class="ld-card bx-r" data-leader="minjae" style="transition-delay:0.1s" type="button">
+<div class="ld-photo" style="transition-delay:0.1s"><img alt="Minjae Kim" src="assets/minjae.jpeg"/></div>
+<div class="ld-caption"><div><div class="ld-name">Minjae Kim</div><div class="bx-mono">CTO</div></div><span aria-hidden="true" class="ld-plus">+</span></div>
+</button>
+<button class="ld-card bx-r" data-leader="junsoo" type="button">
+<div class="ld-photo" style="transition-delay:0.2s"><img alt="Junsoo Bae" src="assets/junsoo.jpeg"/></div>
+<div class="ld-caption"><div><div class="ld-name">Junsoo Bae</div><div class="bx-mono">CSO</div></div><span aria-hidden="true" class="ld-plus">+</span></div>
+</button>
+</div>
 </div>
 </section>
 
-<section class="container leadership-grid">
-<button class="leader-card" data-leader="minseo" type="button">
-<div class="leader-photo"><img alt="Minseo Kim" src="assets/minseo.jpeg"/></div>
-<div class="leader-caption">
-<div>
-<div class="leader-name">Minseo Kim</div>
-<div class="leader-role">Founder &amp; CEO</div>
-</div>
-<span class="leader-plus">+</span>
-</div>
+<section class="bx-section ld-members">
+<div class="container">
+<span aria-hidden="true" class="bx-elastic">Members</span>
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Members</h2>
+<div class="ld-grid">
+<button class="ld-card bx-r" data-leader="eunseong" type="button">
+<div class="ld-photo"><img alt="Eunseong Lee" src="assets/eunseong.jpeg"/></div>
+<div class="ld-caption"><div><div class="ld-name">Eunseong Lee</div><div class="bx-mono">Interim CFO</div></div><span aria-hidden="true" class="ld-plus">+</span></div>
 </button>
-<button class="leader-card" data-leader="minjae" type="button">
-<div class="leader-photo"><img alt="Minjae Kim" src="assets/minjae.jpeg"/></div>
-<div class="leader-caption">
-<div>
-<div class="leader-name">Minjae Kim</div>
-<div class="leader-role">CTO</div>
-</div>
-<span class="leader-plus">+</span>
-</div>
+<button class="ld-card bx-r" data-leader="beomseok" type="button">
+<div class="ld-photo" style="transition-delay:0.1s"><img alt="Beomseok Oh" src="assets/beomseok.png"/></div>
+<div class="ld-caption"><div><div class="ld-name">Beomseok Oh</div><div class="bx-mono">AI Manager</div></div><span aria-hidden="true" class="ld-plus">+</span></div>
 </button>
-<button class="leader-card" data-leader="junsoo" type="button">
-<div class="leader-photo"><img alt="Junsoo Bae" src="assets/junsoo.jpeg"/></div>
-<div class="leader-caption">
-<div>
-<div class="leader-name">Junsoo Bae</div>
-<div class="leader-role">CSO</div>
 </div>
-<span class="leader-plus">+</span>
 </div>
-</button>
 </section>
 
-<section class="container">
-<h2 class="leadership-section-header">Members</h2>
+<section class="bx-next">
+<div class="container">
+<a class="bx-next-link" href="careers.html">
+<span class="bx-mono">Next</span>
+<span class="bx-next-title">Careers <span class="arr">→</span></span>
+</a>
+</div>
 </section>
-<section class="container leadership-grid members-grid">
-<button class="leader-card" data-leader="eunseong" type="button">
-<div class="leader-photo"><img alt="Eunseong Lee" src="assets/eunseong.jpeg"/></div>
-<div class="leader-caption">
-<div>
-<div class="leader-name">Eunseong Lee</div>
-<div class="leader-role">Interim CFO</div>
-</div>
-<span class="leader-plus">+</span>
-</div>
-</button>
-<button class="leader-card" data-leader="beomseok" type="button">
-<div class="leader-photo"><img alt="Beomseok Oh" src="assets/beomseok.png"/></div>
-<div class="leader-caption">
-<div>
-<div class="leader-name">Beomseok Oh</div>
-<div class="leader-role">AI Manager</div>
-</div>
-<span class="leader-plus">+</span>
-</div>
-</button>
-</section>
+
 </div>
 
-<div class="leader-overlay" id="leader-overlay">
-<div class="leader-panel">
-<div class="leader-panel-close" id="leader-panel-close">&times;</div>
-<div class="leader-panel-photo"><img alt="" id="leader-panel-img" src=""/></div>
-<h2 class="leader-panel-name scramble-text" id="leader-panel-name"></h2>
-<p class="leader-panel-role" id="leader-panel-role"></p>
-<p class="leader-panel-bio scramble-text" id="leader-panel-bio"></p>
-<p class="leader-panel-note">Full biography coming soon — this page will be updated with more detailed background information.</p>
-<a class="leader-panel-linkedin" href="#" id="leader-panel-linkedin" rel="noopener noreferrer" target="_blank">LinkedIn Profile →</a>
+<div aria-hidden="true" class="ld-overlay" id="ld-overlay">
+<div aria-labelledby="ld-panel-name" aria-modal="true" class="ld-panel" role="dialog">
+<div class="ld-panel-bar">
+<div class="ld-panel-nav">
+<button aria-label="Previous" class="ld-btn" id="ld-prev" type="button">←</button>
+<button aria-label="Next" class="ld-btn" id="ld-next" type="button">→</button>
+</div>
+<button aria-label="Close" class="ld-btn close" id="ld-close" type="button">×</button>
+</div>
+<div class="ld-panel-body" id="ld-panel-body">
+<div class="ld-panel-photo"><img alt="" id="ld-panel-img" src=""/></div>
+<div>
+<h2 class="ld-panel-name" id="ld-panel-name"></h2>
+<span class="bx-mono bx-point ld-panel-role" id="ld-panel-role"></span>
+<p class="ld-panel-bio" id="ld-panel-bio"></p>
+<p class="ld-panel-note">Full biography coming soon — this page will be updated with more detailed background information.</p>
+<a class="ld-panel-link" href="#" id="ld-panel-linkedin" rel="noopener noreferrer" target="_blank">LinkedIn Profile <span>→</span></a>
 </div>
 </div>
-
+</div>
+</div>
 <footer class="footer">
 <div class="container">
 <div class="footer-grid">
@@ -473,8 +472,10 @@
 </div>
 </footer>
 <script src="js/main.js"></script>
+<script src="js/bx.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    const { $, $$ } = window.BX;
     const leaders = {
       minseo: {
         name: 'Minseo Kim',
@@ -512,46 +513,64 @@
         linkedin: 'https://www.linkedin.com/in/범석-오-66154340a/'
       }
     };
+    const order = Object.keys(leaders);
+    const overlay = $('#ld-overlay');
+    const body = $('#ld-panel-body');
+    const img = $('#ld-panel-img');
+    const nameEl = $('#ld-panel-name');
+    const roleEl = $('#ld-panel-role');
+    const bioEl = $('#ld-panel-bio');
+    const link = $('#ld-panel-linkedin');
+    const nameSc = new window.TextScramble(nameEl);
+    const bioSc = new window.TextScramble(bioEl);
+    let current = null;
+    let lastFocus = null;
 
-    const overlay = document.getElementById('leader-overlay');
-    const closeBtn = document.getElementById('leader-panel-close');
-    const imgEl = document.getElementById('leader-panel-img');
-    const nameEl = document.getElementById('leader-panel-name');
-    const roleEl = document.getElementById('leader-panel-role');
-    const bioEl = document.getElementById('leader-panel-bio');
-    const linkedinEl = document.getElementById('leader-panel-linkedin');
-    const nameScramble = new window.TextScramble(nameEl);
-    const bioScramble = new window.TextScramble(bioEl);
-
-    const openLeader = (key) => {
+    const fill = key => {
       const l = leaders[key];
-      if (!l) return;
-      imgEl.src = l.img;
-      imgEl.alt = l.name;
+      current = key;
+      img.src = l.img;
+      img.alt = l.name;
       roleEl.textContent = l.role;
-      linkedinEl.href = l.linkedin;
-      nameScramble.setText(l.name);
-      bioScramble.setText(l.bio);
+      link.href = l.linkedin;
+      nameSc.setText(l.name);
+      bioSc.setText(l.bio);
+      nameSc.run();
+      bioSc.run();
+    };
+    const open = key => {
+      if (!leaders[key]) return;
+      lastFocus = document.activeElement;
+      body.classList.remove('show');
+      fill(key);
       overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
-      nameScramble.run();
-      bioScramble.run();
+      requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('show')));
+      $('#ld-close').focus({ preventScroll: true });
     };
-
-    const closeLeader = () => {
+    const close = () => {
       overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    };
+    const step = dir => {
+      const i = (order.indexOf(current) + dir + order.length) % order.length;
+      body.classList.remove('show');
+      setTimeout(() => { fill(order[i]); body.classList.add('show'); }, 260);
     };
 
-    document.querySelectorAll('.leader-card').forEach(card => {
-      card.addEventListener('click', () => openLeader(card.dataset.leader));
-    });
-    closeBtn.addEventListener('click', closeLeader);
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) closeLeader();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLeader();
+    $$('.ld-card').forEach(card => card.addEventListener('click', () => open(card.dataset.leader)));
+    $('#ld-close').addEventListener('click', close);
+    $('#ld-prev').addEventListener('click', () => step(-1));
+    $('#ld-next').addEventListener('click', () => step(1));
+    overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', e => {
+      if (!overlay.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
     });
   });
 </script>

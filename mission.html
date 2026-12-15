@@ -5,290 +5,205 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Mission | Asperitas Inc.</title>
 <meta content="Asperitas Inc. is unlocking the world's biodiversity for biotechnology — discovering and engineering novel biological functions most of biotech never touches." name="description"/>
+<script>document.documentElement.classList.add('bx-js');</script>
 <link href="css/style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
+<link href="css/bx.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <style>
-  body {
-    background: var(--bg-primary);
-  }
+  /* Mission — page-specific sections. Shared motion layer: css/bx.css. */
 
-  /* ---- Hero: light, plain eyebrow (no highlight), smaller/lighter left-
-     aligned headline - both letter-scrambled on load. ---- */
-  .mission-hero-top {
-    background: var(--bg-primary);
-    padding: calc(var(--header-height) + 110px) 0 140px;
-  }
-  .mission-eyebrow {
-    display: block;
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 28px;
-  }
-  .mission-headline {
+  /* ---------- 01 / 02 Statements ---------- */
+  .ms-statement {
     font-family: var(--font-title);
-    font-size: clamp(30px, 3.6vw, 46px);
+    font-size: clamp(28px, 3.3vw, 52px);
     font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    color: var(--text-primary);
-    max-width: 640px;
-    margin: 0;
-    text-align: left;
-  }
-  .mission-headline-line {
-    display: block;
-  }
-
-  /* ---- Shared section scaffolding - dark by default, .mission-light-section
-     flips it to the same off-white as the hero for the intro run of
-     sections (Who We Are / The Problem / Why It Matters). ---- */
-  .mission-section {
-    background: #0a0a0a;
-    padding: 120px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .mission-label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.45);
-    margin-bottom: 24px;
-  }
-  .mission-section-title {
-    font-family: var(--font-title);
-    font-size: clamp(28px, 3.4vw, 42px);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.25;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+    max-width: 1180px;
     color: #ffffff;
-    max-width: 800px;
   }
-  .mission-light-section {
-    background: var(--bg-primary);
-    border-top: none;
-  }
-  .mission-light-section .mission-label {
-    font-family: var(--font-body);
-    font-weight: 600;
-    color: var(--text-muted);
-  }
-  .mission-light-section .mission-section-title {
-    color: var(--text-primary);
-  }
+  .ms-statements .bx-section + .bx-section { padding-top: 0; }
 
-  /* ---- Who We Are / The Problem: label top-left, one large statement
-     filling the right two-thirds - a plain two-column grid, no card chrome. ---- */
-  .mission-statement-grid {
+  /* ---------- 03 Why it matters (light) ---------- */
+  .ms-why { padding: 40px 0 150px; }
+  .ms-why-head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 40px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 80px;
   }
-  .mission-statement {
-    grid-column: 2;
+  .ms-why-title {
     font-family: var(--font-title);
-    font-size: clamp(24px, 2.6vw, 34px);
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.4;
+    font-size: clamp(40px, 5.6vw, 92px);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
     color: var(--text-primary);
-    max-width: 920px;
-    margin: 0;
   }
-  @media (max-width: 800px) {
-    .mission-statement {
-      grid-column: 1;
-    }
-  }
-  @media (max-width: 800px) {
-    .mission-statement-grid { grid-template-columns: 1fr; gap: 20px; }
-  }
-
-  /* ---- Why It Matters: three-column ledger (product / species / value) ---- */
-  .mission-tagline {
+  .ms-tagline {
     font-family: var(--font-title);
-    font-size: clamp(22px, 2.4vw, 28px);
-    font-weight: 400;
-    font-style: italic;
+    font-size: clamp(19px, 1.8vw, 26px);
+    line-height: 1.35;
     color: var(--text-secondary);
-    max-width: 640px;
-    margin: 28px 0 64px;
-    line-height: 1.4;
+    padding-bottom: 8px;
   }
-  .discovery-ledger {
-    border-top: 1px solid var(--border-color);
-  }
-  .discovery-row {
+  .ms-ledger { border-top: 1px solid #0a0a0a; }
+  .ms-row {
+    position: relative;
     display: grid;
-    grid-template-columns: 1fr 1fr 2fr;
-    gap: 40px;
-    align-items: start;
-    padding: 32px 0;
+    grid-template-columns: 64px minmax(0, 1.25fr) minmax(0, 0.75fr) minmax(0, 1.4fr);
+    gap: 32px;
+    align-items: baseline;
+    padding: 34px 0;
     border-bottom: 1px solid var(--border-color);
+    isolation: isolate;
+    cursor: default;
   }
-  .discovery-product {
+  .ms-row::before {
+    content: '';
+    position: absolute;
+    inset: 0 -24px;
+    background: #0a0a0a;
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+    transition: transform 0.6s var(--bx-ease);
+    z-index: -1;
+  }
+  .ms-row:hover::before { transform: scaleY(1); }
+  .ms-row > * { transition: color 0.35s ease, transform 0.7s var(--bx-ease); }
+  .ms-row .idx { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .ms-row .prod {
     font-family: var(--font-title);
-    font-size: clamp(22px, 2.2vw, 28px);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-size: clamp(30px, 3.4vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
     color: var(--text-primary);
   }
-  .discovery-species {
+  .ms-row .sp {
     font-family: var(--font-title);
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 17px;
     font-style: italic;
     color: var(--text-secondary);
-    padding-top: 6px;
   }
-  .discovery-result {
+  .ms-row .res {
     font-family: var(--font-body);
     font-size: 15px;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--text-secondary);
-    padding-top: 4px;
   }
-  @media (max-width: 760px) {
-    .discovery-row { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
-  }
+  .ms-row:hover .prod { color: var(--bx-point); transform: translateX(12px); }
+  .ms-row:hover .sp { color: #ffffff; }
+  .ms-row:hover .res, .ms-row:hover .idx { color: rgba(255, 255, 255, 0.7); }
 
-  /* ---- How We Discover / Our Platform: full-bleed colored split panels,
-     each just a heading + Read More (the detail lives on its own page,
-     built later) and a "PT" pagination-style tag - no photo for now. ---- */
-  .split-panels {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  /* ---------- Paths: three panels, the hovered one widens ---------- */
+  .ms-paths {
+    display: flex;
+    height: min(80vh, 760px);
+    border-bottom: 1px solid var(--bx-line);
   }
-  .split-panel {
+  .ms-path {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    min-height: 620px;
-    padding: 56px 56px 40px;
-    text-decoration: none;
-  }
-  .split-panel.panel-green {
-    background: #16301f;
-    color: #ffffff;
-  }
-  .split-panel.panel-stone {
-    background: #9a9a92;
-    color: #14140f;
-  }
-  .split-panel-top {
-    display: flex;
-    align-items: flex-start;
     justify-content: space-between;
-    gap: 24px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid currentColor;
+    padding: 40px 36px 34px;
+    border-right: 1px solid var(--bx-line);
+    background: #070707;
+    overflow: hidden;
+    transition: flex-grow 0.9s var(--bx-ease), background 0.5s ease;
   }
-  .split-panel-title {
+  .ms-path:last-child { border-right: none; }
+  .ms-path::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--bx-point);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.9s var(--bx-ease);
+  }
+  .ms-paths:hover .ms-path { flex-grow: 0.8; }
+  .ms-paths .ms-path:hover { flex-grow: 1.9; background: #0d0d0d; }
+  .ms-path:hover::after { transform: scaleX(1); }
+  .ms-path-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--bx-line);
+  }
+  .ms-path-title {
     font-family: var(--font-title);
-    font-size: clamp(26px, 2.8vw, 36px);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: inherit;
-  }
-  .split-panel-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-body);
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    font-size: clamp(24px, 2.4vw, 38px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: #ffffff;
     white-space: nowrap;
-    color: inherit;
-    padding-top: 6px;
   }
-  .split-panel-body {
-    flex: 1;
+  .ms-path-more { white-space: nowrap; padding-top: 8px; transition: color 0.3s ease, opacity 0.3s ease; }
+  .ms-paths:hover .ms-path:not(:hover) .ms-path-more { opacity: 0; }
+  .ms-path-top { overflow: hidden; }
+  .ms-path:hover .ms-path-more { color: #ffffff; }
+  .ms-path-foot {
     display: flex;
+    justify-content: space-between;
     align-items: flex-end;
+    gap: 16px;
   }
-  .split-panel-pt {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    letter-spacing: 0.05em;
-    opacity: 0.75;
-    color: inherit;
+  .ms-path-num {
+    font-family: var(--bx-display);
+    font-size: clamp(120px, 24vh, 260px);
+    line-height: 0.78;
+    color: rgba(255, 255, 255, 0.1);
+    transition: color 0.5s ease, transform 0.9s var(--bx-ease);
+    transform-origin: 0 100%;
   }
-  /* ---- Where It Applies: the third panel in the same set as How We
-     Discover / Our Platform above, just full-width and white instead of
-     split in half - same heading/link/rule/PT pattern throughout. ---- */
-  .split-panel-wide {
-    display: flex;
-    flex-direction: column;
-    min-height: 420px;
-    padding: 56px 56px 40px;
-    text-decoration: none;
-    background: var(--bg-primary);
-    color: var(--text-primary);
-  }
-  @media (max-width: 860px) {
-    .split-panels { grid-template-columns: 1fr; }
-    .split-panel, .split-panel-wide { min-height: 360px; padding: 40px 32px 28px; }
+  .ms-path:hover .ms-path-num { color: var(--bx-point); transform: scaleY(1.12); }
+
+  /* ---------- We believe ---------- */
+  .ms-believe { padding: 40px 0 120px; }
+  .ms-believe-list { border-bottom: 1px solid var(--bx-line); }
+  .ms-believe-list p {
+    font-family: var(--font-title);
+    font-size: clamp(24px, 2.7vw, 44px);
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    line-height: 1.24;
+    color: #ffffff;
+    padding: 38px 0;
+    border-top: 1px solid var(--bx-line);
+    max-width: 1180px;
   }
 
-  /* ---- We believe: huge centered statement, matching the reference's big-
-     headline treatment, with the four lines beneath staggering in once the
-     section scrolls into view (animate-on-scroll toggles .appear on the
-     section; these child rules key off that same class). ---- */
-  .believe-section {
-    background: #0a0a0a;
-    padding: 160px 0;
-    text-align: center;
+  @media (max-width: 900px) {
+    .ms-why-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 56px; }
+    .ms-row { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
+    .ms-row .idx { display: none; }
+    .ms-paths { flex-direction: column; height: auto; }
+    .ms-path { min-height: 300px; border-right: none; border-bottom: 1px solid var(--bx-line); }
+    .ms-paths:hover .ms-path, .ms-paths .ms-path:hover { flex-grow: 1; }
+    .ms-path-title { white-space: normal; }
   }
-  .believe-title {
-    font-family: var(--font-title);
-    font-size: clamp(48px, 9vw, 128px);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    color: #ffffff;
-    margin: 0 0 64px;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .believe-section.appear .believe-title {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .believe-statements {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-  .believe-statements p {
-    font-family: var(--font-title);
-    font-size: clamp(20px, 2.2vw, 26px);
-    font-weight: 400;
-    font-style: italic;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.75);
-    margin-bottom: 32px;
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .believe-section.appear .believe-statements p {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .believe-statements p:nth-child(1) { transition-delay: 0.15s; }
-  .believe-statements p:nth-child(2) { transition-delay: 0.32s; }
-  .believe-statements p:nth-child(3) { transition-delay: 0.49s; }
-  .believe-statements p:nth-child(4) { transition-delay: 0.66s; }
 </style>
 </head>
-<body>
+<body class="page-dark-header bx-page">
+<div aria-hidden="true" class="bx-intro" id="bx-intro">
+<div class="bx-intro-cols"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="bx-intro-meta"><span class="bx-intro-count" id="bx-intro-count">000</span></div>
+<div class="bx-intro-bar"><i id="bx-intro-bar"></i></div>
+</div>
 <header class="header">
 <div class="container header-container">
 <a class="logo-link" href="index.html">
@@ -410,122 +325,91 @@
 </div>
 </div>
 </header>
-
-<!-- Hero -->
-<section class="mission-hero-top">
-<div class="container">
-<span class="mission-eyebrow" id="mission-eyebrow">Mission</span>
-<h1 class="mission-headline"><span class="mission-headline-line" id="mission-headline-1">Unlocking Biodiversity</span><span class="mission-headline-line" id="mission-headline-2">for Biotechnology.</span></h1>
+<section class="bx-hero is-min" id="bx-hero">
+<div aria-hidden="true" class="bx-hero-field"></div>
+<div class="bx-hero-stack bx-hero-move">
+<span class="bx-mono bx-point bx-hero-eyebrow bx-fade">Mission</span>
+<h1 aria-label="Unlocking Biodiversity for Biotechnology.">
+<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.24">Unlocking Biodiversity</span>
+<span aria-hidden="true" class="bx-hero-title bx-outline bx-split bx-fit" data-fit-vh="0.2">for Biotechnology.</span>
+</h1>
 </div>
+<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
 </section>
 
-<!-- Who we are -->
-<section class="mission-section mission-light-section animate-on-scroll">
+<div class="bx-main" id="bx-main">
+
+<div class="ms-statements">
+<section class="bx-section">
 <div class="container">
-<span class="mission-label">Who We Are</span>
-<div class="mission-statement-grid">
-<p class="mission-statement">As biotechnology exhausts the same narrow set of model organisms, Asperitas delivers exclusive biodiversity access, computational biology, and synthetic engineering to pharma, agriculture, and industrial partners — turning overlooked species into programmable products in months, not decades.</p>
-</div>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">Who We Are</span></div>
+<p class="ms-statement bx-scrub">As biotechnology exhausts the same narrow set of model organisms, Asperitas delivers exclusive biodiversity access, computational biology, and synthetic engineering to pharma, agriculture, and industrial partners — turning overlooked species into programmable products in months, not decades.</p>
 </div>
 </section>
-
-<!-- The problem -->
-<section class="mission-section mission-light-section animate-on-scroll">
+<section class="bx-section">
 <div class="container">
-<span class="mission-label">The Problem</span>
-<div class="mission-statement-grid">
-<p class="mission-statement">Biotechnology keeps engineering the same narrow set of model organisms — a handful of species asked to solve problems across medicine, agriculture, and industry. Meanwhile, more than eight million species on Earth remain functionally unexplored, each carrying millions of years of chemistry no lab has ever tested.</p>
-</div>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">The Problem</span></div>
+<p class="ms-statement bx-scrub">Biotechnology keeps engineering the same narrow set of model organisms — a handful of species asked to solve problems across medicine, agriculture, and industry. Meanwhile, more than eight million species on Earth remain functionally unexplored, each carrying millions of years of chemistry no lab has ever tested.</p>
 </div>
 </section>
+</div>
 
-<!-- Why it matters -->
-<section class="mission-section mission-light-section animate-on-scroll">
+<section class="bx-light ms-why">
 <div class="container">
-<span class="mission-label">Why It Matters</span>
-<h2 class="mission-section-title" style="max-width:900px;">One species can change an entire industry.</h2>
-<p class="mission-tagline">"The next one hasn't been discovered yet."</p>
-<div class="discovery-ledger">
-<div class="discovery-row">
-<span class="discovery-product">GLP-1</span>
-<span class="discovery-species">Gila Monster</span>
-<span class="discovery-result">The venom compound behind exenatide and the modern GLP-1 drug class — a category analysts project could exceed $100B in annual sales by 2030.</span>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono">Why It Matters</span></div>
+<div class="ms-why-head">
+<h2 class="ms-why-title bx-r">One species can change an entire industry.</h2>
+<p class="ms-tagline bx-r" style="transition-delay:0.12s">"The next one hasn't been discovered yet."</p>
 </div>
-<div class="discovery-row">
-<span class="discovery-product">Ziconotide</span>
-<span class="discovery-species">Cone Snail</span>
-<span class="discovery-result">A non-opioid painkiller roughly 1,000x more potent than morphine, approved for patients who don't respond to other therapies.</span>
-</div>
-<div class="discovery-row">
-<span class="discovery-product">GFP</span>
-<span class="discovery-species">Jellyfish</span>
-<span class="discovery-result">The fluorescent protein that won the 2008 Nobel Prize in Chemistry and now underlies cell imaging in labs worldwide.</span>
-</div>
-<div class="discovery-row">
-<span class="discovery-product">LAL Test</span>
-<span class="discovery-species">Horseshoe Crab</span>
-<span class="discovery-result">The industry-standard assay that still screens nearly every injectable drug and implantable device for contamination.</span>
-</div>
-<div class="discovery-row">
-<span class="discovery-product">Taxol</span>
-<span class="discovery-species">Pacific Yew</span>
-<span class="discovery-result">One of the best-selling cancer drugs in history, generating billions of dollars in cumulative sales.</span>
-</div>
-<div class="discovery-row">
-<span class="discovery-product">Taq Polymerase</span>
-<span class="discovery-species">Thermus aquaticus</span>
-<span class="discovery-result">The enzyme that makes PCR possible — the foundation of a multi-billion dollar genomics and diagnostics industry.</span>
-</div>
+<div class="ms-ledger">
+<div class="ms-row bx-r"><span class="idx">01</span><span class="prod">GLP-1</span><span class="sp">Gila Monster</span><span class="res">The venom compound behind exenatide and the modern GLP-1 drug class — a category analysts project could exceed $100B in annual sales by 2030.</span></div>
+<div class="ms-row bx-r"><span class="idx">02</span><span class="prod">Ziconotide</span><span class="sp">Cone Snail</span><span class="res">A non-opioid painkiller roughly 1,000x more potent than morphine, approved for patients who don't respond to other therapies.</span></div>
+<div class="ms-row bx-r"><span class="idx">03</span><span class="prod">GFP</span><span class="sp">Jellyfish</span><span class="res">The fluorescent protein that won the 2008 Nobel Prize in Chemistry and now underlies cell imaging in labs worldwide.</span></div>
+<div class="ms-row bx-r"><span class="idx">04</span><span class="prod">LAL Test</span><span class="sp">Horseshoe Crab</span><span class="res">The industry-standard assay that still screens nearly every injectable drug and implantable device for contamination.</span></div>
+<div class="ms-row bx-r"><span class="idx">05</span><span class="prod">Taxol</span><span class="sp">Pacific Yew</span><span class="res">One of the best-selling cancer drugs in history, generating billions of dollars in cumulative sales.</span></div>
+<div class="ms-row bx-r"><span class="idx">06</span><span class="prod">Taq Polymerase</span><span class="sp">Thermus aquaticus</span><span class="res">The enzyme that makes PCR possible — the foundation of a multi-billion dollar genomics and diagnostics industry.</span></div>
 </div>
 </div>
 </section>
 
-<!-- How we discover / Our platform - full-bleed split panels, detail pages
-     to follow later; each is a single link, not yet built. -->
-<div class="split-panels animate-on-scroll">
-<a class="split-panel panel-green" href="mission-how-we-discover.html">
-<div class="split-panel-top">
-<span class="split-panel-title">How We Discover</span>
-<span class="split-panel-link">Read More ↗</span>
-</div>
-<div class="split-panel-body">
-<span class="split-panel-pt">PT — 01 / 03</span>
-</div>
+<div class="ms-paths">
+<a class="ms-path" href="mission-how-we-discover.html">
+<div class="ms-path-top"><span class="ms-path-title">How We Discover</span><span class="bx-mono ms-path-more">Read More ↗</span></div>
+<div class="ms-path-foot"><span class="ms-path-num">01</span><span class="bx-mono">PT — 01 / 03</span></div>
 </a>
-<a class="split-panel panel-stone" href="mission-our-platform.html">
-<div class="split-panel-top">
-<span class="split-panel-title">Our Platform</span>
-<span class="split-panel-link">Read More ↗</span>
-</div>
-<div class="split-panel-body">
-<span class="split-panel-pt">PT — 02 / 03</span>
-</div>
+<a class="ms-path" href="mission-our-platform.html">
+<div class="ms-path-top"><span class="ms-path-title">Our Platform</span><span class="bx-mono ms-path-more">Read More ↗</span></div>
+<div class="ms-path-foot"><span class="ms-path-num">02</span><span class="bx-mono">PT — 02 / 03</span></div>
+</a>
+<a class="ms-path" href="mission-where-it-applies.html">
+<div class="ms-path-top"><span class="ms-path-title">Where It Applies</span><span class="bx-mono ms-path-more">Read More ↗</span></div>
+<div class="ms-path-foot"><span class="ms-path-num">03</span><span class="bx-mono">PT — 03 / 03</span></div>
 </a>
 </div>
-<a class="split-panel-wide animate-on-scroll" href="mission-where-it-applies.html">
-<div class="split-panel-top">
-<span class="split-panel-title">Where It Applies</span>
-<span class="split-panel-link">Read More ↗</span>
-</div>
-<div class="split-panel-body">
-<span class="split-panel-pt">PT — 03 / 03</span>
-</div>
-</a>
 
-<!-- We believe -->
-<section class="believe-section animate-on-scroll">
+<section class="ms-believe">
 <div class="container">
-<h2 class="believe-title">We believe...</h2>
-<div class="believe-statements">
-<p>The next generation of biotechnology will not be built from a narrow set of model organisms, but from the full diversity of life.</p>
-<p>Asperitas is building the discovery and engineering platform to make that future possible.</p>
-<p>Nature has already created solutions to problems across medicine, materials, agriculture, and industry.</p>
-<p>Our mission is to find them, understand them, and turn them into scalable products.</p>
+<span aria-hidden="true" class="bx-elastic">We believe</span>
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">We believe...</h2>
+<div class="ms-believe-list">
+<p class="bx-scrub">The next generation of biotechnology will not be built from a narrow set of model organisms, but from the full diversity of life.</p>
+<p class="bx-scrub">Asperitas is building the discovery and engineering platform to make that future possible.</p>
+<p class="bx-scrub">Nature has already created solutions to problems across medicine, materials, agriculture, and industry.</p>
+<p class="bx-scrub">Our mission is to find them, understand them, and turn them into scalable products.</p>
 </div>
 </div>
 </section>
 
-<!-- Footer -->
+<section class="bx-next">
+<div class="container">
+<a class="bx-next-link" href="newsroom.html">
+<span class="bx-mono">Next</span>
+<span class="bx-next-title">Newsroom <span class="arr">→</span></span>
+</a>
+</div>
+</section>
+
+</div>
 <footer class="footer">
 <div class="container">
 <div class="footer-grid">
@@ -571,16 +455,6 @@
 </div>
 </footer>
 <script src="js/main.js"></script>
-<script>
-  // Same letter-scramble decode as the header's own nav labels, just for
-  // this page's hero on load - eyebrow first, then the headline.
-  document.addEventListener('DOMContentLoaded', () => {
-    [document.getElementById('mission-eyebrow'), document.getElementById('mission-headline-1'), document.getElementById('mission-headline-2')].forEach((el, i) => {
-      if (!el) return;
-      const scrambler = new window.TextScramble(el);
-      setTimeout(() => scrambler.run(), i * 300);
-    });
-  });
-</script>
+<script src="js/bx.js"></script>
 </body>
 </html>
