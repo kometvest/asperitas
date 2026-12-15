@@ -388,6 +388,61 @@ body.bx-page .footer { position: relative; z-index: 2; border-top: 1px solid var
 .bx-light .bx-rowhead .bx-idx { color: var(--bx-point-ink); }
 .bx-light ::selection { background: #0a0a0a; color: #ffffff; }
 
+/* ---------- Research list (Pharma / Environment / Food & Agriculture) ---------- */
+.bx-list { border-top: 1px solid var(--bx-line); }
+.bx-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px 32px;
+  padding: 44px 0 48px;
+  border-bottom: 1px solid var(--bx-line);
+  color: #ffffff;
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+.bx-item .idx { font-family: var(--font-mono); font-size: 12px; color: var(--bx-gray); padding-top: 10px; }
+.bx-item-title {
+  font-family: var(--font-title);
+  font-size: clamp(28px, 3.1vw, 50px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  color: #ffffff;
+  transition: color 0.35s ease, transform 0.7s var(--bx-ease);
+}
+.bx-item-tag { display: block; margin-top: 18px; }
+.bx-item-desc {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 560px;
+  padding-top: 8px;
+}
+.bx-item-link {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 22px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.bx-item-frame {
+  grid-column: 2 / -1;
+  aspect-ratio: 21 / 9;
+  background: #000000;
+  border: 1px solid var(--bx-line-soft);
+  margin-top: 16px;
+}
+.bx-js .bx-item-frame { clip-path: inset(0 0 100% 0); transition: clip-path 1.4s var(--bx-ease-io) 0.15s; }
+.bx-js .bx-r.in .bx-item-frame { clip-path: inset(0 0 0 0); }
+a.bx-item:hover .bx-item-title, .bx-item:hover .bx-item-title { color: var(--bx-point); transform: translateX(10px); }
+a.bx-item:hover .bx-item-link { color: var(--bx-point); border-color: var(--bx-point); }
+
 /* ---------- Shared responsive ---------- */
 @media (max-width: 800px) {
   .bx-section { padding: 90px 0; }
@@ -398,6 +453,9 @@ body.bx-page .footer { position: relative; z-index: 2; border-top: 1px solid var
   .bx-statement-grid { grid-template-columns: 1fr; gap: 36px; }
   .bx-intro-meta { left: 24px; right: 24px; }
   .bx-next-title { font-size: 11.5vw; flex-wrap: wrap; }
+  .bx-item { grid-template-columns: 1fr; padding: 32px 0 36px; }
+  .bx-item .idx { padding-top: 0; }
+  .bx-item-frame { grid-column: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bx-cue svg { animation: none; }

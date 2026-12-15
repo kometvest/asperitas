@@ -1,28 +1,24 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Therapeutics Research | Asperitas Inc.</title>
+<title>Pharma | Asperitas Inc.</title>
+<meta content="Exploring novel biopharmaceutical applications derived from our extensive Biological Knowledge Graph." name="description"/>
+<script>document.documentElement.classList.add('bx-js');</script>
 <link href="css/style.css" rel="stylesheet"/>
-<style>
-    /* Interaction for rows */
-    .platform-row {
-      transition: background-color 0.3s ease, transform 0.3s ease;
-      cursor: pointer;
-    }
-    .platform-row:hover {
-      background-color: var(--bg-secondary);
-      transform: translateX(10px);
-    }
-    .platform-row:hover .platform-title {
-      color: var(--accent-green);
-    }
-  </style>
-<link href="assets/logo-square-white.png" rel="icon" type="image/png"/></head>
-<body>
-<!-- Header -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
+<link href="css/bx.css" rel="stylesheet"/>
+<link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
+</head>
+<body class="page-dark-header bx-page">
+<div aria-hidden="true" class="bx-intro" id="bx-intro">
+<div class="bx-intro-cols"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="bx-intro-meta"><span class="bx-intro-count" id="bx-intro-count">000</span></div>
+<div class="bx-intro-bar"><i id="bx-intro-bar"></i></div>
+</div>
 <header class="header">
 <div class="container header-container">
 <a class="logo-link" href="index.html">
@@ -35,6 +31,24 @@
 </button>
 <ul class="nav-menu" id="nav-menu">
 <li><a class="nav-link" href="technology-biodiversity.html">Biodiversity</a></li>
+<li class="nav-item-dropdown vertical-item">
+<a class="nav-link" href="technology-ai.html">AI</a>
+<div class="vertical-panel">
+<div class="container vertical-panel-inner vertical-panel-inner-2col">
+<div class="vertical-panel-col vertical-panel-desc">
+<span class="company-panel-heading scramble-text">AI</span>
+<p class="company-panel-desc">AI research on heterogeneous biological and biomedical data.</p>
+</div>
+<div class="vertical-panel-col vertical-products-col static-visible">
+<span class="company-panel-label scramble-text">Research</span>
+<ul class="vertical-products-list">
+<li><a href="technology-ai.html#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+<li>RAG Agent</li>
+</ul>
+</div>
+</div>
+</div>
+</li>
 <li class="nav-item-dropdown vertical-item">
 <a class="nav-link active" href="research-therapeutics.html">Pharma</a>
 <div class="vertical-panel">
@@ -72,6 +86,7 @@
 <ul class="vertical-tech-list">
 <li class="tech-item-has-products">Bioplastic</li>
 <li>Biofuel</li>
+<li>Biocatalysts &amp; Biomaterials</li>
 </ul>
 </div>
 <div class="vertical-panel-col vertical-products-col">
@@ -83,20 +98,26 @@
 </div>
 </div>
 </li>
-<li><a class="nav-link" href="research-food.html">Food</a></li>
-<li><a class="nav-link" href="research-agriculture.html">Agriculture</a></li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-industrial.html">Industrial</a>
+<a class="nav-link" href="research-food-agriculture.html">Food &amp; Agriculture</a>
 <div class="vertical-panel">
-<div class="container vertical-panel-inner vertical-panel-inner-2col">
+<div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
-<span class="company-panel-heading scramble-text">Industrial</span>
-<p class="company-panel-desc">Translating biodiversity-derived pathways into industrial biocatalysts and advanced biomaterials.</p>
+<span class="company-panel-heading scramble-text">Food &amp; Agriculture</span>
+<p class="company-panel-desc">Engineering the next generation of crops for extreme environments and novel phenotypic expressions.</p>
 </div>
-<div class="vertical-panel-col vertical-products-col static-visible">
+<div class="vertical-panel-col">
+<span class="company-panel-label scramble-text">Food &amp; Agriculture</span>
+<ul class="vertical-tech-list">
+<li class="tech-item-has-products">Autoluminescent Plant</li>
+<li>Lunar Regolith Cultivation</li>
+<li>Precision Fermentation</li>
+</ul>
+</div>
+<div class="vertical-panel-col vertical-products-col">
 <span class="company-panel-label scramble-text">Products</span>
 <ul class="vertical-products-list">
-<li>Bioluminescent Plant</li>
+<li><a href="research-food-agriculture.html#vitraya"><span class="scramble-text">VITRAYA</span></a></li>
 </ul>
 </div>
 </div>
@@ -104,7 +125,7 @@
 </li>
 </ul>
 <div class="nav-item-dropdown company-item">
-<span class="nav-link company-trigger">Company <span class="company-plus">+</span></span>
+<span class="nav-link company-trigger active">Company <span class="company-plus">+</span></span>
 <div class="company-panel">
 <div class="container company-panel-inner">
 <div class="company-panel-col company-panel-brand">
@@ -144,63 +165,67 @@
 </div>
 </div>
 </header>
-<!-- Hero -->
-<section class="company-hero">
+<section class="bx-hero is-min" id="bx-hero">
+<div aria-hidden="true" class="bx-hero-field"></div>
+<div class="bx-hero-stack bx-hero-move">
+<span class="bx-mono bx-point bx-hero-eyebrow bx-fade">Research</span>
+<h1 aria-label="Pharma">
+<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.42">Pharma</span>
+</h1>
+</div>
+<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
+</section>
+
+<div class="bx-main" id="bx-main">
+
+<section class="bx-section">
 <div class="container">
-<div class="overview-card animate-on-scroll">
-<span class="overview-tag">RESEARCH</span>
-<h1 class="overview-card-title">Therapeutics</h1>
-<p class="overview-card-desc">
-          Exploring novel biopharmaceutical applications derived from our extensive Biological Knowledge Graph.
-        </p>
+<div class="bx-statement-grid">
+<p class="bx-statement bx-scrub">Exploring novel biopharmaceutical applications derived from our extensive Biological Knowledge Graph.</p>
+<dl class="bx-facts bx-r">
+<div><dt class="bx-mono">Technologies</dt><dd>Vaccine, Epigenetic Therapy</dd></div>
+<div><dt class="bx-mono">Products</dt><dd>t-Degron Therapy</dd></div>
+</dl>
 </div>
 </div>
 </section>
-<!-- Research List -->
-<section class="platform-section section-padding" style="background-color: var(--bg-primary);">
-<div class="platform-list">
-<!-- Row 1 -->
-<div class="platform-row animate-on-scroll">
-<div class="container" style="display: contents;">
-<div class="platform-info" style="padding-left: 40px;">
-<span class="platform-num">/0.1</span>
-<p class="platform-desc">In-depth molecular analysis and synthesis of targeted neurotoxins for potent non-opioid analgesic therapeutics.</p>
+
+<section class="bx-section" style="padding-top:0">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">Research</span></div>
+<div class="bx-list">
+<div class="bx-item bx-r">
+<span class="idx">01</span>
+<div><h3 class="bx-item-title">Poison Dart Frog Neurotoxin Therapeutics</h3></div>
+<div><p class="bx-item-desc">In-depth molecular analysis and synthesis of targeted neurotoxins for potent non-opioid analgesic therapeutics.</p></div>
+<div aria-hidden="true" class="bx-item-frame"></div>
 </div>
-<div class="platform-title-wrapper" style="padding-right: 40px;">
-<h3 class="platform-title">Poison Dart Frog Neurotoxin Therapeutics</h3>
-</div>
-</div>
-</div>
-<!-- Row 2 -->
-<div class="platform-row animate-on-scroll">
-<div class="container" style="display: contents;">
-<div class="platform-info" style="padding-left: 40px;">
-<span class="platform-num">/0.2</span>
-<p class="platform-desc">Advanced hydrogel matrix developments derived from marine algae, offering programmable cellular scaffolding for wound regeneration.</p>
-</div>
-<div class="platform-title-wrapper" style="padding-right: 40px;">
-<h3 class="platform-title">Alginate Based Medical Biopatch</h3>
+<a class="bx-item bx-r" href="biopatch.html">
+<span class="idx">02</span>
+<div><h3 class="bx-item-title">Alginate Based Medical Biopatch</h3><span class="bx-mono bx-item-tag">Product · Biopatch</span></div>
+<div><p class="bx-item-desc">Advanced hydrogel matrix developments derived from marine algae, offering programmable cellular scaffolding for wound regeneration.</p><span class="bx-item-link">Biopatch <span>↗</span></span></div>
+<div aria-hidden="true" class="bx-item-frame"></div>
+</a>
+<div class="bx-item bx-r">
+<span class="idx">03</span>
+<div><h3 class="bx-item-title">Enhancing Epigenetic Engineering</h3></div>
+<div><p class="bx-item-desc">Leveraging targeted genome modification tools to durably silence or activate specific gene expressions in complex pathways.</p></div>
+<div aria-hidden="true" class="bx-item-frame"></div>
 </div>
 </div>
-</div>
-<!-- Row 3 -->
-<div class="platform-row animate-on-scroll">
-<div class="container" style="display: contents;">
-<div class="platform-info" style="padding-left: 40px;">
-<span class="platform-num">/0.3</span>
-<p class="platform-desc">Leveraging targeted genome modification tools to durably silence or activate specific gene expressions in complex pathways.</p>
-</div>
-<div class="platform-title-wrapper" style="padding-right: 40px;">
-<h3 class="platform-title">Enhancing Epigenetic Engineering</h3>
-</div>
-</div>
-</div>
-</div>
-<div class="container" style="margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end;">
-<a class="btn-secondary" href="technology-synthetic-biology.html">← Back to Synthetic Biology</a>
 </div>
 </section>
-<!-- Footer -->
+
+<section class="bx-next">
+<div class="container">
+<a class="bx-next-link" href="research-environment.html">
+<span class="bx-mono">Next</span>
+<span class="bx-next-title">Environment <span class="arr">→</span></span>
+</a>
+</div>
+</section>
+
+</div>
 <footer class="footer">
 <div class="container">
 <div class="footer-grid">
@@ -246,5 +271,6 @@
 </div>
 </footer>
 <script src="js/main.js"></script>
+<script src="js/bx.js"></script>
 </body>
 </html>

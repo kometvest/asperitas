@@ -1,80 +1,503 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Bio AI | Asperitas Inc.</title>
-<meta content="Discover the Bio AI / Dry Lab Platform of Asperitas Inc. Building the Biological Knowledge Graph." name="description"/>
+<title>AI | Asperitas Inc.</title>
+<meta content="FedPSMA — a leave-one-domain-out evaluation of federated lesion segmentation across simulated PSMA PET/CT acquisition domains." name="description"/>
+<script>document.documentElement.classList.add('bx-js');</script>
 <link href="css/style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
+<link href="css/bx.css" rel="stylesheet"/>
+<link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <style>
-    /* Specific interactive styles for the technology page */
-    .graph-node {
-      cursor: pointer;
-      transition: var(--transition-smooth);
-    }
-    .graph-node:hover {
-      transform: scale(1.1);
-      filter: brightness(0.9);
-    }
-    .graph-connection {
-      stroke: var(--border-color);
-      stroke-width: 1.5;
-      stroke-dasharray: 4;
-      animation: dash 20s linear infinite;
-      transition: var(--transition-smooth);
-    }
-    .graph-connection.active {
-      stroke: var(--accent-green);
-      stroke-width: 2.5;
-      filter: drop-shadow(0 0 2px rgba(10, 126, 84, 0.3));
-    }
-    .graph-connection.active-blue {
-      stroke: var(--accent-blue);
-      stroke-width: 2.5;
-      filter: drop-shadow(0 0 2px rgba(0, 82, 204, 0.3));
-    }
-    @keyframes dash {
-      to {
-        stroke-dashoffset: -100;
-      }
-    }
-    .node-label {
-      font-family: var(--font-title);
-      font-size: 11px;
-      fill: var(--text-secondary);
-      transition: var(--transition-fast);
-      pointer-events: none;
-    }
-    .graph-node:hover + .node-label,
-    .node-label.active {
-      fill: var(--text-primary);
-      font-weight: 600;
-    }
-    .graph-info-card {
-      margin-top: 20px;
-      padding: 16px;
-      border-radius: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      width: 100%;
-      min-height: 80px;
-      font-size: 13px;
-    }
-    .graph-info-title {
-      font-family: var(--font-title);
-      font-weight: 600;
-      color: var(--accent-green);
-      margin-bottom: 4px;
-    }
-    .graph-info-text {
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-  </style>
-<link href="assets/logo-square-white.png" rel="icon" type="image/png"/></head>
-<body>
-<!-- Header -->
+  /* AI — FedPSMA. Shared motion layer: css/bx.css.
+     Every number on this page comes from the FedPSMA manuscript. */
+  :root {
+    --ai-fed: #cc9124;   /* chart emphasis: FedAvg / the result being reported */
+    --ai-ctx: #6e6e6a;   /* chart context: comparison arms */
+  }
+  .ai-sec { padding: 110px 0; }
+  .ai-sec + .ai-sec { padding-top: 0; }
+  .ai-h2 {
+    font-family: var(--font-title);
+    font-size: clamp(28px, 3vw, 46px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: #ffffff;
+    max-width: 1100px;
+  }
+  .ai-h3 {
+    font-family: var(--font-title);
+    font-size: clamp(20px, 1.7vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: #ffffff;
+    margin-bottom: 14px;
+  }
+  .ai-p {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 640px;
+  }
+  .ai-p + .ai-p { margin-top: 14px; }
+  .ai-p b { color: #ffffff; font-weight: 600; }
+  .ai-note {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--bx-gray);
+    max-width: 640px;
+    margin-top: 18px;
+    padding-left: 14px;
+    border-left: 1px solid var(--bx-line);
+  }
+  .ai-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: start; }
+  .ai-sec * + .ai-two { margin-top: 90px; }
+  .ai-sec .bx-rowhead + .ai-two { margin-top: 0; }
+  .ai-list { list-style: none; border-top: 1px solid var(--bx-line); max-width: 640px; }
+  .ai-list li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--bx-line-soft);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .ai-list li span { font-family: var(--font-mono); font-size: 11px; color: var(--bx-gray); padding-top: 3px; }
+
+  /* ---------- 01 Title block ---------- */
+  .ai-title {
+    font-family: var(--font-title);
+    font-size: clamp(30px, 3.7vw, 60px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    color: #ffffff;
+    max-width: 1250px;
+    margin-bottom: 70px;
+  }
+  .ai-title em { font-style: normal; color: var(--bx-point); }
+
+  /* ---------- Key result ---------- */
+  .ai-key {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: end;
+    padding: 30px 0 70px;
+    border-bottom: 1px solid var(--bx-line);
+  }
+  .ai-big {
+    font-family: var(--bx-display);
+    font-size: clamp(170px, 27vw, 430px);
+    line-height: 0.78;
+    color: var(--bx-point);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .ai-key-text .ai-h3 { margin-bottom: 18px; }
+  .ai-key-rows { border-top: 1px solid var(--bx-line); margin-top: 26px; }
+  .ai-key-rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--bx-line-soft);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .ai-key-rows b { color: #ffffff; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ai-stats {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-bottom: 1px solid var(--bx-line);
+  }
+  .ai-stat { padding: 34px 20px 30px 0; border-right: 1px solid var(--bx-line-soft); }
+  .ai-stat:not(:first-child) { padding-left: 20px; }
+  .ai-stat:last-child { border-right: none; }
+  .ai-stat-num {
+    display: block;
+    font-family: var(--bx-display);
+    font-size: clamp(64px, 6.4vw, 104px);
+    line-height: 0.85;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 14px;
+  }
+
+  /* ---------- Dataset matrix ---------- */
+  .ai-matrix-wrap { margin-top: 10px; }
+  .ai-toggle { display: inline-flex; border: 1px solid var(--bx-line); margin-bottom: 24px; }
+  .ai-toggle button {
+    background: none;
+    border: none;
+    padding: 11px 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bx-gray);
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .ai-toggle button + button { border-left: 1px solid var(--bx-line); }
+  .ai-toggle button.on { background: #ffffff; color: #050505; }
+  .ai-matrix {
+    display: grid;
+    grid-template-columns: 170px repeat(2, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .ai-mx-col, .ai-mx-row {
+    display: flex;
+    align-items: flex-end;
+    padding: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--bx-gray);
+  }
+  .ai-mx-row { align-items: center; padding: 0 16px 0 0; font-family: var(--font-title); font-size: 15px; letter-spacing: -0.01em; color: #ffffff; }
+  .ai-cell {
+    position: relative;
+    height: 150px;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, var(--a, 0.06));
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: default;
+    transition: background 0.6s ease, border-color 0.3s ease, opacity 0.5s ease;
+  }
+  .ai-cell b {
+    font-family: var(--bx-display);
+    font-size: 72px;
+    font-weight: 400;
+    line-height: 0.8;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+  .ai-cell .tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.6); text-transform: uppercase; }
+  .ai-matrix[data-mode="raw"] .ai-cell .tag { opacity: 0; }
+  .ai-matrix[data-mode="dom"] .ai-cell.merged { --a: 0.02 !important; border-color: var(--bx-line); }
+  .ai-matrix[data-mode="dom"] .ai-cell.merged b { color: var(--bx-gray); }
+  .ai-matrix.hl .ai-cell { opacity: 0.35; }
+  .ai-matrix.hl .ai-cell.on { opacity: 1; border-color: var(--bx-point); }
+  .ai-dom-table { width: 100%; border-collapse: collapse; margin-top: 34px; }
+  .ai-dom-table td, .ai-dom-table th {
+    text-align: left;
+    padding: 14px 12px 14px 0;
+    border-bottom: 1px solid var(--bx-line-soft);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.78);
+    vertical-align: baseline;
+  }
+  .ai-dom-table th { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bx-gray); border-bottom-color: var(--bx-line); }
+  .ai-dom-table td:first-child { font-family: var(--font-title); font-weight: 700; color: #ffffff; width: 60px; }
+  .ai-dom-table td:last-child, .ai-dom-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
+  .ai-dom-table tr { transition: background 0.3s ease; }
+  .ai-dom-table tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+
+  /* ---------- Method: split + LODO ---------- */
+  .ai-split { display: flex; gap: 2px; height: 54px; margin: 26px 0 12px; }
+  .ai-split div { position: relative; height: 100%; }
+  .ai-split-lbl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--bx-line); margin-top: 16px; }
+  .ai-split-lbl div { padding: 16px 0 0; font-family: var(--font-body); font-size: 13px; color: rgba(255, 255, 255, 0.72); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ai-split-lbl i { width: 10px; height: 10px; border-radius: 2px; display: block; }
+  .ai-split-lbl b { flex-basis: 100%; font-family: var(--bx-display); font-size: 48px; font-weight: 400; line-height: 0.9; color: #ffffff; margin-bottom: 4px; }
+  .bx-js .ai-split div { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.2s var(--bx-ease); }
+  .bx-js .in .ai-split div { transform: none; }
+
+  .ai-lodo { border: 1px solid var(--bx-line); margin-top: 10px; }
+  .ai-lodo-pick { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--bx-line); }
+  .ai-lodo-pick button {
+    position: relative;
+    background: none;
+    border: none;
+    border-right: 1px solid var(--bx-line);
+    padding: 20px 22px;
+    text-align: left;
+    color: var(--bx-gray);
+    cursor: pointer;
+    transition: color 0.3s ease, background 0.3s ease;
+  }
+  .ai-lodo-pick button:last-child { border-right: none; }
+  .ai-lodo-pick button b { display: block; font-family: var(--font-title); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; margin-bottom: 4px; }
+  .ai-lodo-pick button span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; }
+  .ai-lodo-pick button::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--bx-point);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.6s var(--bx-ease);
+  }
+  .ai-lodo-pick button.on { background: rgba(255, 255, 255, 0.04); }
+  .ai-lodo-pick button.on::after { transform: scaleX(1); }
+  .ai-lodo-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .ai-flow {
+    display: grid;
+    grid-template-columns: 150px 1fr 120px 60px 150px;
+    align-items: center;
+    padding: 40px 34px;
+    border-right: 1px solid var(--bx-line);
+  }
+  .ai-flow-src { display: grid; gap: 14px; }
+  .ai-tile {
+    border: 1px solid var(--bx-line);
+    padding: 12px 14px;
+    font-family: var(--font-title);
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    transition: border-color 0.4s ease, color 0.4s ease;
+  }
+  .ai-tile small { display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 400; letter-spacing: 0.1em; color: var(--bx-gray); margin-top: 3px; }
+  .ai-flow svg { width: 100%; height: 160px; display: block; }
+  .ai-flow svg path { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .ai-flow svg path.pulse { stroke: var(--bx-point); stroke-width: 1.5; stroke-dasharray: 6 200; animation: ai-pulse 2.4s linear infinite; }
+  @keyframes ai-pulse { from { stroke-dashoffset: 206; } to { stroke-dashoffset: 0; } }
+  .ai-agg {
+    border: 1px solid var(--bx-point);
+    color: var(--bx-point);
+    text-align: center;
+    padding: 18px 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+  .ai-arrow { height: 1px; background: rgba(255, 255, 255, 0.35); position: relative; }
+  .ai-arrow::after { content: ''; position: absolute; right: 0; top: -4px; border-left: 7px solid rgba(255, 255, 255, 0.5); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+  .ai-tile.out { border-style: dashed; border-color: rgba(255, 255, 255, 0.5); }
+  .ai-flow-cap { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 18px; }
+  .ai-lodo-res { padding: 34px 34px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+  .ai-lodo-gain { font-family: var(--bx-display); font-size: 120px; line-height: 0.8; color: var(--bx-point); font-variant-numeric: tabular-nums; }
+  .ai-lodo-gain.null { color: #ffffff; }
+  .ai-lodo-rows div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--bx-line-soft); font-family: var(--font-body); font-size: 14px; color: rgba(255, 255, 255, 0.7); }
+  .ai-lodo-rows b { color: #ffffff; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ai-lodo-verdict { font-family: var(--font-body); font-size: 13.5px; line-height: 1.55; color: var(--bx-gray); min-height: 2.6em; }
+
+  .ai-matrix-runs { width: 100%; border-collapse: collapse; }
+
+  /* ---------- Charts ---------- */
+  .ai-chart { position: relative; margin-top: 30px; }
+  .ai-chart svg { display: block; width: 100%; overflow: visible; }
+  .ai-chart text { font-family: var(--font-mono); font-size: 11px; fill: #8a8a86; }
+  .ai-chart text.lbl { font-family: var(--font-title); font-size: 15px; font-weight: 600; fill: #ffffff; }
+  .ai-chart text.sub { font-family: var(--font-mono); font-size: 10.5px; fill: #8a8a86; }
+  .ai-chart text.val { font-family: var(--font-mono); font-size: 12px; fill: #ffffff; }
+  .ai-chart .grid { stroke: rgba(255, 255, 255, 0.08); stroke-width: 1; }
+  .ai-chart .zero { stroke: rgba(255, 255, 255, 0.45); stroke-width: 1; }
+  .ai-chart .row { transition: opacity 0.25s ease; }
+  .ai-chart.hl .row { opacity: 0.3; }
+  .ai-chart.hl .row.on { opacity: 1; }
+  .ai-chart .hit { fill: transparent; cursor: default; }
+  .ai-chart .an { opacity: 0; transform-box: fill-box; transition: opacity 0.8s ease, transform 1.2s var(--bx-ease); }
+  .ai-chart .an-x { transform: scaleX(0); transform-origin: 50% 50%; }
+  .ai-chart .an-l { transform: scaleX(0); transform-origin: 0 50%; }
+  .ai-chart .an-r { transform: scaleX(0); transform-origin: 100% 50%; }
+  .ai-chart .an-d { transform: scale(0.2); transform-origin: 50% 50%; }
+  .ai-chart.in .an { opacity: 1; transform: none; }
+  .ai-legend { display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 6px; }
+  .ai-legend span { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-body); font-size: 13px; color: rgba(255, 255, 255, 0.78); }
+  .ai-legend i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .ai-legend i.sq { border-radius: 2px; }
+  .ai-legend i.dia { width: 10px; height: 10px; transform: rotate(45deg); border-radius: 0; }
+  .ai-table { margin-top: 16px; }
+  .ai-table summary {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bx-gray);
+    cursor: pointer;
+    list-style: none;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--bx-line);
+  }
+  .ai-table summary::-webkit-details-marker { display: none; }
+  .ai-table summary:hover { color: #ffffff; }
+  .ai-table table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .ai-table th, .ai-table td {
+    text-align: left;
+    padding: 9px 14px 9px 0;
+    border-bottom: 1px solid var(--bx-line-soft);
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+    font-variant-numeric: tabular-nums;
+  }
+  .ai-table th { font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bx-gray); }
+  .ai-tip {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 80;
+    pointer-events: none;
+    min-width: 180px;
+    max-width: 300px;
+    padding: 11px 13px;
+    background: #121212;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .ai-tip.on { opacity: 1; }
+  .ai-tip b { display: block; font-family: var(--font-title); font-size: 14px; color: #ffffff; margin-bottom: 4px; }
+  .ai-tip span { display: flex; justify-content: space-between; gap: 16px; }
+  .ai-tip span em { font-style: normal; color: #ffffff; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Aggregation ---------- */
+  .ai-r-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 30px; align-items: end; padding: 10px 0 50px; border-bottom: 1px solid var(--bx-line); margin-bottom: 40px; }
+  .ai-r { font-family: var(--bx-display); font-size: clamp(110px, 15vw, 240px); line-height: 0.8; color: #ffffff; font-variant-numeric: tabular-nums; }
+  .ai-r.neg { color: var(--bx-point); }
+  .ai-r-arrow { font-family: var(--font-title); font-size: 46px; font-weight: 200; color: var(--bx-gray); padding-bottom: 30px; }
+  .ai-r-cap { display: block; margin-top: 18px; }
+
+  /* ---------- Errors ---------- */
+  .ai-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--bx-line); border-bottom: 1px solid var(--bx-line); margin-top: 26px; }
+  .ai-tile-stat { padding: 26px 0 24px; }
+  .ai-tile-stat + .ai-tile-stat { padding-left: 24px; border-left: 1px solid var(--bx-line-soft); }
+  .ai-tile-stat b { display: block; font-family: var(--bx-display); font-size: 96px; font-weight: 400; line-height: 0.82; color: #ffffff; margin-bottom: 12px; }
+  .ai-tile-stat.fed b { color: var(--bx-point); }
+
+  /* ---------- Stability waffle ---------- */
+  .ai-waffle { display: grid; grid-template-columns: repeat(84, 1fr); gap: 2px; margin-top: 26px; }
+  .ai-waffle i { display: block; aspect-ratio: 1; background: rgba(255, 255, 255, 0.13); }
+  .ai-waffle i.c { background: var(--ai-fed); }
+  .bx-js .ai-waffle i.c { opacity: 0; transition: opacity 0.4s ease; }
+  .bx-js .in .ai-waffle i.c { opacity: 1; }
+  .ai-waffle-cap { display: flex; justify-content: space-between; gap: 20px; margin-top: 14px; }
+
+  /* ---------- Figures (light) ---------- */
+  .ai-figs { padding: 40px 0 130px; }
+  .ai-fig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; }
+  .ai-fig { display: block; width: 100%; background: none; border: none; padding: 0; text-align: left; cursor: zoom-in; font: inherit; color: inherit; }
+  .ai-fig.wide { grid-column: 1 / -1; }
+  .ai-fig-img {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    padding: 26px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+  }
+  .ai-fig-img img { display: block; width: 100%; height: auto; transition: transform 1s var(--bx-ease); }
+  .ai-fig:hover .ai-fig-img { border-color: #0a0a0a; }
+  .ai-fig:hover .ai-fig-img img { transform: scale(1.015); }
+  .ai-fig-cap { display: grid; grid-template-columns: 90px 1fr; gap: 16px; }
+  .ai-fig-cap b { font-family: var(--font-title); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); display: block; margin-bottom: 6px; }
+  .ai-fig-cap p { font-family: var(--font-body); font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+  .ai-lb {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    background: rgba(5, 5, 5, 0.94);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .ai-lb.open { opacity: 1; pointer-events: auto; }
+  .ai-lb-bar { display: flex; justify-content: space-between; align-items: center; padding: 20px 28px; border-bottom: 1px solid var(--bx-line); }
+  .ai-lb-nav { display: flex; gap: 10px; }
+  .ai-lb button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: transparent;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+  .ai-lb button:hover { background: var(--bx-point); border-color: var(--bx-point); color: #050505; }
+  .ai-lb-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 30px; }
+  .ai-lb-stage img { max-width: 100%; max-height: 100%; background: #ffffff; padding: 18px; transform: translateY(14px); opacity: 0; transition: transform 0.7s var(--bx-ease), opacity 0.5s ease; }
+  .ai-lb.open .ai-lb-stage img.show { transform: none; opacity: 1; }
+  .ai-lb-cap { padding: 0 28px 26px; max-width: 900px; font-family: var(--font-body); font-size: 14px; line-height: 1.55; color: rgba(255, 255, 255, 0.72); }
+  .ai-lb-cap b { color: #ffffff; margin-right: 8px; }
+
+  /* ---------- Links ---------- */
+  .ai-links { border-top: 1px solid var(--bx-line); margin-top: 70px; }
+  .ai-link {
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    gap: 24px;
+    align-items: baseline;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--bx-line);
+    color: #ffffff;
+  }
+  .ai-link span.t { font-family: var(--font-title); font-size: clamp(20px, 2vw, 30px); font-weight: 600; letter-spacing: -0.02em; transition: color 0.3s ease, transform 0.6s var(--bx-ease); word-break: break-all; }
+  .ai-link .arr { font-size: 22px; color: var(--bx-gray); transition: color 0.3s ease, transform 0.4s var(--bx-ease); }
+  .ai-link:hover span.t { color: var(--bx-point); transform: translateX(8px); }
+  .ai-link:hover .arr { color: var(--bx-point); transform: translate(3px, -3px); }
+
+  @media (max-width: 1000px) {
+    .ai-two, .ai-key { grid-template-columns: 1fr; gap: 40px; }
+    .ai-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ai-stat:nth-child(3) { border-right: none; }
+    .ai-stat:nth-child(4) { padding-left: 0; }
+    .ai-stat:nth-child(-n+3) { border-bottom: 1px solid var(--bx-line-soft); }
+    .ai-lodo-body { grid-template-columns: 1fr; }
+    .ai-flow { border-right: none; border-bottom: 1px solid var(--bx-line); }
+  }
+  @media (max-width: 800px) {
+    .ai-sec { padding: 80px 0; }
+    .ai-matrix { grid-template-columns: 92px repeat(2, minmax(0, 1fr)); }
+    .ai-mx-row { font-size: 13px; }
+    .ai-cell { height: 112px; padding: 12px; }
+    .ai-cell b { font-size: 52px; }
+    .ai-lodo-pick { grid-template-columns: repeat(2, 1fr); }
+    .ai-lodo-pick button:nth-child(2) { border-right: none; }
+    .ai-lodo-pick button:nth-child(-n+2) { border-bottom: 1px solid var(--bx-line); }
+    .ai-flow { grid-template-columns: 1fr 40px 84px 24px 1fr; padding: 26px 18px; }
+    .ai-tile { font-size: 14px; padding: 9px 10px; }
+    .ai-tile small { font-size: 9px; }
+    .ai-agg { font-size: 9.5px; padding: 12px 4px; }
+    .ai-lodo-res { padding: 26px 18px; }
+    .ai-r-pair { grid-template-columns: 1fr; gap: 20px; }
+    .ai-r-arrow { display: none; }
+    .ai-tile-stat b { font-size: 70px; }
+    .ai-waffle { gap: 1px; }
+    .ai-fig-grid { grid-template-columns: 1fr; gap: 44px; }
+    .ai-fig-img { padding: 12px; }
+    .ai-fig-cap { grid-template-columns: 1fr; gap: 6px; }
+    .ai-link { grid-template-columns: 1fr auto; }
+    .ai-link .bx-mono { grid-column: 1 / -1; }
+    .ai-dom-table td:nth-child(3), .ai-dom-table th:nth-child(3) { display: none; }
+  }
+</style>
+</head>
+<body class="page-dark-header bx-page">
+<div aria-hidden="true" class="bx-intro" id="bx-intro">
+<div class="bx-intro-cols"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="bx-intro-meta"><span class="bx-intro-count" id="bx-intro-count">000</span></div>
+<div class="bx-intro-bar"><i id="bx-intro-bar"></i></div>
+</div>
 <header class="header">
 <div class="container header-container">
 <a class="logo-link" href="index.html">
@@ -87,6 +510,24 @@
 </button>
 <ul class="nav-menu" id="nav-menu">
 <li><a class="nav-link" href="technology-biodiversity.html">Biodiversity</a></li>
+<li class="nav-item-dropdown vertical-item">
+<a class="nav-link active" href="technology-ai.html">AI</a>
+<div class="vertical-panel">
+<div class="container vertical-panel-inner vertical-panel-inner-2col">
+<div class="vertical-panel-col vertical-panel-desc">
+<span class="company-panel-heading scramble-text">AI</span>
+<p class="company-panel-desc">AI research on heterogeneous biological and biomedical data.</p>
+</div>
+<div class="vertical-panel-col vertical-products-col static-visible">
+<span class="company-panel-label scramble-text">Research</span>
+<ul class="vertical-products-list">
+<li><a href="technology-ai.html#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+<li>RAG Agent</li>
+</ul>
+</div>
+</div>
+</div>
+</li>
 <li class="nav-item-dropdown vertical-item">
 <a class="nav-link" href="research-therapeutics.html">Pharma</a>
 <div class="vertical-panel">
@@ -124,6 +565,7 @@
 <ul class="vertical-tech-list">
 <li class="tech-item-has-products">Bioplastic</li>
 <li>Biofuel</li>
+<li>Biocatalysts &amp; Biomaterials</li>
 </ul>
 </div>
 <div class="vertical-panel-col vertical-products-col">
@@ -135,20 +577,26 @@
 </div>
 </div>
 </li>
-<li><a class="nav-link" href="research-food.html">Food</a></li>
-<li><a class="nav-link" href="research-agriculture.html">Agriculture</a></li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-industrial.html">Industrial</a>
+<a class="nav-link" href="research-food-agriculture.html">Food &amp; Agriculture</a>
 <div class="vertical-panel">
-<div class="container vertical-panel-inner vertical-panel-inner-2col">
+<div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
-<span class="company-panel-heading scramble-text">Industrial</span>
-<p class="company-panel-desc">Translating biodiversity-derived pathways into industrial biocatalysts and advanced biomaterials.</p>
+<span class="company-panel-heading scramble-text">Food &amp; Agriculture</span>
+<p class="company-panel-desc">Engineering the next generation of crops for extreme environments and novel phenotypic expressions.</p>
 </div>
-<div class="vertical-panel-col vertical-products-col static-visible">
+<div class="vertical-panel-col">
+<span class="company-panel-label scramble-text">Food &amp; Agriculture</span>
+<ul class="vertical-tech-list">
+<li class="tech-item-has-products">Autoluminescent Plant</li>
+<li>Lunar Regolith Cultivation</li>
+<li>Precision Fermentation</li>
+</ul>
+</div>
+<div class="vertical-panel-col vertical-products-col">
 <span class="company-panel-label scramble-text">Products</span>
 <ul class="vertical-products-list">
-<li>Bioluminescent Plant</li>
+<li><a href="research-food-agriculture.html#vitraya"><span class="scramble-text">VITRAYA</span></a></li>
 </ul>
 </div>
 </div>
@@ -156,7 +604,7 @@
 </li>
 </ul>
 <div class="nav-item-dropdown company-item">
-<span class="nav-link company-trigger">Company <span class="company-plus">+</span></span>
+<span class="nav-link company-trigger active">Company <span class="company-plus">+</span></span>
 <div class="company-panel">
 <div class="container company-panel-inner">
 <div class="company-panel-col company-panel-brand">
@@ -196,211 +644,457 @@
 </div>
 </div>
 </header>
-<!-- Subpage Grid Hero (AI) -->
-<section class="company-hero">
+<section class="bx-hero is-min" id="bx-hero">
+<div aria-hidden="true" class="bx-hero-field"></div>
+<div class="bx-hero-stack bx-hero-move">
+<span class="bx-mono bx-point bx-hero-eyebrow bx-fade">AI</span>
+<h1 aria-label="Synthetic Bio AI">
+<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.3">Synthetic Bio</span>
+<span aria-hidden="true" class="bx-hero-title bx-outline bx-split bx-fit" data-fit-vh="0.42">AI</span>
+</h1>
+</div>
+<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
+</section>
+
+<div class="bx-main" id="bx-main">
+
+<!-- ============ 01 FedPSMA ============ -->
+<section class="ai-sec" id="fedpsma" style="scroll-margin-top:var(--header-height)">
 <div class="container">
-<div class="overview-card animate-on-scroll">
-<span class="overview-tag">LAYER 02</span>
-<h1 class="overview-card-title">Synthetic Bio AI</h1>
-<p class="overview-card-desc">
-          Building AI tools and software to replace the Design-Build-Test-Learn (DBTL) cycle in synthetic biology — an <em>in silico</em> model-based AI for all bioinformatics, biotechnology, and synthetic biology.
-        </p>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">FedPSMA</span></div>
+<h2 class="ai-title bx-r">A leave-one-domain-out evaluation of federated lesion segmentation across simulated PSMA PET/CT acquisition domains</h2>
+<div class="bx-statement-grid">
+<p class="bx-statement bx-scrub">FedPSMA investigates how federated learning across heterogeneous biomedical data environments can improve AI model generalization to previously unseen acquisition domains, using PSMA PET/CT lesion segmentation as a computational benchmark.</p>
+<dl class="bx-facts bx-r">
+<div><dt class="bx-mono">Author</dt><dd>Minseo Kim</dd></div>
+<div><dt class="bx-mono">Affiliation</dt><dd>Asperitas Inc., Wilmington, Delaware, United States</dd></div>
+<div><dt class="bx-mono">Year</dt><dd>2026</dd></div>
+<div><dt class="bx-mono">Status</dt><dd>Computational research completed; manuscript prepared. Not yet peer-reviewed.</dd></div>
+<div><dt class="bx-mono">Fields</dt><dd>Artificial Intelligence, Federated Learning, Computational Biology, Medical Imaging, Biomedical AI, Domain Generalization, Deep Learning</dd></div>
+<div><dt class="bx-mono">Repository</dt><dd><a href="https://github.com/kometvest/PSMA-PET-CT" rel="noopener noreferrer" target="_blank">github.com/kometvest/PSMA-PET-CT ↗</a></dd></div>
+</dl>
 </div>
 </div>
 </section>
-<!-- Detailed Layer Section -->
-<section class="section-padding" style="background-color: var(--bg-primary);">
+
+<!-- Key result -->
+<section class="ai-sec">
 <div class="container">
-<!-- Subsection 1: Synthetic Biology AI Platform -->
-<div class="tech-card-item" style="grid-template-columns: 1.2fr 1fr; border-bottom: none; padding-bottom: 0;">
-<div class="tech-card-text">
-<h2 class="tech-card-title" style="font-size: 32px; margin-bottom: 20px;">Synthetic Biology AI Platform</h2>
-<p class="tech-card-desc">
-            Our AI platform replaces the traditional Design-Build-Test-Learn (DBTL) cycle in synthetic biology. Users input questions about their biological data and receive AI-powered answers — from experiment design to protein simulation — all driven by published literature and proprietary databases.
-          </p>
-<p class="tech-card-desc" style="font-size: 15px; margin-bottom: 30px;">
-            Beyond experiment design, the platform handles plasmid construction, genetic modification guides, experimental protocol generation, and protein generation &amp; simulation. It is an <em>in silico</em> model-based AI for all bioinformatics, biotechnology, and synthetic biology that works from papers and data.
-          </p>
-<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; width: 100%;">
-<div>
-<h4 style="font-family: var(--font-body); font-weight: 700; font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">Research &amp; Literature AI</h4>
-<p style="font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); line-height: 1.5;">Summarizes biological papers, answers questions from proprietary bio databases, and designs experiments based on all published literature.</p>
+<div class="ai-key">
+<div class="ai-big bx-r" aria-label="plus 0.043 Dice">+0.043</div>
+<div class="ai-key-text bx-r" style="transition-delay:0.12s">
+<h3 class="ai-h3">Dice gain on an acquisition domain the model never saw</h3>
+<p class="ai-p">Federated learning across three source domains, compared with the mean performance of single-domain models, evaluated on the fourth.</p>
+<div class="ai-key-rows">
+<div><span>95% patient-level bootstrap CI</span><b>+0.027 to +0.059</b></div>
+<div><span>Bootstrap resamples</span><b>10,000</b></div>
+<div><span>Domain-seed combinations with a positive gain</span><b>10 of 12</b></div>
+<div><span>Domains with a CI excluding zero</span><b>3 of 4</b></div>
 </div>
-<div>
-<h4 style="font-family: var(--font-body); font-weight: 700; font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">Plasmid Design &amp; Engineering</h4>
-<p style="font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); line-height: 1.5;">AI-powered plasmid design tool for construct optimization, genetic modification guides, and streamlined cloning workflows.</p>
-</div>
-<div>
-<h4 style="font-family: var(--font-body); font-weight: 700; font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">Protein Engineering &amp; Simulation</h4>
-<p style="font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); line-height: 1.5;">Protein generation, structure prediction, molecular simulation, and enzyme optimization using transformer-based language models.</p>
-</div>
-<div>
-<h4 style="font-family: var(--font-body); font-weight: 700; font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">Experimental Protocol AI</h4>
-<p style="font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); line-height: 1.5;">Automated protocol generation, DBTL cycle acceleration, and data-driven experiment optimization to minimize time from hypothesis to result.</p>
+<p class="ai-note">+0.043 is 4.3 Dice points on a 0–100 scale. It is not a 43% improvement, and not a clinical diagnostic accuracy measurement.</p>
 </div>
 </div>
-</div>
-<div class="tech-card-media" style="aspect-ratio: auto; border: none; overflow: visible;">
-<div class="graph-preview" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 24px; width: 100%;">
-<div style="font-family: var(--font-title); font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 15px;">
-              DBTL Knowledge Graph Navigator
-            </div>
-<!-- Interactive SVG Graph -->
-<svg style="width: 100%; height: 180px;" viewbox="0 0 300 200">
-<!-- Connections -->
-<line class="graph-connection" id="conn-1" x1="50" x2="110" y1="100" y2="60"></line>
-<line class="graph-connection" id="conn-2" x1="50" x2="110" y1="100" y2="140"></line>
-<line class="graph-connection" id="conn-3" x1="110" x2="190" y1="60" y2="60"></line>
-<line class="graph-connection" id="conn-4" x1="110" x2="190" y1="140" y2="140"></line>
-<line class="graph-connection" id="conn-5" x1="190" x2="250" y1="60" y2="100"></line>
-<line class="graph-connection" id="conn-6" x1="190" x2="250" y1="140" y2="100"></line>
-<!-- Nodes -->
-<!-- Literature -->
-<circle class="graph-node" cx="50" cy="100" data-node="literature" fill="var(--bg-primary)" r="14" stroke="var(--accent-green)" stroke-width="2"></circle>
-<text fill="var(--accent-green)" font-family="var(--font-title)" font-size="8" font-weight="700" style="pointer-events:none;" text-anchor="middle" x="50" y="103">LT</text>
-<text class="node-label" text-anchor="middle" x="50" y="125">Literature</text>
-<!-- Design -->
-<circle class="graph-node" cx="110" cy="60" data-node="design" fill="var(--bg-primary)" r="12" stroke="var(--accent-blue)" stroke-width="2"></circle>
-<text fill="var(--accent-blue)" font-family="var(--font-title)" font-size="7" font-weight="700" style="pointer-events:none;" text-anchor="middle" x="110" y="63">DS</text>
-<text class="node-label" text-anchor="middle" x="110" y="42">Design</text>
-<!-- Plasmid -->
-<circle class="graph-node" cx="110" cy="140" data-node="plasmid" fill="var(--bg-primary)" r="12" stroke="var(--accent-green)" stroke-width="1.5"></circle>
-<text fill="var(--accent-green)" font-family="var(--font-title)" font-size="7" style="pointer-events:none;" text-anchor="middle" x="110" y="143">PL</text>
-<text class="node-label" text-anchor="middle" x="110" y="165">Plasmid</text>
-<!-- Protein -->
-<circle class="graph-node" cx="190" cy="60" data-node="protein" fill="var(--bg-primary)" r="12" stroke="var(--accent-blue)" stroke-width="2"></circle>
-<text fill="var(--accent-blue)" font-family="var(--font-title)" font-size="7" font-weight="700" style="pointer-events:none;" text-anchor="middle" x="190" y="63">PR</text>
-<text class="node-label" text-anchor="middle" x="190" y="42">Protein</text>
-<!-- Protocol -->
-<circle class="graph-node" cx="190" cy="140" data-node="protocol" fill="var(--bg-primary)" r="12" stroke="var(--accent-green)" stroke-width="1.5"></circle>
-<text fill="var(--accent-green)" font-family="var(--font-title)" font-size="7" style="pointer-events:none;" text-anchor="middle" x="190" y="143">PT</text>
-<text class="node-label" text-anchor="middle" x="190" y="165">Protocol</text>
-<!-- Output -->
-<circle class="graph-node" cx="250" cy="100" data-node="output" fill="var(--bg-primary)" r="14" stroke="var(--text-primary)" stroke-width="2"></circle>
-<text fill="var(--text-primary)" font-family="var(--font-title)" font-size="8" font-weight="700" style="pointer-events:none;" text-anchor="middle" x="250" y="103">OP</text>
-<text class="node-label" text-anchor="middle" x="250" y="125">Output</text>
-</svg>
-<!-- Node Info Display Box -->
-<div class="graph-info-card" id="graph-info-box" style="transition: border-color 0.3s ease; height: 100px; display: flex; flex-direction: column; justify-content: center;">
-<div class="graph-info-title" id="graph-info-title">Hover over a node</div>
-<div class="graph-info-text" id="graph-info-text">Select any node to explore how our AI replaces each stage of the DBTL cycle.</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Subsection 2: Biodiversity Farm AI -->
-<div class="tech-card-item animate-on-scroll" style="grid-template-columns: 1fr; border-bottom: none; padding-bottom: 0; margin-top: 60px;">
-<div class="tech-card-text">
-<h2 class="tech-card-title" style="font-size: 32px; margin-bottom: 20px;">Biodiversity Farm AI</h2>
-<p class="tech-card-desc">
-            AI-powered automated control of temperature, humidity, and lighting in our biodiversity farm — creating exact replicas of natural environments for each species. All species are housed in vivarium systems with continuous monitoring, and zoo registration is planned soon.
-          </p>
-<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; width: 100%; margin-top: 30px;">
-<div>
-<h4 style="font-family: var(--font-body); font-weight: 700; font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">Smart Environmental Control</h4>
-<p style="font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); line-height: 1.5;">AI automatically controls temperature, humidity, and lighting cycles to replicate the exact natural habitats each species requires for optimal health and behavior.</p>
-</div>
-<div>
-<h4 style="font-family: var(--font-body); font-weight: 700; font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">Vivarium Management System</h4>
-<p style="font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); line-height: 1.5;">All species housed in purpose-built vivarium systems with automated monitoring, health tracking, and environmental logging. Zoo registration currently in progress.</p>
-</div>
-</div>
-</div>
-</div>
-<script>
-        document.addEventListener('DOMContentLoaded', () => {
-          const nodes = document.querySelectorAll('.graph-node');
-          const titleEl = document.getElementById('graph-info-title');
-          const textEl = document.getElementById('graph-info-text');
-          const infoBox = document.getElementById('graph-info-box');
-
-          const nodeData = {
-            'literature': {
-              title: 'Research & Literature AI',
-              text: 'Summarizes biological papers, answers questions from proprietary bio databases, and designs experiments based on all published literature.'
-            },
-            'design': {
-              title: 'Experiment Design',
-              text: 'Input research topics and the AI designs complete experiments — selecting methods, controls, and parameters from the full body of published work.'
-            },
-            'plasmid': {
-              title: 'Plasmid Design & Engineering',
-              text: 'AI-powered plasmid construction using sequence databases, genetic modification guides, and construct optimization for cloning workflows.'
-            },
-            'protein': {
-              title: 'Protein Engineering & Simulation',
-              text: 'Protein generation, 3D structure prediction, molecular dynamics simulation, and enzyme optimization using transformer architectures.'
-            },
-            'protocol': {
-              title: 'Experimental Protocol AI',
-              text: 'Automated protocol generation and DBTL cycle acceleration — turning hypotheses into step-by-step lab procedures with data-driven optimization.'
-            },
-            'output': {
-              title: 'In Silico Output',
-              text: 'The final AI-generated deliverable: optimized constructs, validated protocols, and simulation results ready for wet lab execution.'
-            }
-          };
-
-          nodes.forEach(node => {
-            node.style.cursor = 'pointer';
-            node.style.transition = 'all 0.3s ease';
-            node.setAttribute('data-original-stroke-width', node.getAttribute('stroke-width'));
-            const hitArea = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            hitArea.setAttribute('cx', node.getAttribute('cx'));
-            hitArea.setAttribute('cy', node.getAttribute('cy'));
-            hitArea.setAttribute('r', parseInt(node.getAttribute('r')) + 10);
-            hitArea.setAttribute('fill', 'transparent');
-            hitArea.style.cursor = 'pointer';
-            node.parentNode.appendChild(hitArea);
-
-            const handleEnter = () => {
-              const type = node.getAttribute('data-node');
-              if (nodeData[type]) {
-                titleEl.textContent = nodeData[type].title;
-                textEl.textContent = nodeData[type].text;
-                
-                nodes.forEach(n => {
-                  if (n !== node) n.style.opacity = '0.3';
-                });
-                
-                node.style.transform = 'scale(1.25)';
-                node.style.transformOrigin = `${node.getAttribute('cx')}px ${node.getAttribute('cy')}px`;
-                node.setAttribute('stroke-width', '8');
-                node.setAttribute('stroke-opacity', '0.5');
-                
-                document.querySelectorAll('.graph-connection').forEach(c => c.style.opacity = '0.2');
-                infoBox.style.borderColor = node.getAttribute('stroke');
-              }
-            };
-
-            const handleLeave = () => {
-              titleEl.textContent = 'Hover over a node';
-              textEl.textContent = 'Select any node to explore how our AI replaces each stage of the DBTL cycle.';
-              
-              nodes.forEach(n => {
-                n.style.opacity = '1';
-                n.style.transform = 'scale(1)';
-                n.setAttribute('stroke-width', n.getAttribute('data-original-stroke-width'));
-                n.setAttribute('stroke-opacity', '1');
-              });
-              document.querySelectorAll('.graph-connection').forEach(c => c.style.opacity = '1');
-              infoBox.style.borderColor = 'var(--border-color)';
-            };
-
-            node.addEventListener('mouseenter', handleEnter);
-            node.addEventListener('mouseleave', handleLeave);
-            hitArea.addEventListener('mouseenter', handleEnter);
-            hitArea.addEventListener('mouseleave', handleLeave);
-          });
-        });
-      </script>
-<div style="margin-top: 60px; border-top: 1px solid var(--border-color); padding-top: 40px; display: flex; justify-content: space-between;">
-<a class="btn-secondary" href="technology-biodiversity.html">← Prev: Biodiversity</a>
-<a class="btn-secondary" href="technology-synthetic-biology.html">Next: Synthetic Biology →</a>
+<div class="ai-stats">
+<div class="ai-stat bx-r"><span class="ai-stat-num" data-count="597">0</span><span class="bx-mono">PET/CT studies</span></div>
+<div class="ai-stat bx-r"><span class="ai-stat-num" data-count="378">0</span><span class="bx-mono">Patients</span></div>
+<div class="ai-stat bx-r"><span class="ai-stat-num" data-count="4" data-pad="2">00</span><span class="bx-mono">Acquisition domains</span></div>
+<div class="ai-stat bx-r"><span class="ai-stat-num" data-count="42">0</span><span class="bx-mono">Training runs</span></div>
+<div class="ai-stat bx-r"><span class="ai-stat-num" data-count="3360">0</span><span class="bx-mono">Logged epochs</span></div>
+<div class="ai-stat bx-r"><span class="ai-stat-num" data-count="3" data-pad="2">00</span><span class="bx-mono">Random seeds</span></div>
 </div>
 </div>
 </section>
-<!-- Footer -->
+
+<!-- ============ 02 Question ============ -->
+<section class="ai-sec">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">Research question</span></div>
+<p class="bx-statement bx-scrub" style="max-width:1180px">Can an AI model trained collaboratively across multiple acquisition domains achieve better segmentation performance on an entirely unseen acquisition domain than models trained on individual source domains?</p>
+<div class="ai-two" style="margin-top:70px">
+<div class="bx-r"><h3 class="ai-h3">The study also asks</h3></div>
+<ol class="ai-list bx-r">
+<li><span>01</span>Whether federated parameter aggregation introduces a performance penalty relative to centralized data pooling.</li>
+<li><span>02</span>Whether the benefits of federation differ across lesion sizes.</li>
+<li><span>03</span>Whether aggregate domain-level correlations accurately describe individual-study performance.</li>
+<li><span>04</span>How data heterogeneity affects segmentation errors and model stability.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ============ 03 Background ============ -->
+<section class="ai-sec">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Background</span></div>
+<div class="ai-two">
+<div class="bx-r">
+<h3 class="ai-h3">Heterogeneous data</h3>
+<p class="ai-p">AI models depend heavily on the characteristics of their training data. Biological and medical datasets are generated with different instruments, protocols, measurement technologies and sample populations — and the resulting distribution shifts reduce a model's reliability in environments it has not seen.</p>
+<p class="ai-p">PSMA PET/CT is used in prostate cancer staging and restaging. A segmentation model trained on one scanner and radiotracer combination cannot be assumed to perform equally well on another.</p>
+</div>
+<ol class="ai-list bx-r" style="transition-delay:0.1s">
+<li><span>01</span>Scanner hardware</li>
+<li><span>02</span>Spatial resolution</li>
+<li><span>03</span>Image reconstruction algorithms</li>
+<li><span>04</span>Radiopharmaceuticals</li>
+<li><span>05</span>Physiological tracer uptake</li>
+<li><span>06</span>Annotated lesion burden</li>
+</ol>
+</div>
+<div class="ai-two">
+<div class="bx-r">
+<h3 class="ai-h3">Federated learning</h3>
+<p class="ai-p">Multiple clients train on their own data and exchange model parameters instead of pooling raw data. Federated Averaging (FedAvg) combines the locally optimized parameters into one shared global model.</p>
+</div>
+<div class="bx-r" style="transition-delay:0.1s">
+<p class="ai-p"><b>The distinction FedPSMA tests:</b> evaluating a federated model only on the clients that trained it does not establish whether it generalizes to an entirely unseen acquisition domain.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 04 Dataset ============ -->
+<section class="ai-sec">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">04</span><span class="bx-mono bx-scr">Dataset</span></div>
+<div class="ai-two">
+<div class="bx-r">
+<h3 class="ai-h2" style="margin-bottom:22px">PSMA-PET-CT-Lesions</h3>
+<p class="ai-p">A publicly available dataset from The Cancer Imaging Archive (TCIA), acquired at Ludwig-Maximilians-Universität München (LMU Munich), Germany, with expert-annotated tumor lesion masks.</p>
+</div>
+<dl class="bx-facts bx-r" style="grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px">
+<div><dt class="bx-mono">Studies</dt><dd>597 whole-body PSMA PET/CT</dd></div>
+<div><dt class="bx-mono">Patients</dt><dd>378</dd></div>
+<div><dt class="bx-mono">Lesion-positive</dt><dd>539 studies</dd></div>
+<div><dt class="bx-mono">No annotated lesion</dt><dd>58 studies</dd></div>
+<div><dt class="bx-mono">Scanners</dt><dd>GE Discovery 690 · Siemens Biograph 64-4R TruePoint · Siemens Biograph mCT Flow 20</dd></div>
+<div><dt class="bx-mono">Radiotracers</dt><dd>¹⁸F-PSMA-1007 · ⁶⁸Ga-PSMA-11</dd></div>
+<div><dt class="bx-mono">Size · licence</dt><dd>~117 GB · CC BY 4.0</dd></div>
+<div><dt class="bx-mono">DOI</dt><dd><a href="https://doi.org/10.7937/R7EP-3X37" rel="noopener noreferrer" target="_blank">10.7937/R7EP-3X37 ↗</a></dd></div>
+</dl>
+</div>
+
+<div class="ai-two">
+<div class="bx-r">
+<h3 class="ai-h3">From six raw groups to four domains</h3>
+<p class="ai-p">A metadata audit found six scanner × radiotracer combinations. Groups with fewer than 60 studies were merged into the largest group sharing the same radiotracer.</p>
+<p class="ai-note">These domains represent acquisition heterogeneity within a single institution. They are not independent hospitals.</p>
+</div>
+<div class="ai-matrix-wrap bx-r" style="transition-delay:0.1s">
+<div class="ai-toggle" role="tablist">
+<button aria-selected="true" class="on" data-mode="raw" role="tab" type="button">Scanner × tracer</button>
+<button aria-selected="false" data-mode="dom" role="tab" type="button">Domains</button>
+</div>
+<div class="ai-matrix" data-mode="raw" id="ai-matrix">
+<span></span><span class="ai-mx-col">¹⁸F-PSMA-1007</span><span class="ai-mx-col">⁶⁸Ga-PSMA-11</span>
+<span class="ai-mx-row">GE Discovery 690</span>
+<div class="ai-cell" data-dom="C1" data-n="127"><b>127</b><span class="tag"></span></div>
+<div class="ai-cell" data-dom="C2" data-n="103"><b>103</b><span class="tag"></span></div>
+<span class="ai-mx-row">Siemens TruePoint</span>
+<div class="ai-cell merged" data-dom="C4" data-n="23"><b>23</b><span class="tag"></span></div>
+<div class="ai-cell" data-dom="C3" data-n="93"><b>93</b><span class="tag"></span></div>
+<span class="ai-mx-row">Siemens mCT Flow</span>
+<div class="ai-cell" data-dom="C4" data-n="219"><b>219</b><span class="tag"></span></div>
+<div class="ai-cell merged" data-dom="C2" data-n="32"><b>32</b><span class="tag"></span></div>
+</div>
+</div>
+</div>
+<table class="ai-dom-table bx-r" id="ai-dom-table">
+<thead><tr><th>Domain</th><th>Primary acquisition setting</th><th>Merged in</th><th>Studies</th></tr></thead>
+<tbody>
+<tr data-dom="C1"><td>C1</td><td>GE Discovery 690 / ¹⁸F</td><td>—</td><td>127</td></tr>
+<tr data-dom="C2"><td>C2</td><td>GE Discovery 690 / ⁶⁸Ga</td><td>mCT Flow / ⁶⁸Ga (32)</td><td>135</td></tr>
+<tr data-dom="C3"><td>C3</td><td>Siemens TruePoint / ⁶⁸Ga</td><td>—</td><td>93</td></tr>
+<tr data-dom="C4"><td>C4</td><td>Siemens mCT Flow / ¹⁸F</td><td>TruePoint / ¹⁸F (23)</td><td>242</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ============ 05 Method ============ -->
+<section class="ai-sec">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">05</span><span class="bx-mono bx-scr">Method</span></div>
+<div class="ai-two">
+<div class="bx-r">
+<h3 class="ai-h3">Patient-level partitioning, leakage removed</h3>
+<p class="ai-p">The dataset was split at the patient level. 71 of the 378 patients had studies in more than one constructed domain — a route for patient-level information to leak across a cross-domain evaluation.</p>
+<p class="ai-p">In every leave-one-domain-out arm, every patient associated with the held-out domain is excluded from the training and validation data of the remaining domains. This separates generalization to an unseen acquisition environment from ordinary evaluation on withheld samples of familiar domains.</p>
+</div>
+<div class="bx-r" style="transition-delay:0.1s">
+<div class="ai-split" aria-label="Training 417, validation 55, test 125 studies" role="img">
+<div style="flex:417;background:rgba(255,255,255,0.55)"></div>
+<div style="flex:55;background:rgba(255,255,255,0.22)"></div>
+<div style="flex:125;background:var(--ai-fed)"></div>
+</div>
+<div class="ai-split-lbl">
+<div><b>417</b><i style="background:rgba(255,255,255,0.55)"></i>Training</div>
+<div><b>55</b><i style="background:rgba(255,255,255,0.22)"></i>Validation</div>
+<div><b>125</b><i style="background:var(--ai-fed)"></i>Test</div>
+</div>
+</div>
+</div>
+
+<div class="bx-r" style="margin-top:90px">
+<h3 class="ai-h3">Leave one domain out</h3>
+<p class="ai-p" style="margin-bottom:26px">Three source domains train a federated model; the fourth is held out entirely and used only for evaluation. Select the held-out domain.</p>
+<div class="ai-lodo" id="ai-lodo">
+<div class="ai-lodo-pick" role="tablist">
+<button class="on" data-k="0" role="tab" type="button"><b>C1</b><span>GE D690 · ¹⁸F</span></button>
+<button data-k="1" role="tab" type="button"><b>C2</b><span>GE D690 · ⁶⁸Ga</span></button>
+<button data-k="2" role="tab" type="button"><b>C3</b><span>TruePoint · ⁶⁸Ga</span></button>
+<button data-k="3" role="tab" type="button"><b>C4</b><span>mCT Flow · ¹⁸F</span></button>
+</div>
+<div class="ai-lodo-body">
+<div class="ai-flow">
+<div class="ai-flow-src" id="ai-flow-src"></div>
+<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 160"><path d="M0 22 C 55 22, 45 80, 100 80"></path><path d="M0 80 L 100 80"></path><path d="M0 138 C 55 138, 45 80, 100 80"></path><path class="pulse" d="M0 22 C 55 22, 45 80, 100 80"></path><path class="pulse" d="M0 80 L 100 80" style="animation-delay:-0.8s"></path><path class="pulse" d="M0 138 C 55 138, 45 80, 100 80" style="animation-delay:-1.6s"></path></svg>
+<div class="ai-agg">FEDAVG</div>
+<div class="ai-arrow"></div>
+<div class="ai-tile out" id="ai-flow-out"></div>
+<div class="ai-flow-cap"><span class="bx-mono">Source domains</span><span class="bx-mono">Held out</span></div>
+</div>
+<div class="ai-lodo-res">
+<div>
+<span class="bx-mono">Patient-level Dice gain</span>
+<div class="ai-lodo-gain" id="ai-lodo-gain">+0.057</div>
+</div>
+<div class="ai-lodo-rows">
+<div><span>Single-domain baseline</span><b id="ai-lodo-base">0.438</b></div>
+<div><span>FedAvg</span><b id="ai-lodo-fed">0.493</b></div>
+<div><span>95% CI</span><b id="ai-lodo-ci">+0.019 to +0.100</b></div>
+</div>
+<p class="ai-lodo-verdict" id="ai-lodo-verdict"></p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="ai-two">
+<div class="bx-r">
+<h3 class="ai-h3">Model and protocol</h3>
+<p class="ai-p">A two-dimensional U-Net, trained on coronal standardized uptake value maximum-intensity projections (SUV MIPs) of the volumetric PET data, with segmentation targets projected into the same plane.</p>
+<p class="ai-p">The protocol was frozen before full-data experimentation; later amendments are documented in a dated change log. The primary metric is the Dice similarity coefficient. Secondary metrics: false-positive area, false-negative area, per-study distributions and training stability.</p>
+</div>
+<div class="bx-r" style="transition-delay:0.1s">
+<table class="ai-dom-table" style="margin-top:0">
+<thead><tr><th>#</th><th>Configuration</th><th>Runs</th></tr></thead>
+<tbody>
+<tr><td>01</td><td>Single-domain training</td><td>12</td></tr>
+<tr><td>02</td><td>Centralized training — all four domains pooled</td><td>3</td></tr>
+<tr><td>03</td><td>Federated Averaging — four domains</td><td>3</td></tr>
+<tr><td>04</td><td>Leave-one-domain-out centralized — three pooled</td><td>12</td></tr>
+<tr><td>05</td><td>Leave-one-domain-out federated — three federated</td><td>12</td></tr>
+<tr><td></td><td style="color:#fff;font-weight:600">Total · three random seeds</td><td style="color:#fff;font-weight:600">42</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 06 Results ============ -->
+<section class="ai-sec">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">06</span><span class="bx-mono bx-scr">Results</span></div>
+<h3 class="ai-h2 bx-r">Generalization gain by held-out domain</h3>
+<p class="ai-p bx-r" style="margin-top:16px">FedAvg without domain k, evaluated on k, minus the mean of the single-domain models j ≠ k, evaluated on k. Patient-level bootstrap, 95% CI.</p>
+<div class="ai-chart bx-r" data-chart="gain" id="ch-gain"></div>
+<p class="ai-note bx-r">C2 showed no statistically distinguishable improvement. The reason for this domain-specific result cannot be established from the available experimental design.</p>
+
+<div class="ai-two">
+<div class="bx-r">
+<h3 class="ai-h3">Seen vs held-out domains</h3>
+<p class="ai-p">Macro-averaged Dice, mean ± SD over three seeds. On seen domains FedAvg matched centralized pooling (0.504 and 0.504). On held-out domains it scored higher (0.474 vs 0.452, +0.022) — but most of that difference came from one domain, C4.</p>
+<p class="ai-p"><b>The narrower conclusion:</b> federated parameter aggregation did not impose an observable accuracy penalty under the conditions of this experiment. The results do not establish that federated learning is universally superior to centralized learning.</p>
+</div>
+<div class="ai-chart bx-r" data-chart="seen" id="ch-seen" style="margin-top:0;transition-delay:0.1s"></div>
+</div>
+
+<div class="ai-two">
+<div class="bx-r">
+<h3 class="ai-h3">Across lesion sizes</h3>
+<p class="ai-p">The 109 lesion-positive test studies, split into tertiles by annotated lesion area in the two-dimensional projection. All three groups improved, with confidence intervals excluding zero — the benefit was not restricted to examinations with large lesions.</p>
+<p class="ai-note">These are projected lesion areas, not three-dimensional lesion volumes.</p>
+</div>
+<div class="ai-chart bx-r" data-chart="size" id="ch-size" style="margin-top:0;transition-delay:0.1s"></div>
+</div>
+</div>
+</section>
+
+<!-- ============ 07 Aggregation ============ -->
+<section class="ai-sec">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">07</span><span class="bx-mono bx-scr">Ecological inference</span></div>
+<h3 class="ai-h2 bx-r" style="margin-bottom:50px">Lesion area and Dice: the sign flips with the level of aggregation</h3>
+<div class="ai-r-pair">
+<div class="bx-r"><div class="ai-r">+0.868</div><span class="bx-mono ai-r-cap">Domain level · median lesion area vs centralized Dice · n = 4</span></div>
+<div class="ai-r-arrow" aria-hidden="true">→</div>
+<div class="bx-r" style="transition-delay:0.15s"><div class="ai-r neg">−0.115</div><span class="bx-mono ai-r-cap">Study level · n = 327</span></div>
+</div>
+<div class="ai-two" style="margin-top:0">
+<div class="bx-r">
+<p class="ai-p">Within every domain, the study-level correlation is negative. Removing C4 alone reduces the domain-level correlation from +0.868 to +0.435.</p>
+<p class="ai-p">With only four domains, an aggregate relationship can describe the opposite of what happens to individual studies — so performance has to be read at more than one level of aggregation.</p>
+<p class="ai-note">The findings do not establish a causal relationship between lesion size and segmentation accuracy.</p>
+</div>
+<div class="ai-chart bx-r" data-chart="corr" id="ch-corr" style="margin-top:0;transition-delay:0.1s"></div>
+</div>
+</div>
+</section>
+
+<!-- ============ 08 Errors ============ -->
+<section class="ai-sec">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">08</span><span class="bx-mono bx-scr">Error analysis</span></div>
+<div class="ai-two" style="margin-top:0">
+<div class="bx-r">
+<h3 class="ai-h3">Two failure modes</h3>
+<ol class="ai-list" style="margin-bottom:28px">
+<li><span>01</span>Complete failure to identify annotated lesions.</li>
+<li><span>02</span>Segmentation of regions with physiological PSMA uptake.</li>
+</ol>
+<p class="ai-p">On lesion-positive test studies, FedAvg reduced false-positive area relative to centralized training, and produced slightly more false-negative area.</p>
+</div>
+<div class="ai-chart bx-r" data-chart="err" id="ch-err" style="margin-top:0;transition-delay:0.1s"></div>
+</div>
+<div class="ai-two">
+<div class="bx-r">
+<h3 class="ai-h3">Scans without lesions</h3>
+<p class="ai-p">Performance on studies without annotated lesions remained inadequate, and adjusting the segmentation threshold did not adequately resolve it.</p>
+<p class="ai-p"><b>The model is not clinically deployable and requires further development.</b></p>
+</div>
+<div class="bx-r" style="transition-delay:0.1s">
+<span class="bx-mono">Foreground predicted on the 16 lesion-free test studies</span>
+<div class="ai-tiles">
+<div class="ai-tile-stat"><b>~65%</b><span class="bx-mono">Centralized</span></div>
+<div class="ai-tile-stat fed"><b>~75%</b><span class="bx-mono">FedAvg</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 09 Stability ============ -->
+<section class="ai-sec">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">09</span><span class="bx-mono bx-scr">Training stability</span></div>
+<div class="ai-two" style="margin-top:0">
+<div class="bx-r">
+<h3 class="ai-h2" style="margin-bottom:22px">147 of 3,360 logged epochs fell below 0.01 validation Dice</h3>
+<p class="ai-p">About 4.4% of epochs across the 42 experiments. Temporary collapse was concentrated in configurations with smaller training datasets; the full-domain FedAvg configuration had none across its three seeds.</p>
+<p class="ai-p">Selecting checkpoints by validation performance avoided misleading comparisons caused by unstable final-epoch results.</p>
+</div>
+<div class="bx-r" style="transition-delay:0.1s">
+<div aria-label="147 of 3,360 logged epochs below 0.01 validation Dice" class="ai-waffle" id="ai-waffle" role="img"></div>
+<div class="ai-waffle-cap"><span class="bx-mono">1 cell = 1 logged epoch · sorted, not in training order</span><span class="bx-mono bx-point">147 collapsed</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 10 Engine validation ============ -->
+<section class="ai-sec">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">10</span><span class="bx-mono bx-scr">Engine validation</span></div>
+<div class="ai-two" style="margin-top:0">
+<div class="bx-r">
+<h3 class="ai-h3">Fed-TCGA-BRCA, six real centres</h3>
+<p class="ai-p">Before the PSMA experiments, the federated implementation was run on Fed-TCGA-BRCA, a breast cancer survival benchmark from FLamby whose data are partitioned across six genuine clinical centres. The results support the functional consistency of the federated implementation.</p>
+<p class="ai-note">This validates the computational engine on a separate task. It does not establish multi-institutional clinical validation of the PSMA segmentation model.</p>
+</div>
+<div class="ai-chart bx-r" data-chart="tcga" id="ch-tcga" style="margin-top:0;transition-delay:0.1s"></div>
+</div>
+</div>
+</section>
+
+<!-- ============ 11 Figures (light) ============ -->
+<section class="bx-light ai-figs">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">11</span><span class="bx-mono">Figures</span></div>
+<div class="ai-fig-grid" id="ai-figs"></div>
+</div>
+</section>
+
+<!-- ============ 12 Significance ============ -->
+<section class="ai-sec">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">12</span><span class="bx-mono bx-scr">Significance</span></div>
+<p class="bx-statement bx-scrub" style="max-width:1180px">The primary contribution of FedPSMA is its experimental evaluation framework — not a new neural network architecture or federated aggregation algorithm.</p>
+<div class="ai-two" style="margin-top:70px">
+<div class="bx-r"><h3 class="ai-h3">Contributions</h3></div>
+<ol class="ai-list bx-r">
+<li><span>01</span>Generalization across heterogeneous biomedical datasets</li>
+<li><span>02</span>Patient-level information leakage prevention</li>
+<li><span>03</span>Evaluation of AI models on unseen acquisition environments</li>
+<li><span>04</span>Distributed machine learning under acquisition shift</li>
+<li><span>05</span>Transparent reporting of negative experimental results</li>
+<li><span>06</span>Identification of misleading aggregate-level correlations</li>
+<li><span>07</span>Reproducible computational experimentation</li>
+</ol>
+</div>
+<div class="ai-two">
+<div class="bx-r">
+<h3 class="ai-h3">Relevance to Asperitas</h3>
+<p class="ai-p">Biological data are inherently heterogeneous — across species, populations, laboratories, experimental platforms, sequencing technologies, imaging instruments, environmental conditions and geographic locations. Models trained on a limited subset of these environments may fail on biological systems they have not seen.</p>
+<p class="ai-p">FedPSMA's immediate application is medical imaging; its questions — data heterogeneity, distributed learning and generalization — carry over to building biological AI from biodiversity-derived data.</p>
+</div>
+<div class="bx-r" style="transition-delay:0.1s">
+<h3 class="ai-h3">Prospective directions</h3>
+<ol class="ai-list">
+<li><span>01</span>Distributed biological data analysis</li>
+<li><span>02</span>Cross-laboratory model generalization</li>
+<li><span>03</span>Multi-species biological representation learning</li>
+<li><span>04</span>Federated genomic data analysis</li>
+<li><span>05</span>Integration of heterogeneous experimental datasets</li>
+<li><span>06</span>Collaborative AI development across biological research institutions</li>
+</ol>
+<p class="ai-note">Prospective applications of the research direction, not capabilities demonstrated by FedPSMA itself.</p>
+</div>
+</div>
+<div class="ai-two">
+<div class="bx-r"><h3 class="ai-h3">Next experiments</h3></div>
+<ol class="ai-list bx-r">
+<li><span>01</span>Three-dimensional volumetric segmentation</li>
+<li><span>02</span>Joint PET and CT input channels</li>
+<li><span>03</span>Anatomically informed segmentation</li>
+<li><span>04</span>Improved learning-rate schedules and gradient clipping</li>
+<li><span>05</span>Heterogeneity-aware federated optimization — FedProx and alternative aggregation</li>
+<li><span>06</span>Genuinely independent institutional datasets and more acquisition domains</li>
+<li><span>07</span>Real-world distributed computing infrastructure</li>
+<li><span>08</span>Formal privacy and security evaluation</li>
+</ol>
+</div>
+
+<div class="ai-links">
+<a class="ai-link bx-r" href="https://github.com/kometvest/PSMA-PET-CT" rel="noopener noreferrer" target="_blank"><span class="bx-mono">Code</span><span class="t">github.com/kometvest/PSMA-PET-CT</span><span class="arr">↗</span></a>
+<a class="ai-link bx-r" href="https://doi.org/10.7937/R7EP-3X37" rel="noopener noreferrer" target="_blank"><span class="bx-mono">Dataset · TCIA</span><span class="t">doi.org/10.7937/R7EP-3X37</span><span class="arr">↗</span></a>
+</div>
+</div>
+</section>
+
+<!-- RAG Agent: section 02 to follow. -->
+
+<section class="bx-next">
+<div class="container">
+<a class="bx-next-link" href="research-therapeutics.html">
+<span class="bx-mono">Next</span>
+<span class="bx-next-title">Pharma <span class="arr">→</span></span>
+</a>
+</div>
+</section>
+
+</div>
+
+<div aria-hidden="true" class="ai-tip" id="ai-tip"></div>
+<div aria-hidden="true" aria-label="Figure viewer" class="ai-lb" id="ai-lb" role="dialog">
+<div class="ai-lb-bar">
+<div class="ai-lb-nav"><button aria-label="Previous figure" id="ai-lb-prev" type="button">←</button><button aria-label="Next figure" id="ai-lb-next" type="button">→</button></div>
+<button aria-label="Close" id="ai-lb-close" type="button">×</button>
+</div>
+<div class="ai-lb-stage"><img alt="" id="ai-lb-img" src=""/></div>
+<p class="ai-lb-cap" id="ai-lb-cap"></p>
+</div>
 <footer class="footer">
 <div class="container">
 <div class="footer-grid">
@@ -446,5 +1140,7 @@
 </div>
 </footer>
 <script src="js/main.js"></script>
+<script src="js/bx.js"></script>
+<script src="js/ai.js"></script>
 </body>
 </html>
