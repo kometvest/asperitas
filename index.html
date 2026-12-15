@@ -6,9 +6,81 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Asperitas Inc. | Biodiversity-Derived Synthetic Biology Platform</title>
 <meta content="Asperitas Inc. is a Delaware-based synthetic biology company building a biodiversity-derived platform for discovering and engineering novel biological functions." name="description"/>
+<script>document.documentElement.classList.add('bx-js');</script>
 <link href="css/style.css" rel="stylesheet"/>
-<link href="assets/logo-square-white.png" rel="icon" type="image/png"/></head>
-<body>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
+<link href="css/bx.css" rel="stylesheet"/>
+<link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
+<style>
+  /* Home — detail pass in the Biodiversity page's language (shared layer:
+     css/bx.css). Layout and the scroll-driven sequences are unchanged. */
+  body.bx-home .hero-title-line { letter-spacing: -0.035em; }
+  .bx-js body.bx-home .hero-lockup-bottom { animation-delay: 2.3s; }
+  .hm-hud {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(var(--header-height) + 28px) 0 36px;
+  }
+  .hm-hud a { pointer-events: auto; }
+  .hm-hud .bx-hero-bottom { align-items: end; }
+  @media (max-width: 800px) {
+    .hm-hud .bx-hero-bottom { grid-template-columns: 1fr; text-align: right; }
+    .hm-hud .bx-hero-bottom > :first-child { display: none; }
+  }
+  /* Narrow sequence: mono kicker above each staged caption */
+  .hm-kicker { display: block; margin-bottom: 18px; color: rgba(255, 255, 255, 0.5); }
+  .hm-kicker b { color: var(--bx-point); font-weight: 500; margin-right: 10px; }
+  .narrow-copy-a .hm-kicker { text-align: center; }
+  body.bx-home .narrow-biology-heading,
+  body.bx-home .narrow-side-heading { font-weight: 600; letter-spacing: -0.03em; }
+  body.bx-home .narrow-frame-ghost,
+  body.bx-home .narrow-frame { border-radius: 4px; }
+  /* 99% card */
+  body.bx-home .reveal-card { border-radius: 6px; }
+  .hm-card-tag { position: absolute; color: rgba(255, 255, 255, 0.45); }
+  .hm-card-tag.tl { left: 40px; top: 30px; }
+  .hm-card-tag.br { right: 40px; bottom: 28px; }
+  .hm-card-tag b { color: var(--bx-point); font-weight: 500; margin-right: 10px; }
+  @media (max-width: 900px) {
+    .hm-card-tag.tl { left: 24px; top: 20px; }
+    .hm-card-tag.br { display: none; }
+  }
+  /* Slider arrows: round, outlined, lime on hover */
+  body.bx-home .slider-arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(5, 5, 5, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 16px;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+  body.bx-home .slider-arrow:hover { background: var(--bx-point); border-color: var(--bx-point); color: #050505; }
+  /* Partnership */
+  body.bx-home .partnership-section { padding: 40px 0 110px; background: var(--bx-bg); }
+  body.bx-home .partnership-section .bx-elastic { margin-bottom: 40px; }
+</style>
+</head>
+<body class="bx-page bx-home">
+<!-- Intro curtain: a short count-up, then six columns lift away -->
+<div aria-hidden="true" class="bx-intro" data-duration="850" id="bx-intro">
+<div class="bx-intro-cols"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="bx-intro-meta">
+<div class="bx-intro-label">
+<span class="bx-mono bx-point">Asperitas Bioscience</span>
+<span class="bx-mono">Unlocking biodiversity</span>
+</div>
+<span class="bx-intro-count" id="bx-intro-count">000</span>
+</div>
+<div class="bx-intro-bar"><i id="bx-intro-bar"></i></div>
+</div>
 <!-- Header -->
 <header class="header">
 <div class="container header-container">
@@ -142,6 +214,24 @@
 </video>
 <div class="hero-overlay"></div>
 </div>
+<div class="hm-hud">
+<div class="container bx-hero-top bx-fade">
+<span class="bx-mono">© Asperitas Bioscience</span>
+<div class="bx-ticker">
+<span class="bx-mono bx-point">Now sourcing from</span>
+<span class="bx-ticker-val" id="bx-ticker">MADAGASCAR 18.77°S 46.87°E</span>
+</div>
+<span class="bx-mono">Discover · Source · Import · Decode</span>
+</div>
+<div class="container bx-hero-bottom bx-fade">
+<span class="bx-mono">Biodiversity → Programmable biology</span>
+<a class="bx-scroll" href="#narrow-pin-wrap">
+<span class="bx-mono">Scroll to explore</span>
+<svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg>
+</a>
+<span class="bx-mono">36.35°N 127.38°E · Daejeon</span>
+</div>
+</div>
 <div class="hero-content">
 <div class="hero-lockup">
 <div class="hero-lockup-headline">
@@ -178,29 +268,22 @@
 <canvas class="narrow-frame-edges" id="narrow-frame-edges"></canvas>
 </div>
 <svg class="narrow-frame-overlay" fill="none" viewbox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
-<line stroke="rgba(255,255,255,0.4)" stroke-dasharray="4 6" stroke-width="1" x1="10" x2="230" y1="245" y2="245"></line>
-<polygon fill="rgba(255,255,255,0.55)" points="222,240 238,245 222,250"></polygon>
-<line stroke="rgba(255,255,255,0.3)" stroke-dasharray="4 6" stroke-width="1" x1="10" x2="200" y1="400" y2="400"></line>
-<polygon fill="rgba(255,255,255,0.5)" points="192,395 208,400 192,405"></polygon>
-<line stroke="rgba(255,255,255,0.35)" stroke-dasharray="4 6" stroke-width="1" x1="770" x2="990" y1="210" y2="210"></line>
-<polygon fill="rgba(255,255,255,0.5)" points="778,205 762,210 778,215"></polygon>
-<line stroke="rgba(255,255,255,0.3)" stroke-dasharray="4 6" stroke-width="1" x1="800" x2="990" y1="490" y2="490"></line>
-<polygon fill="rgba(255,255,255,0.5)" points="808,485 792,490 808,495"></polygon>
-<text fill="rgba(255,255,255,0.5)" font-family="var(--font-mono)" font-size="13" x="20" y="115">01</text>
-<text fill="rgba(255,255,255,0.5)" font-family="var(--font-mono)" font-size="13" x="945" y="130">1110</text>
-<text fill="rgba(255,255,255,0.5)" font-family="var(--font-mono)" font-size="13" x="945" y="345">1011</text>
-<text fill="rgba(255,255,255,0.5)" font-family="var(--font-mono)" font-size="13" x="20" y="530">111</text>
+<text fill="rgba(255,255,255,0.5)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.6" x="132" y="80">FIG. 01 — LIVE SAMPLE FEED</text>
+<text fill="rgba(200,255,77,0.8)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.6" text-anchor="end" x="868" y="636">36.35°N 127.38°E</text>
 </svg>
 </div>
 <div class="narrow-copy narrow-copy-a" id="narrow-copy-a">
+<span class="bx-mono hm-kicker"><b>01 / 03</b>The problem</span>
 <h2 class="narrow-biology-heading">Biotechnology keeps engineering<br/>the same narrow biology.</h2>
 <p class="narrow-biology-sub">Nature already solved billions of years of chemistry.<br/>We keep studying only a tiny fraction.</p>
 </div>
 <div class="narrow-copy" id="narrow-copy-b">
+<span class="bx-mono hm-kicker"><b>02 / 03</b>The opportunity</span>
 <h2 class="narrow-side-heading">One Species Can Change<br/>Entire Industry.</h2>
 <p class="narrow-side-sub">The Next One Hasn't Discovered Yet.</p>
 </div>
 <div class="narrow-copy" id="narrow-copy-c">
+<span class="bx-mono hm-kicker"><b>03 / 03</b>The platform</span>
 <h2 class="narrow-side-heading">A closed loop platform for<br/>biodiversity-derived innovation</h2>
 <p class="narrow-side-sub">The Next One Is Us.</p>
 </div>
@@ -215,7 +298,9 @@
 <div class="reveal-pin-sticky">
 <section class="reveal-section">
 <div class="reveal-card" id="reveal-card">
-<p class="reveal-text" id="reveal-text"><span class="reveal-word">99%</span> <span class="reveal-word">of</span> <span class="reveal-word">the</span> <span class="reveal-word">world's</span> <span class="reveal-word">biodiversity</span> <span class="reveal-word">remains</span> <span class="reveal-word">unexplored.</span><br/><span class="reveal-word">Asperitas</span> <span class="reveal-word">exists</span> <span class="reveal-word">to</span> <span class="reveal-word">change</span> <span class="reveal-word">that.</span></p>
+<span class="bx-mono hm-card-tag tl"><b>04</b>The unexplored</span>
+<span class="bx-mono hm-card-tag br">Asperitas Bioscience</span>
+<p class="reveal-text" id="reveal-text"><span class="reveal-word" data-point="1">99%</span> <span class="reveal-word">of</span> <span class="reveal-word">the</span> <span class="reveal-word">world's</span> <span class="reveal-word">biodiversity</span> <span class="reveal-word">remains</span> <span class="reveal-word">unexplored.</span><br/><span class="reveal-word">Asperitas</span> <span class="reveal-word">exists</span> <span class="reveal-word">to</span> <span class="reveal-word">change</span> <span class="reveal-word">that.</span></p>
 </div>
 </section>
 </div>
@@ -295,8 +380,10 @@
   }
 </style>
 <section class="partnership-section">
-<div class="container animate-on-scroll">
-<h2 class="partnership-header">Partnership</h2>
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">05</span><span class="bx-mono bx-scr">Partnership</span></div>
+<span aria-hidden="true" class="bx-elastic">Partnership</span>
+<h2 class="partnership-header" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Partnership</h2>
 </div>
 <div class="marquee-wrapper animate-on-scroll">
 <div class="marquee-content">
@@ -367,12 +454,18 @@
 </div>
 </footer>
 <script src="js/main.js"></script>
+<script src="js/bx.js"></script>
 <script>
   // Hero headline reveal: each line scramble-decodes into place (same effect
   // as the header mega menus), staggered so line 1 starts first - characters
   // within a line already resolve left-to-right on their own, so the whole
   // thing reads as "appearing" left-to-right rather than popping in at once.
-  document.addEventListener('DOMContentLoaded', () => {
+  // The bx intro curtain covers the hero first, so the lines wait for it.
+  window.BX = window.BX || {};
+  window.BX.ticker = [['MADAGASCAR', -18.77, 46.87], ['CANADA', 55, -97], ['SAINT MARTIN', 18.07, -63.05], ['MEXICO', 23.6, -102.5],
+    ['DR CONGO', -2.9, 23.6], ['PERU', -9.2, -75], ['TOGO', 8.6, 0.9], ['EUROPE', 50.5, 8.5], ['AUSTRALIA', -25, 134], ['UNITED STATES', 38.5, -98]]
+    .map(([n, lat, lon]) => `${n} ${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? 'E' : 'W'}`);
+  document.addEventListener('DOMContentLoaded', () => window.BX.whenReady(() => {
     const lineIds = ['hero-line-1', 'hero-line-2', 'hero-line-3'];
     lineIds.forEach((id, i) => {
       const el = document.getElementById(id);
@@ -381,9 +474,9 @@
       setTimeout(() => {
         el.style.opacity = '1';
         scrambler.run();
-      }, i * 400);
+      }, 150 + i * 400);
     });
-  });
+  }));
 
   // Scroll-scrubbed staged sequence: the SAME <video> element used by the
   // hero (never cloned or reloaded, so playback never restarts or drops a
@@ -773,7 +866,9 @@
         const start = RISE_END + (i / n) * (1 - RISE_END) * 0.8;
         const end = start + (1 - RISE_END) * 0.4;
         const t = fadeRamp(displayed, start, Math.min(1, end));
-        el.style.color = `rgba(255, 255, 255, ${lerp(0.3, 1, t)})`;
+        el.style.color = el.dataset.point
+          ? `rgba(${Math.round(lerp(255, 200, t))}, 255, ${Math.round(lerp(255, 77, t))}, ${lerp(0.3, 1, t)})`
+          : `rgba(255, 255, 255, ${lerp(0.3, 1, t)})`;
       });
 
       requestAnimationFrame(loop);
