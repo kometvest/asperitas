@@ -1,14 +1,1088 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Biodiversity | Asperitas Inc.</title>
-<meta content="Discover the Biodiversity Discovery Platform of Asperitas Inc. Sourcing genetics directly from specialized natural adaptations." name="description"/>
+<meta content="Asperitas locates, legally sources, imports and sustains living species from the world's least-explored ecosystems — and turns each one into a permanent biological and genomic record. Request a species or explore our import record." name="description"/>
+<script>document.documentElement.classList.add('bx-js');</script>
 <link href="css/style.css" rel="stylesheet"/>
-<link href="assets/logo-square-white.png" rel="icon" type="image/png"/></head>
-<body>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
+<link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
+<style>
+  /* =====================================================================
+     Biodiversity — Layer 01
+     Dark, editorial, motion-led: a sticky hero the page slides over,
+     blur-in reveals, condensed display titles that stretch with scroll,
+     a dot-matrix import map and a live request manifest.
+     ===================================================================== */
+  :root {
+    --bx-bg: #050505;
+    --bx-ink: #ffffff;
+    --bx-gray: #8a8a86;
+    --bx-dim: #4a4a47;
+    --bx-line: rgba(255, 255, 255, 0.12);
+    --bx-line-soft: rgba(255, 255, 255, 0.07);
+    --bx-point: #c8ff4d;
+    --bx-ease: cubic-bezier(0.19, 1, 0.22, 1);
+    --bx-ease-io: cubic-bezier(0.77, 0, 0.18, 1);
+    --bx-display: 'Six Caps', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  html { background: var(--bx-bg); }
+  body.bx-page {
+    background: var(--bx-bg);
+    color: var(--bx-ink);
+  }
+  body.bx-page ::selection { background: var(--bx-point); color: #050505; }
+
+  /* Page transition, this page only: instead of a flat fade, the black
+     curtain lifts away on arrival and rises from the bottom on exit. */
+  body.bx-page::before {
+    opacity: 1 !important;
+    transform: scaleY(1);
+    transform-origin: 50% 100%;
+    transition: transform 0.42s var(--bx-ease-io);
+  }
+  body.bx-page.page-transition-hidden::before {
+    transform: scaleY(0);
+    transform-origin: 50% 0%;
+  }
+
+  .bx-mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bx-gray);
+  }
+  .bx-point { color: var(--bx-point); }
+
+  /* ---------- Intro curtain ---------- */
+  .bx-intro { display: none; }
+  .bx-js .bx-intro {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    pointer-events: none;
+    /* Failsafe: if the page script never runs, the curtain still goes. */
+    animation: bx-failsafe 0s linear 5s forwards;
+  }
+  @keyframes bx-failsafe { to { visibility: hidden; } }
+  .bx-intro-cols {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .bx-intro-cols span {
+    background: var(--bx-bg);
+    transform: translateY(0);
+    transition: transform 1s var(--bx-ease-io);
+    margin-right: -1px;
+  }
+  .bx-intro-cols span:nth-child(2) { transition-delay: 0.05s; }
+  .bx-intro-cols span:nth-child(3) { transition-delay: 0.10s; }
+  .bx-intro-cols span:nth-child(4) { transition-delay: 0.15s; }
+  .bx-intro-cols span:nth-child(5) { transition-delay: 0.20s; }
+  .bx-intro-cols span:nth-child(6) { transition-delay: 0.25s; }
+  .bx-intro.done .bx-intro-cols span { transform: translateY(-101%); }
+  .bx-intro-meta {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    bottom: 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    transition: opacity 0.35s ease, transform 0.6s var(--bx-ease-io);
+  }
+  .bx-intro.done .bx-intro-meta { opacity: 0; transform: translateY(-40px); }
+  .bx-intro-label { display: flex; flex-direction: column; gap: 6px; }
+  .bx-intro-count {
+    font-family: var(--bx-display);
+    font-size: min(34vh, 300px);
+    line-height: 0.78;
+    color: var(--bx-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .bx-intro-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    transition: opacity 0.3s ease;
+  }
+  .bx-intro.done .bx-intro-bar { opacity: 0; }
+  .bx-intro-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--bx-point);
+  }
+
+  /* ---------- Hero (sticky — the page slides over it) ---------- */
+  .bx-hero {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 560px;
+    overflow: hidden;
+    background: var(--bx-bg);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(var(--header-height) + 28px) 0 40px;
+    transform-origin: 50% 40%;
+    will-change: transform, opacity;
+  }
+  .bx-hero-field {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000 10%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000 10%, transparent 75%);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .bx-hero-top, .bx-hero-bottom {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+  .bx-hero-top > :last-child, .bx-hero-bottom > :last-child { justify-self: end; text-align: right; }
+  .bx-ticker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .bx-ticker-val {
+    font-family: var(--bx-display);
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.85);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .bx-hero-title {
+    position: relative;
+    font-family: var(--font-title);
+    font-size: 15vw; /* refined to exact fit in JS */
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.8;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--bx-ink);
+    text-align: center;
+    margin: 0 auto;
+    padding: 0 0.02em;
+  }
+  .bx-hero-title .ch {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.04em;
+  }
+  .bx-hero-title .ch > span {
+    display: inline-block;
+    transition: transform 1.1s var(--bx-ease);
+  }
+  .bx-js .bx-hero-title .ch > span { transform: translateY(105%); }
+  .bx-js body.bx-ready .bx-hero-title .ch > span { transform: translateY(0); }
+  .bx-hero-lede {
+    font-family: var(--font-title);
+    font-size: 17px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 360px;
+  }
+  .bx-scroll {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--bx-gray);
+  }
+  .bx-scroll:hover { color: #ffffff; }
+  .bx-scroll svg { width: 20px; height: 20px; animation: bx-bounce 2s ease-in-out infinite; }
+  @keyframes bx-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+  .bx-fade { transition: opacity 1s ease 0.5s, transform 1.2s var(--bx-ease) 0.5s; }
+  .bx-js .bx-fade { opacity: 0; transform: translateY(14px); }
+  .bx-js body.bx-ready .bx-fade { opacity: 1; transform: none; }
+
+  /* ---------- Main (slides over the hero) ---------- */
+  .bx-main {
+    position: relative;
+    z-index: 2;
+    background: var(--bx-bg);
+    border-top: 1px solid var(--bx-line);
+  }
+  body.bx-page .footer { position: relative; z-index: 2; border-top: 1px solid var(--bx-line-soft); }
+
+  .bx-section { padding: 120px 0; }
+  .bx-rowhead {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-top: 22px;
+    border-top: 1px solid var(--bx-line);
+    margin-bottom: 56px;
+  }
+  .bx-rowhead .bx-idx { color: var(--bx-point); }
+  .bx-rowhead .bx-rule { flex: 1; height: 1px; background: transparent; }
+
+  /* Blur-in reveal */
+  .bx-js .bx-r {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(12px);
+    transition: opacity 1.2s var(--bx-ease), transform 1.2s var(--bx-ease), filter 1.2s var(--bx-ease);
+  }
+  .bx-js .bx-r.in { opacity: 1; transform: none; filter: blur(0); }
+
+  /* Condensed display title that stretches vertically with scroll */
+  .bx-elastic {
+    font-family: var(--bx-display);
+    font-weight: 400;
+    font-size: 200px; /* refined to exact fit in JS */
+    line-height: 0.85;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--bx-ink);
+    transform-origin: 50% 50%;
+    will-change: transform;
+    margin: 40px 0;
+    display: block;
+    width: 100%;
+  }
+  .bx-elastic.is-dark { color: #0a0a0a; }
+
+  /* ---------- 01 Statement ---------- */
+  .bx-statement-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 80px;
+    align-items: start;
+  }
+  .bx-statement {
+    font-family: var(--font-title);
+    font-size: clamp(26px, 2.9vw, 42px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    color: #ffffff;
+  }
+  .bx-statement em { font-style: normal; color: var(--bx-gray); }
+  .bx-facts {
+    display: grid;
+    gap: 26px;
+    padding-top: 10px;
+  }
+  .bx-facts dt { margin-bottom: 6px; }
+  .bx-facts dd {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.86);
+  }
+  .bx-facts a { border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+  .bx-facts a:hover { color: var(--bx-point); border-color: var(--bx-point); }
+
+  /* ---------- Stats ---------- */
+  .bx-stats {
+    position: relative;
+    border-top: 1px solid var(--bx-line);
+    border-bottom: 1px solid var(--bx-line);
+    overflow: hidden;
+  }
+  .bx-stats::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(255, 255, 255, 0.022) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+  .bx-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .bx-stat {
+    padding: 44px 32px 40px 0;
+    border-right: 1px solid var(--bx-line-soft);
+    border-bottom: 1px solid var(--bx-line-soft);
+  }
+  .bx-stat:nth-child(3n) { border-right: none; }
+  .bx-stat:nth-child(n+4) { border-bottom: none; }
+  .bx-stat:not(:nth-child(3n+1)) { padding-left: 32px; }
+  .bx-stat-num {
+    display: block;
+    font-family: var(--font-title);
+    font-size: clamp(56px, 7.4vw, 124px);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 18px;
+  }
+  .bx-stat-num sup { font-size: 0.42em; vertical-align: top; color: var(--bx-point); letter-spacing: 0; margin-left: 4px; position: relative; top: 0.12em; }
+
+  /* ---------- 02 What we do (timeline) ---------- */
+  .bx-steps { border-top: 1px solid var(--bx-line); }
+  .bx-step {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px;
+    padding: 40px 0 38px;
+    border-bottom: 1px solid var(--bx-line-soft);
+    transition: border-color 0.3s ease;
+  }
+  .bx-step:hover { border-color: rgba(255, 255, 255, 0.3); }
+  .bx-step-idx { display: flex; flex-direction: column; gap: 8px; }
+  .bx-step-num {
+    font-family: var(--font-title);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--bx-dim);
+    transition: color 0.3s ease;
+  }
+  .bx-step:hover .bx-step-num { color: var(--bx-point); }
+  .bx-step-verb {
+    font-family: var(--font-title);
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: #ffffff;
+  }
+  .bx-step-body h3 {
+    font-family: var(--font-title);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  .bx-step-body p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .bx-step-list { list-style: none; display: flex; flex-direction: column; gap: 7px; padding-top: 4px; }
+  .bx-step-list li {
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 300;
+    color: #8f8f8b;
+    transition: color 0.2s ease, transform 0.2s ease, text-shadow 0.2s ease;
+  }
+  .bx-step-list li::before { content: '-'; margin-right: 10px; color: #444; }
+  .bx-step-list li:hover { color: #ffffff; transform: translateX(5px); text-shadow: 0 0 8px rgba(255, 255, 255, 0.3); }
+  .bx-step-body a { color: #ffffff; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
+  .bx-step-body a:hover { color: var(--bx-point); border-color: var(--bx-point); }
+
+  /* ---------- 03 Chain of custody (film strip) ---------- */
+  .bx-strip-sec { padding: 40px 0 120px; }
+  .bx-strip {
+    position: relative;
+    overflow: hidden;
+    height: 52vh;
+    min-height: 340px;
+    margin-top: 8px;
+  }
+  .bx-strip-inner {
+    display: flex;
+    gap: 28px;
+    height: 100%;
+    width: max-content;
+    padding-left: 40px;
+    will-change: transform;
+  }
+  .bx-frame {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+  }
+  .bx-frame-img {
+    position: relative;
+    flex: 1;
+    aspect-ratio: var(--ar, 4 / 5);
+    background: #000000;
+    border: 1px solid #141414;
+    overflow: hidden;
+  }
+  .bx-frame-img .bx-mono {
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    color: #3d3d3a;
+  }
+  .bx-frame-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 40%, rgba(255, 255, 255, 0.035) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 1.2s var(--bx-ease);
+  }
+  .bx-frame:hover .bx-frame-img::after { transform: translateX(100%); }
+  .bx-frame figcaption { display: flex; flex-direction: column; gap: 4px; max-width: 34ch; }
+  .bx-frame figcaption b {
+    font-family: var(--font-title);
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .bx-frame figcaption span {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--bx-gray);
+  }
+
+  /* ---------- 04 Import record (map) ---------- */
+  .bx-map-sec { padding: 60px 0 120px; }
+  .bx-map-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 40px;
+  }
+  .bx-map-head p {
+    font-family: var(--font-title);
+    font-size: clamp(20px, 1.9vw, 26px);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .bx-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .bx-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid var(--bx-line);
+    border-radius: 999px;
+    color: var(--bx-gray);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  .bx-tab b {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: inherit;
+    opacity: 0.8;
+  }
+  .bx-tab:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.4); }
+  .bx-tab.active { background: #ffffff; border-color: #ffffff; color: #050505; }
+
+  .bx-map-frame {
+    position: relative;
+    border: 1px solid var(--bx-line);
+    background: #030303;
+  }
+  .bx-map-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--bx-line);
+  }
+  .bx-map-bar .bx-live { display: inline-flex; align-items: center; gap: 10px; }
+  .bx-map-bar .bx-live::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--bx-point);
+    box-shadow: 0 0 10px var(--bx-point);
+    animation: bx-blink 1.6s ease-in-out infinite;
+  }
+  @keyframes bx-blink { 50% { opacity: 0.25; } }
+  .bx-map {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+  }
+  .bx-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .bx-map-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease;
+  }
+  .bx-map.ready .bx-map-loading { opacity: 0; pointer-events: none; }
+  .bx-markers { position: absolute; inset: 0; }
+  .bx-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .bx-map.ready .bx-marker { opacity: 1; }
+  .bx-marker .dot {
+    width: var(--s, 8px);
+    height: var(--s, 8px);
+    border-radius: 50%;
+    background: var(--bx-point);
+    box-shadow: 0 0 0 4px rgba(200, 255, 77, 0.12), 0 0 18px rgba(200, 255, 77, 0.5);
+    transition: transform 0.3s var(--bx-ease), background 0.3s ease;
+  }
+  .bx-marker.sched .dot { background: transparent; border: 1.5px solid #ffffff; box-shadow: none; }
+  .bx-marker.net .dot { background: rgba(255, 255, 255, 0.75); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06); }
+  .bx-marker.dest .dot { background: #ffffff; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.12), 0 0 22px rgba(255, 255, 255, 0.6); }
+  .bx-marker.paused .dot { background: transparent; border: 1px solid #5a5a57; box-shadow: none; }
+  .bx-marker .lbl {
+    position: absolute;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+    transition: color 0.25s ease;
+  }
+  .bx-marker .lbl b { color: var(--bx-point); font-weight: 500; margin-left: 6px; }
+  .bx-marker.sched .lbl b { color: #ffffff; }
+  .bx-marker .lbl.r { left: 24px; top: 50%; transform: translateY(-50%); }
+  .bx-marker .lbl.l { right: 24px; top: 50%; transform: translateY(-50%); }
+  .bx-marker .lbl.t { bottom: 22px; left: 50%; transform: translateX(-50%); }
+  .bx-marker .lbl.b { top: 22px; left: 50%; transform: translateX(-50%); }
+  .bx-marker:hover .dot, .bx-marker.focus .dot { transform: scale(1.5); }
+  .bx-marker:hover .lbl, .bx-marker.focus .lbl { color: #ffffff; }
+  .bx-markers.has-focus .bx-marker:not(.focus):not(.dest) { opacity: 0.35; }
+  .bx-net-mode .bx-marker.net .lbl { display: none; }
+  .bx-net-mode .bx-marker.net:hover .lbl, .bx-net-mode .bx-marker.net.focus .lbl { display: block; }
+
+  .bx-map-card {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    width: 280px;
+    padding: 18px 20px 20px;
+    background: rgba(5, 5, 5, 0.78);
+    -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+    border: 1px solid var(--bx-line);
+    z-index: 3;
+    pointer-events: none;
+  }
+  .bx-map-card-name {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin: 8px 0 4px;
+  }
+  .bx-map-card-num {
+    font-family: var(--bx-display);
+    font-size: 64px;
+    line-height: 0.9;
+    color: var(--bx-point);
+    display: block;
+    margin: 10px 0 8px;
+  }
+  .bx-map-card-desc {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.66);
+  }
+
+  .bx-ledger { margin-top: 0; border: 1px solid var(--bx-line); border-top: none; }
+  .bx-ledger-head, .bx-ledger-row {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.3fr) 56px;
+    gap: 20px;
+    align-items: center;
+    padding: 0 20px;
+  }
+  .bx-ledger-head { height: 44px; border-bottom: 1px solid var(--bx-line); }
+  .bx-ledger-row {
+    min-height: 62px;
+    border-bottom: 1px solid var(--bx-line-soft);
+    cursor: default;
+    transition: background 0.25s ease;
+  }
+  .bx-ledger-row:last-child { border-bottom: none; }
+  .bx-ledger-row:hover, .bx-ledger-row.focus { background: rgba(255, 255, 255, 0.035); }
+  .bx-ledger-row .rk { font-family: var(--font-mono); font-size: 12px; color: var(--bx-dim); }
+  .bx-ledger-row .ct {
+    font-family: var(--font-title);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .bx-ledger-row .ct small { font-family: var(--font-mono); font-size: 10px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bx-gray); }
+  .bx-ledger-row .fc { font-family: var(--font-body); font-size: 13.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.6); }
+  .bx-ledger-row .br { height: 2px; background: rgba(255, 255, 255, 0.07); position: relative; }
+  .bx-ledger-row .br i {
+    position: absolute;
+    left: 0;
+    top: -1px;
+    height: 4px;
+    width: 0;
+    background: var(--bx-point);
+    transition: width 1.4s var(--bx-ease);
+  }
+  .bx-ledger-row.sched .br i { background: #ffffff; }
+  .bx-ledger.in .bx-ledger-row .br i { width: var(--w); }
+  .bx-ledger-row .nm {
+    font-family: var(--bx-display);
+    font-size: 34px;
+    line-height: 1;
+    color: #ffffff;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .bx-ledger-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    border-top: 1px solid var(--bx-line);
+  }
+  .bx-net-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: none;
+  }
+  .bx-net-col { padding: 24px 20px 28px; border-right: 1px solid var(--bx-line-soft); }
+  .bx-net-col:last-child { border-right: none; }
+  .bx-net-col ul { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .bx-net-col li { display: flex; flex-direction: column; gap: 2px; cursor: default; }
+  .bx-net-col li b { font-family: var(--font-title); font-size: 15px; font-weight: 600; color: #ffffff; transition: color 0.2s ease; }
+  .bx-net-col li span { font-family: var(--font-body); font-size: 12px; color: var(--bx-gray); }
+  .bx-net-col li:hover b, .bx-net-col li.focus b { color: var(--bx-point); }
+  .bx-net-col li.paused b { color: #5a5a57; text-decoration: line-through; }
+
+  /* ---------- 05 Lineages (light) ---------- */
+  .bx-light {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    padding: 40px 0 130px;
+  }
+  .bx-light .bx-rowhead { border-color: var(--border-color); }
+  .bx-light .bx-mono { color: var(--text-muted); }
+  .bx-light .bx-rowhead .bx-idx { color: var(--accent-green); }
+  .bx-lin-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px;
+    margin-bottom: 64px;
+  }
+  .bx-lin-intro p {
+    grid-column: 2;
+    font-family: var(--font-title);
+    font-size: clamp(22px, 2.3vw, 32px);
+    line-height: 1.38;
+    letter-spacing: -0.012em;
+    color: var(--text-primary);
+  }
+  .bx-lin { border-top: 1px solid var(--border-color); }
+  .bx-lin-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.8fr) 120px;
+    gap: 40px;
+    align-items: start;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.3s ease;
+  }
+  .bx-lin-fam {
+    font-family: var(--font-title);
+    font-size: clamp(22px, 2.1vw, 28px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .bx-lin-fam small {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .bx-lin-gen { font-family: var(--font-title); font-size: 16px; font-style: italic; line-height: 1.55; color: var(--text-secondary); padding-top: 4px; }
+  .bx-lin-why { font-family: var(--font-body); font-size: 15px; line-height: 1.65; color: var(--text-secondary); padding-top: 4px; }
+  .bx-lin-add {
+    justify-self: end;
+    margin-top: 2px;
+    padding: 9px 14px;
+    border: 1px solid #0a0a0a;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0a0a0a;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+  }
+  .bx-lin-add:hover { background: #0a0a0a; color: #ffffff; }
+  .bx-lin-add.added { background: var(--accent-green); border-color: var(--accent-green); color: #ffffff; }
+
+  /* ---------- 06 Request ---------- */
+  .bx-req-sec { padding: 60px 0 140px; }
+  .bx-req-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+  }
+  .bx-req-lede {
+    font-family: var(--font-title);
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.38;
+    letter-spacing: -0.012em;
+    color: #ffffff;
+    margin-bottom: 28px;
+  }
+  .bx-req-process {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--bx-line);
+    margin-bottom: 64px;
+  }
+  .bx-req-process li { padding: 18px 18px 0 0; display: flex; flex-direction: column; gap: 8px; }
+  .bx-req-process b { font-family: var(--font-title); font-size: 15px; font-weight: 600; color: #ffffff; }
+  .bx-req-process span:last-child { font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: var(--bx-gray); }
+
+  .bx-form { display: flex; flex-direction: column; gap: 40px; }
+  .bx-field { display: flex; flex-direction: column; gap: 14px; }
+  .bx-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .bx-label { display: flex; justify-content: space-between; gap: 12px; }
+  .bx-label .req { color: var(--bx-point); }
+  .bx-input, .bx-textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #2c2c2a;
+    color: #ffffff;
+    font-family: var(--font-title);
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    padding: 6px 0 12px;
+    outline: none;
+    border-radius: 0;
+    transition: border-color 0.3s ease;
+  }
+  .bx-textarea { min-height: 110px; resize: vertical; font-size: 17px; line-height: 1.5; }
+  .bx-input::placeholder, .bx-textarea::placeholder { color: #3e3e3b; }
+  .bx-input:focus, .bx-textarea:focus { border-color: var(--bx-point); }
+  .bx-field.err .bx-input, .bx-field.err .bx-chipbox { border-color: #ff5a36; }
+  .bx-field .bx-err { display: none; color: #ff5a36; }
+  .bx-field.err .bx-err { display: inline; }
+  .bx-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bx-pill {
+    padding: 9px 16px;
+    border: 1px solid #2c2c2a;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.25s ease;
+  }
+  .bx-pill:hover { border-color: rgba(255, 255, 255, 0.5); color: #ffffff; }
+  .bx-pill[aria-pressed="true"] { background: #ffffff; border-color: #ffffff; color: #050505; }
+  .bx-chipbox {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #2c2c2a;
+    padding: 4px 0 10px;
+    transition: border-color 0.3s ease;
+  }
+  .bx-chipbox:focus-within { border-color: var(--bx-point); }
+  .bx-chipbox .bx-input { border: none; flex: 1; min-width: 220px; padding: 6px 0; }
+  .bx-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px 6px 12px;
+    background: rgba(200, 255, 77, 0.1);
+    border: 1px solid rgba(200, 255, 77, 0.45);
+    border-radius: 999px;
+    font-family: var(--font-title);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--bx-point);
+    animation: bx-chip-in 0.4s var(--bx-ease);
+  }
+  @keyframes bx-chip-in { from { opacity: 0; transform: scale(0.85); } }
+  .bx-chip button { color: inherit; font-style: normal; font-size: 14px; line-height: 1; width: 18px; height: 18px; border-radius: 50%; opacity: 0.7; }
+  .bx-chip button:hover { opacity: 1; background: rgba(200, 255, 77, 0.2); }
+  .bx-check { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+  .bx-check input { position: absolute; opacity: 0; pointer-events: none; }
+  .bx-check .box {
+    flex: 0 0 18px;
+    height: 18px;
+    border: 1px solid #4a4a47;
+    margin-top: 2px;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+  .bx-check input:checked + .box { background: var(--bx-point); border-color: var(--bx-point); }
+  .bx-check input:checked + .box::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid #050505;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .bx-check input:focus-visible + .box { outline: 2px solid var(--bx-point); outline-offset: 2px; }
+  .bx-check .txt { font-family: var(--font-body); font-size: 13.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.6); }
+  .bx-field.err .bx-check .box { border-color: #ff5a36; }
+  .bx-submit {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 26px 28px;
+    background: #ffffff;
+    color: #050505;
+    font-family: var(--font-title);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    overflow: hidden;
+    transition: color 0.4s ease;
+  }
+  .bx-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bx-point);
+    transform: translateY(101%);
+    transition: transform 0.55s var(--bx-ease);
+  }
+  .bx-submit:hover::before { transform: translateY(0); }
+  .bx-submit span { position: relative; }
+  .bx-submit .arr { transition: transform 0.4s var(--bx-ease); }
+  .bx-submit:hover .arr { transform: translateX(8px); }
+  .bx-form-note { font-family: var(--font-body); font-size: 12.5px; line-height: 1.6; color: var(--bx-dim); }
+  .bx-form-note a { color: var(--bx-gray); border-bottom: 1px solid #333; }
+
+  /* Live manifest */
+  .bx-manifest {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    border: 1px solid var(--bx-line);
+    background: #080808;
+    padding: 26px 26px 22px;
+  }
+  .bx-manifest-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px dashed #2a2a28; }
+  .bx-manifest-ref {
+    font-family: var(--bx-display);
+    font-size: 58px;
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+    margin: 22px 0 6px;
+  }
+  .bx-status { display: inline-flex; align-items: center; gap: 8px; }
+  .bx-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #6a6a66; }
+  .bx-status.ok { color: var(--bx-point); }
+  .bx-status.ok::before { background: var(--bx-point); box-shadow: 0 0 10px var(--bx-point); }
+  .bx-manifest dl { margin: 18px 0 20px; border-top: 1px dashed #2a2a28; }
+  .bx-manifest dl div {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px dashed #1e1e1c;
+  }
+  .bx-manifest dd {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #ffffff;
+    word-break: break-word;
+  }
+  .bx-manifest dd.empty { color: #3e3e3b; }
+  .bx-manifest dd i { font-style: italic; color: var(--bx-point); }
+  .bx-barcode { display: flex; align-items: stretch; height: 44px; gap: 0; margin-top: 4px; }
+  .bx-barcode i { display: block; background: #ffffff; height: 100%; }
+  .bx-manifest-foot { display: flex; justify-content: space-between; margin-top: 10px; }
+  .bx-sent {
+    display: none;
+    margin-top: 18px;
+    padding: 16px 18px;
+    border: 1px solid rgba(200, 255, 77, 0.4);
+    background: rgba(200, 255, 77, 0.06);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .bx-sent.show { display: block; }
+  .bx-sent a { color: var(--bx-point); border-bottom: 1px solid rgba(200, 255, 77, 0.4); }
+
+  /* ---------- Compliance marquee ---------- */
+  .bx-marquee {
+    border-top: 1px solid var(--bx-line);
+    border-bottom: 1px solid var(--bx-line);
+    overflow: hidden;
+    padding: 22px 0;
+    display: flex;
+  }
+  .bx-marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    gap: 48px;
+    padding-right: 48px;
+    animation: bx-marquee 38s linear infinite;
+  }
+  .bx-marquee-track span {
+    font-family: var(--font-title);
+    font-size: clamp(22px, 2.4vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .bx-marquee-track span.sep { color: var(--bx-point); font-weight: 400; }
+  @keyframes bx-marquee { to { transform: translateX(-100%); } }
+
+  /* ---------- Next ---------- */
+  .bx-next { padding: 120px 0 100px; }
+  .bx-next-link { display: block; border-top: 1px solid var(--bx-line); padding-top: 22px; }
+  .bx-next-title {
+    display: flex;
+    align-items: center;
+    gap: 0.18em;
+    font-family: var(--font-title);
+    font-size: clamp(64px, 13vw, 230px);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.92;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-top: 26px;
+    transition: color 0.4s ease;
+  }
+  .bx-next-title .arr { display: inline-block; font-weight: 300; transition: transform 0.6s var(--bx-ease); }
+  .bx-next-link:hover .bx-next-title { color: var(--bx-point); }
+  .bx-next-link:hover .bx-next-title .arr { transform: translateX(0.18em); }
+  .bx-next-meta { display: flex; justify-content: space-between; gap: 20px; margin-top: 40px; }
+  .bx-next-meta a:hover { color: #ffffff; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1100px) {
+    .bx-step { grid-template-columns: 160px 1fr; }
+    .bx-step-list { grid-column: 2; }
+    .bx-ledger-head, .bx-ledger-row { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.2fr) 46px; }
+    .bx-ledger-head .h-bar, .bx-ledger-row .br { display: none; }
+    .bx-net-grid { grid-template-columns: repeat(3, 1fr); }
+    .bx-req-grid { grid-template-columns: 1fr; }
+    .bx-manifest { position: relative; top: 0; }
+  }
+  @media (max-width: 800px) {
+    .bx-section { padding: 90px 0; }
+    .bx-hero-top { grid-template-columns: 1fr; }
+    .bx-hero-top > :first-child, .bx-hero-top > :last-child { display: none; }
+    .bx-hero-bottom { grid-template-columns: 1fr auto; }
+    .bx-hero-bottom > :nth-child(2) { display: none; }
+    .bx-statement-grid, .bx-map-head, .bx-lin-intro { grid-template-columns: 1fr; gap: 36px; }
+    .bx-lin-intro p { grid-column: 1; }
+    .bx-tabs { justify-content: flex-start; }
+    .bx-stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .bx-stat, .bx-stat:not(:nth-child(3n+1)) { padding: 30px 16px 28px; border-right: 1px solid var(--bx-line-soft); border-bottom: 1px solid var(--bx-line-soft); }
+    .bx-stat:nth-child(2n) { border-right: none; }
+    .bx-stat:nth-child(n+5) { border-bottom: none; }
+    .bx-step { grid-template-columns: 1fr; gap: 16px; padding: 30px 0; }
+    .bx-step-list { grid-column: 1; }
+    .bx-strip { height: 42vh; }
+    .bx-strip-inner { padding-left: 24px; gap: 18px; }
+    .bx-map { aspect-ratio: 1.6 / 1; }
+    .bx-marker .lbl { display: none; }
+    .bx-marker.focus .lbl, .bx-marker.dest .lbl { display: block; }
+    .bx-map-card { display: none; }
+    .bx-ledger-head { display: none; }
+    .bx-ledger-head, .bx-ledger-row { grid-template-columns: 30px minmax(0, 1fr) 40px; padding: 12px 16px; }
+    .bx-ledger-row .fc { grid-column: 2 / 4; grid-row: 2; }
+    .bx-net-grid { grid-template-columns: 1fr 1fr; }
+    .bx-lin-row { grid-template-columns: 1fr; gap: 10px; }
+    .bx-lin-add { justify-self: start; }
+    .bx-field-row { grid-template-columns: 1fr; gap: 40px; }
+    .bx-req-process { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+    .bx-intro-meta { left: 24px; right: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bx-js .bx-r { filter: none; transform: none; transition: opacity 0.6s ease; }
+    .bx-marquee-track { animation-duration: 120s; }
+    .bx-scroll svg { animation: none; }
+  }
+</style>
+</head>
+<body class="page-dark-header bx-page">
+<!-- Intro curtain: a short count-up, then six columns lift away -->
+<div aria-hidden="true" class="bx-intro" id="bx-intro">
+<div class="bx-intro-cols"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="bx-intro-meta">
+<div class="bx-intro-label">
+<span class="bx-mono bx-point">Layer 01</span>
+<span class="bx-mono">Indexing specimen record</span>
+</div>
+<span class="bx-intro-count" id="bx-intro-count">000</span>
+</div>
+<div class="bx-intro-bar"><i id="bx-intro-bar"></i></div>
+</div>
 <!-- Header -->
 <header class="header">
 <div class="container header-container">
@@ -131,192 +1205,425 @@
 </div>
 </div>
 </header>
-<!-- Subpage Grid Hero (Biodiversity) -->
-<section class="company-hero">
+<!-- Hero: stays pinned while the rest of the page slides up over it -->
+<section class="bx-hero" id="bx-hero">
+<div aria-hidden="true" class="bx-hero-field"></div>
+<div class="container bx-hero-top bx-fade">
+<span class="bx-mono">Layer 01 / Biodiversity</span>
+<div class="bx-ticker">
+<span class="bx-mono bx-point">Now sourcing from</span>
+<span class="bx-ticker-val" id="bx-ticker">MADAGASCAR 18.77°S 46.87°E</span>
+</div>
+<span class="bx-mono">Discover · Source · Import · Decode</span>
+</div>
+<h1 aria-label="Biodiversity" class="bx-hero-title" id="bx-hero-title">Biodiversity</h1>
+<div class="container bx-hero-bottom bx-fade">
+<p class="bx-hero-lede">The raw material of the next biotechnology — located, legally sourced, imported, sustained and decoded by Asperitas.</p>
+<span class="bx-mono">99% of life remains unexplored</span>
+<a class="bx-scroll" href="#bx-main">
+<span class="bx-mono">Scroll to explore</span>
+<svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg>
+</a>
+</div>
+</section>
+
+<div class="bx-main" id="bx-main">
+
+<!-- 01 Statement -->
+<section class="bx-section">
 <div class="container">
-<div class="overview-card animate-on-scroll">
-<span class="overview-tag">LAYER 01</span>
-<h1 class="overview-card-title">Biodiversity Discovery</h1>
-<p class="overview-card-desc">
-          Sourcing adaptational genomic assets directly from natural wilderness hubs and ecologies to discover novel biological pathways.
-        </p>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">What the biodiversity layer is</span></div>
+<div class="bx-statement-grid">
+<p class="bx-statement bx-r">Most of biotechnology is built on fewer than a dozen model organisms. <em>Asperitas works from everything else.</em> We locate living species in the world's least-explored ecosystems, bring them in legally and traceably, keep them alive and breeding, and turn each one into a permanent biological and genomic record our AI and engineering teams can build on.</p>
+<dl class="bx-facts bx-r" style="transition-delay:0.15s">
+<div><dt class="bx-mono">Husbandry</dt><dd>Daejeon, South Korea — climate-controlled vivarium, terrarium systems and tissue culture</dd></div>
+<div><dt class="bx-mono">Research</dt><dd>Busan, South Korea — sequencing, protein modeling and pathway design</dd></div>
+<div><dt class="bx-mono">Framework</dt><dd>CITES · Nagoya Protocol (ABS) · IUCN Red List · national quarantine law</dd></div>
+<div><dt class="bx-mono">Contact</dt><dd><a href="mailto:business@asperitas.bio">business@asperitas.bio</a></dd></div>
+</dl>
 </div>
 </div>
 </section>
-<!-- Globe Section (Asperitas Global Farm Network) -->
-<section class="globe-section animate-on-scroll">
+
+<!-- Stats -->
+<section class="bx-stats">
 <div class="container">
-<div class="globe-grid">
-<div class="globe-text-left">
-<h2 class="globe-heading">Asperitas Global Farm</h2>
-<p class="globe-desc" style="margin-bottom: 20px;">
-            To access the world's most specialized adaptational biology, Asperitas maintains global sourcing partnerships and localized field stations. Rather than relying solely on common model organisms, we source novel genomic and phenotypic databases directly from natural wilderness ecologies.
-          </p>
-<p class="globe-desc">
-            Our established footprint spans 31+ global operations across diverse ecosystems—bridging remote genetic reservoirs with our high-throughput AI design pipeline while strictly adhering to international biodiversity conservation guidelines.
-          </p>
-</div>
-<div class="globe-container">
-<svg id="globe-svg" style="width:100%;height:100%;cursor:grab;"></svg>
-</div>
+<div class="bx-stats-grid">
+<div class="bx-stat bx-r"><span class="bx-stat-num" data-count="48">0</span><span class="bx-mono">Import shipments completed</span></div>
+<div class="bx-stat bx-r" style="transition-delay:0.08s"><span class="bx-stat-num" data-count="10">0</span><span class="bx-mono">Source regions across five continents</span></div>
+<div class="bx-stat bx-r" style="transition-delay:0.16s"><span class="bx-stat-num" data-count="3" data-pad="2">0</span><span class="bx-mono">Shipments scheduled next</span></div>
+<div class="bx-stat bx-r"><span class="bx-stat-num" data-count="31" data-suffix="+">0</span><span class="bx-mono">Countries in our supply network</span></div>
+<div class="bx-stat bx-r" style="transition-delay:0.08s"><span class="bx-stat-num" data-count="100" data-suffix="+">0</span><span class="bx-mono">Rare species handled, incl. CITES-listed</span></div>
+<div class="bx-stat bx-r" style="transition-delay:0.16s"><span class="bx-stat-num" data-count="2000" data-suffix="+">0</span><span class="bx-mono">Vertebrate species reachable by request</span></div>
 </div>
 </div>
 </section>
-<!-- Detailed Layer Section -->
-<section class="section-padding" style="background-color: var(--bg-primary); border-bottom: 1px solid var(--border-color);">
+
+<!-- 02 What we do -->
+<section class="bx-section">
 <div class="container">
-<div class="tech-card-item" style="grid-template-columns: 1.2fr 1fr; border-bottom: none; padding-bottom: 0;">
-<div class="tech-card-text">
-<h2 class="tech-card-title" style="font-size: 32px; margin-bottom: 20px;">Species Sourcing &amp; Operations</h2>
-<p class="tech-card-desc">
-            The starting point of Asperitas is raw natural data. While standard biotech companies study model organisms like <em>E. coli</em> or yeast, we leverage global biological networks to access rare and specialized adaptational genetics.
-          </p>
-<p class="tech-card-desc" style="font-size: 15px; margin-bottom: 30px;">
-            Our foundation is built upon deep biodiversity operations, handling over 100 rare species (including CITES classifications) and distributing over 30,000 specimens globally since 2019. This proprietary infrastructure provides us with unique biological sourcing capabilities in Madagascar, Peru, Cameroon, Mexico, and Togo.
-          </p>
-<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; width: 100%;">
-<div>
-<h4 style="font-family: var(--font-body); font-weight: 700; font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">Species Sourcing</h4>
-<p style="font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); line-height: 1.5;">Documenting adaptational traits, toxic defense protocols, pigment structure codes, and circadian rhythms in wild environments.</p>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">What we do</span></div>
+<span aria-hidden="true" class="bx-elastic">From the wild to the dataset</span>
+<div class="bx-steps">
+<article class="bx-step bx-r">
+<div class="bx-step-idx"><span class="bx-step-num">01</span><span class="bx-step-verb">Discover</span></div>
+<div class="bx-step-body">
+<h3>We start from a trait, not a species list.</h3>
+<p>Every program begins with a biological function worth having — a toxin that resists its own effect, a pigment that changes with light, a tissue that regrows. We map which lineages evolved it, where they live and how much of that diversity has ever been studied.</p>
 </div>
-<div>
-<h4 style="font-family: var(--font-body); font-weight: 700; font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">Localized Hub Model</h4>
-<p style="font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); line-height: 1.5;">Replacing high-cost shipping with localized breeding stations and sequencing field labs, fostering local employment and conservation.</p>
+<ul class="bx-step-list">
+<li>Trait-first target selection across vertebrates</li>
+<li>Endemism and range mapping by region</li>
+<li>Literature and genome-availability gap analysis</li>
+<li>Prioritisation by novelty, feasibility and conservation status</li>
+</ul>
+</article>
+<article class="bx-step bx-r">
+<div class="bx-step-idx"><span class="bx-step-num">02</span><span class="bx-step-verb">Source</span></div>
+<div class="bx-step-body">
+<h3>Legal, documented and traceable — from the first permit.</h3>
+<p>We work with licensed exporters, breeders and in-country partners across our supply network. Captive-bred lines come first; wild-origin animals only where legal quotas, permits and benefit-sharing terms allow it.</p>
 </div>
-<div>
-<h4 style="font-family: var(--font-body); font-weight: 700; font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">Multi-Omics Pipeline</h4>
-<p style="font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); line-height: 1.5;">Sequencing genomic, transcriptomic, and proteomic sequences, converting natural organisms into high-value IP digital databases.</p>
+<ul class="bx-step-list">
+<li>CITES export and import permits (Appendix I–III)</li>
+<li>Access &amp; Benefit-Sharing terms under the Nagoya Protocol</li>
+<li>Captive-bred origin preferred over wild collection</li>
+<li>Locality and lineage documented per individual</li>
+</ul>
+</article>
+<article class="bx-step bx-r">
+<div class="bx-step-idx"><span class="bx-step-num">03</span><span class="bx-step-verb">Import</span></div>
+<div class="bx-step-body">
+<h3>Forty-eight completed import shipments, ten source regions.</h3>
+<p>We run the whole route ourselves: export inspection, live-animal air freight, customs clearance, quarantine inspection and veterinary intake. Each arrival is logged, health-checked and acclimated before it joins a collection.</p>
 </div>
-<div>
-<h4 style="font-family: var(--font-body); font-weight: 700; font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">Conservation Biology</h4>
-<p style="font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); line-height: 1.5;">Integrating <em>ex situ</em> conservation breeding programs, linking genetic database mapping with species restoration in original wild locations.</p>
+<ul class="bx-step-list">
+<li>Live-animal freight under IATA LAR conditions</li>
+<li>Customs and quarantine clearance on arrival</li>
+<li>Veterinary intake, isolation and acclimation</li>
+<li>Arrival record linked to the origin permit</li>
+</ul>
+</article>
+<article class="bx-step bx-r">
+<div class="bx-step-idx"><span class="bx-step-num">04</span><span class="bx-step-verb">Sustain</span></div>
+<div class="bx-step-body">
+<h3>A living library, not a freezer.</h3>
+<p>Our Daejeon husbandry facility keeps species alive, healthy and breeding — so the same lineage can be studied again and again, and so we rarely have to return to the wild for the same animal.</p>
 </div>
+<ul class="bx-step-list">
+<li>Climate-controlled racks and bioactive terraria</li>
+<li>Ex situ breeding lines for priority species</li>
+<li>Diet, temperature and humidity logged per enclosure</li>
+<li>Tissue culture vessels for cell-line work</li>
+</ul>
+</article>
+<article class="bx-step bx-r">
+<div class="bx-step-idx"><span class="bx-step-num">05</span><span class="bx-step-verb">Decode</span></div>
+<div class="bx-step-body">
+<h3>Every animal becomes a permanent dataset.</h3>
+<p>Non-lethal sampling — skin secretions, shed skin, tissue biopsies — feeds genomic, transcriptomic, proteomic and metabolomic profiling. Phenotypes are photographed and measured, so the data outlives the individual.</p>
 </div>
+<ul class="bx-step-list">
+<li>Genome and transcriptome sequencing</li>
+<li>Proteomic and metabolomic profiling of secretions</li>
+<li>Standardised phenotype imaging and measurements</li>
+<li>Tissue and DNA biobank with lineage IDs</li>
+</ul>
+</article>
+<article class="bx-step bx-r">
+<div class="bx-step-idx"><span class="bx-step-num">06</span><span class="bx-step-verb">Translate</span></div>
+<div class="bx-step-body">
+<h3>Data goes into the platform, not into a drawer.</h3>
+<p>Our datasets feed the <a href="technology-ai.html">Bio AI</a> layer, which proposes candidate genes and pathways, and the <a href="technology-synthetic-biology.html">Synthetic Biology</a> layer, which builds and tests them — from venom peptides to bioluminescent plants.</p>
 </div>
-<!-- !! LOCKED IMAGE: assets/ai-structure.png — DO NOT CHANGE !! -->
-<div class="tech-card-media">
-<img alt="AI structure visualization" src="assets/ai-structure.png"/>
-<div style="margin-top: 15px; font-size: 12px; color: var(--text-secondary); text-align: center; font-family: var(--font-body);">
-            High-throughput validation of adaptational traits.
-          </div>
+<ul class="bx-step-list">
+<li>Candidate gene and pathway discovery</li>
+<li>Structure prediction and protein design</li>
+<li>Expression in tractable host organisms</li>
+<li>Pharma, food, agriculture and industrial programs</li>
+</ul>
+</article>
+<article class="bx-step bx-r">
+<div class="bx-step-idx"><span class="bx-step-num">07</span><span class="bx-step-verb">Return</span></div>
+<div class="bx-step-body">
+<h3>Biodiversity has to be worth more alive.</h3>
+<p>We supply live specimens and data to zoos, aquariums and research labs, share benefits with source countries, and invest in captive breeding that takes pressure off wild populations.</p>
 </div>
+<ul class="bx-step-list">
+<li>Supply to zoos, aquariums and research institutions</li>
+<li>Benefit-sharing with source communities</li>
+<li>Captive breeding for threatened species</li>
+<li>Local field employment through partner hubs</li>
+</ul>
+</article>
 </div>
-</div>
-</section>
-<!-- Global Species Supply Section -->
-<section class="section-padding animate-on-scroll" style="background-color: var(--bg-secondary); border-bottom: 1px solid var(--border-color);">
-<div class="container" style="text-align: center;">
-<p style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-green); margin-bottom: 16px;">Global Species Supply Network</p>
-<h2 style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 36px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px;">Live Specimens for Zoos, Aquariums &amp; Research</h2>
-<p style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px; color: var(--text-secondary); max-width: 680px; margin: 0 auto 40px; line-height: 1.6;">
-  Asperitas sources and supplies live species from over 31 countries to zoos, aquariums, and research laboratories worldwide—backed by an importable catalog covering thousands of vertebrate species.
-</p>
-<div style="display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; margin-bottom: 40px;">
-<div>
-<span style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 56px; font-weight: 800; color: var(--text-primary); line-height: 1;">2,000+</span>
-<p style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; color: var(--text-secondary); margin-top: 8px;">Vertebrate Species Cataloged</p>
-</div>
-<div>
-<span style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 56px; font-weight: 800; color: var(--text-primary); line-height: 1;">31+</span>
-<p style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; color: var(--text-secondary); margin-top: 8px;">Source Countries</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 820px; margin: 0 auto 44px;">
-<!-- North America -->
-<span class="country-tag" data-tooltip="All Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">USA</span>
-<span class="country-tag" data-tooltip="Poison Dart Frogs" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Canada</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Mexico</span>
-<span class="country-tag" data-tooltip="Small Lizards" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Barbados</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Nicaragua</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Saint Martin</span>
-<!-- South America -->
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Colombia</span>
-<span class="country-tag" data-tooltip="Varies by City (Inquire)" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Brazil</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Peru</span>
-<span class="country-tag" data-tooltip="Under Review" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Suriname</span>
-<span class="country-tag" data-tooltip="Under Review" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Guyana</span>
-<!-- Africa -->
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Cameroon</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species, Mammals" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">DR Congo</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Guinea</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Madagascar</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Nigeria</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species, CITES I" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Tanzania</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Togo</span>
-<!-- Europe -->
-<span class="country-tag" data-tooltip="Australian Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Germany</span>
-<span class="country-tag" data-tooltip="Rare Poison Dart Frogs" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Netherlands</span>
-<span class="country-tag" data-tooltip="Small Reptiles" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Czech Republic</span>
-<span class="country-tag" data-tooltip="Birds" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Spain</span>
-<span class="country-tag" data-tooltip="Reptiles" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Syria</span>
-<span class="country-tag" data-tooltip="Import Unavailable (Conflict)" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-muted); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative; text-decoration: line-through;">Ukraine</span>
-<!-- Asia -->
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Indonesia</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Vietnam</span>
-<span class="country-tag" data-tooltip="All Species, Supplies" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Japan</span>
-<span class="country-tag" data-tooltip="All Species, Supplies" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">China</span>
-<span class="country-tag" data-tooltip="Regional Endemic Fish" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Sri Lanka</span>
-<!-- Oceania -->
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Papua New Guinea</span>
-<span class="country-tag" data-tooltip="Regional Endemic Species" style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; cursor: default; position: relative;">Solomon Islands</span>
-<span style="font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--accent-green); background: var(--bg-primary); border: 1px solid var(--accent-green); border-radius: 20px; padding: 6px 14px; font-weight: 600;">+ more</span>
-</div>
-<a class="btn-secondary" href="mailto:business@asperitas.bio?subject=Asperitas%20Species%20List%20Request" style="background-color: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); font-weight: 600; padding: 14px 32px; font-size: 15px;">Request Full Species List</a>
 </div>
 </section>
-<!-- Species Catalog Section -->
-<section class="species-section">
+
+<!-- 03 Chain of custody: film strip that slides sideways as you scroll -->
+<section class="bx-strip-sec">
 <div class="container">
-<div class="species-header animate-on-scroll">
-<h2 class="species-title" style="text-align: center; margin-bottom: 16px;">Biodiversity Sourcing Catalog</h2>
-<p class="species-subtitle" style="text-align: center; max-width: 700px; margin: 0 auto;">
-          Explore the active inventory of biological species sourced and sustained across Asperitas global field stations. We track conservation status in compliance with IUCN and ABS protocols.
-        </p>
+<div class="bx-rowhead bx-r" style="margin-bottom:28px"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Chain of custody</span></div>
 </div>
-<div class="species-controls animate-on-scroll">
-<!-- Search bar -->
-<div class="species-search-wrapper">
-<svg class="species-search-icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
-<circle cx="11" cy="11" r="8"></circle>
-<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
-</svg>
-<input class="species-search-input" id="species-search" placeholder="Search species name (e.g. Abronia)..." type="text"/>
-</div>
-<!-- Filter tabs -->
-<div class="species-filter-tabs">
-<button class="species-tab active" data-filter="all">All Species</button>
-<button class="species-tab" data-filter="reptile">Reptiles</button>
-<button class="species-tab" data-filter="amphibian">Amphibians</button>
-<button class="species-tab" data-filter="iucn">IUCN</button>
-</div>
-</div>
-<!-- Height limited grid wrapper -->
-<div class="species-grid-wrapper animate-on-scroll" id="species-grid-wrapper">
-<!-- Species Grid Container -->
-<div class="species-grid" id="species-grid">
-<!-- Rendered dynamically via JS -->
-</div>
-</div>
-<!-- Toggle button -->
-<div class="species-more-container animate-on-scroll">
-<button class="species-more-btn-style" id="species-more-btn">Show More</button>
-</div>
-<!-- Specimen/Data Sourcing Request Box -->
-<div class="species-request-box animate-on-scroll">
-<p class="species-request-text">
-          To request access to Asperitas biodiversity genomic databases, phenotypic datasets, or physical species specimens, please click the button below to submit your research inquiry.
-        </p>
-<div class="species-request-actions">
-<a class="btn-secondary" href="mailto:business@asperitas.bio?subject=Asperitas%20Species%20Data%20and%20Specimen%20Request" style="background-color: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); font-weight: 600; padding: 12px 28px;">Request Species Data &amp; Specimens</a>
-<button class="btn-secondary" id="download-species-btn" style="font-weight: 600; padding: 12px 28px;">Download Species List (PDF)</button>
-</div>
-</div>
-<div class="animate-on-scroll" style="margin-top: 80px; border-top: 1px solid var(--border-color); padding-top: 40px; display: flex; justify-content: space-between;">
-<a class="btn-secondary" href="technology.html">← Back to Technology Overview</a>
-<a class="btn-secondary" href="technology-ai.html">Next: Bio AI →</a>
+<div class="bx-strip" id="bx-strip">
+<div class="bx-strip-inner" id="bx-strip-inner">
+<figure class="bx-frame" style="--ar:4/5"><div class="bx-frame-img"><span class="bx-mono">Fig. 01</span></div><figcaption><b>Field survey</b><span>Locating target populations with in-country partners.</span></figcaption></figure>
+<figure class="bx-frame" style="--ar:16/11"><div class="bx-frame-img"><span class="bx-mono">Fig. 02</span></div><figcaption><b>Permits</b><span>CITES and ABS documentation before anything moves.</span></figcaption></figure>
+<figure class="bx-frame" style="--ar:1/1"><div class="bx-frame-img"><span class="bx-mono">Fig. 03</span></div><figcaption><b>Export inspection</b><span>Health and identity checks at the point of origin.</span></figcaption></figure>
+<figure class="bx-frame" style="--ar:3/4"><div class="bx-frame-img"><span class="bx-mono">Fig. 04</span></div><figcaption><b>Live-animal freight</b><span>Temperature-buffered transport under IATA rules.</span></figcaption></figure>
+<figure class="bx-frame" style="--ar:16/10"><div class="bx-frame-img"><span class="bx-mono">Fig. 05</span></div><figcaption><b>Quarantine intake</b><span>Customs clearance, isolation and veterinary checks.</span></figcaption></figure>
+<figure class="bx-frame" style="--ar:4/5"><div class="bx-frame-img"><span class="bx-mono">Fig. 06</span></div><figcaption><b>Vivarium — Daejeon</b><span>Acclimation, husbandry and breeding.</span></figcaption></figure>
+<figure class="bx-frame" style="--ar:1/1"><div class="bx-frame-img"><span class="bx-mono">Fig. 07</span></div><figcaption><b>Sampling</b><span>Non-lethal secretion and tissue collection.</span></figcaption></figure>
+<figure class="bx-frame" style="--ar:16/11"><div class="bx-frame-img"><span class="bx-mono">Fig. 08</span></div><figcaption><b>Sequencing</b><span>Genome, transcriptome and proteome runs in Busan.</span></figcaption></figure>
+<figure class="bx-frame" style="--ar:3/4"><div class="bx-frame-img"><span class="bx-mono">Fig. 09</span></div><figcaption><b>Dataset</b><span>A permanent record, linked to its lineage ID.</span></figcaption></figure>
 </div>
 </div>
 </section>
+
+<!-- 04 Import record: dot-matrix world map + ledger -->
+<section class="bx-map-sec" id="import-record">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">04</span><span class="bx-mono bx-scr">Import record</span></div>
+<span aria-hidden="true" class="bx-elastic">Where our species come from</span>
+<div class="bx-map-head">
+<p class="bx-r">Every shipment below was sourced, permitted, flown and cleared by Asperitas — and every one ends at our Daejeon vivarium. Counts show completed import shipments per source region.</p>
+<div aria-label="Map view" class="bx-tabs bx-r" role="tablist">
+<button aria-selected="true" class="bx-tab active" data-mode="done" role="tab" type="button">Completed <b>48</b></button>
+<button aria-selected="false" class="bx-tab" data-mode="next" role="tab" type="button">Scheduled <b>03</b></button>
+<button aria-selected="false" class="bx-tab" data-mode="net" role="tab" type="button">Supply network <b>31+</b></button>
+</div>
+</div>
+<div class="bx-map-frame bx-r">
+<div class="bx-map-bar">
+<span class="bx-mono bx-live" id="bx-map-status">Completed imports → Daejeon, KR</span>
+<span class="bx-mono" id="bx-map-coord">36.35°N 127.38°E</span>
+</div>
+<div class="bx-map" id="bx-map">
+<canvas id="bx-map-dots"></canvas>
+<canvas id="bx-map-fx"></canvas>
+<div class="bx-markers" id="bx-markers"></div>
+<div class="bx-map-loading"><span class="bx-mono">Loading map…</span></div>
+<div class="bx-map-card" id="bx-map-card">
+<span class="bx-mono" id="bx-card-k">Total · completed</span>
+<span class="bx-map-card-num" id="bx-card-n">48</span>
+<span class="bx-map-card-name" id="bx-card-t">10 source regions</span>
+<p class="bx-map-card-desc" id="bx-card-d">Hover a region on the map or in the list to see what we bring in from it.</p>
+</div>
+</div>
+</div>
+<div class="bx-ledger" id="bx-ledger"></div>
+</div>
+</section>
+
+<!-- 05 Lineages (light) -->
+<section class="bx-light">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">05</span><span class="bx-mono">What we hold</span></div>
+<span aria-hidden="true" class="bx-elastic is-dark">Lineages</span>
+<div class="bx-lin-intro">
+<p class="bx-r">Our collection is concentrated in amphibians and reptiles — lineages that evolved extreme chemistry, colour and physiology on islands, in cloud forests and in rainforest canopies, and that remain thinly sequenced.</p>
+</div>
+<div class="bx-lin" id="bx-lin">
+<div class="bx-lin-row bx-r">
+<div class="bx-lin-fam">Dendrobatidae<small>Poison dart frogs</small></div>
+<div class="bx-lin-gen">Oophaga, Dendrobates, Ranitomeya, Phyllobates, Ameerega, Epipedobates</div>
+<div class="bx-lin-why">Sequester lipophilic alkaloids from their diet and resist their own toxins — the lineage behind batrachotoxin and epibatidine. A model for toxin transport, autoresistance and novel ion-channel ligands.</div>
+<button class="bx-lin-add" data-species="Dendrobatidae (poison dart frogs)" type="button">+ Request</button>
+</div>
+<div class="bx-lin-row bx-r">
+<div class="bx-lin-fam">Mantellidae<small>Madagascan frogs</small></div>
+<div class="bx-lin-gen">Mantella</div>
+<div class="bx-lin-why">Evolved alkaloid sequestration independently of dart frogs on another continent — a natural replicate for asking which genes make chemical defence possible.</div>
+<button class="bx-lin-add" data-species="Mantella sp." type="button">+ Request</button>
+</div>
+<div class="bx-lin-row bx-r">
+<div class="bx-lin-fam">Phyllomedusidae &amp; Hylidae<small>Tree frogs</small></div>
+<div class="bx-lin-gen">Phyllomedusa, Cruziohyla, Boana, Dendropsophus</div>
+<div class="bx-lin-why">Skin secretions rich in bioactive peptides — the source of dermaseptin antimicrobials and deltorphin opioid peptides.</div>
+<button class="bx-lin-add" data-species="Phyllomedusa bicolor" type="button">+ Request</button>
+</div>
+<div class="bx-lin-row bx-r">
+<div class="bx-lin-fam">Gekkonidae &amp; Sphaerodactylidae<small>Geckos</small></div>
+<div class="bx-lin-gen">Uroplatus, Lygodactylus, Sphaerodactylus, Gonatodes, Thecadactylus</div>
+<div class="bx-lin-why">Dry adhesion, extreme camouflage, tail regeneration and some of the smallest amniotes on Earth — many of them island endemics.</div>
+<button class="bx-lin-add" data-species="Uroplatus sp." type="button">+ Request</button>
+</div>
+<div class="bx-lin-row bx-r">
+<div class="bx-lin-fam">Chamaeleonidae<small>Chameleons</small></div>
+<div class="bx-lin-gen">Furcifer, Palleon</div>
+<div class="bx-lin-why">Active colour change driven by tunable photonic nanocrystals in the skin — a living template for structural colour.</div>
+<button class="bx-lin-add" data-species="Furcifer sp." type="button">+ Request</button>
+</div>
+<div class="bx-lin-row bx-r">
+<div class="bx-lin-fam">Anguidae<small>Arboreal alligator lizards</small></div>
+<div class="bx-lin-gen">Abronia</div>
+<div class="bx-lin-why">Cloud-forest canopy specialists with narrow ranges and cold-tolerant physiology; most species are threatened and barely studied.</div>
+<button class="bx-lin-add" data-species="Abronia sp." type="button">+ Request</button>
+</div>
+<div class="bx-lin-row bx-r">
+<div class="bx-lin-fam">Testudinidae<small>Tortoises</small></div>
+<div class="bx-lin-gen">Astrochelys, Geochelone</div>
+<div class="bx-lin-why">Exceptional longevity and slow ageing; priority species for conservation breeding and long-term genomic banking.</div>
+<button class="bx-lin-add" data-species="Astrochelys radiata" type="button">+ Request</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 06 Request a species -->
+<section class="bx-req-sec" id="request">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">06</span><span class="bx-mono bx-scr">Request a species</span></div>
+<span aria-hidden="true" class="bx-elastic">Request a species</span>
+<div class="bx-req-grid">
+<div>
+<p class="bx-req-lede bx-r">Tell us what you need. We check our living collection, captive-breeding lines and supply network, then come back with availability, permit requirements and a sourcing plan.</p>
+<ol class="bx-req-process bx-r">
+<li><span class="bx-mono bx-point">01</span><b>Submit</b><span>Species, purpose and destination.</span></li>
+<li><span class="bx-mono bx-point">02</span><b>Feasibility</b><span>Availability, origin and legal status.</span></li>
+<li><span class="bx-mono bx-point">03</span><b>Permits</b><span>CITES, ABS and import paperwork.</span></li>
+<li><span class="bx-mono bx-point">04</span><b>Delivery</b><span>Freight, quarantine and handover.</span></li>
+</ol>
+<form class="bx-form bx-r" id="bx-form" novalidate="">
+<div class="bx-field" data-name="type">
+<div class="bx-label"><span class="bx-mono">What do you need</span><span class="bx-mono">Select any</span></div>
+<div class="bx-pills" data-multi="true">
+<button aria-pressed="false" class="bx-pill" type="button">Live specimens</button>
+<button aria-pressed="false" class="bx-pill" type="button">Captive-bred lines</button>
+<button aria-pressed="false" class="bx-pill" type="button">Tissue / genetic material</button>
+<button aria-pressed="false" class="bx-pill" type="button">Genomic &amp; phenotypic data</button>
+<button aria-pressed="false" class="bx-pill" type="button">Custom field sourcing</button>
+</div>
+</div>
+<div class="bx-field" data-name="species">
+<div class="bx-label"><span class="bx-mono">Species <span class="req">*</span></span><span class="bx-mono bx-err">Add at least one species</span></div>
+<div class="bx-chipbox" id="bx-chipbox">
+<input autocomplete="off" class="bx-input" id="bx-species-input" list="bx-species-list" placeholder="Species name, press Enter" type="text"/>
+</div>
+<datalist id="bx-species-list"></datalist>
+</div>
+<div class="bx-field-row">
+<div class="bx-field" data-name="qty">
+<div class="bx-label"><span class="bx-mono">Quantity / sex ratio</span></div>
+<input class="bx-input" id="bx-qty" placeholder="e.g. 2.2 (2 males, 2 females)" type="text"/>
+</div>
+<div class="bx-field" data-name="dest">
+<div class="bx-label"><span class="bx-mono">Destination country</span></div>
+<input class="bx-input" id="bx-dest" placeholder="e.g. South Korea" type="text"/>
+</div>
+</div>
+<div class="bx-field" data-name="stage">
+<div class="bx-label"><span class="bx-mono">Life stage</span></div>
+<div class="bx-pills">
+<button aria-pressed="false" class="bx-pill" type="button">Adult</button>
+<button aria-pressed="false" class="bx-pill" type="button">Sub-adult</button>
+<button aria-pressed="false" class="bx-pill" type="button">Juvenile</button>
+<button aria-pressed="false" class="bx-pill" type="button">Eggs / larvae</button>
+<button aria-pressed="false" class="bx-pill" type="button">Any</button>
+</div>
+</div>
+<div class="bx-field" data-name="purpose">
+<div class="bx-label"><span class="bx-mono">Purpose</span></div>
+<div class="bx-pills">
+<button aria-pressed="false" class="bx-pill" type="button">Academic research</button>
+<button aria-pressed="false" class="bx-pill" type="button">Pharma / biotech R&amp;D</button>
+<button aria-pressed="false" class="bx-pill" type="button">Zoo / aquarium</button>
+<button aria-pressed="false" class="bx-pill" type="button">Conservation breeding</button>
+<button aria-pressed="false" class="bx-pill" type="button">Education</button>
+</div>
+</div>
+<div class="bx-field-row">
+<div class="bx-field" data-name="permit">
+<div class="bx-label"><span class="bx-mono">Import permits</span></div>
+<div class="bx-pills">
+<button aria-pressed="false" class="bx-pill" type="button">Already held</button>
+<button aria-pressed="false" class="bx-pill" type="button">Need guidance</button>
+<button aria-pressed="false" class="bx-pill" type="button">Not sure</button>
+</div>
+</div>
+<div class="bx-field" data-name="time">
+<div class="bx-label"><span class="bx-mono">Timeline</span></div>
+<div class="bx-pills">
+<button aria-pressed="false" class="bx-pill" type="button">ASAP</button>
+<button aria-pressed="false" class="bx-pill" type="button">1–3 months</button>
+<button aria-pressed="false" class="bx-pill" type="button">3–6 months</button>
+<button aria-pressed="false" class="bx-pill" type="button">Flexible</button>
+</div>
+</div>
+</div>
+<div class="bx-field-row">
+<div class="bx-field" data-name="name">
+<div class="bx-label"><span class="bx-mono">Name</span></div>
+<input autocomplete="name" class="bx-input" id="bx-name" placeholder="Full name" type="text"/>
+</div>
+<div class="bx-field" data-name="org">
+<div class="bx-label"><span class="bx-mono">Organization</span></div>
+<input autocomplete="organization" class="bx-input" id="bx-org" placeholder="Institution or company" type="text"/>
+</div>
+</div>
+<div class="bx-field" data-name="email">
+<div class="bx-label"><span class="bx-mono">Email <span class="req">*</span></span><span class="bx-mono bx-err">Enter a valid email</span></div>
+<input autocomplete="email" class="bx-input" id="bx-email" placeholder="you@institution.org" type="email"/>
+</div>
+<div class="bx-field" data-name="notes">
+<div class="bx-label"><span class="bx-mono">Notes</span></div>
+<textarea class="bx-textarea" id="bx-notes" placeholder="Locality or morph preferences, husbandry setup, research question…"></textarea>
+</div>
+<div class="bx-field" data-name="consent">
+<label class="bx-check"><input id="bx-consent" type="checkbox"/><span class="box"></span><span class="txt">I confirm any specimens will be kept and used in line with CITES, the Nagoya Protocol and the animal-welfare law of the destination country.</span></label>
+<span class="bx-mono bx-err">Please confirm to continue</span>
+</div>
+<button class="bx-submit" type="submit"><span>Send request</span><span class="arr">→</span></button>
+<p class="bx-form-note">Submitting opens your email app with the request filled in, addressed to <a href="mailto:business@asperitas.bio">business@asperitas.bio</a>. Nothing is sent until you press send there.</p>
+</form>
+</div>
+<aside aria-live="polite" class="bx-manifest bx-r" id="bx-manifest">
+<div class="bx-manifest-top">
+<span class="bx-mono">Asperitas / Species request</span>
+<span class="bx-mono bx-status" id="bx-m-status">Draft</span>
+</div>
+<div class="bx-manifest-ref" id="bx-m-ref">ASP-RQ-0000</div>
+<span class="bx-mono">Request manifest — updates as you type</span>
+<dl>
+<div><dt class="bx-mono">Type</dt><dd class="empty" id="bx-m-type">—</dd></div>
+<div><dt class="bx-mono">Species</dt><dd class="empty" id="bx-m-species">—</dd></div>
+<div><dt class="bx-mono">Quantity</dt><dd class="empty" id="bx-m-qty">—</dd></div>
+<div><dt class="bx-mono">Life stage</dt><dd class="empty" id="bx-m-stage">—</dd></div>
+<div><dt class="bx-mono">Purpose</dt><dd class="empty" id="bx-m-purpose">—</dd></div>
+<div><dt class="bx-mono">Destination</dt><dd class="empty" id="bx-m-dest">—</dd></div>
+<div><dt class="bx-mono">Permits</dt><dd class="empty" id="bx-m-permit">—</dd></div>
+<div><dt class="bx-mono">Timeline</dt><dd class="empty" id="bx-m-time">—</dd></div>
+<div><dt class="bx-mono">Requester</dt><dd class="empty" id="bx-m-who">—</dd></div>
+</dl>
+<div aria-hidden="true" class="bx-barcode" id="bx-barcode"></div>
+<div class="bx-manifest-foot"><span class="bx-mono" id="bx-m-code">*ASPRQ0000*</span><span class="bx-mono">To Daejeon, KR</span></div>
+<div class="bx-sent" id="bx-sent">Your email app should now be open with this request. If nothing happened, write to <a href="mailto:business@asperitas.bio">business@asperitas.bio</a> and quote the reference above.</div>
+</aside>
+</div>
+</div>
+</section>
+
+<!-- Compliance marquee -->
+<div aria-hidden="true" class="bx-marquee">
+<div class="bx-marquee-track"><span>CITES</span><span class="sep">/</span><span>Nagoya Protocol</span><span class="sep">/</span><span>IUCN Red List</span><span class="sep">/</span><span>Quarantine inspection</span><span class="sep">/</span><span>Captive breeding first</span><span class="sep">/</span><span>Traceable lineage</span><span class="sep">/</span><span>Benefit sharing</span><span class="sep">/</span></div>
+<div class="bx-marquee-track"><span>CITES</span><span class="sep">/</span><span>Nagoya Protocol</span><span class="sep">/</span><span>IUCN Red List</span><span class="sep">/</span><span>Quarantine inspection</span><span class="sep">/</span><span>Captive breeding first</span><span class="sep">/</span><span>Traceable lineage</span><span class="sep">/</span><span>Benefit sharing</span><span class="sep">/</span></div>
+</div>
+
+<!-- Next layer -->
+<section class="bx-next">
+<div class="container">
+<a class="bx-next-link" href="technology-ai.html">
+<span class="bx-mono">Next layer — 02</span>
+<span class="bx-next-title">Bio AI <span class="arr">→</span></span>
+</a>
+<div class="bx-next-meta">
+<a class="bx-mono" href="technology.html">← Technology overview</a>
+<a class="bx-mono" href="#bx-hero">Back to top ↑</a>
+</div>
+</div>
+</section>
+
+</div>
 <!-- Footer -->
 <footer class="footer">
 <div class="container">
@@ -363,559 +1670,846 @@
 </div>
 </footer>
 <script src="js/main.js"></script>
-<!-- D3 + TopoJSON for real world-map globe -->
-<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson@3/dist/topojson.min.js"></script>
-<!-- jsPDF for PDF export -->
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-<!-- D3 Globe Script -->
 <script>
-  (function() {
-    const container = document.querySelector('.globe-container');
-    const svgEl = document.getElementById('globe-svg');
-    if (!svgEl || !container) return;
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const body = document.body;
 
-    const size = () => Math.min(container.clientWidth, container.clientHeight) || 420;
+  // A page restored from the back/forward cache comes back with the exit
+  // curtain still down; lift it again.
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) body.classList.add('page-transition-hidden', 'bx-ready');
+  });
 
-    let S = size();
-    const svg = d3.select(svgEl)
-      .attr('viewBox', `0 0 ${S} ${S}`)
-      .attr('width', S)
-      .attr('height', S);
+  /* ------------------------------------------------------------------
+     Data — import record (shipment counts only) and supply network
+     ------------------------------------------------------------------ */
+  const DEST = { name: 'Daejeon', lon: 127.38, lat: 36.35 };
+  const SOURCES = [
+    { key: 'canada', name: 'Canada', region: 'North America', iso: '124', lon: -97, lat: 55, done: 20, next: 1, lbl: 't',
+      focus: 'Captive-bred poison dart frogs (Dendrobatidae)' },
+    { key: 'madagascar', name: 'Madagascar', region: 'Africa', iso: '450', lon: 46.87, lat: -18.77, done: 9, next: 1, lbl: 'r',
+      focus: 'Mantella frogs, chameleons, leaf-tailed geckos and tortoises' },
+    { key: 'saintmartin', name: 'Saint Martin', region: 'Caribbean', iso: null, lon: -63.05, lat: 18.07, done: 5, next: 0, lbl: 'r',
+      focus: 'Island-endemic dwarf geckos and small reptiles' },
+    { key: 'mexico', name: 'Mexico', region: 'North America', iso: '484', lon: -102.5, lat: 23.6, done: 4, next: 0, lbl: 'l',
+      focus: 'Arboreal alligator lizards (Abronia) and regional endemics' },
+    { key: 'drc', name: 'DR Congo', region: 'Central Africa', iso: '180', lon: 23.6, lat: -2.9, done: 3, next: 0, lbl: 'l',
+      focus: 'Central African endemic species' },
+    { key: 'peru', name: 'Peru', region: 'South America', iso: '604', lon: -75, lat: -9.2, done: 2, next: 0, lbl: 'l',
+      focus: 'CITES-listed and non-CITES Amazonian amphibians' },
+    { key: 'togo', name: 'Togo', region: 'West Africa', iso: '768', lon: 0.9, lat: 8.6, done: 2, next: 0, lbl: 'l',
+      focus: 'West African reptiles and amphibians' },
+    { key: 'europe', name: 'Europe', region: 'European breeders', iso: null, lon: 8.5, lat: 50.5, done: 1, next: 0, lbl: 't',
+      focus: 'Captive-bred poison dart frogs from European breeders' },
+    { key: 'australia', name: 'Australia', region: 'Oceania', iso: '036', lon: 134, lat: -25, done: 1, next: 0, lbl: 'r',
+      focus: 'Captive-bred specimens' },
+    { key: 'usa', name: 'United States', region: 'North America', iso: '840', lon: -98, lat: 38.5, done: 1, next: 0, lbl: 'l',
+      focus: 'Captive-bred lines from licensed breeders' },
+    { key: 'somalia', name: 'Somalia', region: 'East Africa', iso: '706', lon: 46.2, lat: 5.2, done: 0, next: 1, lbl: 'r',
+      focus: 'East African arid-zone species — first shipment' }
+  ];
+  const TOTAL_DONE = SOURCES.reduce((a, s) => a + s.done, 0);
+  const DONE_REGIONS = SOURCES.filter(s => s.done > 0).length;
 
-    // Sourcing locations
-    const locations = [
-      { name: 'Canada',           lat: 56.0,   lon: -96.0  },
-      { name: 'USA',              lat: 38.9,   lon: -97.0  },
-      { name: 'Madagascar',       lat: -18.76, lon: 46.86  },
-      { name: 'St. Martin',       lat: 18.07,  lon: -63.05 },
-      { name: 'Barbados',         lat: 13.19,  lon: -59.54 },
-      { name: 'Togo',             lat: 8.61,   lon: 0.82   },
-      { name: 'Germany',          lat: 51.16,  lon: 10.45  },
-      { name: 'Netherlands',      lat: 52.13,  lon: 5.29   },
-      { name: 'DR Congo',         lat: -4.03,  lon: 21.75  },
-      { name: 'Mexico',           lat: 23.63,  lon: -102.55},
-      { name: 'China',            lat: 35.86,  lon: 104.19 },
-      { name: 'Japan',            lat: 36.20,  lon: 138.25 },
-      { name: 'Peru',             lat: -9.19,  lon: -75.01 },
-      { name: 'Cameroon',         lat: 7.37,   lon: 12.35  },
-      { name: 'Tanzania',         lat: -6.36,  lon: 34.88  },
-      { name: 'Papua New Guinea', lat: -6.31,  lon: 143.95 },
-      { name: 'Indonesia',        lat: -0.78,  lon: 113.92 },
-      { name: 'Czech Republic',   lat: 49.82,  lon: 15.47  },
-      { name: 'Vietnam',          lat: 14.06,  lon: 108.28 },
-      { name: 'Suriname',         lat: 3.92,   lon: -56.03 },
-      { name: 'Guyana',           lat: 4.86,   lon: -58.93 },
-      { name: 'Brazil',           lat: -14.24, lon: -51.93 },
-      { name: 'Colombia',         lat: 4.57,   lon: -74.30 },
-      { name: 'Guinea',           lat: 9.95,   lon: -9.70  },
-      { name: 'Nicaragua',        lat: 12.87,  lon: -85.21 },
-      { name: 'Nigeria',          lat: 9.08,   lon: 8.68   },
-      { name: 'Solomon Islands',  lat: -9.43,  lon: 160.03 },
-      { name: 'Spain',            lat: 40.46,  lon: -3.75  },
-      { name: 'Sri Lanka',        lat: 7.87,   lon: 80.77  },
-      { name: 'Syria',            lat: 34.80,  lon: 39.00  },
-      { name: 'Ukraine',          lat: 48.38,  lon: 31.17  }
-    ];
+  const NETWORK = [
+    { r: 'Americas', name: 'United States', iso: '840', lon: -98, lat: 38.5, d: 'All species' },
+    { r: 'Americas', name: 'Canada', iso: '124', lon: -97, lat: 55, d: 'Poison dart frogs' },
+    { r: 'Americas', name: 'Mexico', iso: '484', lon: -102.5, lat: 23.6, d: 'Regional endemic species' },
+    { r: 'Americas', name: 'Nicaragua', iso: '558', lon: -85.2, lat: 12.9, d: 'Regional endemic species' },
+    { r: 'Americas', name: 'Barbados', iso: '052', lon: -59.5, lat: 13.2, d: 'Small lizards' },
+    { r: 'Americas', name: 'Saint Martin', iso: null, lon: -63.05, lat: 18.07, d: 'Regional endemic species' },
+    { r: 'Americas', name: 'Colombia', iso: '170', lon: -74.3, lat: 4.6, d: 'Regional endemic species' },
+    { r: 'Americas', name: 'Peru', iso: '604', lon: -75, lat: -9.2, d: 'Regional endemic species' },
+    { r: 'Americas', name: 'Brazil', iso: '076', lon: -51.9, lat: -14.2, d: 'Varies by state — inquire' },
+    { r: 'Americas', name: 'Suriname', iso: '740', lon: -56, lat: 3.9, d: 'Under review' },
+    { r: 'Americas', name: 'Guyana', iso: '328', lon: -58.9, lat: 4.9, d: 'Under review' },
+    { r: 'Africa', name: 'Madagascar', iso: '450', lon: 46.87, lat: -18.77, d: 'Regional endemic species' },
+    { r: 'Africa', name: 'Cameroon', iso: '120', lon: 12.35, lat: 7.37, d: 'Regional endemic species' },
+    { r: 'Africa', name: 'DR Congo', iso: '180', lon: 23.6, lat: -2.9, d: 'Endemic species, mammals' },
+    { r: 'Africa', name: 'Guinea', iso: '324', lon: -9.7, lat: 9.95, d: 'Regional endemic species' },
+    { r: 'Africa', name: 'Nigeria', iso: '566', lon: 8.7, lat: 9.1, d: 'Regional endemic species' },
+    { r: 'Africa', name: 'Tanzania', iso: '834', lon: 34.9, lat: -6.4, d: 'Endemic species, CITES I' },
+    { r: 'Africa', name: 'Togo', iso: '768', lon: 0.9, lat: 8.6, d: 'Regional endemic species' },
+    { r: 'Europe & Middle East', name: 'Germany', iso: '276', lon: 10.45, lat: 51.16, d: 'Australian species' },
+    { r: 'Europe & Middle East', name: 'Netherlands', iso: '528', lon: 5.29, lat: 52.13, d: 'Rare poison dart frogs' },
+    { r: 'Europe & Middle East', name: 'Czech Republic', iso: '203', lon: 15.47, lat: 49.82, d: 'Small reptiles' },
+    { r: 'Europe & Middle East', name: 'Spain', iso: '724', lon: -3.75, lat: 40.46, d: 'Birds' },
+    { r: 'Europe & Middle East', name: 'Syria', iso: '760', lon: 39, lat: 34.8, d: 'Reptiles' },
+    { r: 'Europe & Middle East', name: 'Ukraine', iso: '804', lon: 31.17, lat: 48.38, d: 'Paused — conflict', paused: true },
+    { r: 'Asia', name: 'Indonesia', iso: '360', lon: 113.9, lat: -0.8, d: 'Regional endemic species' },
+    { r: 'Asia', name: 'Vietnam', iso: '704', lon: 108.3, lat: 14.1, d: 'Regional endemic species' },
+    { r: 'Asia', name: 'Japan', iso: '392', lon: 138.25, lat: 36.2, d: 'All species, supplies' },
+    { r: 'Asia', name: 'China', iso: '156', lon: 104.2, lat: 35.9, d: 'All species, supplies' },
+    { r: 'Asia', name: 'Sri Lanka', iso: '144', lon: 80.8, lat: 7.9, d: 'Endemic fish' },
+    { r: 'Oceania', name: 'Papua New Guinea', iso: '598', lon: 143.95, lat: -6.3, d: 'Regional endemic species' },
+    { r: 'Oceania', name: 'Solomon Islands', iso: '090', lon: 160, lat: -9.4, d: 'Regional endemic species' }
+  ];
 
-    // ISO 3166-1 numeric codes for countries where Asperitas has sourcing operations
-    // Used to highlight them on the globe in light green
-    const sourcingCountryIds = new Set([
-      '124', // Canada
-      '840', // USA
-      '450', // Madagascar
-      '052', // Barbados
-      '768', // Togo
-      '276', // Germany
-      '528', // Netherlands
-      '180', // DR Congo
-      '484', // Mexico
-      '156', // China
-      '392', // Japan
-      '604', // Peru
-      '120', // Cameroon
-      '834', // Tanzania
-      '598', // Papua New Guinea
-      '360', // Indonesia
-      '203', // Czech Republic
-      '704', // Vietnam
-      '740', // Suriname
-      '328', // Guyana
-      '076', // Brazil
-      '170', // Colombia
-      '324', // Guinea
-      '558', // Nicaragua
-      '566', // Nigeria
-      '090', // Solomon Islands
-      '724', // Spain
-      '144', // Sri Lanka
-      '760', // Syria
-      '804', // Ukraine
-    ]);
+  const fmtCoord = (lat, lon) =>
+    `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? 'E' : 'W'}`;
 
-    const projection = d3.geoOrthographic()
-      .scale(S / 2.1)
-      .translate([S / 2, S / 2])
-      .clipAngle(90)
-      .rotate([0, -20]);
+  /* ------------------------------------------------------------------
+     Intro curtain → hero letters
+     ------------------------------------------------------------------ */
+  const heroTitle = $('#bx-hero-title');
+  const titleText = heroTitle.textContent.trim().toUpperCase();
+  heroTitle.innerHTML = titleText.split('').map((c, i) =>
+    `<span class="ch" aria-hidden="true"><span style="transition-delay:${(0.25 + i * 0.045).toFixed(3)}s">${c}</span></span>`
+  ).join('');
 
-    const pathGen = d3.geoPath().projection(projection);
+  function fitHeroTitle() {
+    const wrapW = Math.min(window.innerWidth - 48, 1800);
+    heroTitle.style.display = 'inline-block';
+    heroTitle.style.fontSize = '100px';
+    const w = heroTitle.offsetWidth;
+    heroTitle.style.display = '';
+    if (w > 0) heroTitle.style.fontSize = Math.min(wrapW / w * 100, window.innerHeight * 0.5) + 'px';
+  }
 
-    // Sphere background (ocean)
-    svg.append('circle')
-      .attr('cx', S / 2).attr('cy', S / 2)
-      .attr('r', S / 2.1)
-      .attr('fill', '#f5f5f5')
-      .attr('stroke', 'rgba(0,0,0,0.08)')
-      .attr('stroke-width', 1);
-
-    const landG    = svg.append('g').attr('class', 'lands');
-    const borderG  = svg.append('g').attr('class', 'borders');
-    const locG     = svg.append('g').attr('class', 'locations');
-
-    // Auto-rotation state
-    let autoRotX = 0;
-    let rotX = 0;   // longitude offset
-    let rotY = -20; // latitude tilt (fixed)
-    let isDragging = false;
-    let dragStart  = null;
-    let dragRot    = [0, -20];
-
-    // Always-on rotation via d3.timer
-    let snapAnim = null;
-    const timer = d3.timer(elapsed => {
-      autoRotX = (autoRotX - 0.06) % 360; // continuous auto-spin tracker
-      if (!isDragging && !snapAnim) {
-        rotX = autoRotX;
-      }
-      projection.rotate([rotX, rotY]);
-      landG.selectAll('path').attr('d', pathGen);
-      borderG.selectAll('path').attr('d', pathGen);
-      updateLocations();
-    });
-
-    function updateLocations() {
-      locG.selectAll('*').remove();
-
-      const visible = [];
-      locations.forEach(loc => {
-        const coords = [loc.lon, loc.lat];
-        const projected = projection(coords);
-        if (!projected) return;
-        const geo = d3.geoDistance(coords, [-projection.rotate()[0], -projection.rotate()[1]]);
-        if (geo > Math.PI / 2) return;
-        visible.push({ loc, px: projected[0], py: projected[1] });
-      });
-
-      // Per-location label offsets to avoid overlap
-      const labelOffsets = {
-        'Germany':         { dx: 12,  dy: -14 },
-        'Netherlands':     { dx: -70, dy: -6  },
-        'Czech Republic':  { dx: 12,  dy: 8   },
-        'Ukraine':         { dx: 12,  dy: -4  },
-        'Spain':           { dx: -38, dy: 14  },
-        'Japan':           { dx: 9,   dy: 4   },
-        'China':           { dx: 9,   dy: -8  },
-        'Vietnam':         { dx: 9,   dy: 14  },
-        'Sri Lanka':       { dx: 9,   dy: 14  },
-        'Syria':           { dx: 12,  dy: 8   },
-        'DR Congo':        { dx: 12,  dy: 12  },
-        'Cameroon':        { dx: -60, dy: -12 },
-        'Nigeria':         { dx: -48, dy: 10  },
-        'Guinea':          { dx: -44, dy: -16 },
-        'Togo':            { dx: -28, dy: 20  },
-        'Tanzania':        { dx: 12,  dy: -12 },
-        'Madagascar':      { dx: 12,  dy: 4   },
-        'Colombia':        { dx: 9,   dy: -8  },
-        'Peru':            { dx: -30, dy: 4   },
-        'Suriname':        { dx: 9,   dy: -8  },
-        'Guyana':          { dx: -42, dy: 4   },
-        'Brazil':          { dx: 9,   dy: 4   },
-        'Nicaragua':       { dx: 9,   dy: -8  },
-        'Mexico':          { dx: -42, dy: -8  },
-        'Barbados':        { dx: 9,   dy: 14  },
-        'St. Martin':      { dx: 9,   dy: -8  },
-        'Solomon Islands': { dx: 9,   dy: -8  },
-        'Papua New Guinea':{ dx: -90, dy: -8  },
-        'Indonesia':       { dx: -52, dy: 14  },
-        'default':         { dx: 9,   dy: 4   }
-      };
-
-      visible.forEach(({ loc, px, py }) => {
-        const off = labelOffsets[loc.name] || labelOffsets['default'];
-        // Halo
-        locG.append('circle')
-          .attr('cx', px).attr('cy', py).attr('r', 6)
-          .attr('fill', 'rgba(0,0,0,0.08)');
-        // Dot
-        locG.append('circle')
-          .attr('cx', px).attr('cy', py).attr('r', 3)
-          .attr('fill', '#000');
-        // Label
-        locG.append('text')
-          .attr('x', px + off.dx).attr('y', py + off.dy)
-          .attr('font-family', "'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif")
-          .attr('font-size', '9px')
-          .attr('font-weight', '600')
-          .attr('fill', 'rgba(0,0,0,0.85)')
-          .text(loc.name);
-      });
-    }
-
-    // Load world topology
-    d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(world => {
-      const countries = topojson.feature(world, world.objects.countries);
-      const borders   = topojson.mesh(world, world.objects.countries, (a, b) => a !== b);
-
-      landG.selectAll('path')
-        .data(countries.features)
-        .enter().append('path')
-        .attr('d', pathGen)
-        .attr('fill', d => sourcingCountryIds.has(d.id) ? '#a8dba8' : '#d8d8d8')
-        .attr('stroke', 'none');
-
-      borderG.append('path')
-        .datum(borders)
-        .attr('d', pathGen)
-        .attr('fill', 'none')
-        .attr('stroke', 'rgba(255,255,255,0.6)')
-        .attr('stroke-width', 0.5);
-    });
-
-    // Drag behavior
-    // Globe moves OPPOSITE to mouse drag direction (+dx -> goes left)
-    // Snaps back to ongoing autoRotX and INITIAL_ROT_Y smoothly.
-    const INITIAL_ROT_Y = -20;
-
-    const drag = d3.drag()
-      .on('start', (event) => {
-        isDragging = true;
-        if (snapAnim) { cancelAnimationFrame(snapAnim); snapAnim = null; }
-        dragStart = { x: event.x, y: event.y, rotX, rotY };
-      })
-      .on('drag', (event) => {
-        const dx = event.x - dragStart.x;
-        const dy = event.y - dragStart.y;
-        // +dx means drag right → globe goes LEFT (opposite)
-        rotX = dragStart.rotX + dx * 0.35;
-        // Strict pitch limit: ±15° from initial angle
-        rotY = Math.max(INITIAL_ROT_Y - 15, Math.min(INITIAL_ROT_Y + 15, dragStart.rotY - dy * 0.25));
-      })
-      .on('end', () => {
-        isDragging = false;
-        dragStart  = null;
-        // Smoothly return pitch to INITIAL angle (-20°) and rotX to autoRotX
-        function snapBack() {
-          const diffY = rotY - INITIAL_ROT_Y;
-          let diffX = rotX - autoRotX;
-          // Normalize diffX to [-180, 180]
-          diffX = ((diffX % 360) + 540) % 360 - 180;
-          
-          if (Math.abs(diffY) < 0.3 && Math.abs(diffX) < 0.3) { 
-            snapAnim = null; 
-            return; 
-          }
-          rotY -= diffY * 0.08; // ease out toward initial angle
-          rotX -= diffX * 0.08;
-          snapAnim = requestAnimationFrame(snapBack);
-        }
-        snapBack();
-      });
-
-    d3.select(svgEl).call(drag).style('cursor', 'grab');
-
-    // Handle resize
-    const ro = new ResizeObserver(() => {
-      S = size();
-      svg.attr('viewBox', `0 0 ${S} ${S}`).attr('width', S).attr('height', S);
-      projection.scale(S / 2.1).translate([S / 2, S / 2]);
-      svg.select('circle').attr('cx', S / 2).attr('cy', S / 2).attr('r', S / 2.1);
-    });
-    ro.observe(container);
-  })();
-  </script>
-<!-- Species Catalog Script -->
-<script>
-  (function() {
-    const speciesData = [
-      { name: 'Palleon nasus',                  iucn: 'CR', group: 'reptile'    },
-      { name: 'Furcifer campani',               iucn: 'VU', group: 'reptile'    },
-      { name: 'Gonatodes daudini',              iucn: 'CR', group: 'reptile'    },
-      { name: 'Lygodactylus williamsi',         iucn: 'CR', group: 'reptile'    },
-      { name: 'Abronia graminea',               iucn: 'EN', group: 'reptile'    },
-      { name: 'Abronia taeniata',               iucn: 'VU', group: 'reptile'    },
-      { name: 'Abronia mixteca',                iucn: 'VU', group: 'reptile'    },
-      { name: 'Abronia deppi',                  iucn: 'EN', group: 'reptile'    },
-      { name: 'Abronia lythrochila',            iucn: 'LC', group: 'reptile'    },
-      { name: 'Abronia vasconcelosii',          iucn: 'VU', group: 'reptile'    },
-      { name: 'Abronia aurita',                 iucn: 'EN', group: 'reptile'    },
-      { name: 'Abronia smith',                  iucn: 'LC', group: 'reptile'    },
-      { name: 'Abronia frosti',                 iucn: 'CR', group: 'reptile'    },
-      { name: 'Abronia fimbriata',              iucn: 'EN', group: 'reptile'    },
-      { name: 'Sphaerodactylus fantasticus',    iucn: 'LC', group: 'reptile'    },
-      { name: 'Sphaerodactylus microlepis',     iucn: 'NT', group: 'reptile'    },
-      { name: 'Coleodactylus septentrionalis',  iucn: 'LC', group: 'reptile'    },
-      { name: 'Phyllodactylus pulcher',         iucn: 'CR', group: 'reptile'    },
-      { name: 'Thecadactylus oskrobapreinorum', iucn: 'DD', group: 'reptile'    },
-      { name: 'Sphaerodactylus sputator',       iucn: 'LC', group: 'reptile'    },
-      { name: 'Sphaerodactylus parvus',         iucn: 'LC', group: 'reptile'    },
-      { name: 'Astrochelys radiata',            iucn: 'CR', group: 'reptile'    },
-      { name: 'Geochelone elegans',             iucn: 'VU', group: 'reptile'    },
-      { name: 'Ebenavia inunguis',              iucn: 'LC', group: 'reptile'    },
-      { name: 'Uroplatus henkeli',              iucn: 'VU', group: 'reptile'    },
-      { name: 'Uroplatus ebenaui',              iucn: 'VU', group: 'reptile'    },
-      { name: 'Uroplatus giganteus',            iucn: 'VU', group: 'reptile'    },
-
-      { name: 'Oophaga histrionica',            iucn: 'CR', group: 'amphibian'  },
-      { name: 'Oophaga granulifera',            iucn: 'VU', group: 'amphibian'  },
-      { name: 'Dendrobates tinctorius',         iucn: 'LC', group: 'amphibian'  },
-      { name: 'Dendrobates auratus',            iucn: 'LC', group: 'amphibian'  },
-      { name: 'Dendrobates leucomelas',         iucn: 'LC', group: 'amphibian'  },
-      { name: 'Ranitomeya sirensis',            iucn: 'LC', group: 'amphibian'  },
-      { name: 'Ranitomeya fantastica',          iucn: 'VU', group: 'amphibian'  },
-      { name: 'Phyllobates terribilis',         iucn: 'EN', group: 'amphibian'  },
-      { name: 'Phyllobates aurotaenia',         iucn: 'LC', group: 'amphibian'  },
-      { name: 'Oophaga sylvatica',              iucn: 'NT', group: 'amphibian'  },
-      { name: 'Ameerega pepperi',               iucn: 'VU', group: 'amphibian'  },
-      { name: 'Ameerega silverstonei',          iucn: 'EN', group: 'amphibian'  },
-      { name: 'Epipedobates tricolor',          iucn: 'VU', group: 'amphibian'  },
-      { name: 'Phyllobates bicolor',            iucn: 'EN', group: 'amphibian'  },
-      { name: 'Allobates zaparo',               iucn: 'LC', group: 'amphibian'  },
-      { name: 'Oophaga lehmanni',               iucn: 'CR', group: 'amphibian'  },
-      { name: 'Ranitomeya flavovittata',        iucn: 'LC', group: 'amphibian'  },
-      { name: 'Ameerega hahneli',               iucn: 'LC', group: 'amphibian'  },
-      { name: 'Mantella expectata',             iucn: 'EN', group: 'amphibian'  },
-      { name: 'Stenocercus fimbriatus',         iucn: 'LC', group: 'amphibian'  },
-      { name: 'Enyalioides laticeps',           iucn: 'LC', group: 'amphibian'  },
-      { name: 'Phyllomedusa bicolor',           iucn: 'LC', group: 'amphibian'  },
-      { name: 'Dendropsophus triangulum',       iucn: 'LC', group: 'amphibian'  },
-      { name: 'Boana punctata',                 iucn: 'LC', group: 'amphibian'  },
-      { name: 'Phyllobates lugubris',           iucn: 'LC', group: 'amphibian'  },
-      { name: 'Cruziohyla calcarifer',          iucn: 'LC', group: 'amphibian'  }
-    ];
-
-    // IUCN severity order (lower = more severe)
-    const IUCN_RANK = { CR: 0, EN: 1, VU: 2, LC: 3, NT: 4, DD: 5 };
-
-    const IUCN_LABEL = {
-      CR: 'Critically Endangered', EN: 'Endangered', VU: 'Vulnerable',
-      LC: 'Least Concern', NT: 'Near Threatened', DD: 'Data Deficient'
+  function runIntro() {
+    const intro = $('#bx-intro');
+    const countEl = $('#bx-intro-count');
+    const bar = $('#bx-intro-bar');
+    const finish = () => {
+      if (intro) intro.classList.add('done');
+      body.classList.add('bx-ready');
+      setTimeout(() => intro && intro.remove(), 1500);
     };
+    if (!intro || reduceMotion) { finish(); return; }
+    const dur = 1000;
+    const t0 = performance.now();
+    (function tick(now) {
+      const p = clamp01((now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      countEl.textContent = String(Math.round(e * 100)).padStart(3, '0');
+      bar.style.width = (e * 100) + '%';
+      if (p < 1) requestAnimationFrame(tick); else setTimeout(finish, 120);
+    })(t0);
+  }
 
-    const grid        = document.getElementById('species-grid');
-    const moreBtn     = document.getElementById('species-more-btn');
-    const searchInput = document.getElementById('species-search');
-    const tabs        = document.querySelectorAll('.species-filter-tabs .species-tab');
-    const dlBtn       = document.getElementById('download-species-btn');
+  /* ------------------------------------------------------------------
+     Hero: scale + fade as the page slides over it
+     ------------------------------------------------------------------ */
+  const hero = $('#bx-hero');
+  function heroScroll() {
+    const p = clamp01(window.scrollY / window.innerHeight);
+    hero.style.transform = `scale(${(1 - p * 0.08).toFixed(4)})`;
+    hero.style.opacity = Math.max(0, 1 - p * 1.4).toFixed(3);
+    hero.style.visibility = p >= 1 ? 'hidden' : 'visible';
+    heroTitle.style.transform = `translateY(${(-p * 60).toFixed(1)}px)`;
+  }
 
-    let activeFilter  = 'all';
-    let searchQuery   = '';
-    let visibleCount  = 0;   // how many items are currently shown
-    const PAGE_SIZE   = 16;  // 4 columns × 4 rows
+  // Ticker cycling through source coordinates
+  function initTicker() {
+    const el = $('#bx-ticker');
+    if (!el || !window.TextScramble) return;
+    const sc = new window.TextScramble(el);
+    const list = SOURCES.map(s => `${s.name.toUpperCase()} ${fmtCoord(s.lat, s.lon)}`);
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden || window.scrollY > window.innerHeight) return;
+      i = (i + 1) % list.length;
+      sc.setText(list[i]);
+      sc.run();
+    }, 2600);
+  }
 
-    // ── Helpers ──────────────────────────────────────────────
-
-    function getFilteredSorted() {
-      let list = speciesData.filter(s => {
-        const matchSearch = s.name.toLowerCase().includes(searchQuery.toLowerCase());
-        let   matchTab;
-        if      (activeFilter === 'all')      matchTab = true;
-        else if (activeFilter === 'iucn')     matchTab = true; // all, but sorted
-        else                                  matchTab = (s.group === activeFilter);
-        return matchSearch && matchTab;
+  /* ------------------------------------------------------------------
+     Reveal, counters, label scramble
+     ------------------------------------------------------------------ */
+  function initReveals() {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        io.unobserve(en.target);
       });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    $$('.bx-r').forEach(el => io.observe(el));
 
-      // Sort
-      if (activeFilter === 'all' || activeFilter === 'reptile' || activeFilter === 'amphibian') {
-        // Alphabetical A → Z
-        list.sort((a, b) => a.name.localeCompare(b.name));
-      } else if (activeFilter === 'iucn') {
-        // Full IUCN severity order: CR > EN > VU > LC > NT > DD
-        list.sort((a, b) => {
-          const ra = IUCN_RANK[a.iucn] ?? 99;
-          const rb = IUCN_RANK[b.iucn] ?? 99;
-          return ra !== rb ? ra - rb : a.name.localeCompare(b.name);
+    const countIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        countIO.unobserve(en.target);
+        countUp(en.target);
+      });
+    }, { threshold: 0.4 });
+    $$('[data-count]').forEach(el => countIO.observe(el));
+
+    if (window.TextScramble) {
+      const scrIO = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          scrIO.unobserve(en.target);
+          new window.TextScramble(en.target, { revealFromBlank: true }).run();
         });
-      }
-      return list;
+      }, { threshold: 0.6 });
+      $$('.bx-scr').forEach(el => scrIO.observe(el));
     }
+  }
 
-    function cardHTML(s) {
-      return `
-        <div class="species-card">
-          <div class="species-card-top">
-            <div class="species-card-name">${s.name}</div>
-            <div class="species-card-group" style="color:${s.group==='reptile'?'#3a86ff':'#00b4a0'};">${s.group}</div>
-          </div>
-          <div class="species-card-bottom">
-            <span class="iucn-badge ${s.iucn.toLowerCase()}" title="${IUCN_LABEL[s.iucn]||s.iucn}">${s.iucn}</span>
-            <span style="font-size:11px;color:var(--text-secondary);font-family:var(--font-body);">${IUCN_LABEL[s.iucn]||s.iucn}</span>
-          </div>
-        </div>`;
-    }
+  function countUp(el) {
+    const to = Number(el.dataset.count);
+    const pad = Number(el.dataset.pad || 0);
+    const suffix = el.dataset.suffix || '';
+    const fmt = n => {
+      const s = n.toLocaleString('en-US');
+      return (pad ? s.padStart(pad, '0') : s) + (suffix ? `<sup>${suffix}</sup>` : '');
+    };
+    if (reduceMotion) { el.innerHTML = fmt(to); return; }
+    const dur = 1600, t0 = performance.now();
+    (function tick(now) {
+      const p = clamp01((now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 4);
+      el.innerHTML = fmt(Math.round(to * e));
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
 
-    // ── Render ────────────────────────────────────────────────
+  /* ------------------------------------------------------------------
+     Elastic condensed titles: fit to width, stretch vertically the
+     further below the viewport centre they sit.
+     ------------------------------------------------------------------ */
+  const elastics = $$('.bx-elastic');
+  function fitElastic(el) {
+    el.style.transform = 'none';
+    el.style.fontSize = '100px';
+    el.style.width = 'auto';
+    el.style.display = 'inline-block';
+    const w = el.offsetWidth;
+    const ps = getComputedStyle(el.parentElement);
+    const cw = el.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+    let fs = w > 0 ? (cw / w) * 100 : 100;
+    fs = Math.min(fs, window.innerHeight * 0.42);
+    el.style.fontSize = fs + 'px';
+    el._fs = fs;
+    el.style.display = 'block';
+    el.style.width = '100%';
+    el._baseH = el.offsetHeight;
+    el._scale = null;
+  }
+  function updateElastic(el) {
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (r.bottom < -400 || r.top > vh + 400) return;
+    const dist = (r.top + r.height / 2) - vh / 2;
+    const p = clamp01(dist / (vh * 0.8));
+    const range = el.textContent.trim().length < 12 ? 0.7 : 1.6;
+    const scale = reduceMotion ? 1 : 1 + range * Math.pow(p, 1.1);
+    if (el._scale != null && Math.abs(el._scale - scale) < 0.001) return;
+    el._scale = scale;
+    el.style.transform = `scaleY(${scale.toFixed(3)})`;
+    const extra = (el._baseH || 0) * (scale - 1) / 2;
+    el.style.marginTop = `${extra + 32}px`;
+    el.style.marginBottom = `${extra + 40 + (el._fs || 0) * 0.14}px`;
+  }
+  function fitAllElastic() { elastics.forEach(fitElastic); elastics.forEach(updateElastic); }
 
-    function render(resetCount) {
-      if (!grid) return;
-      const list = getFilteredSorted();
+  /* ------------------------------------------------------------------
+     Film strip: horizontal travel tied to vertical scroll
+     ------------------------------------------------------------------ */
+  function initStrip() {
+    const wrap = $('#bx-strip'), inner = $('#bx-strip-inner');
+    if (!wrap || !inner) return;
+    let target = 0, cur = 0, raf = null, maxMove = 0, inView = false;
+    const measure = () => { maxMove = Math.max(0, inner.scrollWidth - window.innerWidth + 80); };
+    const calc = () => {
+      const r = wrap.getBoundingClientRect();
+      const p = clamp01((window.innerHeight - r.top) / (window.innerHeight + r.height));
+      target = p * maxMove;
+      wake();
+    };
+    const render = () => {
+      cur += (target - cur) * (reduceMotion ? 1 : 0.08);
+      inner.style.transform = `translate3d(${-cur.toFixed(2)}px,0,0)`;
+      raf = (inView && Math.abs(target - cur) > 0.1) ? requestAnimationFrame(render) : null;
+    };
+    const wake = () => { if (inView && !raf) raf = requestAnimationFrame(render); };
+    new IntersectionObserver(en => {
+      inView = en[0].isIntersecting;
+      if (inView) { measure(); calc(); }
+    }).observe(wrap);
+    window.addEventListener('scroll', () => { if (inView) calc(); }, { passive: true });
+    window.addEventListener('resize', () => { measure(); calc(); });
+    measure(); calc(); cur = target;
+  }
 
-      if (resetCount) visibleCount = PAGE_SIZE;
-      // Clamp to list length
-      visibleCount = Math.min(visibleCount, list.length);
-
-      if (list.length === 0) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--text-secondary);font-family:var(--font-body);font-size:15px;">No species found.</div>';
-        if (moreBtn) moreBtn.parentElement.style.display = 'none';
-        return;
-      }
-
-      // Render only the visible slice
-      grid.innerHTML = list.slice(0, visibleCount).map(cardHTML).join('');
-
-      // Show/hide "Show More" button
-      if (moreBtn) {
-        if (visibleCount < list.length) {
-          moreBtn.parentElement.style.display = 'flex';
-          const remaining = list.length - visibleCount;
-          moreBtn.textContent = `Show More (${remaining} more)`;
-        } else {
-          moreBtn.parentElement.style.display = 'none';
-        }
-      }
-    }
-
-    // ── Event bindings ────────────────────────────────────────
-
-    if (searchInput) {
-      searchInput.addEventListener('input', e => {
-        searchQuery = e.target.value;
-        render(true);
-      });
-    }
-
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        activeFilter = tab.dataset.filter;
-        searchQuery  = '';
-        if (searchInput) searchInput.value = '';
-        render(true);
-      });
+  /* ------------------------------------------------------------------
+     Import record map
+     ------------------------------------------------------------------ */
+  function loadScript(src) {
+    return new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
     });
+  }
 
-    if (moreBtn) {
-      moreBtn.addEventListener('click', () => {
-        visibleCount += PAGE_SIZE;
-        render(false);
+  const mapState = { mode: 'done', focus: null };
+  const ledger = $('#bx-ledger');
+  const markersEl = $('#bx-markers');
+
+  function renderLedger() {
+    const mode = mapState.mode;
+    ledger.classList.remove('in');
+    if (mode === 'net') {
+      const regions = ['Americas', 'Africa', 'Europe & Middle East', 'Asia', 'Oceania'];
+      ledger.innerHTML = `<div class="bx-net-grid">${regions.map(r => {
+        const items = NETWORK.filter(n => n.r === r);
+        return `<div class="bx-net-col"><span class="bx-mono">${r} · ${String(items.length).padStart(2, '0')}</span><ul>${
+          items.map(n => `<li class="${n.paused ? 'paused' : ''}" data-key="net-${n.name}"><b>${n.name}</b><span>${n.d}</span></li>`).join('')
+        }</ul></div>`;
+      }).join('')}</div>
+      <div class="bx-ledger-foot"><span class="bx-mono">31 countries · licensed exporters, breeders and field partners</span><a class="bx-mono bx-point" href="#request">Ask about a country →</a></div>`;
+    } else {
+      const rows = SOURCES.filter(s => (mode === 'done' ? s.done : s.next) > 0)
+        .sort((a, b) => mode === 'done' ? b.done - a.done : b.done - a.done);
+      const max = Math.max(...rows.map(s => mode === 'done' ? s.done : s.next));
+      ledger.innerHTML = `
+        <div class="bx-ledger-head"><span class="bx-mono">#</span><span class="bx-mono">Source</span><span class="bx-mono">What we import</span><span class="bx-mono h-bar">${mode === 'done' ? 'Shipments' : 'Status'}</span><span class="bx-mono" style="text-align:right">${mode === 'done' ? 'Ship.' : 'Next'}</span></div>
+        ${rows.map((s, i) => {
+          const n = mode === 'done' ? s.done : s.next;
+          const w = mode === 'done' ? (n / max * 100) : 100;
+          const focus = mode === 'next'
+            ? (s.done ? `Next shipment scheduled · ${s.done} completed to date` : 'First shipment scheduled — new source region')
+            : s.focus;
+          return `<div class="bx-ledger-row ${mode === 'next' ? 'sched' : ''}" data-key="${s.key}">
+            <span class="rk">${String(i + 1).padStart(2, '0')}</span>
+            <span class="ct">${s.name}<small>${s.region}</small></span>
+            <span class="fc">${focus}</span>
+            <span class="br"><i style="--w:${w.toFixed(1)}%"></i></span>
+            <span class="nm">${String(n).padStart(2, '0')}</span>
+          </div>`;
+        }).join('')}
+        <div class="bx-ledger-foot"><span class="bx-mono">${mode === 'done'
+          ? `Total · ${TOTAL_DONE} completed import shipments from ${DONE_REGIONS} source regions`
+          : 'Scheduled · 3 shipments, including one new source region'}</span><a class="bx-mono bx-point" href="#request">Request a species →</a></div>`;
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => ledger.classList.add('in')));
+    $$('[data-key]', ledger).forEach(row => {
+      row.addEventListener('mouseenter', () => setFocus(row.dataset.key));
+      row.addEventListener('mouseleave', () => setFocus(null));
+    });
+  }
+
+  function setCard(key) {
+    const k = $('#bx-card-k'), n = $('#bx-card-n'), t = $('#bx-card-t'), d = $('#bx-card-d');
+    const mode = mapState.mode;
+    if (key && key.startsWith('net-')) {
+      const c = NETWORK.find(x => 'net-' + x.name === key);
+      if (!c) return;
+      k.textContent = `${c.r} · supply network`;
+      n.textContent = fmtCoord(c.lat, c.lon).split(' ')[0];
+      t.textContent = c.name;
+      d.textContent = c.d + '.';
+      return;
+    }
+    const s = key ? SOURCES.find(x => x.key === key) : null;
+    if (s) {
+      const v = mode === 'next' ? s.next : s.done;
+      k.textContent = `${s.region} · ${mode === 'next' ? 'scheduled' : 'completed shipments'}`;
+      n.textContent = String(v).padStart(2, '0');
+      t.textContent = s.name;
+      d.textContent = mode === 'next' && !s.done ? s.focus : s.focus + '.';
+    } else if (mode === 'done') {
+      k.textContent = 'Total · completed';
+      n.textContent = String(TOTAL_DONE);
+      t.textContent = `${DONE_REGIONS} source regions`;
+      d.textContent = 'Hover a region on the map or in the list to see what we bring in from it.';
+    } else if (mode === 'next') {
+      k.textContent = 'Total · scheduled';
+      n.textContent = '03';
+      t.textContent = 'Madagascar, Canada, Somalia';
+      d.textContent = 'Somalia opens as a new source region with its first shipment.';
+    } else {
+      k.textContent = 'Supply network';
+      n.textContent = '31+';
+      t.textContent = 'Countries';
+      d.textContent = 'Licensed exporters, breeders and field partners we can source through on request.';
+    }
+  }
+
+  let mapApi = null;
+  function setFocus(key) {
+    mapState.focus = key;
+    $$('.bx-marker', markersEl).forEach(m => m.classList.toggle('focus', !!key && m.dataset.key === key));
+    markersEl.classList.toggle('has-focus', !!key);
+    $$('[data-key]', ledger).forEach(r => r.classList.toggle('focus', !!key && r.dataset.key === key));
+    setCard(key);
+    if (mapApi) mapApi.redrawDots();
+  }
+
+  function setMode(mode) {
+    if (mode === mapState.mode) return;
+    mapState.mode = mode;
+    mapState.focus = null;
+    $$('.bx-tab').forEach(t => {
+      const on = t.dataset.mode === mode;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    const status = $('#bx-map-status');
+    status.textContent = mode === 'done' ? 'Completed imports → Daejeon, KR'
+      : mode === 'next' ? 'Scheduled shipments → Daejeon, KR' : 'Supply network · 31 countries';
+    if (window.TextScramble) new window.TextScramble(status).run();
+    $('#bx-map').classList.toggle('bx-net-mode', mode === 'net');
+    renderLedger();
+    setCard(null);
+    if (mapApi) { mapApi.buildMarkers(); mapApi.redrawDots(); mapApi.resetFx(); }
+  }
+
+  function initMap() {
+    const mapEl = $('#bx-map');
+    const dotsCv = $('#bx-map-dots'), fxCv = $('#bx-map-fx');
+    if (!mapEl || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
+    const dctx = dotsCv.getContext('2d'), fctx = fxCv.getContext('2d');
+    let W = 0, H = 0, DPR = 1, projection = null, dots = [], world = null, landFeature = null;
+    let arcs = [], inView = false, raf = null, t0 = performance.now();
+
+    // Index colours used to tag each dot with the country it sits on
+    const tracked = new Map();
+    let idx = 1;
+    [...SOURCES, ...NETWORK].forEach(s => { if (s.iso && !tracked.has(s.iso)) tracked.set(s.iso, idx++); });
+    const isoByIdx = new Map([...tracked].map(([k, v]) => [v, k]));
+    const LAND = 250;
+
+    function activeIsos() {
+      const set = new Map(); // iso -> key
+      if (mapState.mode === 'net') NETWORK.forEach(n => n.iso && set.set(n.iso, 'net-' + n.name));
+      else SOURCES.forEach(s => {
+        const v = mapState.mode === 'done' ? s.done : s.next;
+        if (v > 0 && s.iso) set.set(s.iso, s.key);
       });
+      return set;
     }
 
-    // ── PDF Download ──────────────────────────────────────────
+    function layout() {
+      const r = mapEl.getBoundingClientRect();
+      W = Math.round(r.width); H = Math.round(r.height);
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      [dotsCv, fxCv].forEach(c => { c.width = W * DPR; c.height = H * DPR; });
+      dctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      projection = d3.geoNaturalEarth1().fitExtent([[12, 18], [W - 12, H - 8]], landFeature);
 
-    if (dlBtn) {
-      dlBtn.addEventListener('click', () => {
-        // Wait for jsPDF to load (it's loaded via CDN)
-        const jspdfLib = window.jspdf || window.jsPDF;
-        if (!jspdfLib) {
-          alert('PDF library is still loading. Please wait a moment and try again.');
-          return;
+      // Rasterise countries in index colours, then sample on a grid
+      const off = document.createElement('canvas');
+      off.width = W; off.height = H;
+      const o = off.getContext('2d');
+      const path = d3.geoPath(projection, o);
+      world.features.forEach(f => {
+        if (f.id === '010') return; // Antarctica
+        const id = tracked.get(f.id) || LAND;
+        o.fillStyle = `rgb(${id},0,0)`;
+        o.beginPath(); path(f); o.fill();
+      });
+      const img = o.getImageData(0, 0, W, H).data;
+      const step = W > 1100 ? 7 : W > 760 ? 6 : 5;
+      dots = [];
+      for (let y = Math.floor(step / 2); y < H; y += step) {
+        for (let x = Math.floor(step / 2); x < W; x += step) {
+          const i = (y * W + x) * 4;
+          if (img[i + 3] < 255) continue;
+          const v = img[i];
+          dots.push({ x, y, iso: v === LAND ? null : (isoByIdx.get(v) || null), ph: Math.random() * Math.PI * 2 });
         }
-        const JsPDF = jspdfLib.jsPDF || jspdfLib;
-        const doc = new JsPDF({ unit: 'mm', format: 'a4' });
+      }
+      buildMarkers();
+      redrawDots();
+      resetFx();
+    }
 
-        const pageW  = doc.internal.pageSize.getWidth();
-        const pageH  = doc.internal.pageSize.getHeight();
-        const margin = 18;
-        let   y      = margin;
+    function redrawDots() {
+      if (!projection) return;
+      dctx.clearRect(0, 0, W, H);
+      const act = activeIsos();
+      const focusKey = mapState.focus;
+      const groups = { base: [], act: [], foc: [] };
+      dots.forEach(d => {
+        const k = d.iso ? act.get(d.iso) : null;
+        if (!k) groups.base.push(d);
+        else if (focusKey && k === focusKey) groups.foc.push(d);
+        else groups.act.push(d);
+      });
+      const draw = (list, color, r) => {
+        if (!list.length) return;
+        dctx.fillStyle = color;
+        dctx.beginPath();
+        list.forEach(d => { dctx.moveTo(d.x + r, d.y); dctx.arc(d.x, d.y, r, 0, Math.PI * 2); });
+        dctx.fill();
+      };
+      const netMode = mapState.mode === 'net';
+      draw(groups.base, netMode ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.13)', 1.05);
+      draw(groups.act, focusKey ? 'rgba(200,255,77,0.28)' : (netMode ? 'rgba(255,255,255,0.55)' : 'rgba(200,255,77,0.62)'), 1.3);
+      draw(groups.foc, netMode ? '#ffffff' : '#c8ff4d', 1.55);
+    }
 
-        // Header
-        doc.setFontSize(20);
-        doc.setFont('helvetica', 'bold');
-        doc.text('Asperitas Inc.', margin, y);
-        y += 8;
-        doc.setFontSize(12);
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(100);
-        doc.text('Biodiversity Sourcing Catalog — Species List', margin, y);
-        y += 6;
-        doc.setFontSize(9);
-        doc.text(`Generated: ${new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' })}`, margin, y);
-        y += 3;
-        doc.setDrawColor(200);
-        doc.line(margin, y, pageW - margin, y);
-        y += 8;
-
-        // Column headers
-        doc.setFontSize(9);
-        doc.setFont('helvetica', 'bold');
-        doc.setTextColor(0);
-        doc.text('Species Name',     margin,      y);
-        doc.text('Group',            margin + 95, y);
-        doc.text('IUCN Status',      margin + 125,y);
-        doc.text('Conservation',     margin + 148,y);
-        y += 5;
-        doc.setDrawColor(180);
-        doc.line(margin, y, pageW - margin, y);
-        y += 5;
-
-        // Rows — sort all species by group then name
-        const allSorted = [...speciesData].sort((a,b) =>
-          a.group.localeCompare(b.group) || a.name.localeCompare(b.name)
-        );
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.5);
-
-        allSorted.forEach((s, i) => {
-          if (y > pageH - margin - 10) {
-            doc.addPage();
-            y = margin;
-          }
-          // Alternating row shade
-          if (i % 2 === 0) {
-            doc.setFillColor(248, 248, 248);
-            doc.rect(margin - 2, y - 3.5, pageW - margin * 2 + 4, 7, 'F');
-          }
-          doc.setTextColor(20);
-          doc.setFont('helvetica', 'italic');
-          doc.text(s.name, margin, y);
-          doc.setFont('helvetica', 'normal');
-          const grp = s.group.charAt(0).toUpperCase() + s.group.slice(1);
-          doc.text(grp, margin + 95, y);
-
-          // IUCN badge color
-          const badgeColors = { CR:'#d62828', EN:'#e06c00', VU:'#f4a820', LC:'#2e7d32', NT:'#1565c0', DD:'#555555' };
-          doc.setTextColor(...hexToRgb(badgeColors[s.iucn] || '#333333'));
-          doc.setFont('helvetica', 'bold');
-          doc.text(s.iucn, margin + 125, y);
-
-          doc.setTextColor(80);
-          doc.setFont('helvetica', 'normal');
-          doc.text(IUCN_LABEL[s.iucn] || s.iucn, margin + 148, y);
-          y += 7;
+    function lblSide(s) { return s.lbl || 'r'; }
+    function buildMarkers() {
+      if (!projection) return;
+      const mode = mapState.mode;
+      let html = '';
+      const pos = (lon, lat) => { const p = projection([lon, lat]); return `left:${(p[0] / W * 100).toFixed(2)}%;top:${(p[1] / H * 100).toFixed(2)}%`; };
+      if (mode === 'net') {
+        NETWORK.forEach(n => {
+          html += `<button type="button" class="bx-marker net ${n.paused ? 'paused' : ''}" data-key="net-${n.name}" style="${pos(n.lon, n.lat)};--s:6px" aria-label="${n.name}"><span class="dot"></span><span class="lbl r">${n.name}</span></button>`;
         });
-
-        // Footer
-        doc.setFontSize(8);
-        doc.setTextColor(160);
-        doc.text('© 2026 Asperitas Inc.  |  business@asperitas.bio  |  asperitas.bio', margin, pageH - 10);
-
-        doc.save('Asperitas_Species_List.pdf');
+      } else {
+        SOURCES.forEach(s => {
+          const v = mode === 'done' ? s.done : s.next;
+          if (!v) return;
+          const size = (mode === 'done' ? (6 + Math.sqrt(v) * 2.6) : 9) * (W < 600 ? 0.6 : 1);
+          html += `<button type="button" class="bx-marker ${mode === 'next' ? 'sched' : ''}" data-key="${s.key}" style="${pos(s.lon, s.lat)};--s:${size.toFixed(1)}px" aria-label="${s.name}: ${v}"><span class="dot"></span><span class="lbl ${lblSide(s)}">${s.name}<b>${String(v).padStart(2, '0')}</b></span></button>`;
+        });
+      }
+      if (mode !== 'net') html += `<span class="bx-marker dest" data-key="dest" style="${pos(DEST.lon, DEST.lat)};--s:9px"><span class="dot"></span><span class="lbl r">Daejeon · KR</span></span>`;
+      markersEl.innerHTML = html;
+      $$('.bx-marker[data-key]', markersEl).forEach(m => {
+        if (m.dataset.key === 'dest') return;
+        m.addEventListener('mouseenter', () => setFocus(m.dataset.key));
+        m.addEventListener('mouseleave', () => setFocus(null));
+        m.addEventListener('focus', () => setFocus(m.dataset.key));
+        m.addEventListener('blur', () => setFocus(null));
+        m.addEventListener('click', () => setFocus(m.dataset.key));
       });
     }
 
-    function hexToRgb(hex) {
-      const r = parseInt(hex.slice(1,3),16);
-      const g = parseInt(hex.slice(3,5),16);
-      const b = parseInt(hex.slice(5,7),16);
-      return [r, g, b];
+    // Arcs: screen-space quadratic curves from each source to Daejeon
+    function resetFx() {
+      arcs = [];
+      if (!projection || mapState.mode === 'net') { drawFx(performance.now()); return; }
+      const d = projection([DEST.lon, DEST.lat]);
+      SOURCES.forEach(s => {
+        const v = mapState.mode === 'done' ? s.done : s.next;
+        if (!v) return;
+        const a = projection([s.lon, s.lat]);
+        const dx = d[0] - a[0], dy = d[1] - a[1];
+        const len = Math.hypot(dx, dy);
+        const lift = Math.min(len * 0.32, H * 0.42);
+        const c = [(a[0] + d[0]) / 2, (a[1] + d[1]) / 2 - lift];
+        const particles = mapState.mode === 'done' ? Math.max(1, Math.round(Math.sqrt(v) * 1.4)) : 1;
+        arcs.push({ key: s.key, a, c, d, n: v, particles, speed: 0.07 + 0.25 / Math.sqrt(len / 100 + 1), seed: Math.random() });
+      });
+      t0 = performance.now();
+      drawFx(t0);
+    }
+    const qb = (a, c, d, t) => {
+      const u = 1 - t;
+      return [u * u * a[0] + 2 * u * t * c[0] + t * t * d[0], u * u * a[1] + 2 * u * t * c[1] + t * t * d[1]];
+    };
+    function drawFx(now) {
+      fctx.clearRect(0, 0, W, H);
+      const time = (now - t0) / 1000;
+      const sched = mapState.mode === 'next';
+      const focus = mapState.focus;
+      arcs.forEach(arc => {
+        const dim = focus && focus !== arc.key;
+        const intro = reduceMotion ? 1 : clamp01((time - arc.seed * 0.4) / 1.4);
+        const ease = 1 - Math.pow(1 - intro, 3);
+        // base curve, drawn in as it appears
+        fctx.beginPath();
+        const steps = 48;
+        for (let i = 0; i <= steps * ease; i++) {
+          const p = qb(arc.a, arc.c, arc.d, i / steps);
+          if (i === 0) fctx.moveTo(p[0], p[1]); else fctx.lineTo(p[0], p[1]);
+        }
+        if (sched) {
+          fctx.setLineDash([3, 5]);
+          fctx.lineDashOffset = reduceMotion ? 0 : -time * 14;
+          fctx.strokeStyle = dim ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.6)';
+        } else {
+          fctx.setLineDash([]);
+          fctx.strokeStyle = dim ? 'rgba(200,255,77,0.06)' : (focus ? 'rgba(200,255,77,0.55)' : 'rgba(200,255,77,0.2)');
+        }
+        fctx.lineWidth = focus === arc.key ? 1.4 : 1;
+        fctx.stroke();
+        fctx.setLineDash([]);
+        if (sched || reduceMotion || intro < 1) return;
+        // travelling particles with short tails
+        for (let k = 0; k < arc.particles; k++) {
+          const t = ((time * arc.speed) + k / arc.particles + arc.seed) % 1;
+          for (let j = 0; j < 7; j++) {
+            const tt = t - j * 0.012;
+            if (tt < 0) continue;
+            const p = qb(arc.a, arc.c, arc.d, tt);
+            const al = (1 - j / 7) * (dim ? 0.15 : 0.95);
+            fctx.fillStyle = `rgba(200,255,77,${al.toFixed(3)})`;
+            fctx.beginPath();
+            fctx.arc(p[0], p[1], (1 - j / 9) * 1.7, 0, Math.PI * 2);
+            fctx.fill();
+          }
+        }
+      });
+      // destination pulse
+      if (projection && mapState.mode !== 'net' && !reduceMotion) {
+        const d = projection([DEST.lon, DEST.lat]);
+        const ph = (time % 2) / 2;
+        fctx.beginPath();
+        fctx.arc(d[0], d[1], 6 + ph * 26, 0, Math.PI * 2);
+        fctx.strokeStyle = `rgba(255,255,255,${(0.5 * (1 - ph)).toFixed(3)})`;
+        fctx.lineWidth = 1;
+        fctx.stroke();
+      }
+    }
+    function loop(now) {
+      drawFx(now);
+      raf = inView ? requestAnimationFrame(loop) : null;
     }
 
-    // Initial render
-    render(true);
-  })();
-  </script>
+    mapApi = { redrawDots, buildMarkers, resetFx };
+
+    d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(topo => {
+      world = topojson.feature(topo, topo.objects.countries);
+      landFeature = { type: 'FeatureCollection', features: world.features.filter(f => f.id !== '010') };
+      layout();
+      mapEl.classList.add('ready');
+      new IntersectionObserver(en => {
+        inView = en[0].isIntersecting;
+        if (inView && !raf) { resetFx(); raf = requestAnimationFrame(loop); }
+      }, { threshold: 0.15 }).observe(mapEl);
+      let rt;
+      new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(layout, 120); }).observe(mapEl);
+    }).catch(() => {
+      $('.bx-map-loading span', mapEl).textContent = 'Map unavailable — see the list below';
+    });
+  }
+
+  function initMapSection() {
+    renderLedger();
+    setCard(null);
+    $$('.bx-tab').forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
+    const sec = $('#import-record');
+    let started = false;
+    const start = () => {
+      if (started) return; started = true;
+      const need = [];
+      if (typeof d3 === 'undefined') need.push(loadScript('https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js'));
+      Promise.all(need)
+        .then(() => typeof topojson === 'undefined' ? loadScript('https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js') : null)
+        .then(initMap)
+        .catch(() => { $('.bx-map-loading span').textContent = 'Map unavailable — see the list below'; });
+    };
+    new IntersectionObserver(en => { if (en[0].isIntersecting) start(); }, { rootMargin: '900px 0px' }).observe(sec);
+  }
+
+  /* ------------------------------------------------------------------
+     Species request form + live manifest
+     ------------------------------------------------------------------ */
+  function initRequest() {
+    const form = $('#bx-form');
+    if (!form) return;
+    const SPECIES = ['Oophaga histrionica', 'Oophaga granulifera', 'Oophaga sylvatica', 'Oophaga lehmanni', 'Dendrobates tinctorius',
+      'Dendrobates auratus', 'Dendrobates leucomelas', 'Ranitomeya sirensis', 'Ranitomeya fantastica', 'Ranitomeya flavovittata',
+      'Phyllobates terribilis', 'Phyllobates aurotaenia', 'Phyllobates bicolor', 'Phyllobates lugubris', 'Ameerega pepperi',
+      'Ameerega silverstonei', 'Ameerega hahneli', 'Epipedobates tricolor', 'Allobates zaparo', 'Mantella expectata',
+      'Phyllomedusa bicolor', 'Cruziohyla calcarifer', 'Boana punctata', 'Dendropsophus triangulum', 'Stenocercus fimbriatus',
+      'Enyalioides laticeps', 'Palleon nasus', 'Furcifer campani', 'Gonatodes daudini', 'Lygodactylus williamsi',
+      'Abronia graminea', 'Abronia taeniata', 'Abronia mixteca', 'Abronia deppii', 'Abronia lythrochila', 'Abronia vasconcelosii',
+      'Abronia aurita', 'Abronia smithi', 'Abronia frosti', 'Abronia fimbriata', 'Sphaerodactylus fantasticus',
+      'Sphaerodactylus microlepis', 'Sphaerodactylus sputator', 'Sphaerodactylus parvus', 'Coleodactylus septentrionalis',
+      'Phyllodactylus pulcher', 'Thecadactylus oskrobapreinorum', 'Astrochelys radiata', 'Geochelone elegans',
+      'Ebenavia inunguis', 'Uroplatus henkeli', 'Uroplatus ebenaui', 'Uroplatus giganteus'];
+    $('#bx-species-list').innerHTML = SPECIES.map(s => `<option value="${s}"></option>`).join('');
+
+    const ref = 'ASP-RQ-' + Math.random().toString(36).slice(2, 7).toUpperCase().replace(/[^A-Z0-9]/g, 'X').padEnd(5, '0');
+    $('#bx-m-ref').textContent = ref;
+    $('#bx-m-code').textContent = '*' + ref.replace(/-/g, '') + '*';
+    // barcode from the reference
+    (function barcode() {
+      let h = 0;
+      for (const ch of ref) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      let html = '';
+      for (let i = 0; i < 64; i++) {
+        h = (h * 1103515245 + 12345) >>> 0;
+        const w = 1 + (h >>> 29) % 3;
+        const gap = 1 + (h >>> 26) % 3;
+        html += `<i style="width:${w}px;margin-right:${gap}px"></i>`;
+      }
+      $('#bx-barcode').innerHTML = html;
+    })();
+
+    const species = [];
+    const chipbox = $('#bx-chipbox'), sInput = $('#bx-species-input');
+    function renderChips() {
+      $$('.bx-chip', chipbox).forEach(c => c.remove());
+      species.forEach((s, i) => {
+        const c = document.createElement('span');
+        c.className = 'bx-chip';
+        c.innerHTML = `${s.replace(/</g, '&lt;')}<button type="button" aria-label="Remove ${s.replace(/"/g, '')}">×</button>`;
+        c.querySelector('button').addEventListener('click', () => { species.splice(i, 1); renderChips(); update(); });
+        chipbox.insertBefore(c, sInput);
+      });
+    }
+    function addSpecies(v) {
+      v = (v || '').trim().replace(/\s+/g, ' ');
+      if (!v || species.some(s => s.toLowerCase() === v.toLowerCase())) return false;
+      species.push(v);
+      renderChips();
+      update();
+      return true;
+    }
+    sInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        if (addSpecies(sInput.value)) sInput.value = '';
+      } else if (e.key === 'Backspace' && !sInput.value && species.length) {
+        species.pop(); renderChips(); update();
+      }
+    });
+    sInput.addEventListener('input', () => {
+      // picking from the datalist fills the whole value at once
+      if (SPECIES.includes(sInput.value)) { addSpecies(sInput.value); sInput.value = ''; }
+    });
+    sInput.addEventListener('blur', () => { if (addSpecies(sInput.value)) sInput.value = ''; });
+    chipbox.addEventListener('click', e => { if (e.target === chipbox) sInput.focus(); });
+
+    // pills
+    $$('.bx-field .bx-pills', form).forEach(group => {
+      const multi = group.dataset.multi === 'true';
+      $$('.bx-pill', group).forEach(p => p.addEventListener('click', () => {
+        const on = p.getAttribute('aria-pressed') === 'true';
+        if (!multi) $$('.bx-pill', group).forEach(x => x.setAttribute('aria-pressed', 'false'));
+        p.setAttribute('aria-pressed', on ? 'false' : 'true');
+        update();
+      }));
+    });
+    const picked = name => $$(`.bx-field[data-name="${name}"] .bx-pill[aria-pressed="true"]`, form).map(p => p.textContent.trim());
+    const val = id => $('#' + id).value.trim();
+
+    const scramblers = {};
+    function setM(id, text, html) {
+      const el = $('#bx-m-' + id);
+      const empty = !text;
+      el.classList.toggle('empty', empty);
+      if (html && !empty) { el.innerHTML = html; return; }
+      const next = empty ? '—' : text;
+      if (el.textContent === next) return;
+      if (window.TextScramble && !reduceMotion && !empty) {
+        scramblers[id] = scramblers[id] || new window.TextScramble(el);
+        scramblers[id].setText(next);
+        scramblers[id].run();
+      } else el.textContent = next;
+    }
+    function update() {
+      setM('type', picked('type').join(', '));
+      setM('species', species.join(', '), species.map(s => `<i>${s.replace(/</g, '&lt;')}</i>`).join(', '));
+      setM('qty', val('bx-qty'));
+      setM('stage', picked('stage').join(''));
+      setM('purpose', picked('purpose').join(''));
+      setM('dest', val('bx-dest'));
+      setM('permit', picked('permit').join(''));
+      setM('time', picked('time').join(''));
+      setM('who', [val('bx-name'), val('bx-org'), val('bx-email')].filter(Boolean).join(' · '));
+      const ready = species.length && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('bx-email')) && $('#bx-consent').checked;
+      const st = $('#bx-m-status');
+      if (!st.classList.contains('sent')) {
+        st.textContent = ready ? 'Ready to send' : 'Draft';
+        st.classList.toggle('ok', !!ready);
+      }
+    }
+    ['bx-qty', 'bx-dest', 'bx-name', 'bx-org', 'bx-email'].forEach(id => $('#' + id).addEventListener('input', update));
+    $('#bx-consent').addEventListener('change', update);
+
+    // lineage "+ Request" buttons pre-fill the species list
+    $$('.bx-lin-add').forEach(b => b.addEventListener('click', () => {
+      addSpecies(b.dataset.species);
+      b.classList.add('added');
+      b.textContent = '✓ Added';
+      document.getElementById('request').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    }));
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (sInput.value.trim()) { addSpecies(sInput.value); sInput.value = ''; }
+      const checks = [
+        ['species', species.length > 0],
+        ['email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('bx-email'))],
+        ['consent', $('#bx-consent').checked]
+      ];
+      let firstBad = null;
+      checks.forEach(([n, ok]) => {
+        const f = $(`.bx-field[data-name="${n}"]`, form);
+        f.classList.toggle('err', !ok);
+        if (!ok && !firstBad) firstBad = f;
+      });
+      if (firstBad) { firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+      const line = (k, v) => `${k.padEnd(13, ' ')}${v || '—'}`;
+      const lines = [
+        `ASPERITAS SPECIES REQUEST — ${ref}`,
+        '',
+        line('Type:', picked('type').join(', ')),
+        line('Species:', species.join('; ')),
+        line('Quantity:', val('bx-qty')),
+        line('Life stage:', picked('stage').join('')),
+        line('Purpose:', picked('purpose').join('')),
+        line('Destination:', val('bx-dest')),
+        line('Permits:', picked('permit').join('')),
+        line('Timeline:', picked('time').join('')),
+        '',
+        line('Name:', val('bx-name')),
+        line('Organization:', val('bx-org')),
+        line('Email:', val('bx-email')),
+        '',
+        'Notes:',
+        val('bx-notes') || '—',
+        '',
+        'Requester confirms compliance with CITES, the Nagoya Protocol and destination animal-welfare law.'
+      ];
+      const subject = `[Species Request] ${ref} — ${species.slice(0, 3).join(', ')}${species.length > 3 ? ' +' + (species.length - 3) : ''}`;
+      window.location.href = `mailto:business@asperitas.bio?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      const st = $('#bx-m-status');
+      st.classList.add('ok', 'sent');
+      st.textContent = 'Opened in email';
+      $('#bx-sent').classList.add('show');
+    });
+    $$('.bx-field input, .bx-field textarea', form).forEach(i =>
+      i.addEventListener('input', () => i.closest('.bx-field').classList.remove('err')));
+    $('#bx-consent').addEventListener('change', () => $('.bx-field[data-name="consent"]').classList.remove('err'));
+    update();
+  }
+
+  /* ------------------------------------------------------------------
+     Boot
+     ------------------------------------------------------------------ */
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      heroScroll();
+      elastics.forEach(updateElastic);
+    });
+  }
+
+  function boot() {
+    fitHeroTitle();
+    heroScroll();
+    initTicker();
+    initReveals();
+    initStrip();
+    initMapSection();
+    initRequest();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    let rz;
+    window.addEventListener('resize', () => {
+      clearTimeout(rz);
+      rz = setTimeout(() => { fitHeroTitle(); fitAllElastic(); heroScroll(); }, 100);
+    });
+    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(() => { fitHeroTitle(); fitAllElastic(); });
+    fitAllElastic();
+    runIntro();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
 </body>
 </html>
