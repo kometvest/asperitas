@@ -18,6 +18,11 @@
 
   /* ---------- Hero: the film shows through a light that follows the pointer ---------- */
   .hm-hero-media { position: absolute; inset: 0; pointer-events: none; }
+  .hm-hero-media video::-webkit-media-controls,
+  .hm-hero-media video::-webkit-media-controls-panel,
+  .hm-hero-media video::-webkit-media-controls-play-button,
+  .hm-hero-media video::-webkit-media-controls-start-playback-button,
+  .hm-hero-media video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
   .hm-hero-media video {
     position: absolute;
     inset: 0;
@@ -450,7 +455,7 @@
 </header>
 <section class="bx-hero is-min hm-hero" id="bx-hero">
 <div aria-hidden="true" class="hm-hero-media" id="hm-media">
-<video autoplay="" disablepictureinpicture="" loop="" muted="" playsinline=""><source src="assets/hero-video.mp4" type="video/mp4"/></video>
+<video autoplay="" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture="" disableremoteplayback="" id="hm-video" loop="" muted="" playsinline="" preload="auto" tabindex="-1" webkit-playsinline=""><source src="assets/hero-video.mp4" type="video/mp4"/></video>
 <div class="hm-veil"></div>
 </div>
 <div class="bx-hero-stack bx-hero-move">
@@ -643,6 +648,19 @@
 
     // Hero: the film is veiled except where a light follows the pointer;
     // with no pointer the light drifts slowly on its own.
+    const video = $('#hm-video');
+    if (video) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.controls = false;
+      const play = () => { if (video.paused) { const p = video.play(); if (p && p.catch) p.catch(() => {}); } };
+      ['loadeddata', 'canplay', 'pause', 'ended', 'stalled', 'suspend'].forEach(ev => video.addEventListener(ev, play));
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+      ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(ev => window.addEventListener(ev, play, { passive: true }));
+      setInterval(play, 1500);
+      play();
+    }
+
     const lit = $('#hm-media'), hero = $('#bx-hero');
     if (lit && hero) {
       let tx = 0.5, ty = 0.5, x = 0.5, y = 0.5, pointer = false, t0 = performance.now();
