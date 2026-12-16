@@ -1,1142 +1,1536 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Careers | Asperitas Inc.</title>
-<meta content="Careers at Asperitas Inc. — join the team building a biodiversity-derived synthetic biology platform." name="description"/>
-<script>document.documentElement.classList.add('bx-js');</script>
-<link href="css/style.css" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net" rel="preconnect"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
-<link href="css/bx.css" rel="stylesheet"/>
-<link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
-<style>
-  /* Careers page — sections specific to this page. The shared motion layer
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Careers | Asperitas Inc.</title>
+  <meta content="Careers at Asperitas Inc. — join the team building a biodiversity-derived synthetic biology platform."
+    name="description" />
+  <script>document.documentElement.classList.add('bx-js');</script>
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net" rel="preconnect" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet" />
+  <link href="css/bx.css" rel="stylesheet" />
+  <link href="assets/logo-square-white.png" rel="icon" type="image/png" />
+  <style>
+    /* Careers page — sections specific to this page. The shared motion layer
      (intro, sticky hero, reveals, display titles, marquee) is css/bx.css. */
 
-  /* ---------- Hero ---------- */
-  .cx-hero-titles {
-    position: relative;
-    text-align: center;
-  }
-  .cx-hero-titles h1 { margin: 0; font-weight: inherit; }
-  .cx-hero-titles .bx-hero-title { display: block; }
-  .cx-hero-titles .cx-outline {
-    color: transparent;
-    -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.9);
-    letter-spacing: -0.04em;
-    margin-top: 0.06em;
-  }
-  .cx-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 22px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 999px;
-    font-family: var(--font-body);
-    font-size: 14px;
-    font-weight: 600;
-    color: #ffffff;
-    position: relative;
-    overflow: hidden;
-    transition: color 0.4s ease, border-color 0.4s ease;
-  }
-  .cx-cta::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--bx-point);
-    transform: translateY(101%);
-    transition: transform 0.5s var(--bx-ease);
-  }
-  .cx-cta:hover { color: #050505; border-color: var(--bx-point); }
-  .cx-cta:hover::before { transform: translateY(0); }
-  .cx-cta span { position: relative; }
+    /* ---------- Hero ---------- */
+    .cx-hero-titles {
+      position: relative;
+      text-align: center;
+    }
 
-  /* ---------- Full-bleed media ---------- */
-  .cx-media-sec { padding: 0 0 10px; }
-  .cx-media {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 6;
-    min-height: 280px;
-    background: #000000;
-    border-top: 1px solid #141414;
-    border-bottom: 1px solid #141414;
-    overflow: hidden;
-  }
-  .cx-media .bx-mono { position: absolute; color: #3d3d3a; }
-  .cx-media .tl { left: 40px; top: 24px; }
-  .cx-media .br { right: 40px; bottom: 24px; }
-  .cx-media::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 30%;
-    left: -30%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.025), transparent);
-    animation: cx-sweep 7s var(--bx-ease-io) infinite;
-  }
-  @keyframes cx-sweep { 60%, 100% { left: 110%; } }
+    .cx-hero-titles h1 {
+      margin: 0;
+      font-weight: inherit;
+    }
 
-  /* ---------- 01 Who we are ---------- */
-  .cx-who-title {
-    font-family: var(--font-title);
-    font-size: clamp(34px, 4.2vw, 64px);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
-    color: #ffffff;
-    margin-bottom: 36px;
-  }
-  .cx-who-desc {
-    font-family: var(--font-title);
-    font-size: clamp(19px, 1.6vw, 23px);
-    line-height: 1.55;
-    letter-spacing: -0.005em;
-    color: rgba(255, 255, 255, 0.66);
-    max-width: 760px;
-    margin-bottom: 36px;
-  }
-  .cx-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 600;
-    color: #ffffff;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-    padding-bottom: 4px;
-    transition: color 0.3s ease, border-color 0.3s ease;
-  }
-  .cx-link .arr { transition: transform 0.4s var(--bx-ease); }
-  .cx-link:hover { color: var(--bx-point); border-color: var(--bx-point); }
-  .cx-link:hover .arr { transform: translate(3px, -3px); }
+    .cx-hero-titles .bx-hero-title {
+      display: block;
+    }
 
-  /* ---------- 02 How we work (light) ---------- */
-  .cx-how {
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    padding: 40px 0 130px;
-  }
-  .cx-how .bx-rowhead { border-color: var(--border-color); }
-  .cx-how .bx-mono { color: var(--text-muted); }
-  .cx-how .bx-rowhead .bx-idx { color: var(--bx-point-ink); }
-  .cx-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--border-color);
-  }
-  .cx-tab {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 20px 20px 22px 0;
-    text-align: left;
-    color: var(--text-muted);
-    transition: color 0.3s ease;
-  }
-  .cx-tab b {
-    font-family: var(--font-title);
-    font-size: clamp(22px, 2.2vw, 32px);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    color: inherit;
-  }
-  .cx-tab .bar {
-    position: absolute;
-    left: 0;
-    right: 20px;
-    top: -1px;
-    height: 2px;
-    background: transparent;
-    overflow: hidden;
-  }
-  .cx-tab .bar i { display: block; height: 100%; width: 0; background: #0a0a0a; }
-  .cx-tab:hover { color: var(--text-secondary); }
-  .cx-tab.active { color: #0a0a0a; }
-  .cx-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 56px;
-    align-items: stretch;
-    margin-top: 28px;
-  }
-  .cx-panel-text { display: flex; flex-direction: column; justify-content: space-between; min-height: 420px; }
-  .cx-panel-num {
-    font-family: var(--bx-display);
-    font-size: clamp(180px, 22vw, 340px);
-    line-height: 0.8;
-    color: #0a0a0a;
-    font-variant-numeric: tabular-nums;
-  }
-  .cx-panel-meta { display: flex; gap: 18px; margin: 26px 0 18px; }
-  .cx-panel-body {
-    font-family: var(--font-title);
-    font-size: clamp(20px, 1.8vw, 26px);
-    line-height: 1.45;
-    letter-spacing: -0.01em;
-    color: #0a0a0a;
-    max-width: 560px;
-    min-height: 5.8em;
-  }
-  .cx-panel-media {
-    position: relative;
-    background: #000000;
-    min-height: 420px;
-    overflow: hidden;
-  }
-  .cx-panel-media .bx-mono { position: absolute; left: 22px; top: 18px; color: #3d3d3a; }
-  .cx-panel-media .cx-wipe {
-    position: absolute;
-    inset: 0;
-    background: #141414;
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-  }
-  .cx-panel-media.swap .cx-wipe { animation: cx-wipe 0.9s var(--bx-ease-io); }
-  @keyframes cx-wipe {
-    0% { transform: scaleX(0); transform-origin: 0 50%; }
-    50% { transform: scaleX(1); transform-origin: 0 50%; }
-    50.1% { transform-origin: 100% 50%; }
-    100% { transform: scaleX(0); transform-origin: 100% 50%; }
-  }
+    .cx-hero-titles .cx-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.9);
+      letter-spacing: -0.04em;
+      margin-top: 0.06em;
+    }
 
-  /* ---------- 03 Around the world (globe) ---------- */
-  .cx-world { padding: 60px 0 120px; }
-  .cx-world-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    border: 1px solid var(--bx-line);
-  }
-  .cx-globe {
-    position: relative;
-    height: min(78vh, 760px);
-    min-height: 480px;
-    background: radial-gradient(ellipse at 50% 50%, #0c0b0a 0%, #030303 70%);
-    border-right: 1px solid var(--bx-line);
-    overflow: hidden;
-  }
-  .cx-globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
-  .cx-globe canvas:active { cursor: grabbing; }
-  .cx-globe-labels { position: absolute; inset: 0; pointer-events: none; }
-  .cx-pin {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    width: 22px;
-    height: 22px;
-    pointer-events: auto;
-    transition: opacity 0.3s ease;
-  }
-  .cx-pin .dot {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 9px;
-    height: 9px;
-    margin: -4.5px 0 0 -4.5px;
-    border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 0 16px rgba(255, 255, 255, 0.6);
-    transition: transform 0.35s var(--bx-ease), background 0.3s ease;
-  }
-  .cx-pin.hq .dot { background: var(--bx-point); box-shadow: 0 0 0 4px rgba(var(--bx-point-rgb), 0.15), 0 0 18px rgba(var(--bx-point-rgb), 0.7); }
-  .cx-pin.active .dot { transform: scale(1.5); background: var(--bx-point); }
-  .cx-pin .tag {
-    position: absolute;
-    top: 50%;
-    left: 22px;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    white-space: nowrap;
-    padding: 6px 9px 7px;
-    background: rgba(5, 5, 5, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    -webkit-backdrop-filter: blur(8px);
-            backdrop-filter: blur(8px);
-    transition: border-color 0.3s ease, opacity 0.3s ease;
-  }
-  .cx-pin.l .tag { left: auto; right: 22px; }
-  .cx-pin .tag b { font-family: var(--font-title); font-size: 13px; font-weight: 600; color: #ffffff; letter-spacing: -0.01em; }
-  .cx-pin .tag span { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.12em; color: var(--bx-gray); font-variant-numeric: tabular-nums; }
-  .cx-pin.active .tag { border-color: rgba(var(--bx-point-rgb), 0.6); }
-  .cx-pin.mini .tag { opacity: 0; pointer-events: none; }
-  .cx-pin.mini:hover .tag { opacity: 1; }
-  .cx-hud {
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    pointer-events: none;
-  }
-  .cx-hud.t { top: 18px; }
-  .cx-hud.b { bottom: 18px; align-items: flex-end; }
-  .cx-hud .bx-mono { color: rgba(255, 255, 255, 0.45); }
-  .cx-legend { display: flex; flex-direction: column; gap: 8px; }
-  .cx-legend span { display: inline-flex; align-items: center; gap: 10px; }
-  .cx-legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-  .cx-globe-ctrl { display: flex; gap: 8px; pointer-events: auto; }
-  .cx-globe-btn {
-    height: 36px;
-    min-width: 36px;
-    padding: 0 12px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 999px;
-    color: #ffffff;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    background: rgba(5, 5, 5, 0.6);
-    transition: all 0.25s ease;
-  }
-  .cx-globe-btn:hover { background: #ffffff; color: #050505; border-color: #ffffff; }
-  .cx-globe-btn.on { border-color: var(--bx-point); color: var(--bx-point); }
-  .cx-globe-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: opacity 0.6s ease; }
-  .cx-globe.ready .cx-globe-loading { opacity: 0; pointer-events: none; }
+    .cx-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s ease, border-color 0.4s ease;
+    }
 
-  .cx-side { display: flex; flex-direction: column; min-height: 0; }
-  .cx-offices { border-bottom: 1px solid var(--bx-line); }
-  .cx-office {
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr) auto;
-    gap: 14px;
-    align-items: center;
-    width: 100%;
-    padding: 16px 22px;
-    text-align: left;
-    border-bottom: 1px solid var(--bx-line-soft);
-    transition: background 0.25s ease;
-  }
-  .cx-office:last-child { border-bottom: none; }
-  .cx-office .idx { font-family: var(--font-mono); font-size: 11px; color: var(--bx-dim); }
-  .cx-office .city { display: flex; flex-direction: column; gap: 3px; }
-  .cx-office .city b {
-    font-family: var(--font-title);
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: rgba(255, 255, 255, 0.6);
-    transition: color 0.25s ease;
-  }
-  .cx-office .city small { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bx-gray); }
-  .cx-office .time {
-    font-family: var(--bx-display);
-    font-size: 30px;
-    line-height: 1;
-    letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.45);
-    font-variant-numeric: tabular-nums;
-    transition: color 0.25s ease;
-  }
-  .cx-office:hover { background: rgba(255, 255, 255, 0.03); }
-  .cx-office:hover .city b { color: #ffffff; }
-  .cx-office.active { background: rgba(var(--bx-point-rgb), 0.05); }
-  .cx-office.active .idx { color: var(--bx-point); }
-  .cx-office.active .city b, .cx-office.active .time { color: #ffffff; }
-  .cx-info { padding: 22px; display: flex; flex-direction: column; gap: 18px; flex: 1; }
-  .cx-info-label {
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    padding: 12px 14px;
-    font-family: var(--font-title);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #ffffff;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .cx-info-label em { font-style: normal; font-family: var(--font-mono); font-weight: 400; color: var(--bx-gray); letter-spacing: 0.1em; }
-  .cx-info-photo {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    background: #000000;
-    border: 1px solid #141414;
-    overflow: hidden;
-  }
-  .cx-info-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cx-info-photo .bx-mono { position: absolute; left: 14px; top: 12px; color: #3d3d3a; }
-  .cx-info-desc {
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.7);
-  }
+    .cx-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--bx-point);
+      transform: translateY(101%);
+      transition: transform 0.5s var(--bx-ease);
+    }
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 1000px) {
-    .cx-world-grid { grid-template-columns: 1fr; }
-    .cx-globe { border-right: none; border-bottom: 1px solid var(--bx-line); height: 70vh; }
-    .cx-panel { grid-template-columns: 1fr; gap: 28px; }
-    .cx-panel-text { min-height: 0; }
-    .cx-panel-media { min-height: 0; aspect-ratio: 16 / 10; }
-  }
-  @media (max-width: 800px) {
-    .cx-tabs { grid-template-columns: 1fr 1fr; }
-    .cx-panel-num { font-size: 160px; }
-    .cx-media .tl { left: 20px; }
-    .cx-media .br { right: 20px; }
-    .cx-globe { height: 62vh; min-height: 380px; }
-    .cx-hud.b .cx-legend { display: none; }
-    .cx-pin.mini .tag { display: none; }
-  }
-</style>
+    .cx-cta:hover {
+      color: #050505;
+      border-color: var(--bx-point);
+    }
+
+    .cx-cta:hover::before {
+      transform: translateY(0);
+    }
+
+    .cx-cta span {
+      position: relative;
+    }
+
+    /* ---------- Full-bleed media ---------- */
+    .cx-media-sec {
+      padding: 0 0 10px;
+    }
+
+    .cx-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 6;
+      min-height: 280px;
+      background: #000000;
+      border-top: 1px solid #141414;
+      border-bottom: 1px solid #141414;
+      overflow: hidden;
+    }
+
+    .cx-media .bx-mono {
+      position: absolute;
+      color: #3d3d3a;
+    }
+
+    .cx-media .tl {
+      left: 40px;
+      top: 24px;
+    }
+
+    .cx-media .br {
+      right: 40px;
+      bottom: 24px;
+    }
+
+    .cx-media::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 30%;
+      left: -30%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.025), transparent);
+      animation: cx-sweep 7s var(--bx-ease-io) infinite;
+    }
+
+    @keyframes cx-sweep {
+
+      60%,
+      100% {
+        left: 110%;
+      }
+    }
+
+    /* ---------- 01 Who we are ---------- */
+    .cx-who-title {
+      font-family: var(--font-title);
+      font-size: clamp(34px, 4.2vw, 64px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 36px;
+    }
+
+    .cx-who-desc {
+      font-family: var(--font-title);
+      font-size: clamp(19px, 1.6vw, 23px);
+      line-height: 1.55;
+      letter-spacing: -0.005em;
+      color: rgba(255, 255, 255, 0.66);
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .cx-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      padding-bottom: 4px;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .cx-link .arr {
+      transition: transform 0.4s var(--bx-ease);
+    }
+
+    .cx-link:hover {
+      color: var(--bx-point);
+      border-color: var(--bx-point);
+    }
+
+    .cx-link:hover .arr {
+      transform: translate(3px, -3px);
+    }
+
+    /* ---------- 02 How we work (light) ---------- */
+    .cx-how {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 40px 0 130px;
+    }
+
+    .cx-how .bx-rowhead {
+      border-color: var(--border-color);
+    }
+
+    .cx-how .bx-mono {
+      color: var(--text-muted);
+    }
+
+    .cx-how .bx-rowhead .bx-idx {
+      color: var(--bx-point-ink);
+    }
+
+    .cx-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .cx-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 20px 20px 22px 0;
+      text-align: left;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .cx-tab b {
+      font-family: var(--font-title);
+      font-size: clamp(22px, 2.2vw, 32px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: inherit;
+    }
+
+    .cx-tab .bar {
+      position: absolute;
+      left: 0;
+      right: 20px;
+      top: -1px;
+      height: 2px;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .cx-tab .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: #0a0a0a;
+    }
+
+    .cx-tab:hover {
+      color: var(--text-secondary);
+    }
+
+    .cx-tab.active {
+      color: #0a0a0a;
+    }
+
+    .cx-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 56px;
+      align-items: stretch;
+      margin-top: 28px;
+    }
+
+    .cx-panel-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 420px;
+    }
+
+    .cx-panel-num {
+      font-family: var(--bx-display);
+      font-size: clamp(180px, 22vw, 340px);
+      line-height: 0.8;
+      color: #0a0a0a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cx-panel-meta {
+      display: flex;
+      gap: 18px;
+      margin: 26px 0 18px;
+    }
+
+    .cx-panel-body {
+      font-family: var(--font-title);
+      font-size: clamp(20px, 1.8vw, 26px);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: #0a0a0a;
+      max-width: 560px;
+      min-height: 5.8em;
+    }
+
+    .cx-panel-media {
+      position: relative;
+      background: #000000;
+      min-height: 420px;
+      overflow: hidden;
+    }
+
+    .cx-panel-media .bx-mono {
+      position: absolute;
+      left: 22px;
+      top: 18px;
+      color: #3d3d3a;
+    }
+
+    .cx-panel-media .cx-wipe {
+      position: absolute;
+      inset: 0;
+      background: #141414;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+    }
+
+    .cx-panel-media.swap .cx-wipe {
+      animation: cx-wipe 0.9s var(--bx-ease-io);
+    }
+
+    @keyframes cx-wipe {
+      0% {
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+      }
+
+      50% {
+        transform: scaleX(1);
+        transform-origin: 0 50%;
+      }
+
+      50.1% {
+        transform-origin: 100% 50%;
+      }
+
+      100% {
+        transform: scaleX(0);
+        transform-origin: 100% 50%;
+      }
+    }
+
+    /* ---------- 03 Around the world (globe) ---------- */
+    .cx-world {
+      padding: 60px 0 120px;
+    }
+
+    .cx-world-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      border: 1px solid var(--bx-line);
+    }
+
+    .cx-globe {
+      position: relative;
+      height: min(78vh, 760px);
+      min-height: 480px;
+      background: radial-gradient(ellipse at 50% 50%, #0c0b0a 0%, #030303 70%);
+      border-right: 1px solid var(--bx-line);
+      overflow: hidden;
+    }
+
+    .cx-globe canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    .cx-globe canvas:active {
+      cursor: grabbing;
+    }
+
+    .cx-globe-labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .cx-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      pointer-events: auto;
+      transition: opacity 0.3s ease;
+    }
+
+    .cx-pin .dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      margin: -4.5px 0 0 -4.5px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 0 16px rgba(255, 255, 255, 0.6);
+      transition: transform 0.35s var(--bx-ease), background 0.3s ease;
+    }
+
+    .cx-pin.hq .dot {
+      background: var(--bx-point);
+      box-shadow: 0 0 0 4px rgba(var(--bx-point-rgb), 0.15), 0 0 18px rgba(var(--bx-point-rgb), 0.7);
+    }
+
+    .cx-pin.active .dot {
+      transform: scale(1.5);
+      background: var(--bx-point);
+    }
+
+    .cx-pin .tag {
+      position: absolute;
+      top: 50%;
+      left: 22px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      white-space: nowrap;
+      padding: 6px 9px 7px;
+      background: rgba(5, 5, 5, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: border-color 0.3s ease, opacity 0.3s ease;
+    }
+
+    .cx-pin.l .tag {
+      left: auto;
+      right: 22px;
+    }
+
+    .cx-pin .tag b {
+      font-family: var(--font-title);
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .cx-pin .tag span {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: var(--bx-gray);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cx-pin.active .tag {
+      border-color: rgba(var(--bx-point-rgb), 0.6);
+    }
+
+    .cx-pin.mini .tag {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cx-pin.mini:hover .tag {
+      opacity: 1;
+    }
+
+    .cx-hud {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .cx-hud.t {
+      top: 18px;
+    }
+
+    .cx-hud.b {
+      bottom: 18px;
+      align-items: flex-end;
+    }
+
+    .cx-hud .bx-mono {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .cx-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cx-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cx-legend i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .cx-globe-ctrl {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .cx-globe-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(5, 5, 5, 0.6);
+      transition: all 0.25s ease;
+    }
+
+    .cx-globe-btn:hover {
+      background: #ffffff;
+      color: #050505;
+      border-color: #ffffff;
+    }
+
+    .cx-globe-btn.on {
+      border-color: var(--bx-point);
+      color: var(--bx-point);
+    }
+
+    .cx-globe-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease;
+    }
+
+    .cx-globe.ready .cx-globe-loading {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cx-side {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .cx-offices {
+      border-bottom: 1px solid var(--bx-line);
+    }
+
+    .cx-office {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      width: 100%;
+      padding: 16px 22px;
+      text-align: left;
+      border-bottom: 1px solid var(--bx-line-soft);
+      transition: background 0.25s ease;
+    }
+
+    .cx-office:last-child {
+      border-bottom: none;
+    }
+
+    .cx-office .idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--bx-dim);
+    }
+
+    .cx-office .city {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cx-office .city b {
+      font-family: var(--font-title);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.6);
+      transition: color 0.25s ease;
+    }
+
+    .cx-office .city small {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bx-gray);
+    }
+
+    .cx-office .time {
+      font-family: var(--bx-display);
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.45);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.25s ease;
+    }
+
+    .cx-office:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .cx-office:hover .city b {
+      color: #ffffff;
+    }
+
+    .cx-office.active {
+      background: rgba(var(--bx-point-rgb), 0.05);
+    }
+
+    .cx-office.active .idx {
+      color: var(--bx-point);
+    }
+
+    .cx-office.active .city b,
+    .cx-office.active .time {
+      color: #ffffff;
+    }
+
+    .cx-info {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .cx-info-label {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 12px 14px;
+      font-family: var(--font-title);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cx-info-label em {
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      color: var(--bx-gray);
+      letter-spacing: 0.1em;
+    }
+
+    .cx-info-photo {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      border: 1px solid #141414;
+      overflow: hidden;
+    }
+
+    .cx-info-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cx-info-photo .bx-mono {
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      color: #3d3d3a;
+    }
+
+    .cx-info-desc {
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1000px) {
+      .cx-world-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cx-globe {
+        border-right: none;
+        border-bottom: 1px solid var(--bx-line);
+        height: 70vh;
+      }
+
+      .cx-panel {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .cx-panel-text {
+        min-height: 0;
+      }
+
+      .cx-panel-media {
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .cx-tabs {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cx-panel-num {
+        font-size: 160px;
+      }
+
+      .cx-media .tl {
+        left: 20px;
+      }
+
+      .cx-media .br {
+        right: 20px;
+      }
+
+      .cx-globe {
+        height: 62vh;
+        min-height: 380px;
+      }
+
+      .cx-hud.b .cx-legend {
+        display: none;
+      }
+
+      .cx-pin.mini .tag {
+        display: none;
+      }
+    }
+  </style>
 </head>
+
 <body class="page-dark-header bx-page">
-<!-- Intro curtain: a short count-up, then six columns lift away -->
-<div aria-hidden="true" class="bx-intro" id="bx-intro">
-<div class="bx-intro-cols"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<div class="bx-intro-meta">
-<div class="bx-intro-label">
-<span class="bx-mono bx-point">Careers</span>
-<span class="bx-mono">Building the team</span>
-</div>
-<span class="bx-intro-count" id="bx-intro-count">000</span>
-</div>
-<div class="bx-intro-bar"><i id="bx-intro-bar"></i></div>
-</div>
-<header class="header">
-<div class="container header-container">
-<a class="logo-link" href="index.html">
-<img alt="Asperitas Logo" class="logo-img" src="assets/logo-horizontal-white.png"/>
-</a>
-<button aria-label="Toggle navigation" class="mobile-nav-toggle" id="mobile-toggle">
-<span></span>
-<span></span>
-<span></span>
-</button>
-<ul class="nav-menu" id="nav-menu">
-<li><a class="nav-link" href="technology-biodiversity.html">Biodiversity</a></li>
-<li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="technology-ai.html">AI</a>
-<div class="vertical-panel">
-<div class="container vertical-panel-inner vertical-panel-inner-2col">
-<div class="vertical-panel-col vertical-panel-desc">
-<span class="company-panel-heading scramble-text">AI</span>
-<p class="company-panel-desc">AI research infrastructure that turns biological information into scientific knowledge.</p>
-</div>
-<div class="vertical-panel-col vertical-products-col static-visible">
-<span class="company-panel-label scramble-text">Research</span>
-<ul class="vertical-products-list">
-<li><a href="technology-ai.html#labeling"><span class="scramble-text">Context Labeling</span></a></li>
-<li><a href="technology-ai.html#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
-<li><a href="technology-ai.html#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
-<li><a href="technology-ai.html#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
-</ul>
-</div>
-</div>
-</div>
-</li>
-<li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-therapeutics.html">Pharma</a>
-<div class="vertical-panel">
-<div class="container vertical-panel-inner">
-<div class="vertical-panel-col vertical-panel-desc">
-<span class="company-panel-heading scramble-text">Pharma</span>
-<p class="company-panel-desc">Exploring novel biopharmaceutical applications derived from our extensive Biological Knowledge Graph.</p>
-</div>
-<div class="vertical-panel-col">
-<span class="company-panel-label scramble-text">Pharma</span>
-<ul class="vertical-tech-list">
-<li>Vaccine</li>
-<li class="tech-item-has-products">Epigenetic Therapy</li>
-</ul>
-</div>
-<div class="vertical-panel-col vertical-products-col">
-<span class="company-panel-label scramble-text">Products</span>
-<ul class="vertical-products-list">
-<li class="scramble-text">t-Degron Therapy</li>
-</ul>
-</div>
-</div>
-</div>
-</li>
-<li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-environment.html">Environment</a>
-<div class="vertical-panel">
-<div class="container vertical-panel-inner">
-<div class="vertical-panel-col vertical-panel-desc">
-<span class="company-panel-heading scramble-text">Environment</span>
-<p class="company-panel-desc">Engineering biological systems that remediate, monitor, and restore natural environments.</p>
-</div>
-<div class="vertical-panel-col">
-<span class="company-panel-label scramble-text">Environment</span>
-<ul class="vertical-tech-list">
-<li class="tech-item-has-products">Bioplastic</li>
-<li>Biofuel</li>
-<li>Biocatalysts &amp; Biomaterials</li>
-</ul>
-</div>
-<div class="vertical-panel-col vertical-products-col">
-<span class="company-panel-label scramble-text">Products</span>
-<ul class="vertical-products-list">
-<li><a href="biopatch.html"><span class="scramble-text">Biopatch</span></a></li>
-</ul>
-</div>
-</div>
-</div>
-</li>
-<li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-food-agriculture.html">Food &amp; Agriculture</a>
-<div class="vertical-panel">
-<div class="container vertical-panel-inner">
-<div class="vertical-panel-col vertical-panel-desc">
-<span class="company-panel-heading scramble-text">Food &amp; Agriculture</span>
-<p class="company-panel-desc">Engineering the next generation of crops for extreme environments and novel phenotypic expressions.</p>
-</div>
-<div class="vertical-panel-col">
-<span class="company-panel-label scramble-text">Food &amp; Agriculture</span>
-<ul class="vertical-tech-list">
-<li class="tech-item-has-products">Autoluminescent Plant</li>
-<li>Lunar Regolith Cultivation</li>
-<li>Precision Fermentation</li>
-</ul>
-</div>
-<div class="vertical-panel-col vertical-products-col">
-<span class="company-panel-label scramble-text">Products</span>
-<ul class="vertical-products-list">
-<li><a href="research-food-agriculture.html#vitraya"><span class="scramble-text">VITRAYA</span></a></li>
-</ul>
-</div>
-</div>
-</div>
-</li>
-</ul>
-<div class="nav-item-dropdown company-item">
-<span class="nav-link company-trigger active">Company <span class="company-plus">+</span></span>
-<div class="company-panel">
-<div class="container company-panel-inner">
-<div class="company-panel-col company-panel-brand">
-<span class="company-panel-heading scramble-text">Asperitas Bioscience</span>
-<p class="company-panel-desc">Asperitas Inc. is a synthetic biology company that discovers novel biological intelligence from the world's biodiversity and converts it into programmable products.</p>
-<div class="company-panel-contact">
-<span class="company-panel-label scramble-text">Contact</span>
-<a href="mailto:business@asperitas.bio">business@asperitas.bio</a>
-</div>
-<div class="company-panel-social">
-<span class="company-panel-label scramble-text">Social</span>
-<div class="company-social-links">
-<a href="https://x.com/asperitasbio" rel="noopener noreferrer" target="_blank">X</a>
-<a href="https://www.youtube.com/channel/UC_bVzHAuptraVmTzlAqN8Nw" rel="noopener noreferrer" target="_blank">YT</a>
-<a href="https://www.instagram.com/asperitasbio" rel="noopener noreferrer" target="_blank">IG</a>
-<a href="https://www.linkedin.com/company/asperitasbio/" rel="noopener noreferrer" target="_blank">LI</a>
-</div>
-</div>
-</div>
-<div class="company-panel-col">
-<span class="company-panel-label scramble-text">Company</span>
-<ul class="company-panel-list">
-<li><a href="mission.html">Mission</a></li>
-<li><a href="newsroom.html">Newsroom</a></li>
-<li><a href="leadership.html">Leadership</a></li>
-<li><a href="store.html">Store</a></li>
-</ul>
-</div>
-<div class="company-panel-col">
-<span class="company-panel-label scramble-text">Work with us</span>
-<ul class="company-panel-list">
-<li><a href="careers.html">Careers</a></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-</div>
-</header>
-<!-- Hero: stays pinned while the rest of the page slides up over it -->
-<section class="bx-hero is-min" id="bx-hero">
-<div aria-hidden="true" class="bx-hero-field"></div>
-<div class="cx-hero-titles bx-hero-stack bx-hero-move">
-<h1 aria-label="Make Future with Asperitas">
-<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.32">MAKE FUTURE</span>
-<span aria-hidden="true" class="bx-hero-title cx-outline bx-split bx-fit" data-fit-vh="0.2">WITH ASPERITAS</span>
-</h1>
-<p class="bx-hero-sub bx-fade">Hard work, on hard problems — from parts of the natural world most labs never touch.</p>
-</div>
-<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
-</section>
+  <!-- Intro curtain: a short count-up, then six columns lift away -->
+  <div aria-hidden="true" class="bx-intro" id="bx-intro">
+    <div class="bx-intro-cols"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="bx-intro-meta">
+      <div class="bx-intro-label">
+        <span class="bx-mono bx-point">Careers</span>
+        <span class="bx-mono">Building the team</span>
+      </div>
+      <span class="bx-intro-count" id="bx-intro-count">000</span>
+    </div>
+    <div class="bx-intro-bar"><i id="bx-intro-bar"></i></div>
+  </div>
+  <header class="header">
+    <div class="container header-container">
+      <a class="logo-link" href="index.html">
+        <img alt="Asperitas Logo" class="logo-img" src="assets/logo-horizontal-white.png" />
+      </a>
+      <button aria-label="Toggle navigation" class="mobile-nav-toggle" id="mobile-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a class="nav-link" href="technology-biodiversity.html">Biodiversity</a></li>
+        <li class="nav-item-dropdown vertical-item">
+          <a class="nav-link" href="technology-ai.html">AI</a>
+          <div class="vertical-panel">
+            <div class="container vertical-panel-inner vertical-panel-inner-2col">
+              <div class="vertical-panel-col vertical-panel-desc">
+                <span class="company-panel-heading scramble-text">AI</span>
+                <p class="company-panel-desc">AI research infrastructure that turns biological information into
+                  scientific knowledge.</p>
+              </div>
+              <div class="vertical-panel-col vertical-products-col static-visible">
+                <span class="company-panel-label scramble-text">Research</span>
+                <ul class="vertical-products-list">
+                  <li><a href="technology-ai.html#labeling"><span class="scramble-text">Context Labeling</span></a></li>
+                  <li><a href="technology-ai.html#gri"><span class="scramble-text">Reasoning Intelligence</span></a>
+                  </li>
+                  <li><a href="technology-ai.html#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
+                  <li><a href="technology-ai.html#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item-dropdown vertical-item">
+          <a class="nav-link" href="research-therapeutics.html">Pharma</a>
+          <div class="vertical-panel">
+            <div class="container vertical-panel-inner">
+              <div class="vertical-panel-col vertical-panel-desc">
+                <span class="company-panel-heading scramble-text">Pharma</span>
+                <p class="company-panel-desc">Exploring novel biopharmaceutical applications derived from our extensive
+                  Biological Knowledge Graph.</p>
+              </div>
+              <div class="vertical-panel-col">
+                <span class="company-panel-label scramble-text">Pharma</span>
+                <ul class="vertical-tech-list">
+                  <li>Vaccine</li>
+                  <li class="tech-item-has-products">Epigenetic Therapy</li>
+                </ul>
+              </div>
+              <div class="vertical-panel-col vertical-products-col">
+                <span class="company-panel-label scramble-text">Products</span>
+                <ul class="vertical-products-list">
+                  <li class="scramble-text">t-Degron Therapy</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item-dropdown vertical-item">
+          <a class="nav-link" href="research-environment.html">Environment</a>
+          <div class="vertical-panel">
+            <div class="container vertical-panel-inner">
+              <div class="vertical-panel-col vertical-panel-desc">
+                <span class="company-panel-heading scramble-text">Environment</span>
+                <p class="company-panel-desc">Engineering biological systems that remediate, monitor, and restore
+                  natural environments.</p>
+              </div>
+              <div class="vertical-panel-col">
+                <span class="company-panel-label scramble-text">Environment</span>
+                <ul class="vertical-tech-list">
+                  <li class="tech-item-has-products">Bioplastic</li>
+                  <li>Biofuel</li>
+                  <li>Biocatalysts &amp; Biomaterials</li>
+                </ul>
+              </div>
+              <div class="vertical-panel-col vertical-products-col">
+                <span class="company-panel-label scramble-text">Products</span>
+                <ul class="vertical-products-list">
+                  <li><a href="biopatch.html"><span class="scramble-text">Biopatch</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item-dropdown vertical-item">
+          <a class="nav-link" href="research-food-agriculture.html">Food &amp; Agriculture</a>
+          <div class="vertical-panel">
+            <div class="container vertical-panel-inner">
+              <div class="vertical-panel-col vertical-panel-desc">
+                <span class="company-panel-heading scramble-text">Food &amp; Agriculture</span>
+                <p class="company-panel-desc">Engineering the next generation of crops for extreme environments and
+                  novel phenotypic expressions.</p>
+              </div>
+              <div class="vertical-panel-col">
+                <span class="company-panel-label scramble-text">Food &amp; Agriculture</span>
+                <ul class="vertical-tech-list">
+                  <li class="tech-item-has-products">Autoluminescent Plant</li>
+                  <li>Lunar Regolith Cultivation</li>
+                  <li>Precision Fermentation</li>
+                </ul>
+              </div>
+              <div class="vertical-panel-col vertical-products-col">
+                <span class="company-panel-label scramble-text">Products</span>
+                <ul class="vertical-products-list">
+                  <li><a href="research-food-agriculture.html#vitraya"><span class="scramble-text">VITRAYA</span></a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-item-dropdown company-item">
+        <span class="nav-link company-trigger active">Company <span class="company-plus">+</span></span>
+        <div class="company-panel">
+          <div class="container company-panel-inner">
+            <div class="company-panel-col company-panel-brand">
+              <span class="company-panel-heading scramble-text">Asperitas Bioscience</span>
+              <p class="company-panel-desc">Asperitas Inc. is a synthetic biology company that discovers novel
+                biological intelligence from the world's biodiversity and converts it into programmable products.</p>
+              <div class="company-panel-contact">
+                <span class="company-panel-label scramble-text">Contact</span>
+                <a href="mailto:business@asperitas.bio">business@asperitas.bio</a>
+              </div>
+              <div class="company-panel-social">
+                <span class="company-panel-label scramble-text">Social</span>
+                <div class="company-social-links">
+                  <a href="https://x.com/asperitasbio" rel="noopener noreferrer" target="_blank">X</a>
+                  <a href="https://www.youtube.com/channel/UC_bVzHAuptraVmTzlAqN8Nw" rel="noopener noreferrer"
+                    target="_blank">YT</a>
+                  <a href="https://www.instagram.com/asperitasbio" rel="noopener noreferrer" target="_blank">IG</a>
+                  <a href="https://www.linkedin.com/company/asperitasbio/" rel="noopener noreferrer"
+                    target="_blank">LI</a>
+                </div>
+              </div>
+            </div>
+            <div class="company-panel-col">
+              <span class="company-panel-label scramble-text">Company</span>
+              <ul class="company-panel-list">
+                <li><a href="mission.html">Mission</a></li>
+                <li><a href="newsroom.html">Newsroom</a></li>
+                <li><a href="leadership.html">Leadership</a></li>
+                <li><a href="store.html">Store</a></li>
+              </ul>
+            </div>
+            <div class="company-panel-col">
+              <span class="company-panel-label scramble-text">Work with us</span>
+              <ul class="company-panel-list">
+                <li><a href="careers.html">Careers</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- Hero: stays pinned while the rest of the page slides up over it -->
+  <section class="bx-hero is-min" id="bx-hero">
+    <div aria-hidden="true" class="bx-hero-field"></div>
+    <div class="cx-hero-titles bx-hero-stack bx-hero-move">
+      <h1 aria-label="Make Future with Asperitas">
+        <span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.32">MAKE FUTURE</span>
+        <span aria-hidden="true" class="bx-hero-title cx-outline bx-split bx-fit" data-fit-vh="0.2">WITH
+          ASPERITAS</span>
+      </h1>
+      <p class="bx-hero-sub bx-fade">Hard work, on hard problems — from parts of the natural world most labs never
+        touch.</p>
+    </div>
+    <a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24">
+        <path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path>
+      </svg></a>
+  </section>
 
-<div class="bx-main" id="bx-main">
+  <div class="bx-main" id="bx-main">
 
-<!-- Full-bleed media (image to come) -->
-<section class="cx-media-sec">
-<div class="cx-media bx-r">
-</div>
-</section>
+    <!-- Full-bleed media (image to come) -->
+    <section class="cx-media-sec">
+      <div class="cx-media bx-r">
+      </div>
+    </section>
 
-<!-- 01 Who we are -->
-<section class="bx-section">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">Who we are</span></div>
-<div class="bx-statement-grid">
-<div class="bx-r">
-<h2 class="cx-who-title">Asperitas is not a traditional biotech company.</h2>
-<p class="cx-who-desc">This is hard work, on hard problems, sourced from parts of the natural world most labs never touch. If that isn't for you, then that's OK. But if you're ready to turn overlooked biodiversity into programmable biology, if you want ownership over real research from day one, if you value working in the lab as much as in the field — then we want to hear from you.</p>
-<a class="cx-link" href="https://bca87jmu.ninehire.site/?lang=en" rel="noopener noreferrer" target="_blank">Explore Open Roles <span class="arr">↗</span></a>
-</div>
-</div>
-</div>
-</section>
+    <!-- 01 Who we are -->
+    <section class="bx-section">
+      <div class="container">
+        <div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">Who we
+            are</span></div>
+        <div class="bx-statement-grid">
+          <div class="bx-r">
+            <h2 class="cx-who-title">Asperitas is not a traditional biotech company.</h2>
+            <p class="cx-who-desc">This is hard work, on hard problems, sourced from parts of the natural world most
+              labs never touch. If that isn't for you, then that's OK. But if you're ready to turn overlooked
+              biodiversity into programmable biology, if you want ownership over real research from day one, if you
+              value working in the lab as much as in the field — then we want to hear from you.</p>
+            <a class="cx-link" href="https://bca87jmu.ninehire.site/?lang=en" rel="noopener noreferrer"
+              target="_blank">Explore Open Roles <span class="arr">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- 02 How we work (light) -->
-<section class="cx-how">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono">How we work</span></div>
-<span aria-hidden="true" class="bx-elastic is-dark">How we work</span>
-<div class="cx-tabs bx-r" id="cx-tabs" role="tablist">
-<button aria-selected="true" class="cx-tab active" data-index="0" role="tab" type="button"><span class="bar"><i></i></span><span class="bx-mono">01</span><b>New</b></button>
-<button aria-selected="false" class="cx-tab" data-index="1" role="tab" type="button"><span class="bar"><i></i></span><span class="bx-mono">02</span><b>Autonomy</b></button>
-<button aria-selected="false" class="cx-tab" data-index="2" role="tab" type="button"><span class="bar"><i></i></span><span class="bx-mono">03</span><b>Speed</b></button>
-<button aria-selected="false" class="cx-tab" data-index="3" role="tab" type="button"><span class="bar"><i></i></span><span class="bx-mono">04</span><b>Scale</b></button>
-</div>
-<div class="cx-panel bx-r" id="cx-panel">
-<div class="cx-panel-text">
-<span class="cx-panel-num" id="cx-panel-num">01</span>
-<div>
-<div class="cx-panel-meta"><span class="bx-mono" id="cx-panel-index">01 / 04</span><span class="bx-mono" id="cx-panel-label">New</span></div>
-<p class="cx-panel-body" id="cx-panel-body">New biology starts with new biodiversity. Every organism we bring into the lab from an unexplored ecosystem is a chance to run research nobody else can — because nobody else has access to the same specimen.</p>
-</div>
-</div>
-<div class="cx-panel-media" id="cx-panel-media"><span class="cx-wipe"></span></div>
-</div>
-</div>
-</section>
+    <!-- 02 How we work (light) -->
+    <section class="cx-how">
+      <div class="container">
+        <div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono">How we work</span>
+        </div>
+        <span aria-hidden="true" class="bx-elastic is-dark">How we work</span>
+        <div class="cx-tabs bx-r" id="cx-tabs" role="tablist">
+          <button aria-selected="true" class="cx-tab active" data-index="0" role="tab" type="button"><span
+              class="bar"><i></i></span><span class="bx-mono">01</span><b>New</b></button>
+          <button aria-selected="false" class="cx-tab" data-index="1" role="tab" type="button"><span
+              class="bar"><i></i></span><span class="bx-mono">02</span><b>Autonomy</b></button>
+          <button aria-selected="false" class="cx-tab" data-index="2" role="tab" type="button"><span
+              class="bar"><i></i></span><span class="bx-mono">03</span><b>Speed</b></button>
+          <button aria-selected="false" class="cx-tab" data-index="3" role="tab" type="button"><span
+              class="bar"><i></i></span><span class="bx-mono">04</span><b>Scale</b></button>
+        </div>
+        <div class="cx-panel bx-r" id="cx-panel">
+          <div class="cx-panel-text">
+            <span class="cx-panel-num" id="cx-panel-num">01</span>
+            <div>
+              <div class="cx-panel-meta"><span class="bx-mono" id="cx-panel-index">01 / 04</span><span class="bx-mono"
+                  id="cx-panel-label">New</span></div>
+              <p class="cx-panel-body" id="cx-panel-body">New biology starts with new biodiversity. Every organism we
+                bring into the lab from an unexplored ecosystem is a chance to run research nobody else can — because
+                nobody else has access to the same specimen.</p>
+            </div>
+          </div>
+          <div class="cx-panel-media" id="cx-panel-media"><span class="cx-wipe"></span></div>
+        </div>
+      </div>
+    </section>
 
-<!-- 03 Around the world: globe -->
-<section class="cx-world" id="world">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Asperitas all around the world</span></div>
-<span aria-hidden="true" class="bx-elastic">All around the world</span>
-<div class="cx-world-grid bx-r">
-<div class="cx-globe" id="cx-globe">
-<canvas id="cx-globe-cv"></canvas>
-<div class="cx-globe-labels" id="cx-globe-labels"></div>
-<div class="cx-hud b">
-<div class="cx-legend">
-<span class="bx-mono"><i style="background:var(--bx-point)"></i>Headquarters</span>
-<span class="bx-mono"><i style="background:#ffffff"></i>Offices &amp; sites</span>
-<span class="bx-mono"><i style="background:rgba(var(--bx-point-rgb), 0.45)"></i>Sourcing regions</span>
-</div>
-<div class="cx-globe-ctrl">
-<button aria-label="Previous location" class="cx-globe-btn" id="cx-prev" type="button">←</button>
-<button aria-label="Next location" class="cx-globe-btn" id="cx-next" type="button">→</button>
-<button class="cx-globe-btn on" id="cx-overview" type="button">Overview</button>
-</div>
-</div>
-<div class="cx-globe-loading"><span class="bx-mono">Loading globe…</span></div>
-</div>
-<div class="cx-side">
-<div class="cx-offices" id="cx-offices"></div>
-<div class="cx-info">
-<div class="cx-info-label"><span id="cx-info-label">Newark, United States</span></div>
-<div class="cx-info-photo" id="cx-info-photo"></div>
-<p class="cx-info-desc" id="cx-info-desc">Established in Newark, Delaware, Asperitas HQ is our U.S. headquarters and the registered seat of Asperitas Inc., a Delaware C-Corporation. This office handles corporate governance, legal and regulatory filings, and financial operations for the company as a whole.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
+    <!-- 03 Around the world: globe -->
+    <section class="cx-world" id="world">
+      <div class="container">
+        <div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Asperitas all
+            around the world</span></div>
+        <span aria-hidden="true" class="bx-elastic">All around the world</span>
+        <div class="cx-world-grid bx-r">
+          <div class="cx-globe" id="cx-globe">
+            <canvas id="cx-globe-cv"></canvas>
+            <div class="cx-globe-labels" id="cx-globe-labels"></div>
+            <div class="cx-hud b">
+              <div class="cx-legend">
+                <span class="bx-mono"><i style="background:var(--bx-point)"></i>Headquarters</span>
+                <span class="bx-mono"><i style="background:#ffffff"></i>Offices &amp; sites</span>
+                <span class="bx-mono"><i style="background:rgba(var(--bx-point-rgb), 0.45)"></i>Sourcing regions</span>
+              </div>
+              <div class="cx-globe-ctrl">
+                <button aria-label="Previous location" class="cx-globe-btn" id="cx-prev" type="button">←</button>
+                <button aria-label="Next location" class="cx-globe-btn" id="cx-next" type="button">→</button>
+                <button class="cx-globe-btn on" id="cx-overview" type="button">Overview</button>
+              </div>
+            </div>
+            <div class="cx-globe-loading"><span class="bx-mono">Loading globe…</span></div>
+          </div>
+          <div class="cx-side">
+            <div class="cx-offices" id="cx-offices"></div>
+            <div class="cx-info">
+              <div class="cx-info-label"><span id="cx-info-label">Newark, United States</span></div>
+              <div class="cx-info-photo" id="cx-info-photo"></div>
+              <p class="cx-info-desc" id="cx-info-desc">Established in Newark, Delaware, Asperitas HQ is our U.S.
+                headquarters and the registered seat of Asperitas Inc., a Delaware C-Corporation. This office handles
+                corporate governance, legal and regulatory filings, and financial operations for the company as a whole.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
 
 
-<!-- Open roles -->
-<section class="bx-next">
-<div class="container">
-<a class="bx-next-link" href="https://bca87jmu.ninehire.site/?lang=en" rel="noopener noreferrer" target="_blank">
-<span class="bx-mono">Join us</span>
-<span class="bx-next-title">Open roles <span class="arr">↗</span></span>
-</a>
-</div>
-</section>
+    <!-- Open roles -->
+    <section class="bx-next">
+      <div class="container">
+        <a class="bx-next-link" href="https://bca87jmu.ninehire.site/?lang=en" rel="noopener noreferrer"
+          target="_blank">
+          <span class="bx-mono">Join us</span>
+          <span class="bx-next-title">Open roles <span class="arr">↗</span></span>
+        </a>
+      </div>
+    </section>
 
-</div>
-<footer class="footer">
-<div class="container">
-<div class="footer-grid">
-<div class="footer-logo-col">
-<img alt="Asperitas Logo" class="footer-logo" src="assets/logo-horizontal-white.png"/>
-</div>
-<div class="footer-company-col">
-<span class="footer-col-title">Company</span>
-<ul class="footer-link-list">
-<li><a href="mission.html">Mission</a></li>
-<li><a href="newsroom.html">Newsroom</a></li>
-<li><a href="leadership.html">Leadership</a></li>
-<li><a href="store.html">Store</a></li>
-</ul>
-</div>
-<div class="footer-work-col">
-<span class="footer-col-title">Work With Us</span>
-<ul class="footer-link-list">
-<li><a href="careers.html">Careers</a></li>
-</ul>
-</div>
-<div class="footer-social-col">
-<span class="footer-col-title">Social</span>
-<ul class="footer-link-list">
-<li><a href="https://x.com/asperitasbio" rel="noopener noreferrer" target="_blank">X</a></li>
-<li><a href="https://www.youtube.com/channel/UC_bVzHAuptraVmTzlAqN8Nw" rel="noopener noreferrer" target="_blank">YouTube</a></li>
-<li><a href="https://www.instagram.com/asperitasbio" rel="noopener noreferrer" target="_blank">Instagram</a></li>
-<li><a href="https://www.linkedin.com/company/asperitasbio/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
-</ul>
-</div>
-<div class="footer-contact-col">
-<span class="footer-col-title">Contact</span>
-<a href="mailto:business@asperitas.bio">business@asperitas.bio</a>
-</div>
-<div class="footer-bottom-col">
-<p class="footer-copyright">COPYRIGHT &copy; 2026 ASPERITAS</p>
-<div class="footer-legal-links">
-<a href="privacy-policy.html">Privacy Policy</a>
-<a href="terms.html">Terms Of Use</a>
-</div>
-</div>
-</div>
-</div>
-</footer>
-<script src="js/main.js"></script>
-<script src="js/bx.js"></script>
-<script>
-(function () {
-  'use strict';
-  const { $, $$, clamp01, reduceMotion, fmtCoord, loadScript } = window.BX;
+  </div>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-col">
+          <img alt="Asperitas Logo" class="footer-logo" src="assets/logo-horizontal-white.png" />
+        </div>
+        <div class="footer-company-col">
+          <span class="footer-col-title">Company</span>
+          <ul class="footer-link-list">
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="newsroom.html">Newsroom</a></li>
+            <li><a href="leadership.html">Leadership</a></li>
+            <li><a href="store.html">Store</a></li>
+          </ul>
+        </div>
+        <div class="footer-work-col">
+          <span class="footer-col-title">Work With Us</span>
+          <ul class="footer-link-list">
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-social-col">
+          <span class="footer-col-title">Social</span>
+          <ul class="footer-link-list">
+            <li><a href="https://x.com/asperitasbio" rel="noopener noreferrer" target="_blank">X</a></li>
+            <li><a href="https://www.youtube.com/channel/UC_bVzHAuptraVmTzlAqN8Nw" rel="noopener noreferrer"
+                target="_blank">YouTube</a></li>
+            <li><a href="https://www.instagram.com/asperitasbio" rel="noopener noreferrer" target="_blank">Instagram</a>
+            </li>
+            <li><a href="https://www.linkedin.com/company/asperitasbio/" rel="noopener noreferrer"
+                target="_blank">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-col">
+          <span class="footer-col-title">Contact</span>
+          <a href="mailto:business@asperitas.bio">business@asperitas.bio</a>
+        </div>
+        <div class="footer-bottom-col">
+          <p class="footer-copyright">COPYRIGHT &copy; 2026 ASPERITAS</p>
+          <div class="footer-legal-links">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms Of Use</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/bx.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const { $, $$, clamp01, reduceMotion, fmtCoord, loadScript } = window.BX;
 
-  /* ------------------------------------------------------------------
-     Offices
-     ------------------------------------------------------------------ */
-  const OFFICES = [
-    { key: 'delaware', city: 'Newark', country: 'United States', role: 'Headquarters', lat: 39.6837, lon: -75.7497,
-      tz: 'America/New_York', hq: true, zoom: 2.4, side: 'r', photo: null,
-      desc: 'Established in Newark, Delaware, Asperitas HQ is our U.S. headquarters and the registered seat of Asperitas Inc., a Delaware C-Corporation. This office handles corporate governance, legal and regulatory filings, and financial operations for the company as a whole.' },
-    { key: 'busan', city: 'Busan', country: 'South Korea', role: 'Research', lat: 35.1796, lon: 129.0756,
-      tz: 'Asia/Seoul', zoom: 7, side: 'r', photo: null,
-      desc: "Located inside the Korea Science Academy of KAIST in Busan, this Asperitas office is our primary research site. Our founding research team works directly out of this campus, running the genomic sequencing, protein modeling, and synthetic pathway design that feed every downstream program. It's where a new specimen first becomes a dataset." },
-    { key: 'daejeon', city: 'Daejeon', country: 'South Korea', role: 'Husbandry', lat: 36.3504, lon: 127.3845,
-      tz: 'Asia/Seoul', zoom: 7, side: 'r', photo: 'assets/dajeon.jpg',
-      desc: 'Located in Wolpyeong-dong, Daejeon, this roughly 60-pyeong (about 200 m²) facility houses our biological husbandry operations — climate-controlled shelving, tissue culture vessels, and terrarium systems that keep specimens sourced from the field alive, healthy, and ready for downstream research.' },
-    { key: 'goyang', city: 'Goyang', country: 'South Korea', role: 'Branch office', lat: 37.6584, lon: 126.8320,
-      tz: 'Asia/Seoul', zoom: 7, side: 'l', photo: null,
-      desc: 'Located at KINTEX in Goyang, this is our Korean branch office, supporting exhibitions, partnership meetings, and coordination with domestic research institutions and government programs. It anchors our presence in the greater Seoul metropolitan area alongside our research and husbandry sites.' }
-  ];
-  // Where our species come from (see the Biodiversity page) — shown as faint points
-  const SOURCING = [[-97, 55], [46.87, -18.77], [-63.05, 18.07], [-102.5, 23.6], [23.6, -2.9], [-75, -9.2], [0.9, 8.6], [8.5, 50.5], [134, -25], [-98, 38.5]];
+      /* ------------------------------------------------------------------
+         Offices
+         ------------------------------------------------------------------ */
+      const OFFICES = [
+        {
+          key: 'delaware', city: 'Newark', country: 'United States', role: 'Headquarters', lat: 39.6837, lon: -75.7497,
+          tz: 'America/New_York', hq: true, zoom: 2.4, side: 'r', photo: null,
+          desc: 'Established in Newark, Delaware, Asperitas HQ is our U.S. headquarters and the registered seat of Asperitas Inc., a Delaware C-Corporation. This office handles corporate governance, legal and regulatory filings, and financial operations for the company as a whole.'
+        },
+        {
+          key: 'busan', city: 'Busan', country: 'South Korea', role: 'Research', lat: 35.1796, lon: 129.0756,
+          tz: 'Asia/Seoul', zoom: 7, side: 'r', photo: null,
+          desc: "Located inside the Korea Science Academy of KAIST in Busan, this Asperitas office is our primary research site. Our founding research team works directly out of this campus, running the genomic sequencing, protein modeling, and synthetic pathway design that feed every downstream program. It's where a new specimen first becomes a dataset."
+        },
+        {
+          key: 'daejeon', city: 'Daejeon', country: 'South Korea', role: 'Husbandry', lat: 36.3504, lon: 127.3845,
+          tz: 'Asia/Seoul', zoom: 7, side: 'r', photo: 'assets/dajeon.jpg',
+          desc: 'Located in Wolpyeong-dong, Daejeon, this roughly 60-pyeong (about 200 m²) facility houses our biological husbandry operations — climate-controlled shelving, tissue culture vessels, and terrarium systems that keep specimens sourced from the field alive, healthy, and ready for downstream research.'
+        },
+        {
+          key: 'goyang', city: 'Goyang', country: 'South Korea', role: 'Branch office', lat: 37.6584, lon: 126.8320,
+          tz: 'Asia/Seoul', zoom: 7, side: 'l', photo: null,
+          desc: 'Located at KINTEX in Goyang, this is our Korean branch office, supporting exhibitions, partnership meetings, and coordination with domestic research institutions and government programs. It anchors our presence in the greater Seoul metropolitan area alongside our research and husbandry sites.'
+        }
+      ];
+      // Where our species come from (see the Biodiversity page) — shown as faint points
+      const SOURCING = [[-97, 55], [46.87, -18.77], [-63.05, 18.07], [-102.5, 23.6], [23.6, -2.9], [-75, -9.2], [0.9, 8.6], [8.5, 50.5], [134, -25], [-98, 38.5]];
 
-  const timeFmt = {};
-  const localTime = tz => {
-    timeFmt[tz] = timeFmt[tz] || new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-    return timeFmt[tz].format(new Date());
-  };
-  window.BX.ticker = OFFICES.map(o => () => `${o.city.toUpperCase()} ${localTime(o.tz)}`);
-  const tick0 = $('#bx-ticker');
-  if (tick0) tick0.textContent = window.BX.ticker[0]();
+      const timeFmt = {};
+      const localTime = tz => {
+        timeFmt[tz] = timeFmt[tz] || new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+        return timeFmt[tz].format(new Date());
+      };
+      window.BX.ticker = OFFICES.map(o => () => `${o.city.toUpperCase()} ${localTime(o.tz)}`);
+      const tick0 = $('#bx-ticker');
+      if (tick0) tick0.textContent = window.BX.ticker[0]();
 
-  /* ------------------------------------------------------------------
-     How we work — tabs that advance on their own while on screen
-     ------------------------------------------------------------------ */
-  function initTabs() {
-    const DATA = [
-      { label: 'New', text: "New biology starts with new biodiversity. Every organism we bring into the lab from an unexplored ecosystem is a chance to run research nobody else can — because nobody else has access to the same specimen." },
-      { label: 'Autonomy', text: "We're building automated lab facilities so routine experiments run themselves. Own your research end-to-end, then let automation take over the parts that don't need a human in the loop." },
-      { label: 'Speed', text: "There's no time for business as usual. We move fast — in the lab, in communication, and in how quickly an idea becomes a validated result." },
-      { label: 'Scale', text: 'From a single vivarium to a global sourcing network spanning 31+ countries, we build systems, teams, and pipelines that scale.' }
-    ];
-    const tabs = $$('.cx-tab');
-    const panel = $('#cx-panel');
-    const media = $('#cx-panel-media');
-    const S = window.TextScramble;
-    const els = ['num', 'index', 'label', 'body'].reduce((o, k) => { o[k] = $('#cx-panel-' + k); return o; }, {});
-    const sc = {};
-    Object.keys(els).forEach(k => { sc[k] = S ? new S(els[k]) : null; });
-    const DUR = 7000;
-    let active = 0, t0 = performance.now(), paused = false, inView = false, raf = null;
+      /* ------------------------------------------------------------------
+         How we work — tabs that advance on their own while on screen
+         ------------------------------------------------------------------ */
+      function initTabs() {
+        const DATA = [
+          { label: 'New', text: "New biology starts with new biodiversity. Every organism we bring into the lab from an unexplored ecosystem is a chance to run research nobody else can — because nobody else has access to the same specimen." },
+          { label: 'Autonomy', text: "We're building automated lab facilities so routine experiments run themselves. Own your research end-to-end, then let automation take over the parts that don't need a human in the loop." },
+          { label: 'Speed', text: "There's no time for business as usual. We move fast — in the lab, in communication, and in how quickly an idea becomes a validated result." },
+          { label: 'Scale', text: 'From a single vivarium to a global sourcing network spanning 31+ countries, we build systems, teams, and pipelines that scale.' }
+        ];
+        const tabs = $$('.cx-tab');
+        const panel = $('#cx-panel');
+        const media = $('#cx-panel-media');
+        const S = window.TextScramble;
+        const els = ['num', 'index', 'label', 'body'].reduce((o, k) => { o[k] = $('#cx-panel-' + k); return o; }, {});
+        const sc = {};
+        Object.keys(els).forEach(k => { sc[k] = S ? new S(els[k]) : null; });
+        const DUR = 7000;
+        let active = 0, t0 = performance.now(), paused = false, inView = false, raf = null;
 
-    function show(i) {
-      active = (i + DATA.length) % DATA.length;
-      const d = DATA[active];
-      const n = String(active + 1).padStart(2, '0');
-      tabs.forEach((t, k) => {
-        t.classList.toggle('active', k === active);
-        t.setAttribute('aria-selected', k === active ? 'true' : 'false');
-        t.querySelector('.bar i').style.width = k < active ? '100%' : '0';
-      });
-      const set = (k, v) => { if (sc[k] && !reduceMotion) { sc[k].setText(v); sc[k].run(); } else els[k].textContent = v; };
-      set('num', n); set('index', `${n} / 04`); set('label', d.label); set('body', d.text);
-      media.classList.remove('swap'); void media.offsetWidth; media.classList.add('swap');
-      t0 = performance.now();
-    }
-    function loop(now) {
-      if (!paused) {
-        const p = clamp01((now - t0) / DUR);
-        tabs[active].querySelector('.bar i').style.width = (p * 100) + '%';
-        if (p >= 1) show(active + 1);
-      } else t0 = now - (parseFloat(tabs[active].querySelector('.bar i').style.width) || 0) / 100 * DUR;
-      raf = inView ? requestAnimationFrame(loop) : null;
-    }
-    tabs.forEach((t, i) => t.addEventListener('click', () => { if (i !== active) show(i); }));
-    panel.addEventListener('mouseenter', () => { paused = true; });
-    panel.addEventListener('mouseleave', () => { paused = false; });
-    if (reduceMotion) return;
-    new IntersectionObserver(en => {
-      inView = en[0].isIntersecting;
-      if (inView && !raf) { t0 = performance.now() - (parseFloat(tabs[active].querySelector('.bar i').style.width) || 0) / 100 * DUR; raf = requestAnimationFrame(loop); }
-    }, { threshold: 0.35 }).observe(panel);
-  }
+        function show(i) {
+          active = (i + DATA.length) % DATA.length;
+          const d = DATA[active];
+          const n = String(active + 1).padStart(2, '0');
+          tabs.forEach((t, k) => {
+            t.classList.toggle('active', k === active);
+            t.setAttribute('aria-selected', k === active ? 'true' : 'false');
+            t.querySelector('.bar i').style.width = k < active ? '100%' : '0';
+          });
+          const set = (k, v) => { if (sc[k] && !reduceMotion) { sc[k].setText(v); sc[k].run(); } else els[k].textContent = v; };
+          set('num', n); set('index', `${n} / 04`); set('label', d.label); set('body', d.text);
+          media.classList.remove('swap'); void media.offsetWidth; media.classList.add('swap');
+          t0 = performance.now();
+        }
+        function loop(now) {
+          if (!paused) {
+            const p = clamp01((now - t0) / DUR);
+            tabs[active].querySelector('.bar i').style.width = (p * 100) + '%';
+            if (p >= 1) show(active + 1);
+          } else t0 = now - (parseFloat(tabs[active].querySelector('.bar i').style.width) || 0) / 100 * DUR;
+          raf = inView ? requestAnimationFrame(loop) : null;
+        }
+        tabs.forEach((t, i) => t.addEventListener('click', () => { if (i !== active) show(i); }));
+        panel.addEventListener('mouseenter', () => { paused = true; });
+        panel.addEventListener('mouseleave', () => { paused = false; });
+        if (reduceMotion) return;
+        new IntersectionObserver(en => {
+          inView = en[0].isIntersecting;
+          if (inView && !raf) { t0 = performance.now() - (parseFloat(tabs[active].querySelector('.bar i').style.width) || 0) / 100 * DUR; raf = requestAnimationFrame(loop); }
+        }, { threshold: 0.35 }).observe(panel);
+      }
 
-  /* ------------------------------------------------------------------
-     Globe — dot-matrix land on a dark sphere, arcs between our sites,
-     fly-to with zoom so the three Korean sites separate.
-     ------------------------------------------------------------------ */
-  let activeKey = 'delaware';
-  function initOfficeList() {
-    const list = $('#cx-offices');
-    list.innerHTML = OFFICES.map((o, i) => `
+      /* ------------------------------------------------------------------
+         Globe — dot-matrix land on a dark sphere, arcs between our sites,
+         fly-to with zoom so the three Korean sites separate.
+         ------------------------------------------------------------------ */
+      let activeKey = 'delaware';
+      function initOfficeList() {
+        const list = $('#cx-offices');
+        list.innerHTML = OFFICES.map((o, i) => `
       <button type="button" class="cx-office${o.key === activeKey ? ' active' : ''}" data-key="${o.key}">
         <span class="idx">${String(i + 1).padStart(2, '0')}</span>
         <span class="city"><b>${o.city}</b><small>${o.country} · ${o.role}</small></span>
         <span class="time" data-tz="${o.tz}">${localTime(o.tz)}</span>
       </button>`).join('');
-    setInterval(() => {
-      if (document.hidden) return;
-      $$('.cx-office .time', list).forEach(t => { t.textContent = localTime(t.dataset.tz); });
-      $$('.cx-pin .tag span[data-tz]').forEach(t => { t.textContent = `${t.dataset.role} · ${localTime(t.dataset.tz)}`; });
-    }, 1000);
-    const S = window.TextScramble;
-    const labelSc = S ? new S($('#cx-info-label')) : null;
-    const descSc = S ? new S($('#cx-info-desc')) : null;
-    window.CX_select = function (key, fromGlobe) {
-      const o = OFFICES.find(x => x.key === key);
-      if (!o) return;
-      activeKey = key;
-      $$('.cx-office', list).forEach(b => b.classList.toggle('active', b.dataset.key === key));
-      $$('.cx-pin').forEach(p => p.classList.toggle('active', p.dataset.key === key));
-      const label = `${o.city}, ${o.country}`;
-      if (labelSc && !reduceMotion) { labelSc.setText(label); labelSc.run(); } else $('#cx-info-label').textContent = label;
-      if (descSc && !reduceMotion) { descSc.setText(o.desc); descSc.run(); } else $('#cx-info-desc').textContent = o.desc;
-      $('#cx-info-photo').innerHTML = o.photo
-        ? `<img alt="${o.city} site" src="${o.photo}"/>`
-        : '';
-      $('#cx-overview').classList.remove('on');
-      if (!fromGlobe && window.CX_fly) window.CX_fly(o);
-    };
-    $$('.cx-office', list).forEach(b => b.addEventListener('click', () => window.CX_select(b.dataset.key)));
-    const step = d => {
-      const i = OFFICES.findIndex(o => o.key === activeKey);
-      window.CX_select(OFFICES[(i + d + OFFICES.length) % OFFICES.length].key);
-    };
-    $('#cx-prev').addEventListener('click', () => step(-1));
-    $('#cx-next').addEventListener('click', () => step(1));
-    $('#cx-overview').addEventListener('click', () => {
-      $('#cx-overview').classList.add('on');
-      if (window.CX_overview) window.CX_overview();
-    });
-  }
-
-  function initGlobe() {
-    const wrap = $('#cx-globe');
-    const cv = $('#cx-globe-cv');
-    const labels = $('#cx-globe-labels');
-    if (!wrap || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
-    const ctx = cv.getContext('2d');
-    const RAD = Math.PI / 180;
-    let W = 0, H = 0, DPR = 1, BASE_R = 200;
-    let rot = [-20, -18], zoom = 1;       // d3 rotate: [-centerLon, -centerLat]
-    let mode = 'overview', flight = null, dragging = false, inView = false, raf = null;
-    let land = null, landRaster = null;
-    const projection = d3.geoOrthographic().clipAngle(90).precision(0.4);
-    const path = d3.geoPath(projection, ctx);
-    const graticule = d3.geoGraticule10();
-
-    const vec = (lon, lat) => {
-      const l = lon * RAD, p = lat * RAD;
-      return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)];
-    };
-
-    // Land lookup via an equirectangular raster — much faster than geoContains
-    function buildRaster(feature) {
-      const w = 2048, h = 1024;
-      const off = document.createElement('canvas');
-      off.width = w; off.height = h;
-      const o = off.getContext('2d');
-      const eq = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]);
-      o.fillStyle = '#fff';
-      o.beginPath(); d3.geoPath(eq, o)(feature); o.fill();
-      const data = o.getImageData(0, 0, w, h).data;
-      return (lon, lat) => {
-        const x = Math.floor((lon + 180) / 360 * w), y = Math.floor((90 - lat) / 180 * h);
-        if (x < 0 || y < 0 || x >= w || y >= h) return false;
-        return data[(y * w + x) * 4 + 3] > 128;
-      };
-    }
-    function grid(lon0, lon1, lat0, lat1, step, equalArea) {
-      const pts = [];
-      for (let lat = lat0; lat <= lat1; lat += step) {
-        const ls = equalArea ? step / Math.max(0.2, Math.cos(lat * RAD)) : step;
-        for (let lon = lon0; lon < lon1; lon += ls) {
-          if (landRaster(lon, lat)) pts.push({ lon, lat, v: vec(lon, lat) });
-        }
-      }
-      return pts;
-    }
-    let globalPts = [], finePts = [];
-
-    function resize() {
-      const r = wrap.getBoundingClientRect();
-      W = Math.round(r.width); H = Math.round(r.height);
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = W * DPR; cv.height = H * DPR;
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      BASE_R = Math.min(W, H) * 0.4;
-    }
-
-    function centerVec() { return vec(-rot[0], -rot[1]); }
-
-    // Arcs between sites (great circles, lifted off the surface)
-    const HQ = OFFICES[0];
-    const ARCS = OFFICES.slice(1).map((o, i) => ({ a: [HQ.lon, HQ.lat], b: [o.lon, o.lat], seed: i * 0.33 }))
-      .concat([
-        { a: [126.832, 37.6584], b: [127.3845, 36.3504], seed: 0.1, local: true },
-        { a: [127.3845, 36.3504], b: [129.0756, 35.1796], seed: 0.6, local: true }
-      ]);
-    ARCS.forEach(arc => {
-      arc.interp = d3.geoInterpolate(arc.a, arc.b);
-      arc.dist = d3.geoDistance(arc.a, arc.b);
-    });
-
-    function draw(time) {
-      const R = BASE_R * zoom;
-      projection.scale(R).translate([W / 2, H / 2]).rotate([rot[0], rot[1], 0]);
-      ctx.clearRect(0, 0, W, H);
-      const cx = W / 2, cy = H / 2;
-
-      // sphere body + rim
-      const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
-      g.addColorStop(0, '#14120f');
-      g.addColorStop(1, '#060606');
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
-      ctx.fillStyle = g; ctx.fill();
-      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.stroke();
-      // halo
-      const halo = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.14);
-      halo.addColorStop(0, `rgba(${window.BX.pt},0.07)`);
-      halo.addColorStop(1, `rgba(${window.BX.pt},0)`);
-      ctx.beginPath(); ctx.arc(cx, cy, R * 1.14, 0, Math.PI * 2); ctx.fillStyle = halo; ctx.fill();
-
-      // graticule
-      ctx.beginPath(); path(graticule);
-      ctx.strokeStyle = 'rgba(255,255,255,0.045)'; ctx.lineWidth = 1; ctx.stroke();
-
-      // coastlines appear as we zoom in
-      const coastA = clamp01((zoom - 1.6) / 2);
-      if (land && coastA > 0) {
-        ctx.beginPath(); path(land);
-        ctx.strokeStyle = `rgba(255,255,255,${(0.22 * coastA).toFixed(3)})`; ctx.lineWidth = 0.8; ctx.stroke();
-      }
-
-      // dot-matrix land, brighter toward the centre of the disc
-      const c = centerVec();
-      const fineA = clamp01((zoom - 3) / 2);
-      const buckets = [[], [], [], []];
-      const add = (pts, weight) => {
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i];
-          const d = p.v[0] * c[0] + p.v[1] * c[1] + p.v[2] * c[2];
-          if (d <= 0.02) continue;
-          const xy = projection([p.lon, p.lat]);
-          if (xy[0] < -10 || xy[1] < -10 || xy[0] > W + 10 || xy[1] > H + 10) continue;
-          buckets[Math.min(3, Math.floor(d * weight * 4))].push(xy);
-        }
-      };
-      add(globalPts, 1 - fineA * 0.55);
-      if (fineA > 0) add(finePts, fineA);
-      const alphas = [0.16, 0.32, 0.5, 0.72];
-      const r = 0.95 + Math.min(zoom, 4) * 0.18;
-      buckets.forEach((list, b) => {
-        if (!list.length) return;
-        ctx.fillStyle = `rgba(236,234,228,${alphas[b]})`;
-        ctx.beginPath();
-        for (const [x, y] of list) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
-        ctx.fill();
-      });
-
-      // sourcing regions
-      ctx.fillStyle = `rgba(${window.BX.pt},0.5)`;
-      SOURCING.forEach(([lon, lat]) => {
-        const v = vec(lon, lat);
-        if (v[0] * c[0] + v[1] * c[1] + v[2] * c[2] <= 0.05) return;
-        const [x, y] = projection([lon, lat]);
-        ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
-        if (!reduceMotion) {
-          const ph = ((time / 2400) + lon * 0.01) % 1;
-          ctx.beginPath(); ctx.arc(x, y, 2.2 + ph * 9, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(${window.BX.pt},${(0.35 * (1 - ph)).toFixed(3)})`; ctx.lineWidth = 1; ctx.stroke();
-        }
-      });
-
-      // arcs + travelling pulses
-      ARCS.forEach(arc => {
-        const lift = arc.local ? 0.012 * Math.min(zoom, 7) : 0.06 + arc.dist * 0.12;
-        const steps = 72;
-        const pts = [];
-        for (let i = 0; i <= steps; i++) {
-          const t = i / steps;
-          const ll = arc.interp(t);
-          const v = vec(ll[0], ll[1]);
-          const d = v[0] * c[0] + v[1] * c[1] + v[2] * c[2];
-          const [x, y] = projection(ll);
-          const k = 1 + lift * Math.sin(Math.PI * t);
-          const sx = cx + (x - cx) * k, sy = cy + (y - cy) * k;
-          const outside = Math.hypot(sx - cx, sy - cy) > R;
-          pts.push({ x: sx, y: sy, vis: d > 0 || (outside && d > -0.35) });
-        }
-        const activeArc = arc.b[0] === (OFFICES.find(o => o.key === activeKey) || {}).lon || arc.a[0] === (OFFICES.find(o => o.key === activeKey) || {}).lon;
-        ctx.beginPath();
-        let pen = false;
-        pts.forEach(p => {
-          if (!p.vis) { pen = false; return; }
-          if (!pen) { ctx.moveTo(p.x, p.y); pen = true; } else ctx.lineTo(p.x, p.y);
+        setInterval(() => {
+          if (document.hidden) return;
+          $$('.cx-office .time', list).forEach(t => { t.textContent = localTime(t.dataset.tz); });
+          $$('.cx-pin .tag span[data-tz]').forEach(t => { t.textContent = `${t.dataset.role} · ${localTime(t.dataset.tz)}`; });
+        }, 1000);
+        const S = window.TextScramble;
+        const labelSc = S ? new S($('#cx-info-label')) : null;
+        const descSc = S ? new S($('#cx-info-desc')) : null;
+        window.CX_select = function (key, fromGlobe) {
+          const o = OFFICES.find(x => x.key === key);
+          if (!o) return;
+          activeKey = key;
+          $$('.cx-office', list).forEach(b => b.classList.toggle('active', b.dataset.key === key));
+          $$('.cx-pin').forEach(p => p.classList.toggle('active', p.dataset.key === key));
+          const label = `${o.city}, ${o.country}`;
+          if (labelSc && !reduceMotion) { labelSc.setText(label); labelSc.run(); } else $('#cx-info-label').textContent = label;
+          if (descSc && !reduceMotion) { descSc.setText(o.desc); descSc.run(); } else $('#cx-info-desc').textContent = o.desc;
+          $('#cx-info-photo').innerHTML = o.photo
+            ? `<img alt="${o.city} site" src="${o.photo}"/>`
+            : '';
+          $('#cx-overview').classList.remove('on');
+          if (!fromGlobe && window.CX_fly) window.CX_fly(o);
+        };
+        $$('.cx-office', list).forEach(b => b.addEventListener('click', () => window.CX_select(b.dataset.key)));
+        const step = d => {
+          const i = OFFICES.findIndex(o => o.key === activeKey);
+          window.CX_select(OFFICES[(i + d + OFFICES.length) % OFFICES.length].key);
+        };
+        $('#cx-prev').addEventListener('click', () => step(-1));
+        $('#cx-next').addEventListener('click', () => step(1));
+        $('#cx-overview').addEventListener('click', () => {
+          $('#cx-overview').classList.add('on');
+          if (window.CX_overview) window.CX_overview();
         });
-        ctx.strokeStyle = activeArc ? `rgba(${window.BX.pt},0.55)` : `rgba(${window.BX.pt},0.2)`;
-        ctx.lineWidth = activeArc ? 1.3 : 1;
-        ctx.stroke();
-        if (reduceMotion) return;
-        const head = ((time / 1000) * (arc.local ? 0.35 : 0.16) + arc.seed) % 1;
-        for (let j = 0; j < 9; j++) {
-          const t = head - j * 0.014;
-          if (t < 0) continue;
-          const p = pts[Math.round(t * steps)];
-          if (!p || !p.vis) continue;
-          ctx.fillStyle = `rgba(${window.BX.pt},${((1 - j / 9) * 0.95).toFixed(3)})`;
-          ctx.beginPath(); ctx.arc(p.x, p.y, (1 - j / 11) * 2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      function initGlobe() {
+        const wrap = $('#cx-globe');
+        const cv = $('#cx-globe-cv');
+        const labels = $('#cx-globe-labels');
+        if (!wrap || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
+        const ctx = cv.getContext('2d');
+        const RAD = Math.PI / 180;
+        let W = 0, H = 0, DPR = 1, BASE_R = 200;
+        let rot = [-20, -18], zoom = 1;       // d3 rotate: [-centerLon, -centerLat]
+        let mode = 'overview', flight = null, dragging = false, inView = false, raf = null;
+        let land = null, landRaster = null;
+        const projection = d3.geoOrthographic().clipAngle(90).precision(0.4);
+        const path = d3.geoPath(projection, ctx);
+        const graticule = d3.geoGraticule10();
+
+        const vec = (lon, lat) => {
+          const l = lon * RAD, p = lat * RAD;
+          return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)];
+        };
+
+        // Land lookup via an equirectangular raster — much faster than geoContains
+        function buildRaster(feature) {
+          const w = 2048, h = 1024;
+          const off = document.createElement('canvas');
+          off.width = w; off.height = h;
+          const o = off.getContext('2d');
+          const eq = d3.geoEquirectangular().scale(w / (2 * Math.PI)).translate([w / 2, h / 2]);
+          o.fillStyle = '#fff';
+          o.beginPath(); d3.geoPath(eq, o)(feature); o.fill();
+          const data = o.getImageData(0, 0, w, h).data;
+          return (lon, lat) => {
+            const x = Math.floor((lon + 180) / 360 * w), y = Math.floor((90 - lat) / 180 * h);
+            if (x < 0 || y < 0 || x >= w || y >= h) return false;
+            return data[(y * w + x) * 4 + 3] > 128;
+          };
         }
-      });
+        function grid(lon0, lon1, lat0, lat1, step, equalArea) {
+          const pts = [];
+          for (let lat = lat0; lat <= lat1; lat += step) {
+            const ls = equalArea ? step / Math.max(0.2, Math.cos(lat * RAD)) : step;
+            for (let lon = lon0; lon < lon1; lon += ls) {
+              if (landRaster(lon, lat)) pts.push({ lon, lat, v: vec(lon, lat) });
+            }
+          }
+          return pts;
+        }
+        let globalPts = [], finePts = [];
 
-      placePins(c);
-    }
+        function resize() {
+          const r = wrap.getBoundingClientRect();
+          W = Math.round(r.width); H = Math.round(r.height);
+          DPR = Math.min(window.devicePixelRatio || 1, 2);
+          cv.width = W * DPR; cv.height = H * DPR;
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          BASE_R = Math.min(W, H) * 0.4;
+        }
 
-    // HTML pins (crisp text, hoverable)
-    labels.innerHTML = OFFICES.map(o => `
+        function centerVec() { return vec(-rot[0], -rot[1]); }
+
+        // Arcs between sites (great circles, lifted off the surface)
+        const HQ = OFFICES[0];
+        const ARCS = OFFICES.slice(1).map((o, i) => ({ a: [HQ.lon, HQ.lat], b: [o.lon, o.lat], seed: i * 0.33 }))
+          .concat([
+            { a: [126.832, 37.6584], b: [127.3845, 36.3504], seed: 0.1, local: true },
+            { a: [127.3845, 36.3504], b: [129.0756, 35.1796], seed: 0.6, local: true }
+          ]);
+        ARCS.forEach(arc => {
+          arc.interp = d3.geoInterpolate(arc.a, arc.b);
+          arc.dist = d3.geoDistance(arc.a, arc.b);
+        });
+
+        function draw(time) {
+          const R = BASE_R * zoom;
+          projection.scale(R).translate([W / 2, H / 2]).rotate([rot[0], rot[1], 0]);
+          ctx.clearRect(0, 0, W, H);
+          const cx = W / 2, cy = H / 2;
+
+          // sphere body + rim
+          const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
+          g.addColorStop(0, '#14120f');
+          g.addColorStop(1, '#060606');
+          ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.fillStyle = g; ctx.fill();
+          ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.stroke();
+          // halo
+          const halo = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.14);
+          halo.addColorStop(0, `rgba(${window.BX.pt},0.07)`);
+          halo.addColorStop(1, `rgba(${window.BX.pt},0)`);
+          ctx.beginPath(); ctx.arc(cx, cy, R * 1.14, 0, Math.PI * 2); ctx.fillStyle = halo; ctx.fill();
+
+          // graticule
+          ctx.beginPath(); path(graticule);
+          ctx.strokeStyle = 'rgba(255,255,255,0.045)'; ctx.lineWidth = 1; ctx.stroke();
+
+          // coastlines appear as we zoom in
+          const coastA = clamp01((zoom - 1.6) / 2);
+          if (land && coastA > 0) {
+            ctx.beginPath(); path(land);
+            ctx.strokeStyle = `rgba(255,255,255,${(0.22 * coastA).toFixed(3)})`; ctx.lineWidth = 0.8; ctx.stroke();
+          }
+
+          // dot-matrix land, brighter toward the centre of the disc
+          const c = centerVec();
+          const fineA = clamp01((zoom - 3) / 2);
+          const buckets = [[], [], [], []];
+          const add = (pts, weight) => {
+            for (let i = 0; i < pts.length; i++) {
+              const p = pts[i];
+              const d = p.v[0] * c[0] + p.v[1] * c[1] + p.v[2] * c[2];
+              if (d <= 0.02) continue;
+              const xy = projection([p.lon, p.lat]);
+              if (xy[0] < -10 || xy[1] < -10 || xy[0] > W + 10 || xy[1] > H + 10) continue;
+              buckets[Math.min(3, Math.floor(d * weight * 4))].push(xy);
+            }
+          };
+          add(globalPts, 1 - fineA * 0.55);
+          if (fineA > 0) add(finePts, fineA);
+          const alphas = [0.16, 0.32, 0.5, 0.72];
+          const r = 0.95 + Math.min(zoom, 4) * 0.18;
+          buckets.forEach((list, b) => {
+            if (!list.length) return;
+            ctx.fillStyle = `rgba(236,234,228,${alphas[b]})`;
+            ctx.beginPath();
+            for (const [x, y] of list) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
+            ctx.fill();
+          });
+
+          // sourcing regions
+          ctx.fillStyle = `rgba(${window.BX.pt},0.5)`;
+          SOURCING.forEach(([lon, lat]) => {
+            const v = vec(lon, lat);
+            if (v[0] * c[0] + v[1] * c[1] + v[2] * c[2] <= 0.05) return;
+            const [x, y] = projection([lon, lat]);
+            ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
+            if (!reduceMotion) {
+              const ph = ((time / 2400) + lon * 0.01) % 1;
+              ctx.beginPath(); ctx.arc(x, y, 2.2 + ph * 9, 0, Math.PI * 2);
+              ctx.strokeStyle = `rgba(${window.BX.pt},${(0.35 * (1 - ph)).toFixed(3)})`; ctx.lineWidth = 1; ctx.stroke();
+            }
+          });
+
+          // arcs + travelling pulses
+          ARCS.forEach(arc => {
+            const lift = arc.local ? 0.012 * Math.min(zoom, 7) : 0.06 + arc.dist * 0.12;
+            const steps = 72;
+            const pts = [];
+            for (let i = 0; i <= steps; i++) {
+              const t = i / steps;
+              const ll = arc.interp(t);
+              const v = vec(ll[0], ll[1]);
+              const d = v[0] * c[0] + v[1] * c[1] + v[2] * c[2];
+              const [x, y] = projection(ll);
+              const k = 1 + lift * Math.sin(Math.PI * t);
+              const sx = cx + (x - cx) * k, sy = cy + (y - cy) * k;
+              const outside = Math.hypot(sx - cx, sy - cy) > R;
+              pts.push({ x: sx, y: sy, vis: d > 0 || (outside && d > -0.35) });
+            }
+            const activeArc = arc.b[0] === (OFFICES.find(o => o.key === activeKey) || {}).lon || arc.a[0] === (OFFICES.find(o => o.key === activeKey) || {}).lon;
+            ctx.beginPath();
+            let pen = false;
+            pts.forEach(p => {
+              if (!p.vis) { pen = false; return; }
+              if (!pen) { ctx.moveTo(p.x, p.y); pen = true; } else ctx.lineTo(p.x, p.y);
+            });
+            ctx.strokeStyle = activeArc ? `rgba(${window.BX.pt},0.55)` : `rgba(${window.BX.pt},0.2)`;
+            ctx.lineWidth = activeArc ? 1.3 : 1;
+            ctx.stroke();
+            if (reduceMotion) return;
+            const head = ((time / 1000) * (arc.local ? 0.35 : 0.16) + arc.seed) % 1;
+            for (let j = 0; j < 9; j++) {
+              const t = head - j * 0.014;
+              if (t < 0) continue;
+              const p = pts[Math.round(t * steps)];
+              if (!p || !p.vis) continue;
+              ctx.fillStyle = `rgba(${window.BX.pt},${((1 - j / 9) * 0.95).toFixed(3)})`;
+              ctx.beginPath(); ctx.arc(p.x, p.y, (1 - j / 11) * 2, 0, Math.PI * 2); ctx.fill();
+            }
+          });
+
+          placePins(c);
+        }
+
+        // HTML pins (crisp text, hoverable)
+        labels.innerHTML = OFFICES.map(o => `
       <button type="button" class="cx-pin ${o.hq ? 'hq' : ''} ${o.side === 'l' ? 'l' : ''}${o.key === activeKey ? ' active' : ''}" data-key="${o.key}" aria-label="${o.city}">
         <span class="dot"></span>
         <span class="tag"><b>${o.city}</b><span data-tz="${o.tz}" data-role="${o.role}">${o.role} · ${localTime(o.tz)}</span></span>
       </button>`).join('');
-    $$('.cx-pin', labels).forEach(p => p.addEventListener('click', () => window.CX_select(p.dataset.key)));
-    function placePins(c) {
-      $$('.cx-pin', labels).forEach(el => {
-        const o = OFFICES.find(x => x.key === el.dataset.key);
-        const v = vec(o.lon, o.lat);
-        const d = v[0] * c[0] + v[1] * c[1] + v[2] * c[2];
-        if (d <= 0.04) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; return; }
-        const [x, y] = projection([o.lon, o.lat]);
-        el.style.left = x + 'px';
-        el.style.top = y + 'px';
-        el.style.opacity = Math.min(1, d * 3).toFixed(2);
-        el.style.pointerEvents = 'auto';
-        // Korean sites sit on top of each other until we zoom in
-        el.classList.toggle('mini', o.country === 'South Korea' && zoom < 3 && o.key !== 'daejeon');
-      });
-    }
+        $$('.cx-pin', labels).forEach(p => p.addEventListener('click', () => window.CX_select(p.dataset.key)));
+        function placePins(c) {
+          $$('.cx-pin', labels).forEach(el => {
+            const o = OFFICES.find(x => x.key === el.dataset.key);
+            const v = vec(o.lon, o.lat);
+            const d = v[0] * c[0] + v[1] * c[1] + v[2] * c[2];
+            if (d <= 0.04) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; return; }
+            const [x, y] = projection([o.lon, o.lat]);
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            el.style.opacity = Math.min(1, d * 3).toFixed(2);
+            el.style.pointerEvents = 'auto';
+            // Korean sites sit on top of each other until we zoom in
+            el.classList.toggle('mini', o.country === 'South Korea' && zoom < 3 && o.key !== 'daejeon');
+          });
+        }
 
-    // Motion: idle spin in overview, eased flights to a site
-    const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    window.CX_fly = function (o) {
-      mode = 'focus';
-      const from = { r: rot.slice(), z: zoom };
-      let tl = -o.lon, dl = ((tl - from.r[0]) % 360 + 540) % 360 - 180;
-      const to = { r: [from.r[0] + dl, -o.lat], z: o.zoom };
-      const ang = Math.min(1, Math.hypot(dl, to.r[1] - from.r[1]) / 120);
-      flight = { from, to, t0: performance.now(), dur: reduceMotion ? 1 : 1500 + ang * 900, dip: ang * 0.55 };
-      wake();
-    };
-    window.CX_overview = function () {
-      mode = 'overview';
-      const from = { r: rot.slice(), z: zoom };
-      flight = { from, to: { r: [from.r[0], -18], z: 1 }, t0: performance.now(), dur: reduceMotion ? 1 : 1300, dip: 0 };
-      wake();
-    };
+        // Motion: idle spin in overview, eased flights to a site
+        const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        window.CX_fly = function (o) {
+          mode = 'focus';
+          const from = { r: rot.slice(), z: zoom };
+          let tl = -o.lon, dl = ((tl - from.r[0]) % 360 + 540) % 360 - 180;
+          const to = { r: [from.r[0] + dl, -o.lat], z: o.zoom };
+          const ang = Math.min(1, Math.hypot(dl, to.r[1] - from.r[1]) / 120);
+          flight = { from, to, t0: performance.now(), dur: reduceMotion ? 1 : 1500 + ang * 900, dip: ang * 0.55 };
+          wake();
+        };
+        window.CX_overview = function () {
+          mode = 'overview';
+          const from = { r: rot.slice(), z: zoom };
+          flight = { from, to: { r: [from.r[0], -18], z: 1 }, t0: performance.now(), dur: reduceMotion ? 1 : 1300, dip: 0 };
+          wake();
+        };
 
-    function frame(now) {
-      if (flight) {
-        const p = clamp01((now - flight.t0) / flight.dur);
-        const e = ease(p);
-        rot = [flight.from.r[0] + (flight.to.r[0] - flight.from.r[0]) * e, flight.from.r[1] + (flight.to.r[1] - flight.from.r[1]) * e];
-        const lz = Math.log(flight.from.z) + (Math.log(flight.to.z) - Math.log(flight.from.z)) * e;
-        zoom = Math.exp(lz) * (1 - flight.dip * Math.sin(Math.PI * e));
-        if (p >= 1) flight = null;
-      } else if (mode === 'overview' && !dragging && !reduceMotion) {
-        rot[0] += 0.06;
+        function frame(now) {
+          if (flight) {
+            const p = clamp01((now - flight.t0) / flight.dur);
+            const e = ease(p);
+            rot = [flight.from.r[0] + (flight.to.r[0] - flight.from.r[0]) * e, flight.from.r[1] + (flight.to.r[1] - flight.from.r[1]) * e];
+            const lz = Math.log(flight.from.z) + (Math.log(flight.to.z) - Math.log(flight.from.z)) * e;
+            zoom = Math.exp(lz) * (1 - flight.dip * Math.sin(Math.PI * e));
+            if (p >= 1) flight = null;
+          } else if (mode === 'overview' && !dragging && !reduceMotion) {
+            rot[0] += 0.06;
+          }
+          draw(now);
+          raf = inView ? requestAnimationFrame(frame) : null;
+        }
+        function wake() { if (inView && !raf) raf = requestAnimationFrame(frame); }
+
+        // drag to turn
+        let start = null;
+        d3.select(cv).call(d3.drag()
+          .on('start', e => { dragging = true; flight = null; start = { x: e.x, y: e.y, r: rot.slice() }; })
+          .on('drag', e => {
+            const k = 0.28 / zoom;
+            rot = [start.r[0] + (e.x - start.x) * k, Math.max(-80, Math.min(80, start.r[1] - (e.y - start.y) * k))];
+            if (!raf) draw(performance.now());
+          })
+          .on('end', () => { dragging = false; }));
+
+        d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(topo => {
+          land = topojson.feature(topo, topo.objects.land);
+          landRaster = buildRaster(land);
+          globalPts = grid(-180, 180, -84, 84, 1.1, true);
+          // denser dots around Korea, where the view zooms right in
+          // thinned out toward the edges of the box so it melts into the coarse grid
+          finePts = grid(116, 148, 24, 47, 0.16, false).filter(pt => {
+            const edge = Math.min(pt.lon - 116, 148 - pt.lon, pt.lat - 24, 47 - pt.lat);
+            return Math.random() < Math.pow(clamp01(edge / 6), 1.6);
+          });
+          resize();
+          wrap.classList.add('ready');
+          new IntersectionObserver(en => {
+            inView = en[0].isIntersecting;
+            if (inView) wake();
+          }, { threshold: 0.05 }).observe(wrap);
+          new ResizeObserver(() => { resize(); draw(performance.now()); }).observe(wrap);
+          draw(performance.now());
+        }).catch(() => { $('.cx-globe-loading span').textContent = 'Globe unavailable'; });
       }
-      draw(now);
-      raf = inView ? requestAnimationFrame(frame) : null;
-    }
-    function wake() { if (inView && !raf) raf = requestAnimationFrame(frame); }
 
-    // drag to turn
-    let start = null;
-    d3.select(cv).call(d3.drag()
-      .on('start', e => { dragging = true; flight = null; start = { x: e.x, y: e.y, r: rot.slice() }; })
-      .on('drag', e => {
-        const k = 0.28 / zoom;
-        rot = [start.r[0] + (e.x - start.x) * k, Math.max(-80, Math.min(80, start.r[1] - (e.y - start.y) * k))];
-        if (!raf) draw(performance.now());
-      })
-      .on('end', () => { dragging = false; }));
+      function initWorld() {
+        initOfficeList();
+        const sec = $('#world');
+        let started = false;
+        const start = () => {
+          if (started) return; started = true;
+          loadScript('https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js')
+            .then(() => loadScript('https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js'))
+            .then(initGlobe)
+            .catch(() => { $('.cx-globe-loading span').textContent = 'Globe unavailable'; });
+        };
+        new IntersectionObserver(en => { if (en[0].isIntersecting) start(); }, { rootMargin: '900px 0px' }).observe(sec);
+      }
 
-    d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(topo => {
-      land = topojson.feature(topo, topo.objects.land);
-      landRaster = buildRaster(land);
-      globalPts = grid(-180, 180, -84, 84, 1.1, true);
-      // denser dots around Korea, where the view zooms right in
-      // thinned out toward the edges of the box so it melts into the coarse grid
-      finePts = grid(116, 148, 24, 47, 0.16, false).filter(pt => {
-        const edge = Math.min(pt.lon - 116, 148 - pt.lon, pt.lat - 24, 47 - pt.lat);
-        return Math.random() < Math.pow(clamp01(edge / 6), 1.6);
-      });
-      resize();
-      wrap.classList.add('ready');
-      new IntersectionObserver(en => {
-        inView = en[0].isIntersecting;
-        if (inView) wake();
-      }, { threshold: 0.05 }).observe(wrap);
-      new ResizeObserver(() => { resize(); draw(performance.now()); }).observe(wrap);
-      draw(performance.now());
-    }).catch(() => { $('.cx-globe-loading span').textContent = 'Globe unavailable'; });
-  }
-
-  function initWorld() {
-    initOfficeList();
-    const sec = $('#world');
-    let started = false;
-    const start = () => {
-      if (started) return; started = true;
-      loadScript('https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js')
-        .then(() => loadScript('https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js'))
-        .then(initGlobe)
-        .catch(() => { $('.cx-globe-loading span').textContent = 'Globe unavailable'; });
-    };
-    new IntersectionObserver(en => { if (en[0].isIntersecting) start(); }, { rootMargin: '900px 0px' }).observe(sec);
-  }
-
-  function boot() {
-    initTabs();
-    initWorld();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
-})();
-</script>
+      function boot() {
+        initTabs();
+        initWorld();
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+      else boot();
+    })();
+  </script>
 </body>
+
 </html>
