@@ -1,16 +1,12 @@
 /*
- * AI page — research & development, and FedPSMA.
- * Context radial, category tabs, reasoning workflow, layer highlight, DBTL
- * cycle, the leave-one-domain-out selector, the gain chart and the figure
- * viewer. FedPSMA values come from the manuscript; nothing is simulated.
+ * AI page. Context radial, layer highlight, DBTL cycle, the FedPSMA
+ * held-out-domain selector and the figure viewer. FedPSMA values come from
+ * the manuscript; nothing is simulated. Missing pieces are skipped.
  */
 (() => {
   'use strict';
   const { $, $$ } = window.BX;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const css = getComputedStyle(document.documentElement);
-  const FED = css.getPropertyValue('--ai-fed').trim() || '#cc9124';
-  const SURFACE = '#050505';
 
   const sgn = (v, d = 3) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
   const num = (v, d = 3) => v.toFixed(d);
@@ -21,7 +17,7 @@
   };
   const replay = n => { n.classList.remove('swap'); void n.offsetWidth; n.classList.add('swap'); };
 
-  /* ================= 01 Context radial ================= */
+  /* ================= Context radial ================= */
   const CONTEXT = [
     'Species & evolutionary context', 'Genotype–phenotype relationship', 'Cellular & molecular environment',
     'Experimental conditions', 'Gene expression & regulation', 'Protein structure & function',
@@ -31,7 +27,7 @@
   function radial() {
     const el = $('#ai-radial');
     const list = $('#ai-radial-list');
-    if (!list.children.length) list.innerHTML = CONTEXT.map((c, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${esc(c)}</li>`).join('');
+    if (list && !list.children.length) list.innerHTML = CONTEXT.map((c, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${esc(c)}</li>`).join('');
     const W = el.clientWidth;
     if (!W) return;
     const H = Math.round(Math.min(620, Math.max(480, W * 0.48)));
@@ -62,83 +58,26 @@
     el.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" width="${W}">${g}</svg>`;
   }
 
-  /* ================= 01 Category tabs ================= */
-  function tabs() {
-    const btns = $$('#ai-cats .ai-cats-nav button');
-    const panes = $$('#ai-cats .ai-cat');
-    btns.forEach((b, i) => b.addEventListener('click', () => {
-      btns.forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-selected', i === j); });
-      panes.forEach((p, j) => p.classList.toggle('on', i === j));
-    }));
-  }
-
   function stagger() {
     $$('#ai-mech span').forEach((s, i) => { s.style.transitionDelay = `${(0.1 + i * 0.05).toFixed(2)}s`; });
   }
 
-  /* ================= 04 Reasoning workflow ================= */
-  const WF = [
-    ['Frame', 'Define the problem, its objective, and what will count as an answer.'],
-    ['Represent', 'Choose a representation — and change it when another makes the structure visible.'],
-    ['Generate', 'Generate candidate hypotheses and solution paths.'],
-    ['Test', 'Test each candidate against the evidence and the constraints.'],
-    ['Attack', 'Look for counterexamples and contradicting evidence.'],
-    ['Verify', 'Check the result through an independent verification step.'],
-    ['Calibrate', 'Match the stated confidence to the strength of the evidence.'],
-    ['Answer', 'Compose the answer with its evidence and its limits.'],
-    ['Stop', 'Stop when the problem’s contract is met — or say that it cannot be.']
-  ];
-  function workflow() {
-    const box = $('#ai-wf');
-    const nav = $('.ai-wf-steps', box);
-    const big = $('#ai-wf-big'), text = $('#ai-wf-text');
-    nav.innerHTML = WF.map(([n]) => `<button aria-selected="false" role="tab" type="button">${n.toUpperCase()}</button>`).join('');
-    const btns = $$('button', nav);
-    let cur = -1, timer = 0, visible = false, manual = false;
-    const set = i => {
-      if (i === cur) return;
-      cur = i;
-      btns.forEach((b, j) => {
-        b.classList.toggle('on', j === i);
-        b.classList.toggle('done', j < i);
-        b.setAttribute('aria-selected', j === i);
-      });
-      big.textContent = WF[i][0];
-      text.textContent = WF[i][1];
-      replay(big); replay(text);
-    };
-    const loop = () => {
-      clearTimeout(timer);
-      if (!visible || manual || reduce) return;
-      timer = setTimeout(() => { set((cur + 1) % WF.length); loop(); }, 2600);
-    };
-    btns.forEach((b, i) => b.addEventListener('click', () => { manual = true; clearTimeout(timer); set(i); }));
-    set(0);
-    onSeen(box, v => { visible = v; loop(); });
-  }
-
-  /* ================= 05 Layer highlight ================= */
+  /* ================= Layer highlight ================= */
   function layers() {
-    const steps = $('#ai-steps');
-    const lis = $$('li', steps);
     const cards = $$('#ai-layers > div');
-    const hl = l => {
-      steps.classList.toggle('hl', !!l);
-      lis.forEach(li => li.classList.toggle('on', li.dataset.l === l));
-      cards.forEach(c => c.classList.toggle('on', c.dataset.l === l));
-    };
-    [...cards, ...lis].forEach(n => {
+    const hl = l => cards.forEach(c => c.classList.toggle('on', c.dataset.l === l));
+    cards.forEach(n => {
       n.addEventListener('mouseenter', () => hl(n.dataset.l));
       n.addEventListener('mouseleave', () => hl(null));
     });
   }
 
-  /* ================= 07 DBTL cycle ================= */
+  /* ================= DBTL cycle ================= */
   const DBTL = [
-    ['Design', 'AI-assisted literature analysis, biological knowledge retrieval and hypothesis generation.'],
-    ['Build', 'Synthetic biology design assistance and experimental planning.'],
-    ['Test', 'Assay-linked observations — with controls and negative results kept as data.'],
-    ['Learn', 'Results update the biological knowledge representation for the next cycle.']
+    ['Design', 'Literature analysis, knowledge retrieval and hypothesis generation point to what is worth building.'],
+    ['Build', 'Design assistance and experimental planning for synthetic biology constructs.'],
+    ['Test', 'Experimental results — controls and negative results included — come back as data.'],
+    ['Learn', 'Every result updates the biological model for the next cycle.']
   ];
   function dbtl() {
     const el = $('#ai-cycle');
@@ -178,125 +117,28 @@
     onSeen(el, v => { visible = v; loop(); });
   }
 
-  /* ================= FedPSMA ================= */
+  /* ================= FedPSMA: held-out domain selector ================= */
   const GAIN = [
-    { name: 'C1', sub: 'GE D690 · ¹⁸F', g: 0.057, lo: 0.019, hi: 0.100, base: 0.438, fed: 0.493 },
-    { name: 'C2', sub: 'GE D690 · ⁶⁸Ga', g: 0.009, lo: -0.023, hi: 0.038, base: 0.329, fed: 0.337 },
-    { name: 'C3', sub: 'TruePoint · ⁶⁸Ga', g: 0.050, lo: 0.021, hi: 0.082, base: 0.426, fed: 0.475 },
-    { name: 'C4', sub: 'mCT Flow · ¹⁸F', g: 0.054, lo: 0.034, hi: 0.074, base: 0.539, fed: 0.591 },
-    { name: 'Pooled', sub: 'all held-out domains', g: 0.043, lo: 0.027, hi: 0.059, pooled: true }
+    { name: 'C1', sub: 'GE D690 · ¹⁸F', g: 0.057, lo: 0.019, base: 0.438, fed: 0.493 },
+    { name: 'C2', sub: 'GE D690 · ⁶⁸Ga', g: 0.009, lo: -0.023, base: 0.329, fed: 0.337 },
+    { name: 'C3', sub: 'TruePoint · ⁶⁸Ga', g: 0.050, lo: 0.021, base: 0.426, fed: 0.475 },
+    { name: 'C4', sub: 'mCT Flow · ¹⁸F', g: 0.054, lo: 0.034, base: 0.539, fed: 0.591 }
   ];
-
-  /* Tooltip + row highlight */
-  const tip = $('#ai-tip');
-  let tipChart = null;
-  document.addEventListener('mousemove', e => {
-    const hit = e.target.closest && e.target.closest('.hit');
-    if (!hit) {
-      tip.classList.remove('on');
-      if (tipChart) { tipChart.classList.remove('hl'); $$('.row.on', tipChart).forEach(r => r.classList.remove('on')); tipChart = null; }
-      return;
-    }
-    const chart = hit.closest('.ai-chart');
-    const row = hit.closest('.row');
-    if (tipChart !== chart || !row.classList.contains('on')) {
-      if (tipChart) $$('.row.on', tipChart).forEach(r => r.classList.remove('on'));
-      tipChart = chart;
-      chart.classList.add('hl');
-      row.classList.add('on');
-      tip.innerHTML = hit.dataset.tip;
-    }
-    tip.classList.add('on');
-    const tw = tip.offsetWidth, th = tip.offsetHeight;
-    let x = e.clientX + 18, y = e.clientY + 18;
-    if (x + tw > window.innerWidth - 10) x = e.clientX - tw - 18;
-    if (y + th > window.innerHeight - 10) y = e.clientY - th - 18;
-    tip.style.transform = `translate(${x}px, ${y}px)`;
-  });
-  window.addEventListener('scroll', () => tip.classList.remove('on'), { passive: true });
-  const tipHtml = (title, rows) => `<b>${title}</b>` + rows.map(([k, v]) => `<span>${k}<em>${v}</em></span>`).join('');
-  const delay = i => `style="transition-delay:${(0.15 + i * 0.12).toFixed(2)}s"`;
-
-  function axis(sx, ticks, y0, y1, fmt) {
-    // Thin the labels on narrow plots so they never collide.
-    const gap = Math.abs(sx(ticks[1]) - sx(ticks[0]));
-    const every = gap < 52 ? Math.ceil(52 / gap) : 1;
-    return ticks.filter((_, i) => i % every === 0).map(t => {
-      const x = sx(t).toFixed(1);
-      return `<line class="grid" x1="${x}" x2="${x}" y1="${y0}" y2="${y1}"></line>` +
-        `<text text-anchor="middle" x="${x}" y="${y1 + 20}">${fmt(t)}</text>`;
-    }).join('');
-  }
-
-  /* Forest plot: point estimate + 95% CI per held-out domain, zero reference. */
-  function forest(el) {
-    const o = { min: -0.03, max: 0.11, ticks: [-0.02, 0, 0.02, 0.04, 0.06, 0.08, 0.10] };
-    const W = el.clientWidth;
-    const narrow = W < 620;
-    const labW = narrow ? 104 : 190;
-    const valW = narrow ? 0 : 170;
-    const rowH = narrow ? 70 : 64;
-    const top = 6;
-    const plotB = top + GAIN.length * rowH;
-    const H = plotB + 34;
-    const x0 = labW + 8, x1 = W - valW - 14;
-    const sx = v => x0 + (v - o.min) / (o.max - o.min) * (x1 - x0);
-    let g = axis(sx, o.ticks, top, plotB, t => sgn(t, 2).replace(/^\+0\.00$/, '0'));
-    g += `<line class="zero" x1="${sx(0)}" x2="${sx(0)}" y1="${top}" y2="${plotB}"></line>`;
-    GAIN.forEach((r, i) => {
-      const y = top + i * rowH + rowH / 2;
-      const col = r.pooled ? '#ffffff' : FED;
-      const cx = sx(r.g);
-      const mark = r.pooled
-        ? `<path class="an an-d" ${delay(i + 1)} d="M${cx} ${y - 10} L${cx + 10} ${y} L${cx} ${y + 10} L${cx - 10} ${y} Z" fill="${col}" stroke="${SURFACE}" stroke-width="2"></path>`
-        : `<circle class="an an-d" ${delay(i + 1)} cx="${cx}" cy="${y}" fill="${col}" r="6.5" stroke="${SURFACE}" stroke-width="2"></circle>`;
-      const vals = narrow
-        ? `<text class="val" text-anchor="middle" x="${cx}" y="${y - 15}">${sgn(r.g)}</text>`
-        : `<text class="val" x="${W - valW + 14}" y="${y - 2}">${sgn(r.g)}</text><text class="sub" x="${W - valW + 14}" y="${y + 15}">${sgn(r.lo)} to ${sgn(r.hi)}</text>`;
-      const tipRows = [['Gain', sgn(r.g)], ['95% CI', `${sgn(r.lo)} to ${sgn(r.hi)}`]];
-      if (r.base != null) tipRows.push(['Single-domain', num(r.base)], ['FedAvg', num(r.fed)]);
-      g += `<g class="row">
-        <text class="lbl" x="0" y="${y - 2}">${r.name}</text><text class="sub" x="0" y="${y + 15}">${r.sub}</text>
-        <line class="an an-x" ${delay(i)} stroke="${col}" stroke-linecap="round" stroke-width="${r.pooled ? 3 : 2}" x1="${sx(r.lo)}" x2="${sx(r.hi)}" y1="${y}" y2="${y}"></line>
-        ${mark}${vals}
-        <rect class="hit" data-tip="${esc(tipHtml(r.name + (r.pooled ? '' : ' held out'), tipRows))}" height="${rowH}" width="${W}" x="0" y="${y - rowH / 2}"></rect>
-      </g>`;
-    });
-    el.innerHTML = `<svg aria-label="Generalization gain in Dice by held-out domain, with 95% confidence intervals" height="${H}" role="img" viewBox="0 0 ${W} ${H}" width="${W}">${g}</svg>`;
-  }
-  const GAIN_TABLE = '<details class="ai-table"><summary>Data</summary><table><thead><tr><th>Held-out domain</th><th>Single-domain</th><th>FedAvg</th><th>Gain</th><th>95% CI</th></tr></thead><tbody>' +
-    GAIN.map(r => `<tr><td>${r.name}</td><td>${r.base != null ? num(r.base) : '—'}</td><td>${r.fed != null ? num(r.fed) : '—'}</td><td>${sgn(r.g)}</td><td>${sgn(r.lo)} to ${sgn(r.hi)}</td></tr>`).join('') +
-    '</tbody></table></details>';
-  function renderChart() {
-    const el = $('#ch-gain');
-    if (!el._plot) {
-      el._plot = document.createElement('div');
-      el.appendChild(el._plot);
-      el.insertAdjacentHTML('beforeend', GAIN_TABLE);
-    }
-    forest(el._plot);
-  }
-
-  /* Leave-one-domain-out selector */
   function initLodo() {
     const src = $('#ai-flow-src');
     const out = $('#ai-flow-out');
     const gainEl = $('#ai-lodo-gain');
+    const btns = $$('.ai-lodo-pick button');
     let shown = 0.057, raf = 0;
     const tile = d => `<div class="ai-tile">${d.name}<small>${d.sub}</small></div>`;
     const set = k => {
       const r = GAIN[k];
-      $$('.ai-lodo-pick button').forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-selected', i === k); });
-      src.innerHTML = GAIN.slice(0, 4).filter((_, i) => i !== k).map(tile).join('');
+      btns.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-selected', i === k); });
+      src.innerHTML = GAIN.filter((_, i) => i !== k).map(tile).join('');
       out.innerHTML = `${r.name}<small>${r.sub}</small>`;
       $('#ai-lodo-base').textContent = num(r.base);
       $('#ai-lodo-fed').textContent = num(r.fed);
-      $('#ai-lodo-ci').textContent = `${sgn(r.lo)} to ${sgn(r.hi)}`;
-      const crosses = r.lo <= 0;
-      gainEl.classList.toggle('null', crosses);
-      $('#ai-lodo-verdict').textContent = crosses
-        ? 'No distinguishable improvement — the confidence interval includes zero.'
-        : 'Improvement with a confidence interval excluding zero.';
+      gainEl.classList.toggle('null', r.lo <= 0);
       cancelAnimationFrame(raf);
       const from = shown, to = r.g, t0 = performance.now();
       (function tick(now) {
@@ -306,11 +148,11 @@
         if (p < 1) raf = requestAnimationFrame(tick);
       })(t0);
     };
-    $$('.ai-lodo-pick button').forEach((b, i) => b.addEventListener('click', () => set(i)));
+    btns.forEach((b, i) => b.addEventListener('click', () => set(i)));
     set(0);
   }
 
-  /* Inline figures + viewer */
+  /* ================= Figures + viewer ================= */
   function initFigures() {
     const figs = $$('.ai-fig');
     const lb = $('#ai-lb'), img = $('#ai-lb-img'), cap = $('#ai-lb-cap');
@@ -355,23 +197,20 @@
   }
 
   function boot() {
-    radial();
-    tabs();
+    const run = (sel, fn) => { if ($(sel)) fn(); };
+    run('#ai-radial', radial);
     stagger();
-    workflow();
     layers();
-    dbtl();
-    renderChart();
-    initLodo();
-    initFigures();
+    run('#ai-cycle', dbtl);
+    run('#ai-lodo', initLodo);
+    run('#ai-lb', initFigures);
     let rz, lastW = window.innerWidth;
     window.addEventListener('resize', () => {
       clearTimeout(rz);
       rz = setTimeout(() => {
         if (window.innerWidth === lastW) return;
         lastW = window.innerWidth;
-        radial();
-        renderChart();
+        run('#ai-radial', radial);
       }, 150);
     });
   }

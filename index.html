@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Asperitas Inc. | Biodiversity-Derived Synthetic Biology Platform</title>
-<meta content="Asperitas Inc. is a Delaware-based synthetic biology company building a biodiversity-derived platform for discovering and engineering novel biological functions." name="description"/>
+<meta content="Asperitas Inc. is a synthetic biology company that discovers new biological functions in the world's biodiversity and turns them into biotechnology." name="description"/>
 <script>document.documentElement.classList.add('bx-js');</script>
 <link href="css/style.css" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -14,20 +14,239 @@
 <link href="css/bx.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <style>
-  /* Home — detail pass in the Biodiversity page's language (shared layer:
-     css/bx.css). Layout and the scroll-driven sequences are unchanged. */
-  body.bx-home .hero-title-line { letter-spacing: -0.035em; }
-  .bx-js body.bx-home .hero-lockup-bottom { animation-delay: 2.3s; }
-  body.bx-home .narrow-biology-heading,
-  body.bx-home .narrow-side-heading { font-weight: 600; letter-spacing: -0.03em; }
-  body.bx-home .narrow-frame-ghost,
-  body.bx-home .narrow-frame { border-radius: 4px; }
-  /* 99% card */
-  body.bx-home .reveal-card { border-radius: 6px; }
-  /* Slider arrows: round, outlined, accent on hover */
+  /* Home — in the Biodiversity page's language (shared layer: css/bx.css). */
+
+  /* ---------- Hero: the film shows through a light that follows the pointer ---------- */
+  .hm-hero-media { position: absolute; inset: 0; pointer-events: none; }
+  .hm-hero-media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hm-hero-media { --mx: 50%; --my: 50%; --mr: 300px; }
+  /* A dark veil with a soft hole where the pointer is. */
+  .hm-veil {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle var(--mr) at var(--mx) var(--my), rgba(5, 5, 5, 0.05) 0%, rgba(5, 5, 5, 0.55) 50%, rgba(5, 5, 5, 0.9) 100%);
+  }
+  .hm-hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 5, 5, 0.5) 0%, transparent 30%, transparent 70%, rgba(5, 5, 5, 0.8) 100%);
+  }
+  .hm-hero .bx-hero-stack { z-index: 1; }
+  .hm-hero .bx-hero-sub { color: rgba(255, 255, 255, 0.78); }
+
+  /* ---------- 99% ---------- */
+  .hm-big {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 60px;
+    align-items: end;
+  }
+  .hm-big-num {
+    font-family: var(--bx-display);
+    font-size: clamp(220px, 30vw, 460px);
+    line-height: 0.78;
+    color: var(--bx-point);
+    letter-spacing: 0.01em;
+  }
+  .hm-big p {
+    font-family: var(--font-title);
+    font-size: clamp(26px, 2.8vw, 44px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    padding-bottom: 14px;
+  }
+  .hm-big p em { font-style: normal; color: var(--bx-gray); }
+
+  /* ---------- Platform loop ---------- */
+  .hm-loop { position: relative; margin-top: 30px; }
+  .hm-loop-nodes {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hm-loop-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 37px;
+    height: 1px;
+    background: var(--bx-line);
+    overflow: hidden;
+  }
+  .hm-loop-line i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 1px;
+    width: 0;
+    background: var(--bx-point);
+    transition: width 0.9s var(--bx-ease);
+  }
+  .hm-node {
+    position: relative;
+    display: block;
+    align-self: start;
+    text-align: left;
+    padding: 0 24px 0 0;
+    color: var(--bx-gray);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    font: inherit;
+  }
+  .hm-node .dot {
+    position: relative;
+    display: block;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 1px solid var(--bx-line);
+    background: var(--bx-bg);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    transition: border-color 0.4s ease, color 0.4s ease, background 0.4s ease, transform 0.6s var(--bx-ease);
+  }
+  .hm-node b {
+    display: block;
+    margin-top: 26px;
+    font-family: var(--bx-display);
+    font-size: clamp(54px, 6vw, 96px);
+    font-weight: 400;
+    line-height: 0.86;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.28);
+    transition: color 0.4s ease;
+  }
+  .hm-node.on .dot { border-color: var(--bx-point); background: var(--bx-point); color: #050505; transform: scale(1.08); }
+  .hm-node.on b { color: #ffffff; }
+  .hm-node.done .dot { border-color: var(--bx-point); color: var(--bx-point); }
+  .hm-node:hover b { color: #ffffff; }
+  .hm-loop-pane {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 60px;
+    margin-top: 56px;
+    padding-top: 34px;
+    border-top: 1px solid var(--bx-line);
+    min-height: 150px;
+  }
+  .hm-loop-pane p {
+    font-family: var(--font-title);
+    font-size: clamp(20px, 1.9vw, 28px);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    max-width: 620px;
+  }
+  .hm-loop-pane a { justify-self: end; align-self: start; }
+  .hm-swap { animation: hm-swap 0.7s var(--bx-ease); }
+  @keyframes hm-swap { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Areas: rows that open on hover ---------- */
+  .hm-areas { border-top: 1px solid var(--bx-line); }
+  .hm-area {
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 32px;
+    padding: 30px 28px;
+    border-bottom: 1px solid var(--bx-line);
+    color: #ffffff;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hm-area::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--bx-point);
+    transform: scaleY(0);
+    transform-origin: bottom center;
+    transition: transform 0.55s var(--bx-ease);
+  }
+  .hm-area .idx { font-family: var(--font-mono); font-size: 12px; color: var(--bx-gray); transition: color 0.4s ease; }
+  .hm-area h3 {
+    font-family: var(--bx-display);
+    font-size: clamp(64px, 8vw, 132px);
+    font-weight: 400;
+    line-height: 0.86;
+    text-transform: uppercase;
+    transition: transform 0.7s var(--bx-ease), color 0.4s ease;
+  }
+  .hm-area p {
+    grid-column: 2;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    font-family: var(--font-title);
+    font-size: 18px;
+    line-height: 1.45;
+    max-width: 560px;
+    transition: max-height 0.6s var(--bx-ease), opacity 0.4s ease, margin 0.6s var(--bx-ease);
+  }
+  .hm-area .arr {
+    grid-column: 3;
+    grid-row: 1;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    transform: rotate(-45deg);
+    transition: transform 0.6s var(--bx-ease);
+  }
+  .hm-area:hover::before, .hm-area:focus-visible::before { transform: scaleY(1); }
+  .hm-area:hover, .hm-area:focus-visible { color: #050505; }
+  .hm-area:hover .idx, .hm-area:focus-visible .idx { color: #050505; }
+  .hm-area:hover h3, .hm-area:focus-visible h3 { transform: translateX(14px); }
+  .hm-area:hover p, .hm-area:focus-visible p { max-height: 120px; opacity: 1; margin-top: 14px; }
+  .hm-area:hover .arr, .hm-area:focus-visible .arr { transform: rotate(0deg); }
+
+  /* ---------- Featured product ---------- */
+  .hm-feat-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+  .hm-feat-head h2 {
+    font-family: var(--bx-display);
+    font-size: clamp(110px, 14vw, 230px);
+    font-weight: 400;
+    line-height: 0.8;
+    color: #ffffff;
+  }
+  .hm-feat-head p {
+    font-family: var(--font-title);
+    font-size: clamp(19px, 1.7vw, 24px);
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 520px;
+  }
+  .hm-feat-head a { display: inline-flex; gap: 8px; margin-top: 26px; font-size: 14px; font-weight: 600; padding-bottom: 5px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); transition: color 0.3s ease, border-color 0.3s ease; }
+  .hm-feat-head a:hover { color: var(--bx-point); border-color: var(--bx-point); }
+  body.bx-home .slider-section { background: var(--bx-bg); }
+  body.bx-home .slider-container, body.bx-home .slide, body.bx-home .slide-img-wrapper { background: var(--bx-bg); }
+  body.bx-home .slide { height: 72vh; }
   body.bx-home .slider-arrow {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     background: rgba(5, 5, 5, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.35);
@@ -35,21 +254,52 @@
     transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
   body.bx-home .slider-arrow:hover { background: var(--bx-point); border-color: var(--bx-point); color: #050505; }
-  /* Partnership */
-  body.bx-home .partnership-section { padding: 40px 0 110px; background: var(--bx-bg); }
-  body.bx-home .partnership-section .bx-elastic { margin-bottom: 40px; }
+
+  /* ---------- Partnership ---------- */
+  .marquee-wrapper { display: flex; overflow: hidden; width: 100%; margin-top: 20px; }
+  .marquee-content {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-around;
+    align-items: center;
+    min-width: 100%;
+    animation: hm-marquee 26s linear infinite;
+  }
+  .marquee-wrapper:hover .marquee-content { animation-play-state: paused; }
+  .marquee-content img {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+    margin: 0 44px;
+    /* Dark line-art logos: inverted on black; hover shows the true colours. */
+    filter: grayscale(100%) invert(1) opacity(0.6);
+    transition: filter 0.3s ease;
+  }
+  .marquee-content img:hover { filter: none; }
+  @keyframes hm-marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+  @media (max-width: 900px) {
+    .hm-big, .hm-feat-head, .hm-loop-pane { grid-template-columns: 1fr; gap: 30px; }
+    .hm-loop-pane a { justify-self: start; }
+    .hm-loop-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 0; }
+    .hm-loop-line { display: none; }
+    .hm-area { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 14px; padding: 24px 12px; }
+    .hm-area .arr { width: 46px; height: 46px; }
+    .hm-area p { max-height: none; opacity: 1; margin-top: 10px; font-size: 16px; color: rgba(255, 255, 255, 0.7); }
+    .hm-area:hover p { color: #050505; }
+    body.bx-home .slide { height: 52vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-content { animation: none; }
+  }
 </style>
 </head>
-<body class="bx-page bx-home">
-<!-- Intro curtain: a short count-up, then six columns lift away -->
+<body class="page-dark-header bx-page bx-home">
 <div aria-hidden="true" class="bx-intro" data-duration="850" id="bx-intro">
 <div class="bx-intro-cols"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<div class="bx-intro-meta">
-<span class="bx-intro-count" id="bx-intro-count">000</span>
-</div>
+<div class="bx-intro-meta"><span class="bx-intro-count" id="bx-intro-count">000</span></div>
 <div class="bx-intro-bar"><i id="bx-intro-bar"></i></div>
 </div>
-<!-- Header -->
 <header class="header">
 <div class="container header-container">
 <a class="logo-link" href="index.html">
@@ -158,7 +408,7 @@
 </li>
 </ul>
 <div class="nav-item-dropdown company-item">
-<span class="nav-link company-trigger">Company <span class="company-plus">+</span></span>
+<span class="nav-link company-trigger active">Company <span class="company-plus">+</span></span>
 <div class="company-panel">
 <div class="container company-panel-inner">
 <div class="company-panel-col company-panel-brand">
@@ -198,186 +448,149 @@
 </div>
 </div>
 </header>
-<!-- Hero Section (Video background with fallback image) -->
-<section class="hero">
-<div class="hero-bg-wrapper">
-<!-- This exact video element is never re-created: it's later moved (not
-     cloned) into the framed card below, so it plays continuously start to
-     finish and never restarts or gets interrupted. -->
-<video autoplay="" class="hero-bg" controlslist="nodownload nofullscreen noremoteplayback nopictureinpicture" disablepictureinpicture="" disableremoteplayback="" id="persistent-hero-video" loop="" muted="" oncontextmenu="return false" playsinline="">
-<source src="assets/hero-video.mp4" type="video/mp4"/>
-</video>
-<div class="hero-overlay"></div>
+<section class="bx-hero is-min hm-hero" id="bx-hero">
+<div aria-hidden="true" class="hm-hero-media" id="hm-media">
+<video autoplay="" disablepictureinpicture="" loop="" muted="" playsinline=""><source src="assets/hero-video.mp4" type="video/mp4"/></video>
+<div class="hm-veil"></div>
 </div>
-<div class="hero-content">
-<div class="hero-lockup">
-<div class="hero-lockup-headline">
-<div class="hero-title-line" id="hero-line-1">© ASPERITAS BIOSCIENCE</div>
-<div class="hero-title-line" id="hero-line-2">UNLOCKING BIODIVERSITY</div>
-<div class="hero-title-line" id="hero-line-3">FOR BIOTECHNOLOGIES</div>
+<div class="bx-hero-stack bx-hero-move">
+<h1 aria-label="Unlocking biodiversity for biotechnology">
+<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.26">Unlocking</span>
+<span aria-hidden="true" class="bx-hero-title bx-outline bx-split bx-fit" data-fit-vh="0.26">Biodiversity</span>
+</h1>
+<p class="bx-hero-sub bx-fade">for biotechnology.</p>
 </div>
-<div class="hero-lockup-bottom">
-<div class="hero-lockup-logo" id="hero-lockup-logo"><img alt="Asperitas" src="assets/logo-square-white.png"/></div>
-<div class="hero-lockup-est">
-<div class="hero-est-line" id="hero-line-est">EST. 2026</div>
-<div class="hero-est-line" id="hero-line-future">→ FUTURE</div>
-</div>
-</div>
-</div>
-</div>
+<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
 </section>
-<!-- Scroll-pinned reveal: a tall wrapper + a position:sticky inner keep this
-     whole staged sequence on-screen for its entire scroll range, however
-     tall the page's other content is. The hero video shrinks into a docked
-     card, holds so its caption can be read, then the same card (never
-     duplicated) slides right and then left across two more staged captions -
-     all inside one pinned viewport, no separate section to scroll to after. -->
-<div class="narrow-pin-wrap" id="narrow-pin-wrap">
-<div class="narrow-pin-sticky">
-<section class="narrow-biology-section" id="narrow-biology">
-<div class="narrow-frame-stage" id="narrow-frame-stage">
-<div class="narrow-frame-ghost narrow-frame-ghost-3"></div>
-<div class="narrow-frame-ghost narrow-frame-ghost-2"></div>
-<div class="narrow-frame-ghost narrow-frame-ghost-1"></div>
-<div class="narrow-frame" id="narrow-frame">
-<!-- The persistent hero video is moved in here by JS once scrolled into
-     view - never a second/duplicate video element. -->
-<canvas class="narrow-frame-edges" id="narrow-frame-edges"></canvas>
-</div>
-<svg class="narrow-frame-overlay" fill="none" viewbox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
-</svg>
-</div>
-<div class="narrow-copy narrow-copy-a" id="narrow-copy-a">
-<h2 class="narrow-biology-heading">Biotechnology keeps engineering<br/>the same narrow biology.</h2>
-<p class="narrow-biology-sub">Nature already solved billions of years of chemistry.<br/>We keep studying only a tiny fraction.</p>
-</div>
-<div class="narrow-copy" id="narrow-copy-b">
-<h2 class="narrow-side-heading">One Species Can Change<br/>Entire Industry.</h2>
-<p class="narrow-side-sub">The Next One Hasn't Discovered Yet.</p>
-</div>
-<div class="narrow-copy" id="narrow-copy-c">
-<h2 class="narrow-side-heading">A closed loop platform for<br/>biodiversity-derived innovation</h2>
-<p class="narrow-side-sub">The Next One Is Us.</p>
-</div>
-</section>
-</div>
-</div>
-<!-- Scroll-reveal stat: a dark card rises into place, then its sentence
-     sweeps word-by-word from dim gray to full white as you keep scrolling -
-     the same tall-pin-wrapper + sticky-inner pattern used above, so the card
-     stays on-screen for the whole reveal regardless of page length. -->
-<div class="reveal-pin-wrap" id="reveal-pin-wrap">
-<div class="reveal-pin-sticky">
-<section class="reveal-section">
-<div class="reveal-card" id="reveal-card">
-<p class="reveal-text" id="reveal-text"><span class="reveal-word" data-point="1">99%</span> <span class="reveal-word">of</span> <span class="reveal-word">the</span> <span class="reveal-word">world's</span> <span class="reveal-word">biodiversity</span> <span class="reveal-word">remains</span> <span class="reveal-word">unexplored.</span><br/><span class="reveal-word">Asperitas</span> <span class="reveal-word">exists</span> <span class="reveal-word">to</span> <span class="reveal-word">change</span> <span class="reveal-word">that.</span></p>
-</div>
-</section>
-</div>
-</div>
-<!-- Featured Slider Section (Edge-to-Edge) -->
-<section class="slider-section">
-<div class="slider-container animate-on-scroll">
-<div class="slider-track" id="slider-track">
-<!-- Slide 1: Purple Autoluminescent Flower -->
-<div class="slide active">
-<div class="slide-img-wrapper">
-<img alt="Purple Autoluminescent Flower" class="slide-img" src="assets/flower-purple.jpg"/>
-</div>
-</div>
-<!-- Slide 2: Blue Autoluminescent Flower -->
-<div class="slide">
-<div class="slide-img-wrapper">
-<img alt="Blue Autoluminescent Flower" class="slide-img" src="assets/flower-blue.jpg"/>
-</div>
-</div>
-</div>
-<!-- Pill-shaped Arrows overlaying the slide edges -->
-<button aria-label="Previous slide" class="slider-arrow slider-arrow-left" id="prev-slide">←</button>
-<button aria-label="Next slide" class="slider-arrow slider-arrow-right" id="next-slide">→</button>
-</div>
-</section>
-<!-- Partnership Section -->
-<style>
-  .partnership-section {
-    padding: 100px 0;
-    background-color: #0a0a0a;
-    overflow: hidden;
-  }
-  .partnership-header {
-    text-align: center;
-    font-family: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 24px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.75);
-    margin-bottom: 40px;
-    letter-spacing: -0.02em;
-  }
-  .marquee-wrapper {
-    display: flex;
-    overflow: hidden;
-    width: 100%;
-  }
-  .marquee-content {
-    display: flex;
-    flex-shrink: 0;
-    justify-content: space-around;
-    min-width: 100%;
-    animation: scroll-left 20s linear infinite;
-    align-items: center;
-  }
-  .marquee-content img {
-    height: 50px;
-    width: auto; /* keep each logo's own aspect ratio */
-    object-fit: contain;
-    margin: 0 40px;
-    /* Source logos are dark line-art on transparent backgrounds, so on the
-       new black section they need inverting (not just grayscale) to read at
-       all - hovering drops the invert to reveal their true colors. */
-    filter: grayscale(100%) invert(1) opacity(0.6);
-    transition: filter 0.3s ease;
-  }
-  .marquee-content img:hover {
-    filter: grayscale(0%) invert(0) opacity(1);
-  }
-  @keyframes scroll-left {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
-</style>
-<section class="partnership-section">
+
+<div class="bx-main" id="bx-main">
+
+<!-- Statement -->
+<section class="bx-section">
 <div class="container">
-<span aria-hidden="true" class="bx-elastic">Partnership</span>
-<h2 class="partnership-header" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Partnership</h2>
+<p class="bx-statement bx-scrub" style="max-width:1180px">Biotechnology keeps engineering the same narrow biology. Nature has already solved billions of years of chemistry — <em>Asperitas works from everything else.</em></p>
 </div>
-<div class="marquee-wrapper animate-on-scroll">
+</section>
+
+<!-- 99% -->
+<section class="bx-section" style="padding-top:0">
+<div class="container">
+<div class="hm-big">
+<div class="hm-big-num bx-r" data-count="99" data-suffix="%">0</div>
+<p class="bx-r" style="transition-delay:0.12s">of the world's biodiversity remains unexplored. <em>Asperitas exists to change that.</em></p>
+</div>
+</div>
+</section>
+
+<!-- Platform loop -->
+<section class="bx-section">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">Platform</span></div>
+<span aria-hidden="true" class="bx-elastic">A closed loop</span>
+<div class="hm-loop bx-r" id="hm-loop">
+<div class="hm-loop-line"><i id="hm-loop-fill"></i></div>
+<div class="hm-loop-nodes" role="tablist">
+<button class="hm-node" role="tab" type="button"><span class="dot">01</span><b>Biodiversity</b></button>
+<button class="hm-node" role="tab" type="button"><span class="dot">02</span><b>Data</b></button>
+<button class="hm-node" role="tab" type="button"><span class="dot">03</span><b>AI</b></button>
+<button class="hm-node" role="tab" type="button"><span class="dot">04</span><b>Synthetic biology</b></button>
+</div>
+<div class="hm-loop-pane">
+<p id="hm-loop-text"></p>
+<a class="bx-item-link" href="technology-biodiversity.html" id="hm-loop-link">Explore <span>→</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Areas -->
+<section class="bx-section" style="padding-top:40px">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">What we build</span></div>
+<nav aria-label="Research areas" class="hm-areas">
+<a class="hm-area bx-r" href="technology-biodiversity.html"><span class="idx">01</span><h3>Biodiversity</h3><span aria-hidden="true" class="arr">→</span><p>Living species from the world's least-explored ecosystems — sourced, sustained and decoded.</p></a>
+<a class="hm-area bx-r" href="technology-ai.html"><span class="idx">02</span><h3>AI</h3><span aria-hidden="true" class="arr">→</span><p>AI that turns biological information into scientific knowledge.</p></a>
+<a class="hm-area bx-r" href="research-therapeutics.html"><span class="idx">03</span><h3>Pharma</h3><span aria-hidden="true" class="arr">→</span><p>New therapeutic leads from biology no one has studied.</p></a>
+<a class="hm-area bx-r" href="research-environment.html"><span class="idx">04</span><h3>Environment</h3><span aria-hidden="true" class="arr">→</span><p>Biological materials that remediate, monitor and restore.</p></a>
+<a class="hm-area bx-r" href="research-food-agriculture.html"><span class="idx">05</span><h3>Food &amp; Agriculture</h3><span aria-hidden="true" class="arr">→</span><p>Crops and products with traits nature already evolved.</p></a>
+</nav>
+</div>
+</section>
+
+<!-- Featured -->
+<section class="bx-section" style="padding-bottom:60px">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Featured</span></div>
+<div class="hm-feat-head">
+<h2 class="bx-r">VITRAYA</h2>
+<div class="bx-r" style="transition-delay:0.12s">
+<p>A synthetic autoluminescent plant — light produced by the plant itself, with no chemical substrate.</p>
+<a href="research-food-agriculture.html#vitraya">Food &amp; Agriculture <span>→</span></a>
+</div>
+</div>
+</div>
+<div class="slider-section">
+<div class="slider-container bx-r">
+<div class="slider-track" id="slider-track">
+<div class="slide active"><div class="slide-img-wrapper"><img alt="VITRAYA — purple autoluminescent flower" class="slide-img" src="assets/flower-purple.jpg"/></div></div>
+<div class="slide"><div class="slide-img-wrapper"><img alt="VITRAYA — blue autoluminescent flower" class="slide-img" src="assets/flower-blue.jpg"/></div></div>
+</div>
+<button aria-label="Previous slide" class="slider-arrow slider-arrow-left" id="prev-slide" type="button">←</button>
+<button aria-label="Next slide" class="slider-arrow slider-arrow-right" id="next-slide" type="button">→</button>
+</div>
+</div>
+</section>
+
+<!-- Partnership -->
+<section class="bx-section" style="padding-bottom:40px">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">04</span><span class="bx-mono bx-scr">Partnership</span></div>
+<span aria-hidden="true" class="bx-elastic">Partnership</span>
+</div>
+<div class="marquee-wrapper">
 <div class="marquee-content">
-<img alt="Partner Logo" src="assets/logo01.png"/>
-<img alt="Partner Logo" src="assets/logo02.png"/>
+<img alt="Partner logo" src="assets/logo01.png"/>
+<img alt="Partner logo" src="assets/logo02.png"/>
 <img alt="Gyeonggi Science High School for the Gifted" src="assets/gyeonggi.svg"/>
 <img alt="Seoul Science High School" src="assets/seoul.png"/>
-<img alt="Partner Logo" src="assets/logo01.png"/>
-<img alt="Partner Logo" src="assets/logo02.png"/>
+<img alt="Partner logo" src="assets/logo01.png"/>
+<img alt="Partner logo" src="assets/logo02.png"/>
 <img alt="Gyeonggi Science High School for the Gifted" src="assets/gyeonggi.svg"/>
 <img alt="Seoul Science High School" src="assets/seoul.png"/>
 </div>
 <div aria-hidden="true" class="marquee-content">
-<img alt="Partner Logo" src="assets/logo01.png"/>
-<img alt="Partner Logo" src="assets/logo02.png"/>
-<img alt="Gyeonggi Science High School for the Gifted" src="assets/gyeonggi.svg"/>
-<img alt="Seoul Science High School" src="assets/seoul.png"/>
-<img alt="Partner Logo" src="assets/logo01.png"/>
-<img alt="Partner Logo" src="assets/logo02.png"/>
-<img alt="Gyeonggi Science High School for the Gifted" src="assets/gyeonggi.svg"/>
-<img alt="Seoul Science High School" src="assets/seoul.png"/>
+<img alt="" src="assets/logo01.png"/>
+<img alt="" src="assets/logo02.png"/>
+<img alt="" src="assets/gyeonggi.svg"/>
+<img alt="" src="assets/seoul.png"/>
+<img alt="" src="assets/logo01.png"/>
+<img alt="" src="assets/logo02.png"/>
+<img alt="" src="assets/gyeonggi.svg"/>
+<img alt="" src="assets/seoul.png"/>
 </div>
 </div>
 </section>
-<!-- Footer -->
+
+<section class="bx-doc-sec">
+<div class="container">
+<a class="bx-doc bx-r" data-doc="" download="" href="assets/docs/asperitas-overview.pdf">
+<span class="bx-mono bx-doc-k">Technical brief</span>
+<span class="bx-doc-t">Asperitas company overview</span>
+<span class="bx-doc-side"><span class="bx-mono bx-doc-meta">PDF</span><span class="bx-doc-ico"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6" stroke="currentColor" stroke-width="1.4"></path></svg></span></span>
+</a>
+</div>
+</section>
+
+<section class="bx-next">
+<div class="container">
+<a class="bx-next-link" href="mission.html">
+<span class="bx-mono">Next</span>
+<span class="bx-next-title">Mission <span class="arr">→</span></span>
+</a>
+</div>
+</section>
+
+</div>
 <footer class="footer">
 <div class="container">
 <div class="footer-grid">
@@ -425,421 +638,67 @@
 <script src="js/main.js"></script>
 <script src="js/bx.js"></script>
 <script>
-  // Hero headline reveal: each line scramble-decodes into place (same effect
-  // as the header mega menus), staggered so line 1 starts first - characters
-  // within a line already resolve left-to-right on their own, so the whole
-  // thing reads as "appearing" left-to-right rather than popping in at once.
-  // The bx intro curtain covers the hero first, so the lines wait for it.
-  document.addEventListener('DOMContentLoaded', () => window.BX.whenReady(() => {
-    const lineIds = ['hero-line-1', 'hero-line-2', 'hero-line-3'];
-    lineIds.forEach((id, i) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const scrambler = new window.TextScramble(el, { revealFromBlank: true });
-      setTimeout(() => {
-        el.style.opacity = '1';
-        scrambler.run();
-      }, 150 + i * 400);
-    });
-  }));
+  (() => {
+    const { $, $$, reduceMotion } = window.BX;
 
-  // Scroll-scrubbed staged sequence: the SAME <video> element used by the
-  // hero (never cloned or reloaded, so playback never restarts or drops a
-  // frame) stays pinned full-bleed while you scroll past the hero, then
-  // continuously shrinks/tilts in lockstep with scroll position into a
-  // docked card. From there, scrolling further slides that same card right
-  // then left across two more staged captions, all still driven by the one
-  // continuous progress value - not separate one-time triggers. Scrolling
-  // back up reverses every bit of it. A live edge-detection pass on the
-  // video's own pixels traces a white outline of whatever it's actually
-  // showing, redrawn continuously, for as long as the card is docked.
-  document.addEventListener('DOMContentLoaded', () => {
-    const video = document.getElementById('persistent-hero-video');
-    const heroBgWrapper = document.querySelector('.hero-bg-wrapper');
-    const pinWrap = document.getElementById('narrow-pin-wrap');
-    const section = document.getElementById('narrow-biology');
-    const frameStage = document.getElementById('narrow-frame-stage');
-    const frame = document.getElementById('narrow-frame');
-    const edgesCanvas = document.getElementById('narrow-frame-edges');
-    const ghost1 = frameStage ? frameStage.querySelector('.narrow-frame-ghost-1') : null;
-    const ghost2 = frameStage ? frameStage.querySelector('.narrow-frame-ghost-2') : null;
-    const ghost3 = frameStage ? frameStage.querySelector('.narrow-frame-ghost-3') : null;
-    const overlay = frameStage ? frameStage.querySelector('.narrow-frame-overlay') : null;
-    const copyA = document.getElementById('narrow-copy-a');
-    const copyB = document.getElementById('narrow-copy-b');
-    const copyC = document.getElementById('narrow-copy-c');
-    if (!video || !heroBgWrapper || !pinWrap || !section || !frame || !frameStage) return;
-
-    // "Can't be stopped": no visible control ever exists (no `controls`
-    // attribute, context menu disabled, picture-in-picture/remote-playback
-    // UI disabled below), and if anything external still pauses it, resume
-    // immediately.
-    video.removeAttribute('controls');
-    video.disablePictureInPicture = true;
-    video.addEventListener('pause', () => {
-      video.play().catch(() => {});
-    });
-
-    const lerp = (a, b, t) => a + (b - a) * t;
-    const clamp01 = (v) => Math.max(0, Math.min(1, v));
-    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-
-    // Progress breakpoints, as fractions of the whole pin-wrap's scroll
-    // range: dock the shrinking hero video into a centered card (0 -> DOCK),
-    // hold so its caption can be read (DOCK -> A_HOLD_END), slide the same
-    // card right for a second caption (-> AB_END, hold -> B_HOLD_END), then
-    // left for a third (-> BC_END, hold the rest of the way). A "hold" is
-    // just a flat stretch where the position function below never changes,
-    // so scrolling through it reads as a pause even as progress keeps ticking.
-    const DOCK = 0.20, A_HOLD_END = 0.34, AB_END = 0.46, B_HOLD_END = 0.60, BC_END = 0.72;
-
-    let docked = false;
-    let edgeTracingStarted = false;
-
-    // All positions are recomputed from the live viewport size every frame
-    // (cheap - a handful of arithmetic ops), so a window resize never leaves
-    // anything stale.
-    function computeLayout() {
-      const vw = window.innerWidth, vh = window.innerHeight;
-      const aspect = 16 / 10.5;
-
-      const aWidth = Math.min(780, vw * 0.72, vh * 0.5 * aspect);
-      const aHeight = aWidth / aspect;
-      const A = { top: vh * 0.11, left: (vw - aWidth) / 2, width: aWidth, height: aHeight };
-      const copyATop = A.top + A.height + 32;
-
-      // Narrow viewports keep every stage in the same centered layout as
-      // stage A - a side-by-side video+text column doesn't fit - only the
-      // caption underneath changes from stage to stage.
-      if (vw < 700) {
-        return { A, B: A, C: A, copyATop, side: null };
-      }
-
-      const sideWidth = Math.min(560, vw * 0.40);
-      const sideHeight = sideWidth / aspect;
-      const sideTop = (vh - sideHeight) / 2;
-      const margin = Math.max(56, vw * 0.07);
-      const gap = Math.max(40, vw * 0.045);
-      const B = { top: sideTop, left: vw - margin - sideWidth, width: sideWidth, height: sideHeight };
-      const C = { top: sideTop, left: margin, width: sideWidth, height: sideHeight };
-      const textWidth = Math.max(240, vw - margin * 2 - sideWidth - gap);
-      return {
-        A, B, C, copyATop,
-        side: { textWidth, bTextLeft: margin, cTextLeft: margin + sideWidth + gap, centerY: sideTop + sideHeight / 2 },
-      };
-    }
-
-    function lerpRect(r1, r2, t) {
-      return {
-        top: lerp(r1.top, r2.top, t),
-        left: lerp(r1.left, r2.left, t),
-        width: lerp(r1.width, r2.width, t),
-        height: lerp(r1.height, r2.height, t),
-      };
-    }
-
-    function stageRect(layout, p) {
-      if (p <= A_HOLD_END) return layout.A;
-      if (p <= AB_END) return lerpRect(layout.A, layout.B, easeInOut((p - A_HOLD_END) / (AB_END - A_HOLD_END)));
-      if (p <= B_HOLD_END) return layout.B;
-      if (p <= BC_END) return lerpRect(layout.B, layout.C, easeInOut((p - B_HOLD_END) / (BC_END - B_HOLD_END)));
-      return layout.C;
-    }
-
-    // Each caption fades in during the second half of the transition that
-    // carries the card toward its position and fades out during the first
-    // half of the transition that carries it away, so the old caption is
-    // gone before the new one starts appearing - keyed to the very same
-    // progress value driving the card's position above.
-    function fadeRamp(p, start, end) {
-      if (end <= start) return p >= end ? 1 : 0;
-      return clamp01((p - start) / (end - start));
-    }
-    function captionOpacity(p, kind) {
-      if (kind === 'a') {
-        return fadeRamp(p, DOCK, DOCK + 0.035) * (1 - fadeRamp(p, A_HOLD_END, A_HOLD_END + (AB_END - A_HOLD_END) * 0.5));
-      }
-      if (kind === 'b') {
-        const inStart = A_HOLD_END + (AB_END - A_HOLD_END) * 0.5;
-        return fadeRamp(p, inStart, AB_END) * (1 - fadeRamp(p, B_HOLD_END, B_HOLD_END + (BC_END - B_HOLD_END) * 0.5));
-      }
-      const inStart = B_HOLD_END + (BC_END - B_HOLD_END) * 0.5;
-      return fadeRamp(p, inStart, BC_END);
-    }
-
-    // The ghost frames + main border + dashed-line overlay fade in gradually
-    // as the hero video shrinks (not all at once the instant it docks), each
-    // starting a little later than the last - outermost ghost first, video's
-    // own border last - so the whole stack visibly assembles in step with
-    // the shrink instead of popping in as a disconnected, separate beat.
-    function applyFrameReveal(p) {
-      const g3 = fadeRamp(p, DOCK * 0.05, DOCK * 0.55);
-      const g2 = fadeRamp(p, DOCK * 0.20, DOCK * 0.68);
-      const g1 = fadeRamp(p, DOCK * 0.35, DOCK * 0.80);
-      const fr = fadeRamp(p, DOCK * 0.55, DOCK);
-      const ov = fadeRamp(p, DOCK * 0.65, DOCK * 1.05);
-      if (ghost3) ghost3.style.opacity = g3;
-      if (ghost2) ghost2.style.opacity = g2;
-      if (ghost1) ghost1.style.opacity = g1;
-      if (frame) {
-        frame.style.opacity = fr;
-        frame.style.transform = `scale(${lerp(0.82, 1, fr)}) rotate(${lerp(0, -1.5, fr)}deg)`;
-      }
-      if (overlay) overlay.style.opacity = ov;
-    }
-
-    function layoutCenteredCaption(el, layout) {
-      el.style.right = '';
-      el.style.left = '0';
-      el.style.width = '100%';
-      el.style.top = layout.copyATop + 'px';
-      el.style.textAlign = 'center';
-    }
-
-    function layoutSideCaption(el, layout, leftPx) {
-      el.style.left = leftPx + 'px';
-      el.style.width = layout.side.textWidth + 'px';
-      el.style.top = layout.side.centerY + 'px';
-      el.style.textAlign = 'left';
-    }
-
-    function applyCaptions(layout, p) {
-      if (copyA) {
-        layoutCenteredCaption(copyA, layout);
-        const o = captionOpacity(p, 'a');
-        copyA.style.opacity = o;
-        copyA.style.transform = `translateY(${(1 - o) * 16}px)`;
-      }
-      if (copyB) {
-        const o = captionOpacity(p, 'b');
-        if (layout.side) {
-          layoutSideCaption(copyB, layout, layout.side.bTextLeft);
-          copyB.style.transform = `translateY(calc(-50% + ${(1 - o) * 14}px))`;
-        } else {
-          layoutCenteredCaption(copyB, layout);
-          copyB.style.transform = `translateY(${(1 - o) * 16}px)`;
-        }
-        copyB.style.opacity = o;
-      }
-      if (copyC) {
-        const o = captionOpacity(p, 'c');
-        if (layout.side) {
-          layoutSideCaption(copyC, layout, layout.side.cTextLeft);
-          copyC.style.transform = `translateY(calc(-50% + ${(1 - o) * 14}px))`;
-        } else {
-          layoutCenteredCaption(copyC, layout);
-          copyC.style.transform = `translateY(${(1 - o) * 16}px)`;
-        }
-        copyC.style.opacity = o;
-      }
-    }
-
-    function dockVideoInFrame() {
-      video.classList.remove('hero-bg');
-      video.classList.add('narrow-frame-video');
-      video.style.cssText = ''; // drop every inline override, let the CSS class take over
-      frame.insertBefore(video, edgesCanvas);
-      docked = true;
-      section.classList.add('in-view');
-      if (!edgeTracingStarted) {
-        edgeTracingStarted = true;
-        startEdgeTracing(video, edgesCanvas);
-      }
-    }
-
-    function undockVideoToHero() {
-      video.classList.remove('narrow-frame-video');
-      video.classList.add('hero-bg');
-      heroBgWrapper.insertBefore(video, heroBgWrapper.firstChild);
-      docked = false;
-      section.classList.remove('in-view');
-      [copyA, copyB, copyC].forEach((el) => { if (el) el.style.opacity = 0; });
-    }
-
-    function targetProgress() {
-      const scrollY = window.scrollY || window.pageYOffset;
-      const pinTop = pinWrap.offsetTop;
-      const scrollRange = Math.max(1, pinWrap.offsetHeight - window.innerHeight);
-      return clamp01((scrollY - pinTop) / scrollRange);
-    }
-
-    // Before docking, the video is still full-bleed-to-card: fixed position,
-    // interpolated straight from the full viewport toward stage A's rect.
-    function applyVideoTransform(progress, layout) {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const t = clamp01(progress / DOCK);
-
-      video.style.position = 'fixed';
-      video.style.top = lerp(0, layout.A.top, t) + 'px';
-      video.style.left = lerp(0, layout.A.left, t) + 'px';
-      video.style.width = lerp(vw, layout.A.width, t) + 'px';
-      video.style.height = lerp(vh, layout.A.height, t) + 'px';
-      video.style.borderRadius = lerp(0, 18, t) + 'px';
-      video.style.transform = `rotate(${lerp(0, -1.5, t)}deg)`;
-      video.style.objectFit = 'cover';
-      video.style.zIndex = '2';
-    }
-
-    // A continuous rAF loop - not a per-scroll-event handler - samples the
-    // real scroll position every rendered frame and eases the displayed
-    // progress toward it. Relying on scroll events alone would let a fast
-    // trackpad flick or a wheel jump land on a single big scroll delta with
-    // no frames rendered in between, which reads as a sudden jump/stutter;
-    // this makes the whole sequence smooth no matter how the scroll arrives.
-    let displayed = targetProgress();
-    function loop() {
-      const target = targetProgress();
-      displayed += (target - displayed) * 0.2;
-      if (Math.abs(target - displayed) < 0.0015) displayed = target;
-
-      const layout = computeLayout();
-
-      // The frame-stage's position and the ghost/border reveal are both pure
-      // functions of progress the whole time (stageRect already resolves to
-      // stage A for any progress up through A_HOLD_END, well past DOCK) - so
-      // they're kept in lockstep with the shrink from the very first frame,
-      // not just once "docked" flips true.
-      const rect = stageRect(layout, displayed);
-      frameStage.style.top = rect.top + 'px';
-      frameStage.style.left = rect.left + 'px';
-      frameStage.style.width = rect.width + 'px';
-      frameStage.style.height = rect.height + 'px';
-      applyFrameReveal(displayed);
-
-      // Small hysteresis at the dock boundary so a value bouncing right
-      // around it (scroll jitter, sub-pixel rounding) can't flap the video
-      // in and out of the frame over and over.
-      if (target >= DOCK && displayed > DOCK - 0.005) {
-        if (!docked) dockVideoInFrame();
-      } else if (docked && target < DOCK - 0.005) {
-        undockVideoToHero();
-      }
-
-      if (docked) {
-        applyCaptions(layout, displayed);
-      } else {
-        applyVideoTransform(displayed, layout);
-      }
-
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-    window.addEventListener('resize', () => { displayed = targetProgress(); });
-  });
-
-  // Downsamples the live video to a small offscreen canvas, runs a Sobel
-  // edge-detection pass on it, and plots the resulting edge points (scaled
-  // back up) onto the visible overlay canvas every frame - a genuine trace
-  // of whatever the video currently shows, not a fixed decorative shape.
-  function startEdgeTracing(video, canvas) {
-    const ctx = canvas.getContext('2d');
-    const sampleW = 110, sampleH = 68;
-    const sample = document.createElement('canvas');
-    sample.width = sampleW;
-    sample.height = sampleH;
-    const sctx = sample.getContext('2d', { willReadFrequently: true });
-
-    function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.round(rect.width));
-      canvas.height = Math.max(1, Math.round(rect.height));
-    }
-    resize();
-    window.addEventListener('resize', resize);
-    // Re-measure once the docking CSS transition (scale/rotate) has settled,
-    // since the frame's on-screen size when tracing starts is mid-transition.
-    setTimeout(resize, 1200);
-
-    function tick() {
-      if (video.readyState >= 2 && video.videoWidth > 0) {
-        try {
-          sctx.drawImage(video, 0, 0, sampleW, sampleH);
-          const { data } = sctx.getImageData(0, 0, sampleW, sampleH);
-          const gray = new Float32Array(sampleW * sampleH);
-          for (let i = 0; i < sampleW * sampleH; i++) {
-            const o = i * 4;
-            gray[i] = 0.299 * data[o] + 0.587 * data[o + 1] + 0.114 * data[o + 2];
-          }
-          const sx = canvas.width / sampleW;
-          const sy = canvas.height / sampleH;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = 'rgba(255,255,255,0.8)';
-          for (let y = 1; y < sampleH - 1; y++) {
-            for (let x = 1; x < sampleW - 1; x++) {
-              const i = y * sampleW + x;
-              const gx = -gray[i - sampleW - 1] - 2 * gray[i - 1] - gray[i + sampleW - 1]
-                       + gray[i - sampleW + 1] + 2 * gray[i + 1] + gray[i + sampleW + 1];
-              const gy = -gray[i - sampleW - 1] - 2 * gray[i - sampleW] - gray[i - sampleW + 1]
-                       + gray[i + sampleW - 1] + 2 * gray[i + sampleW] + gray[i + sampleW + 1];
-              if (Math.sqrt(gx * gx + gy * gy) > 190) {
-                ctx.fillRect(x * sx, y * sy, 1.2, 1.2);
-              }
-            }
-          }
-        } catch (err) {
-          // Ignore transient decode errors (e.g. a frame not ready yet).
-        }
-      }
-      requestAnimationFrame(tick);
-    }
-    tick();
-  }
-
-  // Scroll-reveal stat card: the card rises + fades in over the first part
-  // of this section's pin range, then its sentence sweeps word-by-word from
-  // dim gray to full white over the rest - a continuous rAF easing loop tied
-  // to scroll progress, same pattern as the staged video sequence above, so
-  // it stays smooth regardless of how the scroll itself arrives.
-  document.addEventListener('DOMContentLoaded', () => {
-    const pinWrap = document.getElementById('reveal-pin-wrap');
-    const card = document.getElementById('reveal-card');
-    const deco = document.getElementById('reveal-deco');
-    const words = document.querySelectorAll('#reveal-text .reveal-word');
-    if (!pinWrap || !card || !words.length) return;
-
-    const lerp = (a, b, t) => a + (b - a) * t;
-    const clamp01 = (v) => Math.max(0, Math.min(1, v));
-    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-    function fadeRamp(p, start, end) {
-      if (end <= start) return p >= end ? 1 : 0;
-      return clamp01((p - start) / (end - start));
-    }
-
-    const RISE_END = 0.28;
-
-    function targetProgress() {
-      const scrollY = window.scrollY || window.pageYOffset;
-      const pinTop = pinWrap.offsetTop;
-      const scrollRange = Math.max(1, pinWrap.offsetHeight - window.innerHeight);
-      return clamp01((scrollY - pinTop) / scrollRange);
-    }
-
-    let displayed = targetProgress();
-    function loop() {
-      const target = targetProgress();
-      displayed += (target - displayed) * 0.2;
-      if (Math.abs(target - displayed) < 0.0015) displayed = target;
-
-      const riseT = easeOut(clamp01(displayed / RISE_END));
-      card.style.opacity = riseT;
-      card.style.transform = `translateY(${lerp(90, 0, riseT)}px)`;
-      if (deco) deco.style.opacity = riseT * 0.8;
-
-      const n = words.length;
-      words.forEach((el, i) => {
-        const start = RISE_END + (i / n) * (1 - RISE_END) * 0.8;
-        const end = start + (1 - RISE_END) * 0.4;
-        const t = fadeRamp(displayed, start, Math.min(1, end));
-        el.style.color = el.dataset.point
-          ? `rgba(${window.BX.rgb.map(c => Math.round(lerp(255, c, t))).join(', ')}, ${lerp(0.3, 1, t)})`
-          : `rgba(255, 255, 255, ${lerp(0.3, 1, t)})`;
+    // Hero: the film is veiled except where a light follows the pointer;
+    // with no pointer the light drifts slowly on its own.
+    const lit = $('#hm-media'), hero = $('#bx-hero');
+    if (lit && hero) {
+      let tx = 0.5, ty = 0.5, x = 0.5, y = 0.5, pointer = false, t0 = performance.now();
+      hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; pointer = true;
       });
-
-      requestAnimationFrame(loop);
+      hero.addEventListener('pointerleave', () => { pointer = false; });
+      const size = () => lit.style.setProperty('--mr', Math.round(Math.max(220, Math.min(window.innerWidth, 1600) * 0.24)) + 'px');
+      size(); window.addEventListener('resize', size);
+      (function tick(now) {
+        if (!pointer) {
+          const t = (now - t0) / 1000;
+          tx = 0.5 + Math.cos(t * 0.35) * 0.22; ty = 0.5 + Math.sin(t * 0.5) * 0.16;
+        }
+        const k = reduceMotion ? 1 : 0.08;
+        x += (tx - x) * k; y += (ty - y) * k;
+        lit.style.setProperty('--mx', (x * 100).toFixed(2) + '%');
+        lit.style.setProperty('--my', (y * 100).toFixed(2) + '%');
+        requestAnimationFrame(tick);
+      })(t0);
     }
-    requestAnimationFrame(loop);
-  });
+
+    // Platform loop: steps through on its own while visible; click to choose.
+    const LOOP = [
+      ['Living species from the world\'s least-explored ecosystems, sourced through our own network and kept alive in our vivarium.', 'technology-biodiversity.html'],
+      ['Every organism becomes a permanent biological and genomic record.', 'technology-biodiversity.html'],
+      ['AI that turns biological information into scientific knowledge — and points to what is worth building.', 'technology-ai.html'],
+      ['Designs built and tested in the lab, and carried into pharma, environment, food and agriculture.', 'research-therapeutics.html']
+    ];
+    const loopEl = $('#hm-loop');
+    if (loopEl) {
+      const nodes = $$('.hm-node', loopEl), fill = $('#hm-loop-fill'), text = $('#hm-loop-text'), link = $('#hm-loop-link');
+      let cur = -1, timer = 0, visible = false, manual = false;
+      const set = i => {
+        if (i === cur) return;
+        cur = i;
+        nodes.forEach((n, j) => { n.classList.toggle('on', j === i); n.classList.toggle('done', j < i); n.setAttribute('aria-selected', j === i); });
+        fill.style.width = `calc(${i * 100 / nodes.length}% + 37px)`;
+        text.textContent = LOOP[i][0];
+        link.href = LOOP[i][1];
+        text.classList.remove('hm-swap'); void text.offsetWidth; text.classList.add('hm-swap');
+      };
+      const loop = () => {
+        clearTimeout(timer);
+        if (!visible || manual || reduceMotion) return;
+        timer = setTimeout(() => { set((cur + 1) % nodes.length); loop(); }, 3200);
+      };
+      nodes.forEach((n, i) => {
+        n.addEventListener('click', () => { manual = true; clearTimeout(timer); set(i); });
+        n.addEventListener('mouseenter', () => { if (manual) set(i); });
+      });
+      set(0);
+      new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; loop(); }), { threshold: 0.4 }).observe(loopEl);
+    }
+  })();
 </script>
 </body>
 </html>

@@ -16,6 +16,8 @@
  *   .bx-scr              mono label that decodes when seen
  *   .bx-elastic          condensed title fitted to its container, stretched
  *                        vertically the further below centre it sits
+ *   [data-doc]           PDF download link; shown as "coming soon" while the
+ *                        file is not on the server yet
  */
 (function () {
   'use strict';
@@ -255,8 +257,27 @@
     });
   }
 
+  // Technical-brief PDFs are added to assets/docs/ over time. Until a file is
+  // there, its link is shown as "coming soon" instead of leading to a 404.
+  function initDocs() {
+    if (location.protocol === 'file:') return;
+    $$('[data-doc]').forEach(a => {
+      const soon = () => {
+        a.classList.add('is-soon');
+        a.setAttribute('aria-disabled', 'true');
+        a.addEventListener('click', e => e.preventDefault());
+        const m = $('.bx-doc-meta', a);
+        if (m) m.textContent = 'Coming soon';
+      };
+      fetch(a.getAttribute('href'), { method: 'HEAD', cache: 'no-store' })
+        .then(r => { if (!r.ok) soon(); })
+        .catch(soon);
+    });
+  }
+
   function boot() {
     elastics = $$('.bx-elastic');
+    initDocs();
     splitLetters();
     initScrub();
     fitTitles();

@@ -558,30 +558,16 @@
 </div>
 </header>
 <!-- Hero: stays pinned while the rest of the page slides up over it -->
-<section class="bx-hero" id="bx-hero">
+<section class="bx-hero is-min" id="bx-hero">
 <div aria-hidden="true" class="bx-hero-field"></div>
-<div class="container bx-hero-top bx-fade">
-<span class="bx-mono">Careers</span>
-<div class="bx-ticker">
-<span class="bx-mono bx-point">Local time</span>
-<span class="bx-ticker-val" id="bx-ticker">NEWARK --:--:--</span>
-</div>
-<span class="bx-mono">Busan · Daejeon · Goyang · Newark</span>
-</div>
-<div class="cx-hero-titles bx-hero-move">
+<div class="cx-hero-titles bx-hero-stack bx-hero-move">
 <h1 aria-label="Make Future with Asperitas">
 <span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.32">MAKE FUTURE</span>
 <span aria-hidden="true" class="bx-hero-title cx-outline bx-split bx-fit" data-fit-vh="0.2">WITH ASPERITAS</span>
 </h1>
+<p class="bx-hero-sub bx-fade">Hard work, on hard problems — from parts of the natural world most labs never touch.</p>
 </div>
-<div class="container bx-hero-bottom bx-fade">
-<p class="bx-hero-lede">Hard work, on hard problems — from parts of the natural world most labs never touch.</p>
-<a class="bx-scroll" href="#bx-main">
-<span class="bx-mono">Scroll to explore</span>
-<svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg>
-</a>
-<a class="cx-cta" href="https://bca87jmu.ninehire.site/?lang=en" rel="noopener noreferrer" target="_blank"><span>Explore Open Roles</span><span>↗</span></a>
-</div>
+<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
 </section>
 
 <div class="bx-main" id="bx-main">
@@ -589,8 +575,6 @@
 <!-- Full-bleed media (image to come) -->
 <section class="cx-media-sec">
 <div class="cx-media bx-r">
-<span class="bx-mono tl">Fig. 00</span>
-<span class="bx-mono br">Field · Lab · Vivarium</span>
 </div>
 </section>
 
@@ -604,12 +588,6 @@
 <p class="cx-who-desc">This is hard work, on hard problems, sourced from parts of the natural world most labs never touch. If that isn't for you, then that's OK. But if you're ready to turn overlooked biodiversity into programmable biology, if you want ownership over real research from day one, if you value working in the lab as much as in the field — then we want to hear from you.</p>
 <a class="cx-link" href="https://bca87jmu.ninehire.site/?lang=en" rel="noopener noreferrer" target="_blank">Explore Open Roles <span class="arr">↗</span></a>
 </div>
-<dl class="bx-facts bx-r" style="transition-delay:0.15s">
-<div><dt class="bx-mono">Where</dt><dd>Busan, Daejeon and Goyang, South Korea — and Newark, Delaware</dd></div>
-<div><dt class="bx-mono">What</dt><dd>Field sourcing, husbandry, sequencing, protein design and synthetic biology</dd></div>
-<div><dt class="bx-mono">How</dt><dd>Small teams, real ownership from day one</dd></div>
-<div><dt class="bx-mono">Apply</dt><dd><a href="https://bca87jmu.ninehire.site/?lang=en" rel="noopener noreferrer" target="_blank">See open roles ↗</a></dd></div>
-</dl>
 </div>
 </div>
 </section>
@@ -633,7 +611,7 @@
 <p class="cx-panel-body" id="cx-panel-body">New biology starts with new biodiversity. Every organism we bring into the lab from an unexplored ecosystem is a chance to run research nobody else can — because nobody else has access to the same specimen.</p>
 </div>
 </div>
-<div class="cx-panel-media" id="cx-panel-media"><span class="bx-mono" id="cx-panel-fig">Fig. 01</span><span class="cx-wipe"></span></div>
+<div class="cx-panel-media" id="cx-panel-media"><span class="cx-wipe"></span></div>
 </div>
 </div>
 </section>
@@ -647,10 +625,6 @@
 <div class="cx-globe" id="cx-globe">
 <canvas id="cx-globe-cv"></canvas>
 <div class="cx-globe-labels" id="cx-globe-labels"></div>
-<div class="cx-hud t">
-<span class="bx-mono" id="cx-hud-pos">Lon 0.00° / Lat 0.00°</span>
-<span class="bx-mono" id="cx-hud-zoom">Zoom ×1.0</span>
-</div>
 <div class="cx-hud b">
 <div class="cx-legend">
 <span class="bx-mono"><i style="background:var(--bx-point)"></i>Headquarters</span>
@@ -668,8 +642,8 @@
 <div class="cx-side">
 <div class="cx-offices" id="cx-offices"></div>
 <div class="cx-info">
-<div class="cx-info-label"><span id="cx-info-label">Newark, United States</span><em id="cx-info-coord">39.68°N 75.75°W</em></div>
-<div class="cx-info-photo" id="cx-info-photo"><span class="bx-mono">No photo yet</span></div>
+<div class="cx-info-label"><span id="cx-info-label">Newark, United States</span></div>
+<div class="cx-info-photo" id="cx-info-photo"></div>
 <p class="cx-info-desc" id="cx-info-desc">Established in Newark, Delaware, Asperitas HQ is our U.S. headquarters and the registered seat of Asperitas Inc., a Delaware C-Corporation. This office handles corporate governance, legal and regulatory filings, and financial operations for the company as a whole.</p>
 </div>
 </div>
@@ -677,23 +651,15 @@
 </div>
 </section>
 
-<!-- Marquee -->
-<div aria-hidden="true" class="bx-marquee">
-<div class="bx-marquee-track"><span>New</span><span class="sep">/</span><span>Autonomy</span><span class="sep">/</span><span>Speed</span><span class="sep">/</span><span>Scale</span><span class="sep">/</span><span>Field</span><span class="sep">/</span><span>Lab</span><span class="sep">/</span><span>Vivarium</span><span class="sep">/</span></div>
-<div class="bx-marquee-track"><span>New</span><span class="sep">/</span><span>Autonomy</span><span class="sep">/</span><span>Speed</span><span class="sep">/</span><span>Scale</span><span class="sep">/</span><span>Field</span><span class="sep">/</span><span>Lab</span><span class="sep">/</span><span>Vivarium</span><span class="sep">/</span></div>
-</div>
+
 
 <!-- Open roles -->
 <section class="bx-next">
 <div class="container">
 <a class="bx-next-link" href="https://bca87jmu.ninehire.site/?lang=en" rel="noopener noreferrer" target="_blank">
-<span class="bx-mono">Join us — open roles</span>
+<span class="bx-mono">Join us</span>
 <span class="bx-next-title">Open roles <span class="arr">↗</span></span>
 </a>
-<div class="bx-next-meta">
-<a class="bx-mono" href="mission.html">← Our mission</a>
-<a class="bx-mono" href="#bx-hero">Back to top ↑</a>
-</div>
 </div>
 </section>
 
@@ -792,7 +758,7 @@
     const panel = $('#cx-panel');
     const media = $('#cx-panel-media');
     const S = window.TextScramble;
-    const els = ['num', 'index', 'label', 'body', 'fig'].reduce((o, k) => { o[k] = $('#cx-panel-' + k); return o; }, {});
+    const els = ['num', 'index', 'label', 'body'].reduce((o, k) => { o[k] = $('#cx-panel-' + k); return o; }, {});
     const sc = {};
     Object.keys(els).forEach(k => { sc[k] = S ? new S(els[k]) : null; });
     const DUR = 7000;
@@ -808,7 +774,7 @@
         t.querySelector('.bar i').style.width = k < active ? '100%' : '0';
       });
       const set = (k, v) => { if (sc[k] && !reduceMotion) { sc[k].setText(v); sc[k].run(); } else els[k].textContent = v; };
-      set('num', n); set('index', `${n} / 04`); set('label', d.label); set('body', d.text); set('fig', `Fig. ${n}`);
+      set('num', n); set('index', `${n} / 04`); set('label', d.label); set('body', d.text);
       media.classList.remove('swap'); void media.offsetWidth; media.classList.add('swap');
       t0 = performance.now();
     }
@@ -860,10 +826,9 @@
       const label = `${o.city}, ${o.country}`;
       if (labelSc && !reduceMotion) { labelSc.setText(label); labelSc.run(); } else $('#cx-info-label').textContent = label;
       if (descSc && !reduceMotion) { descSc.setText(o.desc); descSc.run(); } else $('#cx-info-desc').textContent = o.desc;
-      $('#cx-info-coord').textContent = fmtCoord(o.lat, o.lon);
       $('#cx-info-photo').innerHTML = o.photo
         ? `<img alt="${o.city} site" src="${o.photo}"/>`
-        : '<span class="bx-mono">No photo yet</span>';
+        : '';
       $('#cx-overview').classList.remove('on');
       if (!fromGlobe && window.CX_fly) window.CX_fly(o);
     };
@@ -1060,9 +1025,6 @@
       });
 
       placePins(c);
-      const lonC = ((-rot[0] % 360) + 540) % 360 - 180;
-      $('#cx-hud-pos').textContent = `Lon ${lonC.toFixed(2)}° / Lat ${(-rot[1]).toFixed(2)}°`;
-      $('#cx-hud-zoom').textContent = `Zoom ×${zoom.toFixed(1)}`;
     }
 
     // HTML pins (crisp text, hoverable)

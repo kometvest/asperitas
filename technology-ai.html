@@ -681,35 +681,32 @@
 <section class="ai-sec" id="vision">
 <div class="container">
 <div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">00</span><span class="bx-mono bx-scr">Vision</span></div>
-<p class="bx-statement bx-scrub" style="max-width:1180px">An AI research infrastructure that turns biological information into actionable scientific knowledge — and, ultimately, into biotechnology.</p>
-<div class="ai-pair bx-r" style="margin-top:70px">
+<p class="bx-statement bx-scrub" style="max-width:1180px">An AI research infrastructure that turns biological information into scientific knowledge — and, ultimately, into biotechnology.</p>
+<div class="ai-pair bx-r" style="margin-top:80px">
 <div>
 <h3>Biological <em>Intelligence</em></h3>
-<div class="ai-words"><span>Contextual</span><span>Mechanistic</span><span>Experimental</span><span>Evolutionary</span></div>
+<p class="ai-p">Understanding biology in its context — mechanistic, experimental and evolutionary.</p>
 </div>
 <div>
 <h3>Reasoning <em>Intelligence</em></h3>
-<div class="ai-words"><span>Selecting reasoning strategies</span><span>Generating hypotheses</span><span>Evaluating evidence</span><span>Finding contradictions</span><span>Verifying</span></div>
+<p class="ai-p">Working a scientific problem through — forming hypotheses, weighing evidence, checking the answer.</p>
 </div>
 </div>
-<div class="ai-chain bx-r" aria-label="Long-term: biodiversity, data, AI, synthetic biology">
+<div class="ai-chain bx-r" aria-label="Biodiversity, data, AI, synthetic biology">
 <div>Biodiversity</div><div>Data</div><div>AI</div><div>Synthetic biology</div>
 </div>
 </div>
 </section>
 
-<!-- ============ Program index ============ -->
+<!-- ============ What we are building ============ -->
 <section class="ai-sec">
 <div class="container">
-<nav class="ai-index bx-r" aria-label="AI research programs">
-<a href="#labeling"><span class="bx-mono">01</span><b>Biological Context Labeling</b><p>Scientific literature as AI-ready data, with its biological context intact.</p><span class="arr">↓</span></a>
-<a href="#gri"><span class="bx-mono">02</span><b>General Reasoning Intelligence</b><p>Human problem-solving strategies as reusable reasoning objects.</p><span class="arr">↓</span></a>
-<a href="#evidence"><span class="bx-mono">03</span><b>Scientific RAG &amp; Evidence Engine</b><p>Retrieval, evidence and verification kept as separate steps.</p><span class="arr">↓</span></a>
-<a href="#architecture"><span class="bx-mono">04</span><b>Architecture</b><p>Thirteen logical modules and one reasoning workflow.</p><span class="arr">↓</span></a>
-<a href="#integration"><span class="bx-mono">05</span><b>Integration</b><p>Knowledge, reasoning and evidence working on one problem.</p><span class="arr">↓</span></a>
-<a href="#biological-ai"><span class="bx-mono">06</span><b>Proprietary Biological AI</b><p>Thirteen data layers, from literature to negative results.</p><span class="arr">↓</span></a>
-<a href="#discovery"><span class="bx-mono">07</span><b>Discovery &amp; Synthetic Biology</b><p>AI across the design–build–test–learn cycle.</p><span class="arr">↓</span></a>
-<a href="#fedpsma"><span class="bx-mono">08</span><b>FedPSMA</b><p>Federated learning on an acquisition domain the model never saw.</p><span class="arr">↓</span></a>
+<nav class="ai-index bx-r" aria-label="AI programs">
+<a href="#labeling"><span class="bx-mono">01</span><b>Biological Context Labeling</b><p>Scientific literature as AI-ready data, with its context intact.</p><span class="arr">↓</span></a>
+<a href="#gri"><span class="bx-mono">02</span><b>Reasoning Intelligence</b><p>How experts solve problems, made reusable.</p><span class="arr">↓</span></a>
+<a href="#evidence"><span class="bx-mono">03</span><b>Evidence Engine</b><p>Every answer tied to the evidence behind it.</p><span class="arr">↓</span></a>
+<a href="#discovery"><span class="bx-mono">04</span><b>AI for Synthetic Biology</b><p>From biological data to designs worth building.</p><span class="arr">↓</span></a>
+<a href="#fedpsma"><span class="bx-mono">05</span><b>FedPSMA</b><p>Federated learning for medical imaging.</p><span class="arr">↓</span></a>
 </nav>
 </div>
 </section>
@@ -721,382 +718,90 @@
 <div class="ai-lede">
 <div class="bx-r">
 <h2 class="ai-h2">Biological Context Labeling</h2>
-<p class="bx-statement bx-scrub">How can scientific literature become AI-compatible training data while keeping the biological context that gives it meaning?</p>
+<p class="bx-statement bx-scrub">A result in biology only holds under its conditions. We turn the literature into data that keeps them.</p>
 </div>
-<p class="ai-p bx-r">A result in a paper holds under its conditions — the species, the cell, the assay, the controls. Labeling keeps those conditions attached to the claim.</p>
+<p class="ai-p bx-r">The species, the cell, the assay, the controls — labeling keeps that context attached to each claim, so a model learns what was shown and under which conditions.</p>
 </div>
-
 <div class="ai-radial bx-r" id="ai-radial" aria-label="Twelve kinds of biological context a scientific claim depends on" role="img"></div>
 <ol class="ai-radial-list bx-r" id="ai-radial-list"></ol>
-
-<div class="ai-block">
-<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">Five categories of paper, five annotation schemas</h3></div>
-<div class="ai-cats bx-r" id="ai-cats">
-<div class="ai-cats-nav" role="tablist">
-<button aria-selected="true" class="on" role="tab" type="button"><span>01</span>Discovery</button>
-<button aria-selected="false" role="tab" type="button"><span>02</span>Theory</button>
-<button aria-selected="false" role="tab" type="button"><span>03</span>Engineering</button>
-<button aria-selected="false" role="tab" type="button"><span>04</span>Validation</button>
-<button aria-selected="false" role="tab" type="button"><span>05</span>Synthesis &amp; Resources</button>
-</div>
-<div>
-<div class="ai-cat on" role="tabpanel">
-<p class="ai-cat-obj">What was discovered, and why it is meaningful.</p>
-<div class="ai-words"><span>Newly identified entities</span><span>Origins</span><span>Natural phenotypes</span><span>Molecular structures</span><span>Functions</span><span>Observation conditions</span><span>Evidence</span><span>Differences from prior knowledge</span><span>Significance</span><span>Unresolved mechanistic questions</span></div>
-</div>
-<div class="ai-cat" role="tabpanel">
-<p class="ai-cat-obj">The question, the proposed mechanism, and what would prove it wrong.</p>
-<div class="ai-words"><span>Research questions</span><span>Existing frameworks</span><span>Mechanistic hypotheses</span><span>Causal relationships</span><span>Assumptions</span><span>Mathematical &amp; computational models</span><span>Predicted behavior</span><span>Boundary conditions</span><span>Alternative explanations</span><span>Falsifiable predictions</span><span>Supporting &amp; contradicting evidence</span></div>
-</div>
-<div class="ai-cat" role="tabpanel">
-<p class="ai-cat-obj">What was built, how, why that way — and where it failed.</p>
-<div class="ai-words"><span>Objectives</span><span>Chassis</span><span>Genetic components</span><span>Molecular targets</span><span>Design constraints</span><span>Inputs &amp; outputs</span><span>Intervention mechanisms</span><span>Design rationale</span><span>Implementation</span><span>Performance measurements</span><span>Trade-offs</span><span>Failure modes</span><span>Iterative optimization</span><span>Applications</span></div>
-</div>
-<div class="ai-cat" role="tabpanel">
-<p class="ai-cat-obj">Which claim was tested, how strongly the evidence supports it, and how far it generalizes.</p>
-<div class="ai-words"><span>Claims tested</span><span>Hypotheses</span><span>Positive &amp; negative controls</span><span>Variables</span><span>Biological &amp; technical replicates</span><span>Measurement methods</span><span>Statistics</span><span>Confounders</span><span>Reproducibility</span><span>Supporting &amp; contradicting evidence</span><span>Negative results</span><span>Limits of generalization</span></div>
-</div>
-<div class="ai-cat" role="tabpanel">
-<p class="ai-cat-obj">What is known, where studies agree or conflict, and what is still missing.</p>
-<div class="ai-words"><span>Existing knowledge</span><span>Relationships between studies</span><span>Consensus</span><span>Contradictions</span><span>Gaps</span><span>Dataset characteristics</span><span>Coverage</span><span>Provenance</span><span>Limitations</span><span>Access &amp; licensing</span><span>Future opportunities</span></div>
-</div>
-</div>
-</div>
-</div>
-
-<div class="ai-block bx-r">
-<div class="ai-block-head"><h3 class="ai-h3" style="margin:0">Pipeline</h3></div>
-<ol class="ai-pipe">
-<li style="transition-delay:0.05s"><span>01</span>Literature acquisition</li>
-<li style="transition-delay:0.1s"><span>02</span>Paper classification</li>
-<li class="pilot" style="transition-delay:0.15s"><span>03</span>Human-led biological analysis</li>
-<li class="pilot" style="transition-delay:0.2s"><span>04</span>Category-specific context extraction</li>
-<li class="pilot" style="transition-delay:0.25s"><span>05</span>Annotation schema development</li>
-<li style="transition-delay:0.3s"><span>06</span>Human annotation</li>
-<li style="transition-delay:0.35s"><span>07</span>Cross-review &amp; adjudication</li>
-<li style="transition-delay:0.4s"><span>08</span>AI-assisted labeling</li>
-<li style="transition-delay:0.45s"><span>09</span>Quality evaluation</li>
-<li style="transition-delay:0.5s"><span>10</span>Dataset construction</li>
-</ol>
-<div class="ai-key-legend"><span><i class="p"></i>GFP pilot focus</span><span><i></i>Planned</span></div>
-</div>
-
-<div class="ai-block ai-two top">
-<div class="bx-r">
-
-<h3 class="ai-h2" style="margin:0 0 22px">GFP pilot</h3>
-<p class="ai-p">Three team members are planning a human-led analysis of three GFP papers — to decide what information matters, which context must be preserved, and what structure generalizes beyond one protein.</p>
-<div class="ai-nums" style="--n:2;margin-top:34px">
-<div><span class="ai-num pt" data-count="3" data-pad="2">00</span><p>GFP papers</p></div>
-<div><span class="ai-num" data-count="3" data-pad="2">00</span><p>Team members</p></div>
-</div>
-</div>
-<div class="bx-r" style="transition-delay:0.1s">
-<ol class="ai-list">
-<li><span>01</span>What information is important</li>
-<li><span>02</span>Which contexts must be preserved</li>
-<li><span>03</span>What to extract</li>
-<li><span>04</span>Observation versus interpretation</li>
-<li><span>05</span>How evidence supports each claim</li>
-<li><span>06</span>What to label</li>
-<li><span>07</span>Which structures generalize</li>
-</ol>
-<span class="bx-mono" style="display:block;margin:40px 0 14px">Intended uses</span>
-<div class="ai-words"><span>Retrieval</span><span>Knowledge representation</span><span>Supervised fine-tuning</span><span>Reasoning evaluation</span><span>Evidence-grounded QA</span><span>Hypothesis generation</span><span>Experimental design assistance</span></div>
-</div>
-</div>
 </div>
 </section>
 
-<!-- ============ 02 GRI ============ -->
+<!-- ============ 02 Reasoning Intelligence ============ -->
 <section class="ai-sec" id="gri">
 <div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">General Reasoning Intelligence</span></div>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">Reasoning Intelligence</span></div>
 <div class="ai-lede">
 <div class="bx-r">
 <h2 class="ai-h2">General Reasoning Intelligence</h2>
-<p class="bx-statement bx-scrub">Observable human problem-solving strategies, turned into reusable, machine-readable reasoning objects.</p>
+<p class="bx-statement bx-scrub">How an expert actually solves a hard problem — captured as strategies a machine can reuse.</p>
 </div>
+<p class="ai-p bx-r">Not what an expert knows, but how they decide: when a strategy applies, what it assumes, and how it fails.</p>
 </div>
-
-<div class="ai-two top">
-<div class="bx-r">
-<h3 class="ai-h3">A strategy is an object</h3>
-<p class="ai-p">Each strategy records when it applies, what it assumes, the operations it performs and how it decides — and how it fails. Fourteen fields, with the evidence and provenance behind them.</p>
-</div>
-<div class="ai-obj bx-r" style="transition-delay:0.1s">
-<div class="ai-obj-head"><span>reasoning_strategy</span><span style="color:var(--bx-gray)">14 fields</span></div>
-<ol>
-<li style="transition-delay:.10s"><span>01</span>identifier</li>
-<li style="transition-delay:.14s"><span>02</span>problem_category</li>
-<li style="transition-delay:.18s"><span>03</span>objective</li>
-<li style="transition-delay:.22s"><span>04</span>preconditions</li>
-<li style="transition-delay:.26s"><span>05</span>applicable_domain</li>
-<li style="transition-delay:.30s"><span>06</span>required_assumptions</li>
-<li style="transition-delay:.34s"><span>07</span>reasoning_operations</li>
-<li style="transition-delay:.38s"><span>08</span>decision_criteria</li>
-<li style="transition-delay:.42s"><span>09</span>exceptions</li>
-<li style="transition-delay:.46s"><span>10</span>failure_conditions</li>
-<li style="transition-delay:.50s"><span>11</span>counterexamples</li>
-<li style="transition-delay:.54s"><span>12</span>verification_requirements</li>
-<li style="transition-delay:.58s"><span>13</span>supporting_evidence</li>
-<li style="transition-delay:.62s"><span>14</span>source_provenance</li>
-</ol>
-</div>
-</div>
-
-<div class="ai-block bx-r">
-<div class="ai-block-head"><h3 class="ai-h3" style="margin:0">Seventeen reasoning mechanisms</h3></div>
-<div class="ai-chips" id="ai-mech"><span>Decomposition</span><span>Hypothesis generation</span><span>Causal reasoning</span><span>Working backward &amp; forward</span><span>Constraint identification</span><span>Structural analogy</span><span>Representation transformation</span><span>Counterexample construction</span><span>Invariant identification</span><span>Information gain</span><span>Uncertainty calibration</span><span>Search-space reduction</span><span>Strategy switching</span><span>Failure analysis</span><span>Independent verification</span><span>Evidence-based decision-making</span><span>Cross-domain transfer</span></div>
-</div>
-
-<div class="ai-block ai-two top">
-<div class="bx-r">
-<h3 class="ai-h3">Expert knowledge acquisition</h3>
-<p class="ai-p">Strategies come from what an expert observably does — the artifacts, the decisions, the failed attempts.</p>
-<span class="bx-mono" style="display:block;margin:34px 0 14px">Biology focus</span>
-<div class="ai-words"><span>Experimental interpretation</span><span>Confounders</span><span>Controls</span><span>Replication</span><span>Mechanisms</span><span>Claim scope</span></div>
-</div>
-<ol class="ai-list bx-r" style="transition-delay:0.1s">
-<li><span>01</span>Independent solving</li>
-<li><span>02</span>Preserve the artifacts</li>
-<li><span>03</span>Identify observable decisions</li>
-<li><span>04</span>Retrospective explanation</li>
-<li><span>05</span>Error and failed-approach analysis</li>
-<li><span>06</span>Conditions where it applies</li>
-<li><span>07</span>Structured annotation</li>
-<li><span>08</span>Independent review</li>
-<li><span>09</span>Transfer evaluation</li>
-</ol>
-</div>
-
-<div class="ai-block">
-<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">The research corpus</h3></div>
-<div class="ai-nums-group bx-r">
-<span class="bx-mono">Documents · pages</span>
-<div class="ai-nums">
-<div><span class="ai-num pt" data-count="1030">0</span><p>Evidence Engine</p></div>
-<div><span class="ai-num" data-count="115">0</span><p>Research Handbook</p></div>
-<div><span class="ai-num" data-count="125">0</span><p>Next-Generation Reasoning Architecture &amp; Research Development Report</p></div>
-</div>
-</div>
-<div class="ai-nums-group bx-r">
-<span class="bx-mono">Corpus</span>
-<div class="ai-nums" style="--n:6">
-<div><span class="ai-num" data-count="60">0</span><p>Reasoning chapters</p></div>
-<div><span class="ai-num pt" data-count="330">0</span><p>Structured editorial reasoning units</p></div>
-<div><span class="ai-num" data-count="73">0</span><p>Historical &amp; expert interpretation seeds</p></div>
-<div><span class="ai-num" data-count="24">0</span><p>Reconstructed reasoning cases</p></div>
-<div><span class="ai-num" data-count="18">0</span><p>Reusable prompt contracts</p></div>
-<div><span class="ai-num" data-count="10">0</span><p>Evaluation specifications</p></div>
-</div>
-</div>
-<div class="ai-nums-group bx-r">
-<span class="bx-mono">Literature review</span>
-<div class="ai-nums">
-<div><span class="ai-num" data-count="60">0</span><p>Papers</p></div>
-<div><span class="ai-num pt" data-count="3649">0</span><p>Page-aware retrieval chunks</p></div>
-<div><span class="ai-num" data-count="60">0</span><p>Evidence cards — findings, limitations, applications, falsification criteria</p></div>
-</div>
-</div>
-</div>
+<div class="ai-block bx-r" style="margin-top:0"><div class="ai-chips" id="ai-mech"><span>Decomposition</span><span>Hypothesis generation</span><span>Causal reasoning</span><span>Working backward &amp; forward</span><span>Constraint identification</span><span>Structural analogy</span><span>Representation change</span><span>Counterexamples</span><span>Invariants</span><span>Uncertainty calibration</span><span>Search-space reduction</span><span>Strategy switching</span><span>Failure analysis</span><span>Independent verification</span><span>Cross-domain transfer</span></div></div>
 </div>
 </section>
 
 <!-- ============ 03 Evidence Engine ============ -->
 <section class="ai-sec" id="evidence">
 <div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Scientific RAG &amp; Evidence Engine</span></div>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Evidence Engine</span></div>
 <div class="ai-lede">
 <div class="bx-r">
 <h2 class="ai-h2">Scientific RAG &amp; Evidence Engine</h2>
-<p class="bx-statement bx-scrub">Finding a passage is not the same as supporting a claim. Each step is kept separate.</p>
+<p class="bx-statement bx-scrub">Finding a passage is not the same as supporting a claim.</p>
 </div>
-<p class="ai-p bx-r">Evidence is assembled as the smallest sufficient set — with its assumptions, conditions, exceptions and limitations still attached.</p>
+<p class="ai-p bx-r">Retrieval, evidence and verification are kept as separate steps — so every answer arrives with its sources, its conditions and how strongly it is supported.</p>
 </div>
 <div class="ai-stages bx-r">
 <div style="--i:0"><span>01</span>Retrieval</div>
 <div style="--i:1"><span>02</span>Source identification</div>
 <div style="--i:2"><span>03</span>Claim-level evidence</div>
-<div style="--i:3"><span>04</span>Applicability assessment</div>
-<div style="--i:4"><span>05</span>Contradiction detection</div>
-<div style="--i:5"><span>06</span>Scientific verification</div>
-<div style="--i:6"><span>07</span>Uncertainty representation</div>
+<div style="--i:3"><span>04</span>Applicability</div>
+<div style="--i:4"><span>05</span>Contradictions</div>
+<div style="--i:5"><span>06</span>Verification</div>
+<div style="--i:6"><span>07</span>Uncertainty</div>
 </div>
-
 <div class="ai-block ai-two top">
 <div class="bx-r">
-<h3 class="ai-h3">Eight evidence classes</h3>
-<p class="ai-p">Every statement carries its class. A hypothesis is never presented as a finding, and what cannot be checked is marked as such.</p>
+<h3 class="ai-h3">Every statement carries its weight</h3>
+<p class="ai-p">A hypothesis is never presented as a finding. What cannot be checked is marked as such.</p>
 </div>
-<div class="bx-r" style="transition-delay:0.1s">
-<div class="ai-ladder">
+<div class="ai-ladder bx-r" style="transition-delay:0.1s">
 <div><i style="opacity:1"></i>Verified</div>
-<div><i style="opacity:.86"></i>Documented</div>
-<div><i style="opacity:.74"></i>Literature-supported</div>
-<div><i style="opacity:.62"></i>Inference</div>
-<div><i style="opacity:.5"></i>Hypothesis</div>
-<div><i style="opacity:.4"></i>Planned research</div>
-<div><i style="opacity:.3"></i>Requires review</div>
-<div><i style="opacity:.2"></i>Cannot currently be verified</div>
+<div><i style="opacity:.84"></i>Documented</div>
+<div><i style="opacity:.7"></i>Literature-supported</div>
+<div><i style="opacity:.56"></i>Inference</div>
+<div><i style="opacity:.42"></i>Hypothesis</div>
+<div><i style="opacity:.26"></i>Cannot yet be verified</div>
 </div>
 </div>
-</div>
-
 <div class="ai-block">
-<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">Hybrid retrieval</h3><span class="bx-mono">Reciprocal Rank Fusion</span></div>
-<div class="ai-rrf bx-r">
-<div class="ai-rrf-src">
-<div class="ai-box">Exact-ID<small>Identifiers</small></div>
-<div class="ai-box">BM25<small>Lexical</small></div>
-<div class="ai-box">Character-level<small>Sub-word</small></div>
-</div>
-<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 190"><path d="M0 28 C 55 28, 45 95, 100 95"></path><path d="M0 95 L 100 95"></path><path d="M0 162 C 55 162, 45 95, 100 95"></path><path class="pulse" d="M0 28 C 55 28, 45 95, 100 95"></path><path class="pulse" d="M0 95 L 100 95" style="animation-delay:-0.8s"></path><path class="pulse" d="M0 162 C 55 162, 45 95, 100 95" style="animation-delay:-1.6s"></path></svg>
-<div class="ai-box pt">RRF</div>
-<div class="ai-arrow"></div>
-<div class="ai-box out">Evidence set<small>Smallest sufficient</small></div>
-</div>
-<div class="ai-two top" style="margin-top:70px">
-<div class="bx-r">
-<span class="bx-mono" style="display:block;margin-bottom:14px">Source registry</span>
-<div class="ai-record">
-<div><span>01</span>source_id</div><div><span>02</span>publication</div>
-<div><span>03</span>document_version</div><div><span>04</span>doi</div>
-<div><span>05</span>original_location</div><div><span>06</span>evidence_location</div>
-<div><span>07</span>access_status</div><div><span>08</span>provenance</div>
-<div><span>09</span>usage_rights</div><div><span>10</span>review_status</div>
-</div>
-</div>
-<div class="bx-r" style="transition-delay:0.1s">
-<span class="bx-mono" style="display:block;margin-bottom:14px">Also implemented</span>
-<ol class="ai-list">
-<li><span>01</span>Structured record validation</li>
-<li><span>02</span>Evidence and dependency management</li>
-<li><span>03</span>Purpose-based data access controls</li>
-<li><span>04</span>Bounded verification functions</li>
-</ol>
-</div>
-</div>
-</div>
-
-<div class="ai-block">
-<div class="ai-nums bx-r" style="--n:2">
-<div><span class="ai-num" data-count="39">0</span><p>Local reference tests, re-executed successfully</p></div>
-<div><span class="ai-num pt">1.000</span><p>Recall@5 on 20 development queries — BM25 + character-level + RRF</p></div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- ============ 04 Architecture ============ -->
-<section class="ai-sec" id="architecture">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">04</span><span class="bx-mono bx-scr">Architecture</span></div>
-<div class="ai-lede">
-<div class="bx-r">
-<h2 class="ai-h2">One workflow, thirteen modules</h2>
-<p class="bx-statement bx-scrub">Start minimal: a fixed workflow on an existing foundation model, with retrieval and verification added only when a problem requires them.</p>
-</div>
-
-</div>
-
-<div class="ai-wf bx-r" id="ai-wf">
-<div class="ai-wf-steps" role="tablist"></div>
-<div class="ai-wf-body">
-<div class="ai-wf-big" id="ai-wf-big">Frame</div>
-<p class="ai-wf-text" id="ai-wf-text"></p>
-</div>
-</div>
-
-<div class="ai-block">
-<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">Logical modules</h3></div>
-<div class="ai-mods bx-r">
-<div><span>01</span>Problem intake &amp; contract parsing</div>
-<div><span>02</span>Evidence &amp; source registration</div>
-<div><span>03</span>Expert knowledge acquisition</div>
-<div><span>04</span>Reasoning dataset construction</div>
-<div><span>05</span>Reasoning strategy ontology</div>
-<div><span>06</span>Retrieval &amp; evidence assembly</div>
-<div><span>07</span>Problem &amp; strategy routing</div>
-<div><span>08</span>Reasoning execution</div>
-<div><span>09</span>Reasoning state management</div>
-<div><span>10</span>Independent verification</div>
-<div><span>11</span>Answer composition</div>
-<div><span>12</span>Evaluation &amp; experiment tracking</div>
-<div><span>13</span>Data governance &amp; permissions</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- ============ 05 Integration ============ -->
-<section class="ai-sec" id="integration">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">05</span><span class="bx-mono bx-scr">Integration</span></div>
-<h2 class="ai-h2 bx-r" style="margin-bottom:56px">Knowledge, reasoning and evidence — one system</h2>
+<h3 class="ai-h2 bx-r" style="margin-bottom:56px">Knowledge, reasoning and evidence — one system</h3>
 <div class="bx-r">
 <div class="ai-layers" id="ai-layers">
 <div data-l="K"><span class="bx-mono">Context Labeling</span><b>Knowledge</b><p>How biological information is represented</p></div>
-<div data-l="R"><span class="bx-mono">GRI</span><b>Reasoning</b><p>How a problem is worked through</p></div>
+<div data-l="R"><span class="bx-mono">Reasoning Intelligence</span><b>Reasoning</b><p>How a problem is worked through</p></div>
 <div data-l="E"><span class="bx-mono">Evidence Engine</span><b>Evidence</b><p>What supports each step, and how strongly</p></div>
 </div>
 <svg aria-hidden="true" class="ai-converge" preserveAspectRatio="none" viewBox="0 0 300 70"><path d="M50 0 C 50 40, 150 30, 150 70"></path><path d="M150 0 L 150 70"></path><path d="M250 0 C 250 40, 150 30, 150 70"></path><path class="pulse" d="M50 0 C 50 40, 150 30, 150 70"></path><path class="pulse" d="M150 0 L 150 70" style="animation-delay:-0.9s"></path><path class="pulse" d="M250 0 C 250 40, 150 30, 150 70" style="animation-delay:-1.7s"></path></svg>
 <div class="ai-goal">Scientific discovery</div>
 </div>
-
-<div class="ai-block">
-<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">Example — an unusual phenotype</h3></div>
-<ol class="ai-steps bx-r" id="ai-steps">
-<li data-l="K"><span>01</span>Identify the phenomenon<em>Knowledge</em></li>
-<li data-l="E"><span>02</span>Retrieve literature and observations<em>Evidence</em></li>
-<li data-l="K"><span>03</span>Extract organism and experimental context<em>Knowledge</em></li>
-<li data-l="E"><span>04</span>Identify established mechanisms<em>Evidence</em></li>
-<li data-l="K"><span>05</span>Separate observation from hypothesis<em>Knowledge</em></li>
-<li data-l="R"><span>06</span>Identify missing knowledge<em>Reasoning</em></li>
-<li data-l="R"><span>07</span>Retrieve reasoning strategies<em>Reasoning</em></li>
-<li data-l="R"><span>08</span>Generate competing explanations<em>Reasoning</em></li>
-<li data-l="E"><span>09</span>Identify contradictory evidence<em>Evidence</em></li>
-<li data-l="R"><span>10</span>Propose discriminating experiments<em>Reasoning</em></li>
-<li data-l="R"><span>11</span>Evaluate constraints<em>Reasoning</em></li>
-<li data-l="K"><span>12</span>Update the knowledge representation<em>Knowledge</em></li>
-</ol>
 </div>
 </div>
 </section>
 
-<!-- ============ 06 Proprietary Biological AI ============ -->
-<section class="ai-sec" id="biological-ai">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">06</span><span class="bx-mono bx-scr">Proprietary Biological AI</span></div>
-<div class="ai-two top">
-<div class="bx-r">
-<h2 class="ai-h2" style="margin-bottom:28px">Proprietary Biological AI</h2>
-<p class="ai-p">A biological model built on thirteen layers of data — including the controls and negative results that published literature rarely carries.</p>
-</div>
-<ol class="ai-list cols bx-r" style="transition-delay:0.1s">
-<li><span>01</span>Literature</li>
-<li><span>02</span>Biodiversity observations</li>
-<li><span>03</span>Genomic</li>
-<li><span>04</span>Transcriptomic</li>
-<li><span>05</span>Proteomic</li>
-<li><span>06</span>Metabolomic</li>
-<li><span>07</span>Phenotypes</li>
-<li><span>08</span>Molecular structures</li>
-<li><span>09</span>Experimental measurements</li>
-<li><span>10</span>Synthetic biology designs</li>
-<li><span>11</span>Assay-linked observations</li>
-<li><span>12</span>Controls</li>
-<li><span>13</span>Negative results</li>
-</ol>
-</div>
-</div>
-</section>
-
-<!-- ============ 07 Discovery & synthetic biology ============ -->
+<!-- ============ 04 AI for synthetic biology ============ -->
 <section class="ai-sec" id="discovery">
 <div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">07</span><span class="bx-mono bx-scr">Discovery &amp; Synthetic Biology</span></div>
-<h2 class="ai-h2 bx-r" style="margin-bottom:56px">AI across the design–build–test–learn cycle</h2>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">04</span><span class="bx-mono bx-scr">AI for Synthetic Biology</span></div>
+<div class="ai-lede">
+<div class="bx-r">
+<h2 class="ai-h2">From biodiversity data to designs</h2>
+<p class="bx-statement bx-scrub">A biological model built on what nature has already solved — including the experiments that failed.</p>
+</div>
+<p class="ai-p bx-r">Data from our biodiversity collection, the literature and our own lab feeds every turn of the design–build–test–learn cycle.</p>
+</div>
 <div class="ai-dbtl">
 <div class="ai-cycle bx-r" id="ai-cycle"></div>
 <div class="ai-dbtl-pane bx-r" style="transition-delay:0.1s">
@@ -1106,65 +811,43 @@
 </div>
 </div>
 <div class="ai-block">
-<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">Applications</h3></div>
 <div class="ai-apps bx-r">
 <div><span>01</span>Unusual phenotypes</div>
 <div><span>02</span>Mechanism discovery</div>
-<div><span>03</span>Comparative analysis</div>
-<div><span>04</span>Cross-species transfer</div>
-<div><span>05</span>Candidate proteins &amp; enzymes</div>
-<div><span>06</span>Pathway analysis</div>
-<div><span>07</span>Hypothesis generation</div>
-<div><span>08</span>Synthetic biology design assistance</div>
-<div><span>09</span>Experimental planning</div>
-<div><span>10</span>Knowledge gaps</div>
-<div><span>11</span>Evaluating biotechnology applications</div>
+<div><span>03</span>Cross-species transfer</div>
+<div><span>04</span>Candidate proteins &amp; enzymes</div>
+<div><span>05</span>Pathway design</div>
+<div><span>06</span>Experimental planning</div>
 </div>
 </div>
 </div>
 </section>
 
-<!-- ============ 08 FedPSMA ============ -->
+<!-- ============ 05 FedPSMA ============ -->
 <section class="ai-sec" id="fedpsma">
 <div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">08</span><span class="bx-mono bx-scr">FedPSMA</span></div>
-<h2 class="ai-title bx-r">FedPSMA — federated lesion segmentation, evaluated on a PSMA PET/CT acquisition domain the model never saw</h2>
-<div class="bx-statement-grid">
-<p class="bx-statement bx-scrub">Does training across heterogeneous data environments help a model in an environment it has never seen? PSMA PET/CT lesion segmentation is the computational benchmark.</p>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">05</span><span class="bx-mono bx-scr">FedPSMA</span></div>
+<div class="ai-lede">
+<div class="bx-r">
+<h2 class="ai-h2">FedPSMA</h2>
+<p class="bx-statement bx-scrub">Can a model trained across separate data environments work in one it has never seen?</p>
+</div>
+<p class="ai-p bx-r">We tested federated learning on PSMA PET/CT lesion segmentation — training across three imaging domains and evaluating on a fourth held out entirely.</p>
 </div>
 
 <div class="ai-key ai-block">
 <div class="ai-big bx-r" aria-label="plus 0.043 Dice">+0.043</div>
 <div class="bx-r" style="transition-delay:0.12s">
-<h3 class="ai-h3">Dice gain on the held-out domain</h3>
-<p class="ai-p">FedAvg across three source domains, against the mean of single-domain models, evaluated on the fourth.</p>
+<h3 class="ai-h3">Dice gain on the unseen domain</h3>
+<p class="ai-p">Federated training against single-domain models, with no data leaving its source.</p>
 <div class="ai-key-rows">
-<div><span>95% patient-level bootstrap CI</span><b>+0.027 to +0.059</b></div>
-<div><span>Domain × seed runs with a positive gain</span><b>10 of 12</b></div>
-<div><span>Domains with a CI excluding zero</span><b>3 of 4</b></div>
+<div><span>Runs with a positive gain</span><b>10 of 12</b></div>
+<div><span>Held-out domains improved</span><b>3 of 4</b></div>
 </div>
 </div>
 </div>
 
-<!-- Data -->
-<div class="ai-block ai-two wide-r">
-<div class="bx-r">
-<h3 class="ai-h3">Four domains, one institution</h3>
-<p class="ai-p"><b>597</b> whole-body PSMA PET/CT studies from <b>378</b> patients (TCIA, LMU Munich). Six scanner × radiotracer groups; those under 60 studies were merged into the largest group with the same tracer.</p>
-<p class="ai-p">C1 GE D690 · ¹⁸F (127) · C2 GE D690 · ⁶⁸Ga (135) · C3 TruePoint · ⁶⁸Ga (93) · C4 mCT Flow · ¹⁸F (242).</p>
-</div>
-<div class="bx-r" style="transition-delay:0.1s">
-<button class="ai-fig" data-cap="Scanner × tracer groups, lesion burden by domain, and held-out test-set composition." data-title="Dataset composition" type="button"><img alt="Dataset composition" loading="lazy" height="1036" src="assets/research/fedpsma/fig-02.png" width="2503"/></button>
-<p class="ai-fig-cap">Dataset composition</p>
-</div>
-</div>
-
-<!-- LODO -->
 <div class="ai-block">
-<div class="ai-two top bx-r" style="margin-bottom:36px">
-<h3 class="ai-h3">Leave one domain out</h3>
-<p class="ai-p">Three domains train; the fourth is held out. <b>71 of 378</b> patients had studies in more than one domain — every patient linked to the held-out domain is removed from training and validation. 2D U-Net on coronal SUV MIPs, 42 runs, three seeds; the protocol was frozen before full-data runs.</p>
-</div>
 <div class="ai-lodo bx-r" id="ai-lodo">
 <div class="ai-lodo-pick" role="tablist">
 <button class="on" data-k="0" role="tab" type="button"><b>C1</b><span>GE D690 · ¹⁸F</span></button>
@@ -1179,100 +862,46 @@
 <div class="ai-agg">FEDAVG</div>
 <div class="ai-arrow"></div>
 <div class="ai-tile out" id="ai-flow-out"></div>
-<div class="ai-flow-cap"><span class="bx-mono">Source domains</span><span class="bx-mono">Held out</span></div>
+<div class="ai-flow-cap"><span class="bx-mono">Training domains</span><span class="bx-mono">Unseen</span></div>
 </div>
 <div class="ai-lodo-res">
-<div><span class="bx-mono">Patient-level Dice gain</span><div class="ai-lodo-gain" id="ai-lodo-gain">+0.057</div></div>
+<div><span class="bx-mono">Dice gain</span><div class="ai-lodo-gain" id="ai-lodo-gain">+0.057</div></div>
 <div class="ai-lodo-rows">
-<div><span>Single-domain baseline</span><b id="ai-lodo-base">0.438</b></div>
-<div><span>FedAvg</span><b id="ai-lodo-fed">0.493</b></div>
-<div><span>95% CI</span><b id="ai-lodo-ci">+0.019 to +0.100</b></div>
-</div>
-<p class="ai-lodo-verdict" id="ai-lodo-verdict"></p>
+<div><span>Single-domain</span><b id="ai-lodo-base">0.438</b></div>
+<div><span>Federated</span><b id="ai-lodo-fed">0.493</b></div>
 </div>
 </div>
 </div>
-<div class="ai-chart bx-r" data-chart="gain" id="ch-gain" style="margin-top:56px"></div>
+</div>
 </div>
 
-<!-- Seen vs held-out -->
 <div class="ai-block ai-two wide-l flip">
 <div class="bx-r">
-<button class="ai-fig" data-cap="Dice heatmap across training regimes and evaluation domains; seen versus held-out domains." data-title="Seen and held-out domains" type="button"><img alt="Seen and held-out domain performance" loading="lazy" height="1004" src="assets/research/fedpsma/fig-04.png" width="2504"/></button>
-<p class="ai-fig-cap">Training regime × evaluation domain</p>
+<button class="ai-fig" data-cap="Dice across training regimes and evaluation domains." data-title="Seen and unseen domains" type="button"><img alt="Seen and unseen domain performance" loading="lazy" height="1004" src="assets/research/fedpsma/fig-04.png" width="2504"/></button>
 </div>
 <div class="bx-r" style="transition-delay:0.1s">
 <h3 class="ai-h3">No penalty for federating</h3>
-<p class="ai-p">On seen domains FedAvg matched centralized pooling — <b>0.504</b> and <b>0.504</b>. On held-out domains it scored <b>0.474</b> against <b>0.452</b>, though most of that gap came from C4.</p>
+<p class="ai-p">On domains it had seen, the federated model matched centralized training — without pooling the data in one place.</p>
 </div>
 </div>
 
-<!-- Aggregation -->
-<div class="ai-block ai-two wide-r">
-<div class="bx-r">
-<h3 class="ai-h3">The sign flips with aggregation</h3>
-<div class="ai-r-pair">
-<div><div class="ai-r">+0.868</div><small class="bx-mono">4 domains</small></div>
-<div class="ai-r-arrow" aria-hidden="true">→</div>
-<div><div class="ai-r neg">−0.115</div><small class="bx-mono">327 studies</small></div>
-</div>
-<p class="ai-p" style="margin-top:22px">Lesion area and Dice correlate positively across domains, yet negatively within every one. Removing C4 alone drops the domain-level r to +0.435.</p>
-</div>
-<div class="bx-r" style="transition-delay:0.1s">
-<button class="ai-fig" data-cap="Domain-level versus study-level correlation of lesion area and Dice; gain by lesion-area tertile." data-title="Lesion burden" type="button"><img alt="Lesion burden analysis" loading="lazy" height="1062" src="assets/research/fedpsma/fig-06.png" width="2505"/></button>
-<p class="ai-fig-cap">Domain level vs study level · gain by lesion size</p>
-</div>
-</div>
-
-<!-- Errors -->
 <div class="ai-block bx-r">
-<button class="ai-fig" data-cap="Coronal SUV MIPs with expert annotation, centralized and federated predictions — including successes and failures." data-title="Representative images" type="button"><img alt="Representative PSMA PET images with annotations and predictions" loading="lazy" height="1614" src="assets/research/fedpsma/fig-08.jpg" width="2503"/></button>
-<p class="ai-fig-cap">Expert annotation, centralized and FedAvg predictions — successes and failures</p>
-</div>
-<div class="ai-two" style="margin-top:70px">
-<div class="bx-r">
-<h3 class="ai-h3">Where it fails</h3>
-<p class="ai-p">Missed lesions and physiological uptake segmented as disease. FedAvg cut false-positive area (591 vs 777 mm²) at a slight false-negative cost (1,770 vs 1,710 mm²).</p>
-<span class="bx-mono" style="display:block;margin-top:30px">Lesion-free scans with any foreground predicted · 16 studies</span>
-<div class="ai-tiles">
-<div><b>~65%</b><span class="bx-mono">Centralized</span></div>
-<div class="fed"><b>~75%</b><span class="bx-mono">FedAvg</span></div>
-</div>
-</div>
-<div class="bx-r" style="transition-delay:0.1s">
-<button class="ai-fig" data-cap="Effect of the decision threshold on Dice, false-positive area and clean scans with any false positive." data-title="Threshold sensitivity" type="button"><img alt="Threshold sensitivity" loading="lazy" height="913" src="assets/research/fedpsma/fig-09.png" width="2502"/></button>
-<p class="ai-fig-cap">Decision threshold vs Dice, false-positive area, clean scans</p>
-</div>
-</div>
-
-<!-- Stability -->
-<div class="ai-block ai-two wide-l flip">
-<div class="bx-r">
-<button class="ai-fig" data-cap="Validation Dice trajectories for all 42 experiments." data-title="Training stability" type="button"><img alt="Training stability" loading="lazy" height="1354" src="assets/research/fedpsma/fig-10.png" width="2502"/></button>
-<p class="ai-fig-cap">Validation Dice, all 42 runs</p>
-</div>
-<div class="bx-r" style="transition-delay:0.1s">
-<h3 class="ai-h3">Unstable when data is small</h3>
-<p class="ai-p"><b>147 of 3,360</b> logged epochs (4.4%) fell below 0.01 validation Dice and recovered — concentrated in the arms with the least data. Full-domain FedAvg had none. Checkpoints were chosen by validation performance.</p>
-</div>
-</div>
-
-<!-- Engine -->
-<div class="ai-block ai-two wide-r">
-<div class="bx-r">
-<h3 class="ai-h3">Engine checked on six real centres</h3>
-<p class="ai-p">On Fed-TCGA-BRCA (FLamby), the federated engine reached a C-index of <b>0.771</b> against <b>0.775</b> centralized; an independent Flower implementation gave 0.775.</p>
-</div>
-<div class="bx-r" style="transition-delay:0.1s">
-<button class="ai-fig" data-cap="Concordance index on the six-centre Fed-TCGA-BRCA benchmark, pooled and per centre." data-title="Engine validation" type="button"><img alt="Fed-TCGA-BRCA engine validation" loading="lazy" height="942" src="assets/research/fedpsma/fig-03.png" width="2502"/></button>
-<p class="ai-fig-cap">Fed-TCGA-BRCA, pooled and per centre</p>
-</div>
+<button class="ai-fig" data-cap="Expert annotation, centralized and federated predictions." data-title="Representative images" type="button"><img alt="PSMA PET images with annotations and predictions" loading="lazy" height="1614" src="assets/research/fedpsma/fig-08.jpg" width="2503"/></button>
 </div>
 
 <div class="ai-links">
 <a class="ai-link bx-r" href="https://github.com/kometvest/PSMA-PET-CT" rel="noopener noreferrer" target="_blank"><span class="bx-mono">Code</span><span class="t">github.com/kometvest/PSMA-PET-CT</span><span class="arr">↗</span></a>
-<a class="ai-link bx-r" href="https://doi.org/10.7937/R7EP-3X37" rel="noopener noreferrer" target="_blank"><span class="bx-mono">Dataset · TCIA</span><span class="t">doi.org/10.7937/R7EP-3X37</span><span class="arr">↗</span></a>
 </div>
+</div>
+</section>
+
+<section class="bx-doc-sec">
+<div class="container">
+<a class="bx-doc bx-r" data-doc="" download="" href="assets/docs/asperitas-ai.pdf">
+<span class="bx-mono bx-doc-k">Technical brief</span>
+<span class="bx-doc-t">AI research at Asperitas</span>
+<span class="bx-doc-side"><span class="bx-mono bx-doc-meta">PDF</span><span class="bx-doc-ico"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6" stroke="currentColor" stroke-width="1.4"></path></svg></span></span>
+</a>
 </div>
 </section>
 
@@ -1287,7 +916,6 @@
 
 </div>
 
-<div aria-hidden="true" class="ai-tip" id="ai-tip"></div>
 <div aria-hidden="true" aria-label="Figure viewer" class="ai-lb" id="ai-lb" role="dialog">
 <div class="ai-lb-bar">
 <div class="ai-lb-nav"><button aria-label="Previous figure" id="ai-lb-prev" type="button">←</button><button aria-label="Next figure" id="ai-lb-next" type="button">→</button></div>
