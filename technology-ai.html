@@ -682,15 +682,12 @@
 <div class="container">
 <div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">00</span><span class="bx-mono bx-scr">Vision</span></div>
 <p class="bx-statement bx-scrub" style="max-width:1180px">An AI research infrastructure that turns biological information into actionable scientific knowledge — and, ultimately, into biotechnology.</p>
-<p class="ai-note bx-r" style="margin-top:34px">Not a biology chatbot, and not a model simply trained on papers.</p>
 <div class="ai-pair bx-r" style="margin-top:70px">
 <div>
-<span class="bx-mono">Direction 01</span>
 <h3>Biological <em>Intelligence</em></h3>
 <div class="ai-words"><span>Contextual</span><span>Mechanistic</span><span>Experimental</span><span>Evolutionary</span></div>
 </div>
 <div>
-<span class="bx-mono">Direction 02</span>
 <h3>Reasoning <em>Intelligence</em></h3>
 <div class="ai-words"><span>Selecting reasoning strategies</span><span>Generating hypotheses</span><span>Evaluating evidence</span><span>Finding contradictions</span><span>Verifying</span></div>
 </div>
@@ -705,14 +702,14 @@
 <section class="ai-sec">
 <div class="container">
 <nav class="ai-index bx-r" aria-label="AI research programs">
-<a href="#labeling"><span class="bx-mono">01</span><b>Biological Context Labeling</b><p>Scientific literature as AI-ready data, with its biological context intact.</p><span class="ai-tag">Methodological pilot</span><span class="arr">↓</span></a>
-<a href="#gri"><span class="bx-mono">02</span><b>General Reasoning Intelligence</b><p>Human problem-solving strategies as reusable reasoning objects.</p><span class="ai-tag">Research corpus</span><span class="arr">↓</span></a>
-<a href="#evidence"><span class="bx-mono">03</span><b>Scientific RAG &amp; Evidence Engine</b><p>Retrieval, evidence and verification kept as separate steps.</p><span class="ai-tag">Local prototype</span><span class="arr">↓</span></a>
-<a href="#architecture"><span class="bx-mono">04</span><b>Architecture</b><p>Thirteen logical modules and one reasoning workflow.</p><span class="ai-tag dim">Design</span><span class="arr">↓</span></a>
-<a href="#integration"><span class="bx-mono">05</span><b>Integration</b><p>Knowledge, reasoning and evidence working on one problem.</p><span class="ai-tag dim">Target capability</span><span class="arr">↓</span></a>
-<a href="#biological-ai"><span class="bx-mono">06</span><b>Proprietary Biological AI</b><p>Thirteen data layers, from literature to negative results.</p><span class="ai-tag dim">Development objective</span><span class="arr">↓</span></a>
-<a href="#discovery"><span class="bx-mono">07</span><b>Discovery &amp; Synthetic Biology</b><p>AI across the design–build–test–learn cycle.</p><span class="ai-tag dim">Target capability</span><span class="arr">↓</span></a>
-<a href="#fedpsma"><span class="bx-mono">08</span><b>FedPSMA</b><p>Federated learning on an acquisition domain the model never saw.</p><span class="ai-tag">Completed</span><span class="arr">↓</span></a>
+<a href="#labeling"><span class="bx-mono">01</span><b>Biological Context Labeling</b><p>Scientific literature as AI-ready data, with its biological context intact.</p><span class="arr">↓</span></a>
+<a href="#gri"><span class="bx-mono">02</span><b>General Reasoning Intelligence</b><p>Human problem-solving strategies as reusable reasoning objects.</p><span class="arr">↓</span></a>
+<a href="#evidence"><span class="bx-mono">03</span><b>Scientific RAG &amp; Evidence Engine</b><p>Retrieval, evidence and verification kept as separate steps.</p><span class="arr">↓</span></a>
+<a href="#architecture"><span class="bx-mono">04</span><b>Architecture</b><p>Thirteen logical modules and one reasoning workflow.</p><span class="arr">↓</span></a>
+<a href="#integration"><span class="bx-mono">05</span><b>Integration</b><p>Knowledge, reasoning and evidence working on one problem.</p><span class="arr">↓</span></a>
+<a href="#biological-ai"><span class="bx-mono">06</span><b>Proprietary Biological AI</b><p>Thirteen data layers, from literature to negative results.</p><span class="arr">↓</span></a>
+<a href="#discovery"><span class="bx-mono">07</span><b>Discovery &amp; Synthetic Biology</b><p>AI across the design–build–test–learn cycle.</p><span class="arr">↓</span></a>
+<a href="#fedpsma"><span class="bx-mono">08</span><b>FedPSMA</b><p>Federated learning on an acquisition domain the model never saw.</p><span class="arr">↓</span></a>
 </nav>
 </div>
 </section>
@@ -733,7 +730,7 @@
 <ol class="ai-radial-list bx-r" id="ai-radial-list"></ol>
 
 <div class="ai-block">
-<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">Five categories of paper, five annotation schemas</h3><span class="bx-mono">Divide and conquer</span></div>
+<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">Five categories of paper, five annotation schemas</h3></div>
 <div class="ai-cats bx-r" id="ai-cats">
 <div class="ai-cats-nav" role="tablist">
 <button aria-selected="true" class="on" role="tab" type="button"><span>01</span>Discovery</button>
@@ -744,33 +741,27 @@
 </div>
 <div>
 <div class="ai-cat on" role="tabpanel">
-<span class="bx-mono">Objective</span>
 <p class="ai-cat-obj">What was discovered, and why it is meaningful.</p>
 <div class="ai-words"><span>Newly identified entities</span><span>Origins</span><span>Natural phenotypes</span><span>Molecular structures</span><span>Functions</span><span>Observation conditions</span><span>Evidence</span><span>Differences from prior knowledge</span><span>Significance</span><span>Unresolved mechanistic questions</span></div>
 </div>
 <div class="ai-cat" role="tabpanel">
-<span class="bx-mono">Objective</span>
 <p class="ai-cat-obj">The question, the proposed mechanism, and what would prove it wrong.</p>
 <div class="ai-words"><span>Research questions</span><span>Existing frameworks</span><span>Mechanistic hypotheses</span><span>Causal relationships</span><span>Assumptions</span><span>Mathematical &amp; computational models</span><span>Predicted behavior</span><span>Boundary conditions</span><span>Alternative explanations</span><span>Falsifiable predictions</span><span>Supporting &amp; contradicting evidence</span></div>
 </div>
 <div class="ai-cat" role="tabpanel">
-<span class="bx-mono">Objective · most relevant to synthetic biology</span>
 <p class="ai-cat-obj">What was built, how, why that way — and where it failed.</p>
 <div class="ai-words"><span>Objectives</span><span>Chassis</span><span>Genetic components</span><span>Molecular targets</span><span>Design constraints</span><span>Inputs &amp; outputs</span><span>Intervention mechanisms</span><span>Design rationale</span><span>Implementation</span><span>Performance measurements</span><span>Trade-offs</span><span>Failure modes</span><span>Iterative optimization</span><span>Applications</span></div>
 </div>
 <div class="ai-cat" role="tabpanel">
-<span class="bx-mono">Objective</span>
 <p class="ai-cat-obj">Which claim was tested, how strongly the evidence supports it, and how far it generalizes.</p>
 <div class="ai-words"><span>Claims tested</span><span>Hypotheses</span><span>Positive &amp; negative controls</span><span>Variables</span><span>Biological &amp; technical replicates</span><span>Measurement methods</span><span>Statistics</span><span>Confounders</span><span>Reproducibility</span><span>Supporting &amp; contradicting evidence</span><span>Negative results</span><span>Limits of generalization</span></div>
 </div>
 <div class="ai-cat" role="tabpanel">
-<span class="bx-mono">Reviews · meta-analyses · databases · genomic resources · atlases · benchmarks</span>
 <p class="ai-cat-obj">What is known, where studies agree or conflict, and what is still missing.</p>
 <div class="ai-words"><span>Existing knowledge</span><span>Relationships between studies</span><span>Consensus</span><span>Contradictions</span><span>Gaps</span><span>Dataset characteristics</span><span>Coverage</span><span>Provenance</span><span>Limitations</span><span>Access &amp; licensing</span><span>Future opportunities</span></div>
 </div>
 </div>
 </div>
-<p class="ai-note bx-r">Final schemas are still under development.</p>
 </div>
 
 <div class="ai-block bx-r">
@@ -792,17 +783,15 @@
 
 <div class="ai-block ai-two top">
 <div class="bx-r">
-<span class="ai-tag">Pilot</span>
-<h3 class="ai-h2" style="margin:22px 0 22px">Green fluorescent protein</h3>
+
+<h3 class="ai-h2" style="margin:0 0 22px">GFP pilot</h3>
 <p class="ai-p">Three team members are planning a human-led analysis of three GFP papers — to decide what information matters, which context must be preserved, and what structure generalizes beyond one protein.</p>
 <div class="ai-nums" style="--n:2;margin-top:34px">
 <div><span class="ai-num pt" data-count="3" data-pad="2">00</span><p>GFP papers</p></div>
 <div><span class="ai-num" data-count="3" data-pad="2">00</span><p>Team members</p></div>
 </div>
-<p class="ai-note">An initial methodological pilot — not a completed large-scale training dataset.</p>
 </div>
 <div class="bx-r" style="transition-delay:0.1s">
-<span class="bx-mono" style="display:block;margin-bottom:14px">Discussion points</span>
 <ol class="ai-list">
 <li><span>01</span>What information is important</li>
 <li><span>02</span>Which contexts must be preserved</li>
@@ -812,7 +801,7 @@
 <li><span>06</span>What to label</li>
 <li><span>07</span>Which structures generalize</li>
 </ol>
-<span class="bx-mono" style="display:block;margin:40px 0 14px">Intended uses · method to be determined</span>
+<span class="bx-mono" style="display:block;margin:40px 0 14px">Intended uses</span>
 <div class="ai-words"><span>Retrieval</span><span>Knowledge representation</span><span>Supervised fine-tuning</span><span>Reasoning evaluation</span><span>Evidence-grounded QA</span><span>Hypothesis generation</span><span>Experimental design assistance</span></div>
 </div>
 </div>
@@ -828,10 +817,6 @@
 <h2 class="ai-h2">General Reasoning Intelligence</h2>
 <p class="bx-statement bx-scrub">Observable human problem-solving strategies, turned into reusable, machine-readable reasoning objects.</p>
 </div>
-<dl class="bx-facts bx-r">
-<div><dt class="bx-mono">Lead</dt><dd>Beomseok Oh, AI Lead</dd></div>
-<div><dt class="bx-mono">Status</dt><dd>A research hypothesis — not yet established through independent model-level evaluation.</dd></div>
-</dl>
 </div>
 
 <div class="ai-two top">
@@ -861,17 +846,16 @@
 </div>
 
 <div class="ai-block bx-r">
-<div class="ai-block-head"><h3 class="ai-h3" style="margin:0">Seventeen reasoning mechanisms</h3><span class="bx-mono">Not validated new algorithms</span></div>
+<div class="ai-block-head"><h3 class="ai-h3" style="margin:0">Seventeen reasoning mechanisms</h3></div>
 <div class="ai-chips" id="ai-mech"><span>Decomposition</span><span>Hypothesis generation</span><span>Causal reasoning</span><span>Working backward &amp; forward</span><span>Constraint identification</span><span>Structural analogy</span><span>Representation transformation</span><span>Counterexample construction</span><span>Invariant identification</span><span>Information gain</span><span>Uncertainty calibration</span><span>Search-space reduction</span><span>Strategy switching</span><span>Failure analysis</span><span>Independent verification</span><span>Evidence-based decision-making</span><span>Cross-domain transfer</span></div>
 </div>
 
 <div class="ai-block ai-two top">
 <div class="bx-r">
 <h3 class="ai-h3">Expert knowledge acquisition</h3>
-<p class="ai-p">Strategies come from what an expert observably does — the artifacts, the decisions, the failed attempts — not from an after-the-fact account alone.</p>
+<p class="ai-p">Strategies come from what an expert observably does — the artifacts, the decisions, the failed attempts.</p>
 <span class="bx-mono" style="display:block;margin:34px 0 14px">Biology focus</span>
 <div class="ai-words"><span>Experimental interpretation</span><span>Confounders</span><span>Controls</span><span>Replication</span><span>Mechanisms</span><span>Claim scope</span></div>
-<p class="ai-note">This does not reproduce an individual's intelligence. Consent is required.</p>
 </div>
 <ol class="ai-list bx-r" style="transition-delay:0.1s">
 <li><span>01</span>Independent solving</li>
@@ -915,7 +899,6 @@
 <div><span class="ai-num" data-count="60">0</span><p>Evidence cards — findings, limitations, applications, falsification criteria</p></div>
 </div>
 </div>
-<p class="ai-note bx-r">Written research material — not 330 algorithms, and not 73 validated intelligence models.</p>
 </div>
 </div>
 </section>
@@ -975,7 +958,7 @@
 </div>
 <div class="ai-two top" style="margin-top:70px">
 <div class="bx-r">
-<span class="bx-mono" style="display:block;margin-bottom:14px">Source registry · ten fields per source</span>
+<span class="bx-mono" style="display:block;margin-bottom:14px">Source registry</span>
 <div class="ai-record">
 <div><span>01</span>source_id</div><div><span>02</span>publication</div>
 <div><span>03</span>document_version</div><div><span>04</span>doi</div>
@@ -1001,7 +984,6 @@
 <div><span class="ai-num" data-count="39">0</span><p>Local reference tests, re-executed successfully</p></div>
 <div><span class="ai-num pt">1.000</span><p>Recall@5 on 20 development queries — BM25 + character-level + RRF</p></div>
 </div>
-<p class="ai-note bx-r">The 20 queries were exposed during development. This is not an independent benchmark, and no universal performance improvement is established.</p>
 </div>
 </div>
 </section>
@@ -1015,7 +997,7 @@
 <h2 class="ai-h2">One workflow, thirteen modules</h2>
 <p class="bx-statement bx-scrub">Start minimal: a fixed workflow on an existing foundation model, with retrieval and verification added only when a problem requires them.</p>
 </div>
-<p class="ai-p bx-r">Adaptive controllers, multi-agent systems and fine-tuning remain conditional future directions.</p>
+
 </div>
 
 <div class="ai-wf bx-r" id="ai-wf">
@@ -1027,7 +1009,7 @@
 </div>
 
 <div class="ai-block">
-<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">Logical modules</h3><span class="bx-mono">Not 13 deployed agents</span></div>
+<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">Logical modules</h3></div>
 <div class="ai-mods bx-r">
 <div><span>01</span>Problem intake &amp; contract parsing</div>
 <div><span>02</span>Evidence &amp; source registration</div>
@@ -1063,7 +1045,7 @@
 </div>
 
 <div class="ai-block">
-<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">Example — an unusual phenotype</h3><span class="bx-mono">Hover a layer</span></div>
+<div class="ai-block-head bx-r"><h3 class="ai-h3" style="margin:0">Example — an unusual phenotype</h3></div>
 <ol class="ai-steps bx-r" id="ai-steps">
 <li data-l="K"><span>01</span>Identify the phenomenon<em>Knowledge</em></li>
 <li data-l="E"><span>02</span>Retrieve literature and observations<em>Evidence</em></li>
@@ -1078,7 +1060,6 @@
 <li data-l="R"><span>11</span>Evaluate constraints<em>Reasoning</em></li>
 <li data-l="K"><span>12</span>Update the knowledge representation<em>Knowledge</em></li>
 </ol>
-<p class="ai-note bx-r">A long-term target capability — not a validated autonomous system.</p>
 </div>
 </div>
 </section>
@@ -1091,7 +1072,6 @@
 <div class="bx-r">
 <h2 class="ai-h2" style="margin-bottom:28px">Proprietary Biological AI</h2>
 <p class="ai-p">A biological model built on thirteen layers of data — including the controls and negative results that published literature rarely carries.</p>
-<p class="ai-note">A development objective. The datasets have not yet been collected, and no proprietary foundation model has been trained.</p>
 </div>
 <ol class="ai-list cols bx-r" style="transition-delay:0.1s">
 <li><span>01</span>Literature</li>
@@ -1140,7 +1120,6 @@
 <div><span>10</span>Knowledge gaps</div>
 <div><span>11</span>Evaluating biotechnology applications</div>
 </div>
-<p class="ai-note bx-r">Target applications of the research direction — not demonstrated capabilities.</p>
 </div>
 </div>
 </section>
@@ -1152,11 +1131,6 @@
 <h2 class="ai-title bx-r">FedPSMA — federated lesion segmentation, evaluated on a PSMA PET/CT acquisition domain the model never saw</h2>
 <div class="bx-statement-grid">
 <p class="bx-statement bx-scrub">Does training across heterogeneous data environments help a model in an environment it has never seen? PSMA PET/CT lesion segmentation is the computational benchmark.</p>
-<dl class="bx-facts bx-r">
-<div><dt class="bx-mono">Author</dt><dd>Minseo Kim · Asperitas Inc.</dd></div>
-<div><dt class="bx-mono">Status</dt><dd>Completed; manuscript prepared. Not yet peer-reviewed.</dd></div>
-<div><dt class="bx-mono">Code</dt><dd><a href="https://github.com/kometvest/PSMA-PET-CT" rel="noopener noreferrer" target="_blank">github.com/kometvest/PSMA-PET-CT ↗</a></dd></div>
-</dl>
 </div>
 
 <div class="ai-key ai-block">
@@ -1169,7 +1143,6 @@
 <div><span>Domain × seed runs with a positive gain</span><b>10 of 12</b></div>
 <div><span>Domains with a CI excluding zero</span><b>3 of 4</b></div>
 </div>
-<p class="ai-note">4.3 Dice points on a 0–100 scale — not a 43% improvement, and not a clinical accuracy measure.</p>
 </div>
 </div>
 
@@ -1179,7 +1152,6 @@
 <h3 class="ai-h3">Four domains, one institution</h3>
 <p class="ai-p"><b>597</b> whole-body PSMA PET/CT studies from <b>378</b> patients (TCIA, LMU Munich). Six scanner × radiotracer groups; those under 60 studies were merged into the largest group with the same tracer.</p>
 <p class="ai-p">C1 GE D690 · ¹⁸F (127) · C2 GE D690 · ⁶⁸Ga (135) · C3 TruePoint · ⁶⁸Ga (93) · C4 mCT Flow · ¹⁸F (242).</p>
-<p class="ai-note">Acquisition heterogeneity within one hospital — not independent institutions.</p>
 </div>
 <div class="bx-r" style="transition-delay:0.1s">
 <button class="ai-fig" data-cap="Scanner × tracer groups, lesion burden by domain, and held-out test-set composition." data-title="Dataset composition" type="button"><img alt="Dataset composition" loading="lazy" height="1036" src="assets/research/fedpsma/fig-02.png" width="2503"/></button>
@@ -1221,7 +1193,6 @@
 </div>
 </div>
 <div class="ai-chart bx-r" data-chart="gain" id="ch-gain" style="margin-top:56px"></div>
-<p class="ai-note bx-r">C2 showed no distinguishable improvement; the reason cannot be established from this design.</p>
 </div>
 
 <!-- Seen vs held-out -->
@@ -1233,7 +1204,6 @@
 <div class="bx-r" style="transition-delay:0.1s">
 <h3 class="ai-h3">No penalty for federating</h3>
 <p class="ai-p">On seen domains FedAvg matched centralized pooling — <b>0.504</b> and <b>0.504</b>. On held-out domains it scored <b>0.474</b> against <b>0.452</b>, though most of that gap came from C4.</p>
-<p class="ai-note">Federation imposed no observable accuracy penalty here. It is not shown to be universally better than centralized training.</p>
 </div>
 </div>
 
@@ -1247,7 +1217,6 @@
 <div><div class="ai-r neg">−0.115</div><small class="bx-mono">327 studies</small></div>
 </div>
 <p class="ai-p" style="margin-top:22px">Lesion area and Dice correlate positively across domains, yet negatively within every one. Removing C4 alone drops the domain-level r to +0.435.</p>
-<p class="ai-note">Read performance at more than one level. No causal link between lesion size and accuracy is claimed.</p>
 </div>
 <div class="bx-r" style="transition-delay:0.1s">
 <button class="ai-fig" data-cap="Domain-level versus study-level correlation of lesion area and Dice; gain by lesion-area tertile." data-title="Lesion burden" type="button"><img alt="Lesion burden analysis" loading="lazy" height="1062" src="assets/research/fedpsma/fig-06.png" width="2505"/></button>
@@ -1263,13 +1232,12 @@
 <div class="ai-two" style="margin-top:70px">
 <div class="bx-r">
 <h3 class="ai-h3">Where it fails</h3>
-<p class="ai-p">Two failure modes: missing annotated lesions entirely, and segmenting physiological PSMA uptake. FedAvg cut false-positive area (591 vs 777 mm²) at a slight false-negative cost (1,770 vs 1,710 mm²).</p>
+<p class="ai-p">Missed lesions and physiological uptake segmented as disease. FedAvg cut false-positive area (591 vs 777 mm²) at a slight false-negative cost (1,770 vs 1,710 mm²).</p>
 <span class="bx-mono" style="display:block;margin-top:30px">Lesion-free scans with any foreground predicted · 16 studies</span>
 <div class="ai-tiles">
 <div><b>~65%</b><span class="bx-mono">Centralized</span></div>
 <div class="fed"><b>~75%</b><span class="bx-mono">FedAvg</span></div>
 </div>
-<p class="ai-note">Changing the threshold did not fix it. The model is not clinically deployable.</p>
 </div>
 <div class="bx-r" style="transition-delay:0.1s">
 <button class="ai-fig" data-cap="Effect of the decision threshold on Dice, false-positive area and clean scans with any false positive." data-title="Threshold sensitivity" type="button"><img alt="Threshold sensitivity" loading="lazy" height="913" src="assets/research/fedpsma/fig-09.png" width="2502"/></button>
@@ -1294,7 +1262,6 @@
 <div class="bx-r">
 <h3 class="ai-h3">Engine checked on six real centres</h3>
 <p class="ai-p">On Fed-TCGA-BRCA (FLamby), the federated engine reached a C-index of <b>0.771</b> against <b>0.775</b> centralized; an independent Flower implementation gave 0.775.</p>
-<p class="ai-note">Validates the engine on a separate task — not multi-institutional clinical validation of the PSMA model.</p>
 </div>
 <div class="bx-r" style="transition-delay:0.1s">
 <button class="ai-fig" data-cap="Concordance index on the six-centre Fed-TCGA-BRCA benchmark, pooled and per centre." data-title="Engine validation" type="button"><img alt="Fed-TCGA-BRCA engine validation" loading="lazy" height="942" src="assets/research/fedpsma/fig-03.png" width="2502"/></button>
