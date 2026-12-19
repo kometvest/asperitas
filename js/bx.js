@@ -190,13 +190,7 @@
     if (reduceMotion) return;
     scrubs = $$('.bx-scrub');
     scrubs.forEach(el => {
-      // Words inside <em> keep their emphasis (serif, accent) as they light up.
-      const words = [];
-      el.childNodes.forEach(n => {
-        const em = n.nodeType === 1 && n.tagName === 'EM';
-        (n.textContent || '').trim().split(/\s+/).filter(Boolean).forEach(w => words.push(`<span class="w${em ? ' em' : ''}">${w}</span>`));
-      });
-      el.innerHTML = words.join(' ');
+      el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
       el._w = $$('.w', el);
     });
   }
