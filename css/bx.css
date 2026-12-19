@@ -7,10 +7,10 @@
  * page transition override only applies to <body class="bx-page">.
  */
 :root {
-  --bx-bg: #070a08; /* forest floor at night: black with a living undertone */
+  --bx-bg: #050505;
   --bx-ink: #ffffff;
-  --bx-gray: #8d918a;
-  --bx-dim: #4a4e48;
+  --bx-gray: #8a8a86;
+  --bx-dim: #4a4a47;
   --bx-line: rgba(255, 255, 255, 0.12);
   --bx-line-soft: rgba(255, 255, 255, 0.07);
   --bx-point: #f4b942; /* Asperitas gold — storm light */
@@ -18,26 +18,7 @@
   --bx-point-ink: #a26f0c; /* the same gold, dark enough for light grounds */
   --bx-ease: cubic-bezier(0.19, 1, 0.22, 1);
   --bx-ease-io: cubic-bezier(0.77, 0, 0.18, 1);
-  /* Natural-history serif: names of living things, emphasis, big words. */
-  --bx-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
-  /* Big numerals and display words share the serif (was a condensed grotesque). */
-  --bx-display: var(--bx-serif);
-  /* Bioluminescence: the second light in the living hero fields. */
-  --bx-bio: #8fe6c4;
-  --bx-bio-rgb: 143, 230, 196;
-}
-body.bx-page { --header-footer-bg: var(--bx-bg); }
-body.bx-page::before { background: var(--bx-bg); }
-body.bx-page .vertical-panel, body.bx-page .company-panel { background: var(--bx-bg); }
-/* A fine grain over everything, so dark grounds read as matter, not screen. */
-body.bx-page::after {
-  content: '';
-  position: fixed;
-  inset: -50%;
-  z-index: 99998;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --bx-display: 'Six Caps', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 html { background: var(--bx-bg); }
 body.bx-page {
@@ -113,10 +94,9 @@ body.bx-page.page-transition-hidden::before {
 .bx-intro-label { display: flex; flex-direction: column; gap: 6px; }
 .bx-intro-count { margin-left: auto; }
 .bx-intro-count {
-  font-family: var(--bx-serif);
-  font-style: italic;
-  font-size: min(30vh, 260px);
-  line-height: 0.8;
+  font-family: var(--bx-display);
+  font-size: min(34vh, 300px);
+  line-height: 0.78;
   color: var(--bx-ink);
   font-variant-numeric: tabular-nums;
 }
@@ -156,25 +136,12 @@ body.bx-page.page-transition-hidden::before {
 .bx-hero-field {
   position: absolute;
   inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000 10%, transparent 75%);
+          mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000 10%, transparent 75%);
+  opacity: 0.5;
   pointer-events: none;
-}
-/* Living field (js/life.js): two canvases — growth that accumulates, and light that does not. */
-.bx-hero-field canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.bx-hero-field .lf-glow { mix-blend-mode: screen; }
-.bx-hero-field::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  /* Keep the centre calm enough for the title to read. */
-  background: radial-gradient(ellipse 46% 34% at 50% 50%, rgba(7, 10, 8, 0.72) 0%, rgba(7, 10, 8, 0.25) 60%, transparent 100%),
-              linear-gradient(180deg, rgba(7, 10, 8, 0.6) 0%, transparent 22%, transparent 78%, rgba(7, 10, 8, 0.85) 100%);
-}
-.bx-hero-hint {
-  position: absolute;
-  right: 40px;
-  bottom: 38px;
-  z-index: 1;
-  opacity: 0.7;
 }
 .bx-hero-top, .bx-hero-bottom {
   position: relative;
@@ -279,12 +246,11 @@ body.bx-page .footer { position: relative; z-index: 2; border-top: 1px solid var
 
 /* Condensed display title that stretches vertically with scroll */
 .bx-elastic {
-  font-family: var(--bx-serif);
-  font-style: italic;
+  font-family: var(--bx-display);
   font-weight: 400;
   font-size: 200px; /* refined to exact fit in JS */
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  line-height: 0.85;
+  text-transform: uppercase;
   white-space: nowrap;
   color: var(--bx-ink);
   transform-origin: 50% 50%;
@@ -310,7 +276,7 @@ body.bx-page .footer { position: relative; z-index: 2; border-top: 1px solid var
   line-height: 1.28;
   color: #ffffff;
 }
-.bx-statement em, .bx-statement .em { font-family: var(--bx-serif); font-style: italic; font-size: 1.12em; line-height: 1; letter-spacing: -0.005em; color: var(--bx-point); }
+.bx-statement em { font-style: normal; color: var(--bx-gray); }
 .bx-facts {
   display: grid;
   gap: 26px;
@@ -359,13 +325,13 @@ body.bx-page .footer { position: relative; z-index: 2; border-top: 1px solid var
   display: flex;
   align-items: center;
   gap: 0.18em;
-  font-family: var(--bx-serif);
-  font-style: italic;
+  font-family: var(--font-title);
   flex-wrap: wrap;
-  font-size: clamp(72px, 12vw, 240px);
-  font-weight: 400;
-  letter-spacing: -0.03em;
+  font-size: clamp(64px, 10.5vw, 210px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
   line-height: 0.92;
+  text-transform: uppercase;
   color: #ffffff;
   margin-top: 26px;
   transition: color 0.4s ease;
@@ -383,27 +349,19 @@ body.bx-page .footer { position: relative; z-index: 2; border-top: 1px solid var
 .bx-hero-stack .bx-hero-title { display: block; }
 .bx-hero-eyebrow { display: block; margin-bottom: 34px; }
 .bx-outline {
-  font-family: var(--bx-serif);
-  font-style: italic;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: -0.03em;
-  line-height: 0.9;
-  color: var(--bx-ink);
-  margin-top: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.9);
+  letter-spacing: -0.04em;
+  margin-top: 0.06em;
 }
-.bx-outline .ch { padding: 0 0.08em 0.24em; margin: 0 -0.08em -0.2em; }
 .bx-hero-sub {
   margin: 34px auto 0;
-  max-width: 640px;
-  padding: 0 24px;
+  max-width: 560px;
   font-family: var(--font-title);
-  font-size: clamp(17px, 1.45vw, 21px);
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.82);
-  text-wrap: balance;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.7);
 }
-.bx-hero-sub em { font-family: var(--bx-serif); font-style: italic; font-size: 1.15em; color: var(--bx-point); }
 .bx-cue {
   position: absolute;
   left: 50%;
@@ -420,9 +378,6 @@ body.bx-page .footer { position: relative; z-index: 2; border-top: 1px solid var
 .bx-js .bx-scrub .w.on { color: inherit; }
 .bx-js .bx-light .bx-scrub .w { color: rgba(10, 10, 10, 0.14); }
 .bx-js .bx-light .bx-scrub .w.on { color: inherit; }
-.bx-scrub .w.em { font-family: var(--bx-serif); font-style: italic; font-size: 1.12em; line-height: 1; letter-spacing: -0.005em; }
-.bx-js .bx-scrub .w.em.on { color: var(--bx-point); }
-.bx-js .bx-light .bx-scrub .w.em.on { color: var(--bx-point-ink); }
 
 /* ---------- Light section (off-white ground inside a dark page) ---------- */
 .bx-light {

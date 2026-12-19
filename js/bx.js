@@ -232,8 +232,7 @@
     if (r.bottom < -400 || r.top > vh + 400) return;
     const dist = (r.top + r.height / 2) - vh / 2;
     const p = clamp01(dist / (vh * 0.8));
-    // Serif titles only breathe a little; a hard stretch reads as machine type.
-    const range = Number(el.dataset.stretch || 0.22);
+    const range = el.textContent.trim().length < 12 ? 0.7 : 1.6;
     const scale = reduceMotion ? 1 : 1 + range * Math.pow(p, 1.1);
     if (el._scale != null && Math.abs(el._scale - scale) < 0.001) return;
     el._scale = scale;
