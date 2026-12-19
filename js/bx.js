@@ -190,7 +190,13 @@
     if (reduceMotion) return;
     scrubs = $$('.bx-scrub');
     scrubs.forEach(el => {
-      el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+      // Words inside <em> keep their emphasis (serif, accent) as they light up.
+      const words = [];
+      el.childNodes.forEach(n => {
+        const em = n.nodeType === 1 && n.tagName === 'EM';
+        (n.textContent || '').trim().split(/\s+/).filter(Boolean).forEach(w => words.push(`<span class="w${em ? ' em' : ''}">${w}</span>`));
+      });
+      el.innerHTML = words.join(' ');
       el._w = $$('.w', el);
     });
   }
@@ -232,7 +238,8 @@
     if (r.bottom < -400 || r.top > vh + 400) return;
     const dist = (r.top + r.height / 2) - vh / 2;
     const p = clamp01(dist / (vh * 0.8));
-    const range = el.textContent.trim().length < 12 ? 0.7 : 1.6;
+    // Serif titles only breathe a little; a hard stretch reads as machine type.
+    const range = Number(el.dataset.stretch || 0.22);
     const scale = reduceMotion ? 1 : 1 + range * Math.pow(p, 1.1);
     if (el._scale != null && Math.abs(el._scale - scale) < 0.001) return;
     el._scale = scale;

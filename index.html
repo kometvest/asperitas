@@ -10,41 +10,34 @@
 <link href="css/style.css" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
 <link href="css/bx.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <style>
   /* Home — in the Biodiversity page's language (shared layer: css/bx.css). */
 
-  /* ---------- Hero: the film shows through a light that follows the pointer ---------- */
-  .hm-hero-media { position: absolute; inset: 0; pointer-events: none; }
-  .hm-hero-media video::-webkit-media-controls,
-  .hm-hero-media video::-webkit-media-controls-panel,
-  .hm-hero-media video::-webkit-media-controls-play-button,
-  .hm-hero-media video::-webkit-media-controls-start-playback-button,
-  .hm-hero-media video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
-  .hm-hero-media video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .hm-hero-media { --mx: 50%; --my: 50%; --mr: 300px; }
-  /* A dark veil with a soft hole where the pointer is. */
-  .hm-veil {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle var(--mr) at var(--mx) var(--my), rgba(5, 5, 5, 0.05) 0%, rgba(5, 5, 5, 0.55) 50%, rgba(5, 5, 5, 0.9) 100%);
-  }
-  .hm-hero-media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(5, 5, 5, 0.5) 0%, transparent 30%, transparent 70%, rgba(5, 5, 5, 0.8) 100%);
-  }
+  /* ---------- Hero: a living field (js/life.js) behind a plain promise ---------- */
   .hm-hero .bx-hero-stack { z-index: 1; }
-  .hm-hero .bx-hero-sub { color: rgba(255, 255, 255, 0.78); }
+  .hm-eyebrow { display: block; margin-bottom: 30px; color: var(--bx-point); }
+  .hm-hero .bx-hero-sub { max-width: 700px; }
+  .hm-cta { display: flex; justify-content: center; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+  .hm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(7, 10, 8, 0.5);
+    -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+    transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  }
+  .hm-btn.is-solid { background: var(--bx-point); border-color: var(--bx-point); color: #070a08; }
+  .hm-btn:hover { background: #ffffff; border-color: #ffffff; color: #070a08; }
 
   /* ---------- 99% ---------- */
   .hm-big {
@@ -54,12 +47,14 @@
     align-items: end;
   }
   .hm-big-num {
-    font-family: var(--bx-display);
-    font-size: clamp(220px, 30vw, 460px);
-    line-height: 0.78;
+    font-family: var(--bx-serif);
+    font-style: italic;
+    font-size: clamp(170px, 22vw, 360px);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
     color: var(--bx-point);
-    letter-spacing: 0.01em;
   }
+  .hm-big-num sup { font-size: 0.5em; vertical-align: 0.6em; margin-left: 0.04em; }
   .hm-big p {
     font-family: var(--font-title);
     font-size: clamp(26px, 2.8vw, 44px);
@@ -70,6 +65,65 @@
     padding-bottom: 14px;
   }
   .hm-big p em { font-style: normal; color: var(--bx-gray); }
+
+  /* ---------- It has happened before: specimen labels ---------- */
+  .hm-spec-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+  .hm-spec-head h2 {
+    font-family: var(--font-title);
+    font-size: clamp(32px, 3.6vw, 58px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    color: #ffffff;
+  }
+  .hm-spec-head h2 em { font-family: var(--bx-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--bx-point); }
+  .hm-spec-head p { font-size: 17px; line-height: 1.55; color: rgba(255, 255, 255, 0.7); max-width: 460px; }
+  .hm-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .hm-spec {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 380px;
+    padding: 26px 24px 24px;
+    border: 1px solid var(--bx-line);
+    border-radius: 18px 18px 18px 4px;
+    background: radial-gradient(120% 80% at 100% 0%, rgba(var(--bx-bio-rgb), 0.06), transparent 60%), rgba(255, 255, 255, 0.015);
+    overflow: hidden;
+    transition: border-color 0.5s ease, transform 0.8s var(--bx-ease);
+  }
+  .hm-spec:hover { border-color: rgba(var(--bx-point-rgb), 0.6); transform: translateY(-6px); }
+  .hm-spec .no { display: flex; justify-content: space-between; }
+  .hm-spec svg { width: 128px; height: 128px; margin: 18px 0 14px -10px; stroke-width: 1.1; color: rgba(255, 255, 255, 0.75); }
+  .hm-spec svg .lit { color: var(--bx-point); }
+  .hm-spec i {
+    font-family: var(--bx-serif);
+    font-size: clamp(26px, 2.2vw, 34px);
+    line-height: 1;
+    color: #ffffff;
+  }
+  .hm-spec .common { margin-top: 8px; margin-bottom: 30px; }
+  .hm-spec .became {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px dashed var(--bx-line);
+  }
+  .hm-spec .became b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--bx-point); }
+  .hm-spec .became span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, 0.72); }
+  .hm-spec-foot {
+    margin-top: 44px;
+    font-family: var(--font-title);
+    font-size: clamp(22px, 2.2vw, 32px);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .hm-spec-foot em { font-family: var(--bx-serif); font-style: italic; color: var(--bx-point); font-size: 1.1em; }
 
   /* ---------- Platform loop ---------- */
   .hm-loop { position: relative; margin-top: 30px; }
@@ -125,11 +179,12 @@
   .hm-node b {
     display: block;
     margin-top: 26px;
-    font-family: var(--bx-display);
-    font-size: clamp(54px, 6vw, 96px);
+    font-family: var(--bx-serif);
+    font-style: italic;
+    font-size: clamp(46px, 5vw, 84px);
     font-weight: 400;
-    line-height: 0.86;
-    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
     color: rgba(255, 255, 255, 0.28);
     transition: color 0.4s ease;
   }
@@ -154,7 +209,9 @@
     color: #ffffff;
     max-width: 620px;
   }
-  .hm-loop-pane a { justify-self: end; align-self: start; }
+  .hm-loop-pane a { justify-self: start; }
+  .hm-loop-out { align-self: start; justify-self: end; text-align: right; display: grid; gap: 10px; }
+  .hm-loop-out b { font-family: var(--bx-serif); font-style: italic; font-weight: 400; font-size: clamp(26px, 2.4vw, 38px); line-height: 1.05; color: var(--bx-point); }
   .hm-swap { animation: hm-swap 0.7s var(--bx-ease); }
   @keyframes hm-swap { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
@@ -184,27 +241,28 @@
   }
   .hm-area .idx { font-family: var(--font-mono); font-size: 12px; color: var(--bx-gray); transition: color 0.4s ease; }
   .hm-area h3 {
-    font-family: var(--bx-display);
-    font-size: clamp(64px, 8vw, 132px);
+    font-family: var(--bx-serif);
+    font-style: italic;
+    font-size: clamp(48px, 6vw, 104px);
     font-weight: 400;
-    line-height: 0.86;
-    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
     transition: transform 0.7s var(--bx-ease), color 0.4s ease;
   }
   .hm-area p {
     grid-column: 2;
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
+    margin-top: 12px;
     font-family: var(--font-title);
     font-size: 18px;
     line-height: 1.45;
-    max-width: 560px;
-    transition: max-height 0.6s var(--bx-ease), opacity 0.4s ease, margin 0.6s var(--bx-ease);
+    max-width: 640px;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 0.4s ease;
   }
+  .hm-area p small { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bx-point); transition: color 0.4s ease; }
   .hm-area .arr {
     grid-column: 3;
-    grid-row: 1;
+    grid-row: 1 / span 2;
     width: 64px;
     height: 64px;
     border-radius: 50%;
@@ -215,11 +273,13 @@
     transform: rotate(-45deg);
     transition: transform 0.6s var(--bx-ease);
   }
+  .hm-area .idx { grid-row: 1 / span 2; align-self: start; padding-top: 14px; }
   .hm-area:hover::before, .hm-area:focus-visible::before { transform: scaleY(1); }
-  .hm-area:hover, .hm-area:focus-visible { color: #050505; }
-  .hm-area:hover .idx, .hm-area:focus-visible .idx { color: #050505; }
+  .hm-area:hover, .hm-area:focus-visible { color: #070a08; }
+  .hm-area:hover .idx, .hm-area:focus-visible .idx,
+  .hm-area:hover p, .hm-area:focus-visible p,
+  .hm-area:hover p small, .hm-area:focus-visible p small { color: #070a08; }
   .hm-area:hover h3, .hm-area:focus-visible h3 { transform: translateX(14px); }
-  .hm-area:hover p, .hm-area:focus-visible p { max-height: 120px; opacity: 1; margin-top: 14px; }
   .hm-area:hover .arr, .hm-area:focus-visible .arr { transform: rotate(0deg); }
 
   /* ---------- Featured product ---------- */
@@ -231,10 +291,12 @@
     margin-bottom: 56px;
   }
   .hm-feat-head h2 {
-    font-family: var(--bx-display);
-    font-size: clamp(110px, 14vw, 230px);
+    font-family: var(--bx-serif);
+    font-style: italic;
+    font-size: clamp(96px, 12vw, 200px);
     font-weight: 400;
-    line-height: 0.8;
+    line-height: 0.85;
+    letter-spacing: -0.03em;
     color: #ffffff;
   }
   .hm-feat-head p {
@@ -283,16 +345,23 @@
   .marquee-content img:hover { filter: none; }
   @keyframes hm-marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
+  @media (max-width: 1100px) {
+    .hm-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 900px) {
-    .hm-big, .hm-feat-head, .hm-loop-pane { grid-template-columns: 1fr; gap: 30px; }
-    .hm-loop-pane a { justify-self: start; }
+    .hm-big, .hm-feat-head, .hm-loop-pane, .hm-spec-head { grid-template-columns: 1fr; gap: 30px; }
+    .hm-loop-out { justify-self: start; text-align: left; }
+    .bx-hero-hint { display: none; }
     .hm-loop-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 0; }
     .hm-loop-line { display: none; }
     .hm-area { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 14px; padding: 24px 12px; }
     .hm-area .arr { width: 46px; height: 46px; }
-    .hm-area p { max-height: none; opacity: 1; margin-top: 10px; font-size: 16px; color: rgba(255, 255, 255, 0.7); }
-    .hm-area:hover p { color: #050505; }
+    .hm-area p { font-size: 16px; }
     body.bx-home .slide { height: 52vh; }
+  }
+  @media (max-width: 560px) {
+    .hm-specs { grid-template-columns: 1fr; }
+    .hm-spec { min-height: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .marquee-content { animation: none; }
@@ -454,18 +523,20 @@
 </div>
 </header>
 <section class="bx-hero is-min hm-hero" id="bx-hero">
-<div aria-hidden="true" class="hm-hero-media" id="hm-media">
-<video autoplay="" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture="" disableremoteplayback="" id="hm-video" loop="" muted="" playsinline="" preload="auto" tabindex="-1" webkit-playsinline=""><source src="assets/hero-video.mp4" type="video/mp4"/></video>
-<div class="hm-veil"></div>
-</div>
+<div aria-hidden="true" class="bx-hero-field" data-bio="mycelium"></div>
 <div class="bx-hero-stack bx-hero-move">
+<span class="bx-mono hm-eyebrow bx-fade">Synthetic biology, from the rest of nature</span>
 <h1 aria-label="Unlocking biodiversity for biotechnology">
-<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.26">Unlocking</span>
-<span aria-hidden="true" class="bx-hero-title bx-outline bx-split bx-fit" data-fit-vh="0.26">Biodiversity</span>
+<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.22">Unlocking</span>
+<span aria-hidden="true" class="bx-hero-title bx-outline bx-split bx-fit" data-fit-vh="0.27">biodiversity</span>
 </h1>
-<p class="bx-hero-sub bx-fade">for biotechnology.</p>
+<p class="bx-hero-sub bx-fade">Asperitas finds useful traits in the world's least-studied species, decodes them with AI, and engineers them into <em>medicines, materials and crops.</em></p>
+<div class="hm-cta bx-fade">
+<a class="hm-btn is-solid" href="#how">How it works <span aria-hidden="true">↓</span></a>
+<a class="hm-btn" href="mailto:business@asperitas.bio">Partner with us</a>
 </div>
-<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
+</div>
+<span aria-hidden="true" class="bx-mono bx-hero-hint bx-fade">Move or click · it grows</span>
 </section>
 
 <div class="bx-main" id="bx-main">
@@ -473,7 +544,7 @@
 <!-- Statement -->
 <section class="bx-section">
 <div class="container">
-<p class="bx-statement bx-scrub" style="max-width:1180px">Biotechnology keeps engineering the same narrow biology. Nature has already solved billions of years of chemistry — <em>Asperitas works from everything else.</em></p>
+<p class="bx-statement bx-scrub" style="max-width:1180px">Almost all biotechnology is built from about a dozen well-studied lab organisms. Nature has millions more, each carrying chemistry refined over billions of years. <em>Asperitas works from everything else.</em></p>
 </div>
 </section>
 
@@ -487,22 +558,67 @@
 </div>
 </section>
 
-<!-- Platform loop -->
-<section class="bx-section">
+<!-- It has happened before -->
+<section class="bx-section" style="padding-top:40px">
 <div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">Platform</span></div>
-<span aria-hidden="true" class="bx-elastic">A closed loop</span>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">Why it works</span></div>
+<div class="hm-spec-head">
+<h2 class="bx-r">Some of medicine's biggest breakthroughs came from <em>one overlooked species.</em></h2>
+<p class="bx-r" style="transition-delay:0.1s">Each was found by chance, one at a time. We are building the platform to find the next ones on purpose.</p>
+</div>
+<div class="hm-specs">
+<article class="hm-spec bx-r">
+<div class="no"><span class="bx-mono">Specimen 01</span><span class="bx-mono">Reptile</span></div>
+<svg fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8c5 0 8 3 8 8 0 3-2 5-3 7 4 2 7 6 7 12v14c0 6-3 10-6 12-1 8-2 14-4 20-1 5-1 9-2 12-1-3-1-7-2-12-2-6-3-12-4-20-3-2-6-6-6-12V35c0-6 3-10 7-12-1-2-3-4-3-7 0-5 3-8 8-8z"/><path d="M43 31c-6-1-10-4-13-9l-4 1M57 31c6-1 10-4 13-9l4 1M43 52c-6 2-10 6-12 11l-4 0M57 52c6 2 10 6 12 11l4 0"/><g class="lit" fill="currentColor" stroke="none"><circle cx="47" cy="30" r="2.2"/><circle cx="53" cy="34" r="2"/><circle cx="46" cy="40" r="2.4"/><circle cx="54" cy="44" r="2.2"/><circle cx="48" cy="50" r="2"/><circle cx="52" cy="58" r="1.8"/><circle cx="50" cy="68" r="1.6"/><circle cx="50" cy="78" r="1.2"/></g></svg>
+<i>Heloderma suspectum</i>
+<span class="bx-mono common">Gila monster</span>
+<div class="became"><b>GLP-1 drugs</b><span>A compound in its venom led to exenatide and the modern GLP-1 drug class.</span></div>
+</article>
+<article class="hm-spec bx-r" style="transition-delay:0.08s">
+<div class="no"><span class="bx-mono">Specimen 02</span><span class="bx-mono">Mollusc</span></div>
+<svg fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 82 62 28c4-6 18-7 22 1s0 15-6 18z"/><path d="M66 27c4-4 11-3 13 2M71 24c3-2 7-1 8 2M38 70l6-2-1 6M48 58l6-2-1 6M58 47l6-2-1 6M44 76l5-2-1 5M55 64l5-2-1 5"/><path class="lit" d="M24 80c-5 3-9 0-14 3"/><circle class="lit" cx="9" cy="83.5" r="1.8" fill="currentColor" stroke="none"/></svg>
+<i>Conus magus</i>
+<span class="bx-mono common">Cone snail</span>
+<div class="became"><b>Ziconotide</b><span>A non-opioid painkiller far more potent than morphine.</span></div>
+</article>
+<article class="hm-spec bx-r" style="transition-delay:0.16s">
+<div class="no"><span class="bx-mono">Specimen 03</span><span class="bx-mono">Cnidarian</span></div>
+<svg fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 46c0-24 56-24 56 0-8-2-14 4-20 0-6 4-12 4-16 0-6 4-12-2-20 0z"/><path class="lit" d="M33 40c4-10 30-10 34 0"/><path d="M32 48c-4 10 4 18 0 30M44 49c4 10-4 20 2 34M56 49c-4 12 4 20-2 32M68 48c4 10-4 16 0 26"/></svg>
+<i>Aequorea victoria</i>
+<span class="bx-mono common">Crystal jelly</span>
+<div class="became"><b>GFP</b><span>The glowing protein behind modern cell imaging — and a Nobel Prize.</span></div>
+</article>
+<article class="hm-spec bx-r" style="transition-delay:0.24s">
+<div class="no"><span class="bx-mono">Specimen 04</span><span class="bx-mono">Plant</span></div>
+<svg fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 86C38 62 58 40 86 16"/><path d="M26 77l-8-4M30 72l-2-9M36 66l-8-4M40 61l-2-9M46 55l-8-3M50 50l-1-9M56 44l-8-3M60 40l-1-9M66 34l-7-3M70 30l-1-8M76 25l-7-2M30 77l3 8M36 71l8 4M41 65l3 8M47 59l8 3M52 54l3 8M58 48l8 3M63 42l3 8M68 37l8 2M73 31l3 7"/><circle class="lit" cx="45" cy="69" r="5"/><circle class="lit" cx="45" cy="69" r="1.8"/></svg>
+<i>Taxus brevifolia</i>
+<span class="bx-mono common">Pacific yew</span>
+<div class="became"><b>Taxol</b><span>One of the best-selling cancer drugs in history.</span></div>
+</article>
+</div>
+<p class="hm-spec-foot bx-r">Millions of species have never been looked at this way. <em>That is where we work.</em></p>
+</div>
+</section>
+
+<!-- How it works -->
+<section class="bx-section" id="how">
+<div class="container">
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">How it works</span></div>
+<span aria-hidden="true" class="bx-elastic">From species to product</span>
 <div class="hm-loop bx-r" id="hm-loop">
 <div class="hm-loop-line"><i id="hm-loop-fill"></i></div>
 <div class="hm-loop-nodes" role="tablist">
-<button class="hm-node" role="tab" type="button"><span class="dot">01</span><b>Biodiversity</b></button>
-<button class="hm-node" role="tab" type="button"><span class="dot">02</span><b>Data</b></button>
-<button class="hm-node" role="tab" type="button"><span class="dot">03</span><b>AI</b></button>
-<button class="hm-node" role="tab" type="button"><span class="dot">04</span><b>Synthetic biology</b></button>
+<button class="hm-node" role="tab" type="button"><span class="dot">01</span><b>Collect</b></button>
+<button class="hm-node" role="tab" type="button"><span class="dot">02</span><b>Read</b></button>
+<button class="hm-node" role="tab" type="button"><span class="dot">03</span><b>Find</b></button>
+<button class="hm-node" role="tab" type="button"><span class="dot">04</span><b>Build</b></button>
 </div>
 <div class="hm-loop-pane">
+<div>
 <p id="hm-loop-text"></p>
 <a class="bx-item-link" href="technology-biodiversity.html" id="hm-loop-link">Explore <span>→</span></a>
+</div>
+<div class="hm-loop-out"><span class="bx-mono">What comes out</span><b id="hm-loop-out"></b></div>
 </div>
 </div>
 </div>
@@ -511,13 +627,13 @@
 <!-- Areas -->
 <section class="bx-section" style="padding-top:40px">
 <div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">What we build</span></div>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">What we build</span></div>
 <nav aria-label="Research areas" class="hm-areas">
-<a class="hm-area bx-r" href="technology-biodiversity.html"><span class="idx">01</span><h3>Biodiversity</h3><span aria-hidden="true" class="arr">→</span><p>Living species from the world's least-explored ecosystems — sourced, sustained and decoded.</p></a>
-<a class="hm-area bx-r" href="technology-ai.html"><span class="idx">02</span><h3>AI</h3><span aria-hidden="true" class="arr">→</span><p>AI that turns biological information into scientific knowledge.</p></a>
-<a class="hm-area bx-r" href="research-therapeutics.html"><span class="idx">03</span><h3>Pharma</h3><span aria-hidden="true" class="arr">→</span><p>New therapeutic leads from biology no one has studied.</p></a>
-<a class="hm-area bx-r" href="research-environment.html"><span class="idx">04</span><h3>Environment</h3><span aria-hidden="true" class="arr">→</span><p>Biological materials that remediate, monitor and restore.</p></a>
-<a class="hm-area bx-r" href="research-food-agriculture.html"><span class="idx">05</span><h3>Food &amp; Agriculture</h3><span aria-hidden="true" class="arr">→</span><p>Crops and products with traits nature already evolved.</p></a>
+<a class="hm-area bx-r" href="technology-biodiversity.html"><span class="idx">01</span><h3>Biodiversity</h3><span aria-hidden="true" class="arr">→</span><p>Our living collection — species from the world's least-explored ecosystems, sourced, kept alive and recorded.<small>The starting point for everything else</small></p></a>
+<a class="hm-area bx-r" href="technology-ai.html"><span class="idx">02</span><h3>AI</h3><span aria-hidden="true" class="arr">→</span><p>Software that reads genomes and the scientific literature to find what is worth building.<small>Biology in, knowledge out</small></p></a>
+<a class="hm-area bx-r" href="research-therapeutics.html"><span class="idx">03</span><h3>Pharma</h3><span aria-hidden="true" class="arr">→</span><p>New medicines from molecules wild species already make.<small>e.g. non-opioid pain relief</small></p></a>
+<a class="hm-area bx-r" href="research-environment.html"><span class="idx">04</span><h3>Environment</h3><span aria-hidden="true" class="arr">→</span><p>Useful materials from seaweed and invasive water plants.<small>e.g. Biopatch, a wound patch that senses strain</small></p></a>
+<a class="hm-area bx-r" href="research-food-agriculture.html"><span class="idx">05</span><h3>Food &amp; Agriculture</h3><span aria-hidden="true" class="arr">→</span><p>Plants and foods with traits nature already evolved.<small>e.g. VITRAYA, a plant that glows on its own</small></p></a>
 </nav>
 </div>
 </section>
@@ -525,11 +641,11 @@
 <!-- Featured -->
 <section class="bx-section" style="padding-bottom:60px">
 <div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Featured</span></div>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">04</span><span class="bx-mono bx-scr">Featured</span></div>
 <div class="hm-feat-head">
 <h2 class="bx-r">VITRAYA</h2>
 <div class="bx-r" style="transition-delay:0.12s">
-<p>A synthetic autoluminescent plant — light produced by the plant itself, with no chemical substrate.</p>
+<p>A plant that glows on its own — the light is made by the plant itself, with nothing added.</p>
 <a href="research-food-agriculture.html#vitraya">Food &amp; Agriculture <span>→</span></a>
 </div>
 </div>
@@ -549,7 +665,7 @@
 <!-- Partnership -->
 <section class="bx-section" style="padding-bottom:40px">
 <div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">04</span><span class="bx-mono bx-scr">Partnership</span></div>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">05</span><span class="bx-mono bx-scr">Partnership</span></div>
 <span aria-hidden="true" class="bx-elastic">Partnership</span>
 </div>
 <div class="marquee-wrapper">
@@ -642,58 +758,21 @@
 </footer>
 <script src="js/main.js"></script>
 <script src="js/bx.js"></script>
+<script src="js/life.js"></script>
 <script>
   (() => {
     const { $, $$, reduceMotion } = window.BX;
 
-    // Hero: the film is veiled except where a light follows the pointer;
-    // with no pointer the light drifts slowly on its own.
-    const video = $('#hm-video');
-    if (video) {
-      video.muted = true;
-      video.defaultMuted = true;
-      video.controls = false;
-      const play = () => { if (video.paused) { const p = video.play(); if (p && p.catch) p.catch(() => {}); } };
-      ['loadeddata', 'canplay', 'pause', 'ended', 'stalled', 'suspend'].forEach(ev => video.addEventListener(ev, play));
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
-      ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(ev => window.addEventListener(ev, play, { passive: true }));
-      setInterval(play, 1500);
-      play();
-    }
-
-    const lit = $('#hm-media'), hero = $('#bx-hero');
-    if (lit && hero) {
-      let tx = 0.5, ty = 0.5, x = 0.5, y = 0.5, pointer = false, t0 = performance.now();
-      hero.addEventListener('pointermove', e => {
-        const r = hero.getBoundingClientRect();
-        tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; pointer = true;
-      });
-      hero.addEventListener('pointerleave', () => { pointer = false; });
-      const size = () => lit.style.setProperty('--mr', Math.round(Math.max(220, Math.min(window.innerWidth, 1600) * 0.24)) + 'px');
-      size(); window.addEventListener('resize', size);
-      (function tick(now) {
-        if (!pointer) {
-          const t = (now - t0) / 1000;
-          tx = 0.5 + Math.cos(t * 0.35) * 0.22; ty = 0.5 + Math.sin(t * 0.5) * 0.16;
-        }
-        const k = reduceMotion ? 1 : 0.08;
-        x += (tx - x) * k; y += (ty - y) * k;
-        lit.style.setProperty('--mx', (x * 100).toFixed(2) + '%');
-        lit.style.setProperty('--my', (y * 100).toFixed(2) + '%');
-        requestAnimationFrame(tick);
-      })(t0);
-    }
-
     // Platform loop: steps through on its own while visible; click to choose.
     const LOOP = [
-      ['Living species from the world\'s least-explored ecosystems, sourced through our own network and kept alive in our vivarium.', 'technology-biodiversity.html'],
-      ['Every organism becomes a permanent biological and genomic record.', 'technology-biodiversity.html'],
-      ['AI that turns biological information into scientific knowledge — and points to what is worth building.', 'technology-ai.html'],
-      ['Designs built and tested in the lab, and carried into pharma, environment, food and agriculture.', 'research-therapeutics.html']
+      ['We source living species from the world\'s least-explored ecosystems through our own network, and keep them alive in our vivarium.', 'technology-biodiversity.html', 'A living collection'],
+      ['Every organism is sequenced and recorded — a permanent biological and genomic record.', 'technology-biodiversity.html', 'Genomic records'],
+      ['Our AI reads those records alongside the scientific literature, and points to the genes and pathways worth building with.', 'technology-ai.html', 'Candidates worth building'],
+      ['We engineer them in the lab and test them — then carry them into medicine, materials, food and agriculture.', 'research-therapeutics.html', 'Products — VITRAYA, Biopatch']
     ];
     const loopEl = $('#hm-loop');
     if (loopEl) {
-      const nodes = $$('.hm-node', loopEl), fill = $('#hm-loop-fill'), text = $('#hm-loop-text'), link = $('#hm-loop-link');
+      const nodes = $$('.hm-node', loopEl), fill = $('#hm-loop-fill'), text = $('#hm-loop-text'), link = $('#hm-loop-link'), out = $('#hm-loop-out');
       let cur = -1, timer = 0, visible = false, manual = false;
       const set = i => {
         if (i === cur) return;
@@ -702,6 +781,7 @@
         fill.style.width = `calc(${i * 100 / nodes.length}% + 37px)`;
         text.textContent = LOOP[i][0];
         link.href = LOOP[i][1];
+        out.textContent = LOOP[i][2];
         text.classList.remove('hm-swap'); void text.offsetWidth; text.classList.add('hm-swap');
       };
       const loop = () => {
