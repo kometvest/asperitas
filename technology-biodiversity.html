@@ -1018,7 +1018,7 @@
 <div aria-label="Map view" class="bx-tabs bx-r" role="tablist">
 <button aria-selected="true" class="bx-tab active" data-mode="done" role="tab" type="button">Completed <b>49</b></button>
 <button aria-selected="false" class="bx-tab" data-mode="next" role="tab" type="button">Scheduled <b>02</b></button>
-<button aria-selected="false" class="bx-tab" data-mode="net" role="tab" type="button">Supply network <b>31+</b></button>
+<button aria-selected="false" class="bx-tab" data-mode="net" role="tab" type="button">Supply network <b>32+</b></button>
 </div>
 </div>
 <div class="bx-map-frame bx-r">
@@ -1352,6 +1352,7 @@
     { r: 'Europe & Middle East', name: 'Ukraine', iso: '804', lon: 31.17, lat: 48.38, d: 'Paused — conflict', paused: true },
     { r: 'Asia', name: 'Indonesia', iso: '360', lon: 113.9, lat: -0.8, d: 'Regional endemic species' },
     { r: 'Asia', name: 'Vietnam', iso: '704', lon: 108.3, lat: 14.1, d: 'Regional endemic species' },
+    { r: 'Asia', name: 'South Korea', iso: '410', lon: 127.8, lat: 36.4, d: 'Domestic breeders, supplies' },
     { r: 'Asia', name: 'Japan', iso: '392', lon: 138.25, lat: 36.2, d: 'All species, supplies' },
     { r: 'Asia', name: 'China', iso: '156', lon: 104.2, lat: 35.9, d: 'All species, supplies' },
     { r: 'Asia', name: 'Sri Lanka', iso: '144', lon: 80.8, lat: 7.9, d: 'Endemic fish' },
@@ -1408,7 +1409,7 @@
           items.map(n => `<li class="${n.paused ? 'paused' : ''}" data-key="net-${n.name}"><b>${n.name}</b><span>${n.d}</span></li>`).join('')
         }</ul></div>`;
       }).join('')}</div>
-      <div class="bx-ledger-foot"><span class="bx-mono">31 countries · licensed exporters, breeders and field partners</span><a class="bx-mono bx-point" href="#request">Ask about a country →</a></div>`;
+      <div class="bx-ledger-foot"><span class="bx-mono">32 countries · licensed exporters, breeders and field partners</span><a class="bx-mono bx-point" href="#request">Ask about a country →</a></div>`;
     } else {
       const rows = SOURCES.filter(s => (mode === 'done' ? s.done : s.next) > 0)
         .sort((a, b) => mode === 'done' ? b.done - a.done : b.done - a.done);
@@ -1471,7 +1472,7 @@
       d.textContent = 'Somalia opens as a new source region with its first shipment.';
     } else {
       k.textContent = 'Supply network';
-      n.textContent = '31+';
+      n.textContent = '32+';
       t.textContent = 'Countries';
       d.textContent = 'Licensed exporters, breeders and field partners we can source through on request.';
     }
@@ -1498,7 +1499,7 @@
     });
     const status = $('#bx-map-status');
     status.textContent = mode === 'done' ? 'Completed imports → Daejeon, KR'
-      : mode === 'next' ? 'Scheduled shipments → Daejeon, KR' : 'Supply network · 31 countries';
+      : mode === 'next' ? 'Scheduled shipments → Daejeon, KR' : 'Supply network · 32 countries';
     if (window.TextScramble) new window.TextScramble(status).run();
     $('#bx-map').classList.toggle('bx-net-mode', mode === 'net');
     renderLedger();
