@@ -1016,8 +1016,8 @@
 <div class="bx-map-head">
 <p class="bx-r">Every shipment below was sourced, packed, flown and received by Asperitas — and every one ends at our Daejeon vivarium. Counts show completed import shipments per source region.</p>
 <div aria-label="Map view" class="bx-tabs bx-r" role="tablist">
-<button aria-selected="true" class="bx-tab active" data-mode="done" role="tab" type="button">Completed <b>48</b></button>
-<button aria-selected="false" class="bx-tab" data-mode="next" role="tab" type="button">Scheduled <b>03</b></button>
+<button aria-selected="true" class="bx-tab active" data-mode="done" role="tab" type="button">Completed <b>49</b></button>
+<button aria-selected="false" class="bx-tab" data-mode="next" role="tab" type="button">Scheduled <b>02</b></button>
 <button aria-selected="false" class="bx-tab" data-mode="net" role="tab" type="button">Supply network <b>31+</b></button>
 </div>
 </div>
@@ -1032,7 +1032,7 @@
 <div class="bx-map-loading"><span class="bx-mono">Loading map…</span></div>
 <div class="bx-map-card" id="bx-map-card">
 <span class="bx-mono" id="bx-card-k">Total · completed</span>
-<span class="bx-map-card-num" id="bx-card-n">48</span>
+<span class="bx-map-card-num" id="bx-card-n">49</span>
 <span class="bx-map-card-name" id="bx-card-t">10 source regions</span>
 <p class="bx-map-card-desc" id="bx-card-d">Hover a region on the map or in the list to see what we bring in from it.</p>
 </div>
@@ -1301,7 +1301,7 @@
   const SOURCES = [
     { key: 'canada', name: 'Canada', region: 'North America', iso: '124', lon: -97, lat: 55, done: 20, next: 1, lbl: 't',
       focus: 'Captive-bred poison dart frogs (Dendrobatidae)' },
-    { key: 'madagascar', name: 'Madagascar', region: 'Africa', iso: '450', lon: 46.87, lat: -18.77, done: 9, next: 1, lbl: 'r',
+    { key: 'madagascar', name: 'Madagascar', region: 'Africa', iso: '450', lon: 46.87, lat: -18.77, done: 10, next: 0, lbl: 'r',
       focus: 'Mantella frogs, chameleons, leaf-tailed geckos and tortoises' },
     { key: 'saintmartin', name: 'Saint Martin', region: 'Caribbean', iso: null, lon: -63.05, lat: 18.07, done: 5, next: 0, lbl: 'r',
       focus: 'Island-endemic dwarf geckos and small reptiles' },
@@ -1431,7 +1431,7 @@
         }).join('')}
         <div class="bx-ledger-foot"><span class="bx-mono">${mode === 'done'
           ? `Total · ${TOTAL_DONE} completed import shipments from ${DONE_REGIONS} source regions`
-          : 'Scheduled · 3 shipments, including one new source region'}</span><a class="bx-mono bx-point" href="#request">Request a species →</a></div>`;
+          : 'Scheduled · 2 shipments, including one new source region'}</span><a class="bx-mono bx-point" href="#request">Request a species →</a></div>`;
     }
     requestAnimationFrame(() => requestAnimationFrame(() => ledger.classList.add('in')));
     $$('[data-key]', ledger).forEach(row => {
@@ -1466,8 +1466,8 @@
       d.textContent = 'Hover a region on the map or in the list to see what we bring in from it.';
     } else if (mode === 'next') {
       k.textContent = 'Total · scheduled';
-      n.textContent = '03';
-      t.textContent = 'Madagascar, Canada, Somalia';
+      n.textContent = '02';
+      t.textContent = 'Canada, Somalia';
       d.textContent = 'Somalia opens as a new source region with its first shipment.';
     } else {
       k.textContent = 'Supply network';
