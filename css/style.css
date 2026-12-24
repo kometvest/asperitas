@@ -1686,6 +1686,22 @@ body.page-home .logo-img {
   color: #ffffff;
 }
 
+/* "Cookie Settings" is a button (it opens the consent banner), styled like the links beside it */
+.footer-legal-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: inherit;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.2s ease;
+}
+
+.footer-legal-links button:hover {
+  color: #ffffff;
+}
+
 @media (min-width: 900px) {
   .footer-grid {
     grid-template-columns: 1.6fr 1fr 1fr 1fr;
@@ -3119,4 +3135,20 @@ body.page-home .logo-img {
 .product-btn:hover {
   background: var(--text-primary);
   color: var(--bg-primary);
+}
+
+/* Helvetica for the header, its dropdown panels, the footer, and the legal
+   pages (Privacy Policy, Terms of Use). Overrides the Helvetica Now stack and
+   the mono labels in those places. */
+.header,
+.header *,
+.vertical-panel,
+.vertical-panel *,
+.company-panel,
+.company-panel *,
+.footer,
+.footer *,
+body.legal-page,
+body.legal-page * {
+  font-family: Helvetica, Arial, sans-serif !important;
 }

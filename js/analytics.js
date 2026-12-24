@@ -64,7 +64,7 @@
     '.ck-yes:hover{background:#f4b942;border-color:#f4b942;}' +
     '.ck button:focus-visible{outline:2px solid #f4b942;outline-offset:2px;}' +
     'button[data-cookie-settings]{background:none;border:0;padding:0;cursor:pointer;font:inherit;}' +
-    '.footer-legal-links button[data-cookie-settings]{font-family:var(--font-body);font-size:13px;color:rgba(255,255,255,.55);}' +
+    '.footer-legal-links button[data-cookie-settings]{font-size:13px;line-height:inherit;color:rgba(255,255,255,.55);transition:color .2s ease;}' +
     '.footer-legal-links button[data-cookie-settings]:hover{color:#fff;}' +
     '@media (max-width:560px){.ck{left:16px;bottom:16px;}}' +
     '@media (prefers-reduced-motion:reduce){.ck{transition:opacity .3s ease;transform:none;}}';
@@ -81,13 +81,17 @@
     if (v === 'granted') loadClarity(); else stopClarity();
     close();
   }
+  // Styles go in on every page, not only when the banner opens, so the footer's
+  // "Cookie Settings" button is styled even after a choice has been made.
+  function addCss() {
+    if (document.getElementById('ck-css')) return;
+    var st = document.createElement('style');
+    st.id = 'ck-css'; st.textContent = CSS;
+    document.head.appendChild(st);
+  }
   function open() {
     if (el) return;
-    if (!document.getElementById('ck-css')) {
-      var st = document.createElement('style');
-      st.id = 'ck-css'; st.textContent = CSS;
-      document.head.appendChild(st);
-    }
+    addCss();
     el = document.createElement('div');
     el.className = 'ck';
     el.setAttribute('role', 'dialog');
@@ -111,6 +115,7 @@
   if (choice === 'granted') loadClarity();
 
   function ready() {
+    addCss();
     // Every "Cookie settings" control on the page reopens the banner.
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-cookie-settings]');
