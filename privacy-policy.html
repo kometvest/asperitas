@@ -118,6 +118,14 @@
   .legal-content a:hover {
     opacity: 0.7;
   }
+  .legal-content .legal-cookie-btn {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .legal-content .legal-cookie-btn:hover {
+    opacity: 0.7;
+  }
   .legal-content strong {
     color: rgba(255, 255, 255, 0.85);
   }
@@ -318,10 +326,11 @@
 <li>To comply with applicable legal obligations and protect our legal rights</li>
 </ul>
 
-<h2>3. Cookies and Tracking Technologies</h2>
+<h2 id="cookies">3. Cookies and Tracking Technologies</h2>
 <p>We use Microsoft Clarity, a website analytics service provided by Microsoft Corporation, to understand how visitors use and interact with our Site. Clarity records behavioral metrics such as clicks, mouse movements, scrolling and the pages you view, and uses them to produce heatmaps and session replays. It also collects technical information such as your device type, browser, approximate location and the referring website.</p>
-<p>Clarity collects this information using first-party and third-party cookies and similar technologies. Text you type into forms is masked by default and is not recorded. We use this information only to improve the content, design and performance of our Site, and for security purposes. We do not use advertising cookies or retargeting pixels.</p>
+<p>Clarity collects this information using first-party and third-party cookies and similar technologies. Clarity is loaded only if you accept analytics cookies in the banner shown on your first visit; if you decline, it is not loaded. Text you type into forms is masked by default and is not recorded. We use this information only to improve the content, design and performance of our Site, and for security purposes. We do not use advertising cookies or retargeting pixels.</p>
 <p>For more information about how Microsoft collects and uses your data, please see the <a href="https://www.microsoft.com/privacy/privacystatement" rel="noopener noreferrer" target="_blank">Microsoft Privacy Statement</a>. You can manage or disable cookies through your browser settings at any time, and you can manage Microsoft's use of your data at <a href="https://choice.microsoft.com" rel="noopener noreferrer" target="_blank">choice.microsoft.com</a>.</p>
+<p>You can change your choice at any time using <button class="legal-cookie-btn" data-cookie-settings="" type="button">Cookie Settings</button>, which is also linked at the bottom of every page.</p>
 
 <h2>4. Data Sharing and Disclosure</h2>
 <p>We do not sell, rent, or trade your personal information to third parties. We may share your information only in the following limited circumstances:</p>
@@ -409,6 +418,7 @@ Website: <a href="https://asperitas.bio">asperitas.bio</a>
 <div class="footer-legal-links">
 <a href="privacy-policy.html">Privacy Policy</a>
 <a href="terms.html">Terms Of Use</a>
+<button data-cookie-settings="" type="button">Cookie Settings</button>
 </div>
 </div>
 </div>
