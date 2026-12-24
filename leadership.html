@@ -123,13 +123,13 @@
     top: 0;
     right: 0;
     height: 100%;
-    width: min(760px, 100%);
+    width: min(1120px, 100%);
     background: #0a0a0a;
     border-left: 1px solid var(--bx-line);
     overflow-y: auto;
     transform: translateX(100%);
     transition: transform 0.7s var(--bx-ease-io);
-    padding: 34px 48px 48px;
+    padding: 34px 56px 80px;
   }
   .ld-overlay.open .ld-panel { transform: translateX(0); }
   .ld-panel-bar {
@@ -157,40 +157,56 @@
   }
   .ld-btn:hover { background: var(--bx-point); border-color: var(--bx-point); color: #050505; }
   .ld-btn.close { font-size: 22px; font-weight: 300; }
-  .ld-panel-body {
+  /* Profile: photo + name on top, a large lead, then the long bio set in the right column */
+  .ld-panel-top {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
     gap: 40px;
     align-items: start;
   }
-  .ld-panel-photo { aspect-ratio: 3 / 4; overflow: hidden; background: #000000; }
+  .ld-panel-photo { aspect-ratio: 4 / 5; overflow: hidden; background: #000000; border-radius: 4px; }
   .ld-panel-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ld-panel-name {
     font-family: var(--font-title);
-    font-size: clamp(32px, 3.4vw, 50px);
-    font-weight: 700;
+    font-size: clamp(36px, 4vw, 60px);
+    font-weight: 500;
     letter-spacing: -0.04em;
     line-height: 1;
     color: #ffffff;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
   }
-  .ld-panel-role { display: block; margin-bottom: 34px; }
-  .ld-panel-bio {
+  .ld-panel-role { display: block; margin-bottom: 30px; }
+  .ld-panel-lead {
+    margin-top: 72px;
+    max-width: 860px;
     font-family: var(--font-title);
-    font-size: 19px;
-    line-height: 1.5;
-    letter-spacing: -0.01em;
-    color: rgba(255, 255, 255, 0.86);
-    margin-bottom: 22px;
-    min-height: 3em;
+    font-size: clamp(24px, 2.6vw, 38px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: #ffffff;
   }
+  .ld-panel-detail {
+    margin: 64px 0 0 auto;
+    width: min(560px, 100%);
+  }
+  .ld-panel-detail:empty { display: none; }
+  .ld-panel-detail p {
+    font-family: var(--font-title);
+    font-size: 17px;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .ld-panel-detail p + p { margin-top: 20px; }
   .ld-panel-note {
     font-family: var(--font-body);
     font-size: 13.5px;
     line-height: 1.6;
     color: var(--bx-gray);
-    margin-bottom: 34px;
+    margin: 40px 0 0;
   }
+  .ld-panel-note[hidden] { display: none; }
   .ld-panel-link {
     display: inline-flex;
     align-items: center;
@@ -209,12 +225,16 @@
   .ld-overlay.open .ld-panel-body.show > * { opacity: 1; transform: none; }
   .ld-overlay.open .ld-panel-body.show > :nth-child(1) { transition-delay: 0.25s; }
   .ld-overlay.open .ld-panel-body.show > :nth-child(2) { transition-delay: 0.36s; }
+  .ld-overlay.open .ld-panel-body.show > :nth-child(3) { transition-delay: 0.46s; }
+  .ld-overlay.open .ld-panel-body.show > :nth-child(4) { transition-delay: 0.56s; }
 
   @media (max-width: 900px) {
     .ld-grid { grid-template-columns: 1fr 1fr; gap: 40px 16px; }
     .ld-panel { padding: 24px 24px 40px; }
-    .ld-panel-body { grid-template-columns: 1fr; gap: 28px; }
-    .ld-panel-photo { max-width: 260px; }
+    .ld-panel-top { grid-template-columns: 1fr; gap: 28px; }
+    .ld-panel-photo { max-width: 300px; }
+    .ld-panel-lead { margin-top: 44px; }
+    .ld-panel-detail { margin-top: 36px; width: 100%; }
   }
   @media (max-width: 560px) {
     .ld-grid { grid-template-columns: 1fr; }
@@ -443,14 +463,17 @@
 <button aria-label="Close" class="ld-btn close" id="ld-close" type="button">×</button>
 </div>
 <div class="ld-panel-body" id="ld-panel-body">
+<div class="ld-panel-top">
 <div class="ld-panel-photo"><img alt="" id="ld-panel-img" src=""/></div>
 <div>
 <h2 class="ld-panel-name" id="ld-panel-name"></h2>
 <span class="bx-mono bx-point ld-panel-role" id="ld-panel-role"></span>
-<p class="ld-panel-bio" id="ld-panel-bio"></p>
-<p class="ld-panel-note">Full biography coming soon — this page will be updated with more detailed background information.</p>
 <a class="ld-panel-link" href="#" id="ld-panel-linkedin" rel="noopener noreferrer" target="_blank">LinkedIn Profile <span>→</span></a>
 </div>
+</div>
+<p class="ld-panel-lead" id="ld-panel-bio"></p>
+<div class="ld-panel-detail" id="ld-panel-detail"></div>
+<p class="ld-panel-note" id="ld-panel-note">Full biography coming soon — this page will be updated with more detailed background information.</p>
 </div>
 </div>
 </div>
@@ -508,7 +531,12 @@
         name: 'Minseo Kim',
         role: 'Founder & CEO',
         img: 'assets/minseo.jpeg',
-        bio: 'Senior at Korea Science Academy of KAIST, specializing in synthetic biology.',
+        bio: 'Minseo Kim is a synthetic biologist and the Founder and CEO of Asperitas. Minseo founded the company in 2026 to turn the world\'s unexplored biodiversity into biotechnology.',
+        detail: [
+          'Minseo founded Asperitas in April 2026, in Delaware and Korea, to connect biodiversity resources to drug-candidate discovery, synthetic biology, and AI for biological data. Before Asperitas, Minseo co-founded VivariumPark, a rare-species husbandry and breeding business that raised and bred CITES-listed reptiles and amphibians, including endangered species, and built an international bio-resource supply network spanning 30 countries — the network Asperitas runs on today.',
+          'Minseo\'s research spans plant synthetic biology, epigenome engineering, and AI for medicine. As first author of VITRAYA — an autoluminescent plant built by rebuilding the fungal bioluminescence pathway as a synthetic genetic circuit — Minseo presented at SEED 2026 (AIChE) and SynBioBeta 2026, the youngest presenter at both and the first high school student to present at either. Other work includes a conditional dCas9 epigenome editing system at KAIST and a federated-learning study of PSMA PET/CT lesion segmentation, presented at the U.S. Department of State in Washington, D.C.',
+          'Minseo led a 38-student team at iGEM 2026 to the Grand Jamboree in Paris, was selected as an iGEM speaker on unlocking biodiversity for biotechnology, and was one of six Korean representatives in the State Department\'s EAGLE Program. Minseo studies at the Korea Science Academy of KAIST, Korea\'s national science high school for the gifted, concentrating in synthetic biology.'
+        ],
         linkedin: 'https://www.linkedin.com/in/piloesnim/'
       },
       minjae: {
@@ -548,6 +576,8 @@
     const roleEl = $('#ld-panel-role');
     const bioEl = $('#ld-panel-bio');
     const link = $('#ld-panel-linkedin');
+    const detailEl = $('#ld-panel-detail');
+    const noteEl = $('#ld-panel-note');
     const nameSc = new window.TextScramble(nameEl);
     const bioSc = new window.TextScramble(bioEl);
     let current = null;
@@ -560,6 +590,9 @@
       img.alt = l.name;
       roleEl.textContent = l.role;
       link.href = l.linkedin;
+      detailEl.replaceChildren(...(l.detail || []).map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+      noteEl.hidden = !!l.detail;
+      overlay.querySelector('.ld-panel').scrollTop = 0;
       nameSc.setText(l.name);
       bioSc.setText(l.bio);
       nameSc.run();
