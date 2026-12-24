@@ -5,8 +5,35 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Asperitas Inc. | Biodiversity-Derived Synthetic Biology Platform</title>
-<meta content="Asperitas Inc. is a synthetic biology company that discovers new biological functions in the world's biodiversity and turns them into biotechnology." name="description"/>
+<link href="https://asperitas.bio/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Asperitas" property="og:site_name"/>
+<meta content="Asperitas Inc. | Biodiversity-Derived Synthetic Biology Platform" property="og:title"/>
+<meta content="Asperitas Inc. is a synthetic biology company. We find useful traits in rare, little-studied species and turn them into medicines, materials and crops." property="og:description"/>
+<meta content="https://asperitas.bio/" property="og:url"/>
+<meta content="https://asperitas.bio/assets/flower-purple.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@asperitasbio" name="twitter:site"/>
+<meta content="Asperitas Inc. is a synthetic biology company. We find useful traits in rare, little-studied species and turn them into medicines, materials and crops." name="description"/>
 <script>document.documentElement.classList.add('bx-js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Asperitas Inc.",
+  "alternateName": "Asperitas",
+  "url": "https://asperitas.bio/",
+  "logo": "https://asperitas.bio/assets/logo-square-dark.png",
+  "description": "Asperitas Inc. is a synthetic biology company. We find useful traits in rare, little-studied species and turn them into medicines, materials and crops.",
+  "email": "business@asperitas.bio",
+  "sameAs": [
+    "https://x.com/asperitasbio",
+    "https://www.youtube.com/channel/UC_bVzHAuptraVmTzlAqN8Nw",
+    "https://www.instagram.com/asperitasbio",
+    "https://www.linkedin.com/company/asperitasbio/"
+  ]
+}
+</script>
 <link href="css/style.css" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -155,6 +182,7 @@
     max-width: 620px;
   }
   .hm-loop-pane a { justify-self: end; align-self: start; }
+  .hm-apps-head { margin: 100px 0 22px; }
   .hm-swap { animation: hm-swap 0.7s var(--bx-ease); }
   @keyframes hm-swap { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
@@ -260,6 +288,21 @@
   }
   body.bx-home .slider-arrow:hover { background: var(--bx-point); border-color: var(--bx-point); color: #050505; }
 
+  .hm-cap {
+    position: absolute;
+    left: 40px;
+    bottom: 34px;
+    z-index: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    font-family: var(--font-title);
+    font-size: clamp(16px, 1.4vw, 20px);
+    font-weight: 500;
+    color: #ffffff;
+  }
+  .hm-cap .bx-mono { color: var(--bx-point); }
+
   /* ---------- Partnership ---------- */
   .marquee-wrapper { display: flex; overflow: hidden; width: 100%; margin-top: 20px; }
   .marquee-content {
@@ -323,7 +366,7 @@
 <div class="container vertical-panel-inner vertical-panel-inner-2col">
 <div class="vertical-panel-col vertical-panel-desc">
 <span class="company-panel-heading scramble-text">AI</span>
-<p class="company-panel-desc">AI research infrastructure that turns biological information into scientific knowledge.</p>
+<p class="company-panel-desc">AI that reads biological data and research papers to find what is worth building.</p>
 </div>
 <div class="vertical-panel-col vertical-products-col static-visible">
 <span class="company-panel-label scramble-text">Research</span>
@@ -343,7 +386,7 @@
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
 <span class="company-panel-heading scramble-text">Pharma</span>
-<p class="company-panel-desc">Exploring novel biopharmaceutical applications derived from our extensive Biological Knowledge Graph.</p>
+<p class="company-panel-desc">New medicines inspired by molecules that wild species already make.</p>
 </div>
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Pharma</span>
@@ -367,7 +410,7 @@
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
 <span class="company-panel-heading scramble-text">Environment</span>
-<p class="company-panel-desc">Engineering biological systems that remediate, monitor, and restore natural environments.</p>
+<p class="company-panel-desc">Biology that cleans up, monitors and restores the natural environment.</p>
 </div>
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Environment</span>
@@ -392,7 +435,7 @@
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
 <span class="company-panel-heading scramble-text">Food &amp; Agriculture</span>
-<p class="company-panel-desc">Engineering the next generation of crops for extreme environments and novel phenotypic expressions.</p>
+<p class="company-panel-desc">Plants that grow in harsh places, and plants with new traits such as their own light.</p>
 </div>
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Food &amp; Agriculture</span>
@@ -418,7 +461,7 @@
 <div class="container company-panel-inner">
 <div class="company-panel-col company-panel-brand">
 <span class="company-panel-heading scramble-text">Asperitas Bioscience</span>
-<p class="company-panel-desc">Asperitas Inc. is a synthetic biology company that discovers novel biological intelligence from the world's biodiversity and converts it into programmable products.</p>
+<p class="company-panel-desc">Asperitas Inc. is a synthetic biology company. We find useful traits in rare, little-studied species and turn them into new products.</p>
 <div class="company-panel-contact">
 <span class="company-panel-label scramble-text">Contact</span>
 <a href="mailto:business@asperitas.bio">business@asperitas.bio</a>
@@ -505,19 +548,11 @@
 <a class="bx-item-link" href="technology-biodiversity.html" id="hm-loop-link">Explore <span>→</span></a>
 </div>
 </div>
-</div>
-</section>
-
-<!-- Areas -->
-<section class="bx-section" style="padding-top:40px">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">What we build</span></div>
-<nav aria-label="Research areas" class="hm-areas">
-<a class="hm-area bx-r" href="technology-biodiversity.html"><span class="idx">01</span><h3>Biodiversity</h3><span aria-hidden="true" class="arr">→</span><p>Living species from the world's least-explored ecosystems — sourced, sustained and decoded.</p></a>
-<a class="hm-area bx-r" href="technology-ai.html"><span class="idx">02</span><h3>AI</h3><span aria-hidden="true" class="arr">→</span><p>AI that turns biological information into scientific knowledge.</p></a>
-<a class="hm-area bx-r" href="research-therapeutics.html"><span class="idx">03</span><h3>Pharma</h3><span aria-hidden="true" class="arr">→</span><p>New therapeutic leads from biology no one has studied.</p></a>
-<a class="hm-area bx-r" href="research-environment.html"><span class="idx">04</span><h3>Environment</h3><span aria-hidden="true" class="arr">→</span><p>Biological materials that remediate, monitor and restore.</p></a>
-<a class="hm-area bx-r" href="research-food-agriculture.html"><span class="idx">05</span><h3>Food &amp; Agriculture</h3><span aria-hidden="true" class="arr">→</span><p>Crops and products with traits nature already evolved.</p></a>
+<div class="hm-apps-head bx-r" id="hm-apps"><span class="bx-mono">Where it goes</span></div>
+<nav aria-label="Application areas" class="hm-areas">
+<a class="hm-area bx-r" href="research-therapeutics.html"><span class="idx">01</span><h3>Pharma</h3><span aria-hidden="true" class="arr">→</span><p>New medicines inspired by molecules that wild species already make.</p></a>
+<a class="hm-area bx-r" href="research-environment.html"><span class="idx">02</span><h3>Environment</h3><span aria-hidden="true" class="arr">→</span><p>Useful materials from seaweed and invasive water plants.</p></a>
+<a class="hm-area bx-r" href="research-food-agriculture.html"><span class="idx">03</span><h3>Food &amp; Agriculture</h3><span aria-hidden="true" class="arr">→</span><p>Plants and foods with traits nature already evolved.</p></a>
 </nav>
 </div>
 </section>
@@ -525,7 +560,7 @@
 <!-- Featured -->
 <section class="bx-section" style="padding-bottom:60px">
 <div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Featured</span></div>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">Featured</span></div>
 <div class="hm-feat-head">
 <h2 class="bx-r">VITRAYA</h2>
 <div class="bx-r" style="transition-delay:0.12s">
@@ -537,8 +572,8 @@
 <div class="slider-section">
 <div class="slider-container bx-r">
 <div class="slider-track" id="slider-track">
-<div class="slide active"><div class="slide-img-wrapper"><img alt="VITRAYA — purple autoluminescent flower" class="slide-img" src="assets/flower-purple.jpg"/></div></div>
-<div class="slide"><div class="slide-img-wrapper"><img alt="VITRAYA — blue autoluminescent flower" class="slide-img" src="assets/flower-blue.jpg"/></div></div>
+<div class="slide active"><div class="slide-img-wrapper"><img alt="VITRAYA — purple autoluminescent flower" class="slide-img" src="assets/flower-purple.jpg"/></div><p class="hm-cap"><span class="bx-mono">01 / 02</span>Purple autoluminescent flower</p></div>
+<div class="slide"><div class="slide-img-wrapper"><img alt="VITRAYA — blue autoluminescent flower" class="slide-img" src="assets/flower-blue.jpg"/></div><p class="hm-cap"><span class="bx-mono">02 / 02</span>Blue autoluminescent flower</p></div>
 </div>
 <button aria-label="Previous slide" class="slider-arrow slider-arrow-left" id="prev-slide" type="button">←</button>
 <button aria-label="Next slide" class="slider-arrow slider-arrow-right" id="next-slide" type="button">→</button>
@@ -549,17 +584,17 @@
 <!-- Partnership -->
 <section class="bx-section" style="padding-bottom:40px">
 <div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">04</span><span class="bx-mono bx-scr">Partnership</span></div>
+<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Partnership</span></div>
 <span aria-hidden="true" class="bx-elastic">Partnership</span>
 </div>
 <div class="marquee-wrapper">
 <div class="marquee-content">
-<img alt="Partner logo" src="assets/logo01.png"/>
-<img alt="Partner logo" src="assets/logo02.png"/>
+<img alt="Korea Science Academy of KAIST" src="assets/logo01.png"/>
+<img alt="KAIST" src="assets/logo02.png"/>
 <img alt="Gyeonggi Science High School for the Gifted" src="assets/gyeonggi.svg"/>
 <img alt="Seoul Science High School" src="assets/seoul.png"/>
-<img alt="Partner logo" src="assets/logo01.png"/>
-<img alt="Partner logo" src="assets/logo02.png"/>
+<img alt="Korea Science Academy of KAIST" src="assets/logo01.png"/>
+<img alt="KAIST" src="assets/logo02.png"/>
 <img alt="Gyeonggi Science High School for the Gifted" src="assets/gyeonggi.svg"/>
 <img alt="Seoul Science High School" src="assets/seoul.png"/>
 </div>
@@ -640,6 +675,7 @@
 </div>
 </div>
 </footer>
+<script src="js/analytics.js"></script>
 <script src="js/main.js"></script>
 <script src="js/bx.js"></script>
 <script>
@@ -689,7 +725,7 @@
       ['Living species from the world\'s least-explored ecosystems, sourced through our own network and kept alive in our vivarium.', 'technology-biodiversity.html'],
       ['Every organism becomes a permanent biological and genomic record.', 'technology-biodiversity.html'],
       ['AI that turns biological information into scientific knowledge — and points to what is worth building.', 'technology-ai.html'],
-      ['Designs built and tested in the lab, and carried into pharma, environment, food and agriculture.', 'research-therapeutics.html']
+      ['Designs built and tested in the lab, and carried into pharma, environment, food and agriculture — see where it goes below.', '#hm-apps']
     ];
     const loopEl = $('#hm-loop');
     if (loopEl) {
