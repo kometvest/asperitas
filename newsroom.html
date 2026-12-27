@@ -112,38 +112,29 @@
       overflow: hidden;
     }
 
-    /* Shared thumbnail treatment. Press photography for these stories is not
-     ours to republish, so each plate stays a deliberate solid black field
-     carrying the outlet name, rather than borrowed or substituted imagery. */
-    .outlet-card {
-      position: relative;
+    /* Thumbnails: article photos fill the frame, with a slow zoom on hover. */
+    .news-thumb {
       width: 100%;
       height: 100%;
       margin: 0;
-      display: flex;
-      align-items: flex-end;
-      padding: 20px;
-      background: #0a0a0a;
-      color: #ffffff;
+      background: #111;
     }
 
-    .outlet-card span {
-      font-family: var(--font-title);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.25;
+    .news-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
-    .newsroom-featured-media .outlet-card {
-      padding: 28px;
+    .news-thumb img.is-portrait {
+      object-position: 50% 22%;
     }
 
-    .newsroom-featured-media .outlet-card span {
-      font-size: 26px;
-    }
-
-    .news-row-media .outlet-card span {
-      font-size: 14px;
+    .news-row:hover .news-thumb img,
+    .newsroom-featured-media:hover .news-thumb img {
+      transform: scale(1.04);
     }
 
     .newsroom-all {
@@ -401,7 +392,7 @@
           <h2 class="newsroom-featured-title">대한민국 인재상 시상식…국무총리상에 서울과학고 김민재 군</h2>
           <p class="newsroom-featured-desc">Yonhap News reports on the 2026 Korea Talent Award ceremony, held by the
             Ministry of Education and the Korea Student Aid Foundation at the Government Sejong Convention Center.
-            Asperitas CTO Minjae Kim, a student at Seoul Science High School, received the Prime Minister's Award, the
+            Asperitas co-founder Minjae Kim, a student at Seoul Science High School, received the Prime Minister's Award, the
             top honor among this year's 100 recipients.</p>
           <a class="newsroom-readmore" href="https://www.yna.co.kr/view/AKR20261221139000530" rel="noopener noreferrer"
             target="_blank">Read More <svg fill="none" height="14" stroke="currentColor" stroke-width="2"
@@ -411,7 +402,7 @@
             </svg></a>
         </div>
         <div class="newsroom-featured-media">
-          <figure class="outlet-card"><span>연합뉴스<br />Yonhap News</span></figure>
+          <figure class="news-thumb"><img class="is-portrait" alt="Minjae Kim, recipient of the 2026 Korea Talent Award Prime Minister's Award" src="assets/news/minjae.jpg" /></figure>
         </div>
       </div>
     </div>
@@ -440,7 +431,7 @@
               </svg></span>
           </div>
           <div class="news-row-media">
-            <figure class="outlet-card"><span>한국경제</span></figure>
+            <figure class="news-thumb"><img class="is-portrait" alt="Minjae Kim" src="assets/news/minjae.jpg" loading="lazy" decoding="async" /></figure>
           </div>
         </a>
         <a class="news-row" data-title="교육부, 대한민국의 미래를 이끌 청년 인재, 2026년 대한민국 인재상 수여"
@@ -455,7 +446,7 @@
               </svg></span>
           </div>
           <div class="news-row-media">
-            <figure class="outlet-card"><span>서울포커스신문</span></figure>
+            <figure class="news-thumb"><img class="is-portrait" alt="Minjae Kim" src="assets/news/minjae.jpg" loading="lazy" decoding="async" /></figure>
           </div>
         </a>
         <a class="news-row" data-title="대한민국 인재상 시상식…국무총리상에 서울과학고 김민재 군"
@@ -470,7 +461,7 @@
               </svg></span>
           </div>
           <div class="news-row-media">
-            <figure class="outlet-card"><span>연합뉴스</span></figure>
+            <figure class="news-thumb"><img class="is-portrait" alt="Minjae Kim" src="assets/news/minjae.jpg" loading="lazy" decoding="async" /></figure>
           </div>
         </a>
         <a class="news-row" data-title="올림피아드 휩쓴 영재들 의사보다 과학자" href="https://n.news.naver.com/article/020/0003738722"
@@ -485,7 +476,7 @@
               </svg></span>
           </div>
           <div class="news-row-media">
-            <figure class="outlet-card"><span>동아일보</span></figure>
+            <figure class="news-thumb"><img alt="2026 International Olympiad medalists ceremony" src="assets/news/donga-20260805.jpg" loading="lazy" decoding="async" /></figure>
           </div>
         </a>
         <a class="news-row" data-title="국제생물올림피아드 전원 금메달…한국 과학영재 저력"
@@ -500,7 +491,7 @@
               </svg></span>
           </div>
           <div class="news-row-media">
-            <figure class="outlet-card"><span>연합뉴스</span></figure>
+            <figure class="news-thumb"><img alt="Korean team at the International Biology Olympiad" src="assets/news/yonhap-20260721.jpg" loading="lazy" decoding="async" /></figure>
           </div>
         </a>
         <a class="news-row" data-title="韓 과학영재에 세계가 깜짝…생물올림피아드 출전 4명 전원 금메달"
@@ -516,7 +507,7 @@
               </svg></span>
           </div>
           <div class="news-row-media">
-            <figure class="outlet-card"><span>동아일보</span></figure>
+            <figure class="news-thumb"><img alt="Korean team at the International Biology Olympiad" src="assets/news/donga-20260721.jpg" loading="lazy" decoding="async" /></figure>
           </div>
         </a>
         <a class="news-row" data-title="韓 과학영재, 물리 이어 생물올림피아드서도 전원 金"
@@ -531,7 +522,7 @@
               </svg></span>
           </div>
           <div class="news-row-media">
-            <figure class="outlet-card"><span>한국경제</span></figure>
+            <figure class="news-thumb"><img alt="Korean team at the International Biology Olympiad" src="assets/news/hankyung-20260721.jpg" loading="lazy" decoding="async" /></figure>
           </div>
         </a>
         <a class="news-row" data-title="국제생물올림피아드 한국 대표 전원 금메달 쾌거"
@@ -547,7 +538,7 @@
               </svg></span>
           </div>
           <div class="news-row-media">
-            <figure class="outlet-card"><span>조선일보</span></figure>
+            <figure class="news-thumb"><img alt="Korean team at the International Biology Olympiad" src="assets/news/chosun-20260721.jpg" loading="lazy" decoding="async" /></figure>
           </div>
         </a>
         <a class="news-row" data-title="한 과학영재의 자체 발광 식물 연구 일기" href="https://www.dongascience.com/ko/news/64950"
@@ -562,7 +553,7 @@
               </svg></span>
           </div>
           <div class="news-row-media">
-            <figure class="outlet-card"><span>동아사이언스</span></figure>
+            <figure class="news-thumb"><img alt="Autoluminescent plant research feature" src="assets/news/dongascience.jpg" loading="lazy" decoding="async" /></figure>
           </div>
         </a>
       </div>
