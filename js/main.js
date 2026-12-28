@@ -28,20 +28,9 @@ window.TextScramble = class TextScramble {
     this.finalText = text;
   }
   run() {
-    const text = this.finalText;
-    this.queue = [];
-    for (let i = 0; i < text.length; i++) {
-      // Stagger only when each letter locks in, so the whole word decodes left-to-right within ~0.5s
-      const end = Math.floor((i / text.length) * this.TOTAL_FRAMES * 0.6) + Math.floor(Math.random() * (this.TOTAL_FRAMES * 0.4));
-      // When revealing from blank, each character also has its own (earlier)
-      // appear-time, staggered left-to-right, so the word visibly grows
-      // rightward before each newly-appeared letter starts decoding.
-      const start = this.revealFromBlank ? Math.floor((i / text.length) * this.TOTAL_FRAMES * 0.5) : 0;
-      this.queue.push({ to: text[i], end, start });
-    }
+    // Text is shown as is: the letter-scramble animation is switched off.
     cancelAnimationFrame(this.frameRequest);
-    this.frame = 0;
-    this.update();
+    this.el.textContent = this.finalText;
   }
   update = () => {
     let output = '';
@@ -69,16 +58,20 @@ window.TextScramble = class TextScramble {
   };
 };
 
-// Page transition: the page loads hidden behind a solid black overlay (see
-// body::before in style.css, present from first paint so there's no flash of
-// unstyled content), fades in once this script runs, and fades back to black
-// before following any internal link, so navigation never feels like a hard cut.
+// Page load bar (see body::before in style.css): fills and fades once the
+// page is ready; on an internal link it starts again, then the browser
+// navigates.
 (function () {
-  requestAnimationFrame(() => {
-    document.body.classList.add('page-transition-hidden');
-  });
+  const done = () => {
+    document.body.classList.remove('pl-leaving', 'pl-go');
+    document.body.classList.add('pl-done');
+  };
+  if (document.readyState === 'complete') requestAnimationFrame(done);
+  else window.addEventListener('load', done);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) done(); });
 
   document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const link = e.target.closest('a[href]');
     if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
     const href = link.getAttribute('href');
@@ -89,13 +82,15 @@ window.TextScramble = class TextScramble {
     } catch (err) {
       return;
     }
-    if (url.origin !== window.location.origin) return; // external link, behave normally
-    if (url.pathname === window.location.pathname && url.hash) return; // same-page anchor jump
+    if (url.origin !== window.location.origin) return;
+    if (url.pathname === window.location.pathname && url.hash) return;
     e.preventDefault();
-    document.body.classList.remove('page-transition-hidden');
-    setTimeout(() => {
-      window.location.href = url.href;
-    }, 420);
+    const body = document.body;
+    body.classList.remove('pl-done');
+    body.classList.add('pl-leaving');
+    void body.offsetWidth;
+    body.classList.add('pl-go');
+    setTimeout(() => { window.location.href = url.href; }, 160);
   });
 })();
 

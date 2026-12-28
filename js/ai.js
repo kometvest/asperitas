@@ -76,7 +76,7 @@
   const DBTL = [
     ['Design', 'Literature analysis, knowledge retrieval and hypothesis generation point to what is worth building.'],
     ['Build', 'Design assistance and experimental planning for synthetic biology constructs.'],
-    ['Test', 'Experimental results — controls and negative results included — come back as data.'],
+    ['Test', 'Experimental results, including controls and negative results, come back as data.'],
     ['Learn', 'Every result updates the biological model for the next cycle.']
   ];
   function dbtl() {

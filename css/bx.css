@@ -27,18 +27,7 @@ body.bx-page {
 }
 body.bx-page ::selection { background: var(--bx-point); color: #050505; }
 
-/* Page transition, this page only: instead of a flat fade, the black
-   curtain lifts away on arrival and rises from the bottom on exit. */
-body.bx-page::before {
-  opacity: 1 !important;
-  transform: scaleY(1);
-  transform-origin: 50% 100%;
-  transition: transform 0.42s var(--bx-ease-io);
-}
-body.bx-page.page-transition-hidden::before {
-  transform: scaleY(0);
-  transform-origin: 50% 0%;
-}
+
 
 .bx-mono {
   font-family: var(--font-mono);
@@ -533,3 +522,6 @@ a.bx-item:hover .bx-item-link { color: var(--bx-point); border-color: var(--bx-p
   .bx-doc-side { grid-column: 1; grid-row: auto; margin-top: 10px; }
   .bx-doc-ico { width: 52px; height: 52px; }
 }
+
+/* Section labels read as words only, without running numbers. */
+.bx-rowhead .bx-idx { display: none; }

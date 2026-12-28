@@ -258,17 +258,11 @@
   }
 
   // Technical-brief PDFs are added to assets/docs/ over time. Until a file is
-  // there, its link is shown as "coming soon" instead of leading to a 404.
+  // there, its link stays hidden instead of leading to a 404.
   function initDocs() {
     if (location.protocol === 'file:') return;
     $$('[data-doc]').forEach(a => {
-      const soon = () => {
-        a.classList.add('is-soon');
-        a.setAttribute('aria-disabled', 'true');
-        a.addEventListener('click', e => e.preventDefault());
-        const m = $('.bx-doc-meta', a);
-        if (m) m.textContent = 'Coming soon';
-      };
+      const soon = () => { a.hidden = true; a.style.display = 'none'; };
       fetch(a.getAttribute('href'), { method: 'HEAD', cache: 'no-store' })
         .then(r => { if (!r.ok) soon(); })
         .catch(soon);

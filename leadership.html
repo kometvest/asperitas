@@ -176,16 +176,15 @@
     line-height: 1.15;
     letter-spacing: -0.01em;
   }
-  .ld-panel-detail, .ld-panel-note { max-width: 460px; margin: 60px 0 0 calc((100% - 18px) * 333 / 799); }
+  .ld-panel-detail { max-width: 460px; margin: 60px 0 0 calc((100% - 18px) * 333 / 799); }
   .ld-panel-detail:empty { display: none; }
-  .ld-panel-detail p, .ld-panel-note {
+  .ld-panel-detail p {
     font-family: var(--font-title);
     font-size: 16.8px;
     line-height: 1.2;
     letter-spacing: -0.01em;
   }
   .ld-panel-detail p + p { margin-top: 17px; }
-  .ld-panel-note[hidden] { display: none; }
 
   @media (max-width: 1024px) {
     .ld-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -200,17 +199,12 @@
     .ld-panel-top { grid-template-columns: 1fr; gap: 24px; }
     .ld-panel-photo { max-width: 320px; }
     .ld-panel-lead { margin-top: 40px; font-size: 21px; }
-    .ld-panel-detail, .ld-panel-note { margin: 36px 0 0; max-width: none; }
+    .ld-panel-detail { margin: 36px 0 0; max-width: none; }
   }
 </style>
 <script src="js/analytics.js"></script>
 </head>
 <body class="bx-page ld-page">
-<div aria-hidden="true" class="bx-intro" id="bx-intro">
-<div class="bx-intro-cols"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<div class="bx-intro-meta"><span class="bx-intro-count" id="bx-intro-count">000</span></div>
-<div class="bx-intro-bar"><i id="bx-intro-bar"></i></div>
-</div>
 <header class="header">
 <div class="container header-container">
 <a class="logo-link" href="index.html">
@@ -408,7 +402,6 @@
 </div>
 <p class="ld-panel-lead" id="ld-panel-bio"></p>
 <div class="ld-panel-detail" id="ld-panel-detail"></div>
-<p class="ld-panel-note" id="ld-panel-note">Full biography coming soon.</p>
 </div>
 </div>
 </div>
@@ -512,7 +505,6 @@
     const bioEl = $('#ld-panel-bio');
     const link = $('#ld-panel-linkedin');
     const detailEl = $('#ld-panel-detail');
-    const noteEl = $('#ld-panel-note');
     let lastFocus = null;
 
     const open = key => {
@@ -526,7 +518,6 @@
       bioEl.textContent = l.bio;
       link.href = l.linkedin;
       detailEl.replaceChildren(...(l.detail || []).map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
-      noteEl.hidden = !!l.detail;
       scroller.scrollTop = 0;
       overlay.classList.add('open');
       overlay.setAttribute('aria-hidden', 'false');

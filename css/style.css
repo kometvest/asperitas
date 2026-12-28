@@ -1,5 +1,5 @@
 /*
- * Asperitas Inc. - Anduril-inspired Design System
+ * Asperitas Inc. - Design System
  * Core Font: Helvetica Now (falls back to Helvetica Neue / Arial where the
  * licensed Helvetica Now font files are not installed on the viewer's system,
  * since it cannot be legally hosted from a public CDN).
@@ -19,7 +19,7 @@
   --text-muted: #8a8a84;
   --border-color: #dedcd2;
 
-  --header-footer-bg: #0a0a0a; /* Anduril-style solid black header/footer */
+  --header-footer-bg: #0a0a0a; /* solid black header/footer */
 
   --glass-bg: rgba(255, 255, 255, 0.35); /* Translucent, no solid base color */
   --glass-border: rgba(255, 255, 255, 0.1);
@@ -150,26 +150,41 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-block;
 }
 
-/* Page transition: a full-black overlay that is present from the very first
-   paint (a body::before, defined here in CSS so there is no flash of content
-   while main.js is still loading), fading out once the page is ready and
-   fading back in before an internal link navigates away. Toggled by main.js. */
+/* Page load bar: a thin line across the top of the window that runs while
+   a page loads and fills, then fades, once it is ready. Toggled by main.js. */
 body::before {
   content: '';
   position: fixed;
-  inset: 0;
-  background: #0a0a0a;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #f4b942;
   z-index: 99999;
-  opacity: 1;
   pointer-events: none;
-  transition: opacity 0.45s ease;
+  transform-origin: 0 50%;
+  transform: scaleX(0.25);
+  opacity: 1;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease 0.4s;
 }
 
-body.page-transition-hidden::before {
+body.pl-done::before {
+  transform: scaleX(1);
   opacity: 0;
 }
 
-/* Header Component (Anduril-style: transparent-over-content until scrolled, then solid black) */
+body.pl-leaving::before {
+  transition: none;
+  transform: scaleX(0);
+  opacity: 1;
+}
+
+body.pl-leaving.pl-go::before {
+  transition: transform 1.6s cubic-bezier(0.1, 0.6, 0.2, 1);
+  transform: scaleX(0.8);
+}
+
+/* Header: transparent over content until scrolled, then solid black */
 .header {
   position: fixed;
   top: 0;
@@ -260,7 +275,7 @@ body.page-home .logo-img {
   position: relative;
 }
 
-/* Company Mega Menu (Anduril-style full-width panel) */
+/* Company mega menu (full-width panel) */
 .company-item {
   margin-left: 40px;
 }
@@ -1600,7 +1615,7 @@ body.page-home .logo-img {
   100% { transform: translateX(-50%); }
 }
 
-/* Footer Section (Anduril-style: solid black, always) */
+/* Footer: solid black, always */
 .footer {
   background: var(--header-footer-bg);
   color: #ffffff;
