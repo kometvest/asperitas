@@ -18,236 +18,207 @@
   <link href="css/style.css" rel="stylesheet" />
   <link href="assets/logo-square-white.png" rel="icon" type="image/png" />
   <style>
-    .newsroom-hero {
-      padding: calc(var(--header-height) + 100px) 0 60px;
-      background: var(--bg-primary);
-    }
+    /* Newsroom: light page, featured story, sticky black filter bar, article rows. */
+    body { background: #f1f0ea; }
+    .nr { background: #f1f0ea; color: #010101; padding-bottom: 120px; }
+    .nr-wrap { padding: 0 32px; }
+    .nr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-    .newsroom-eyebrow {
+    .nr-head { padding-top: 160px; }
+    .nr-eyebrow, .nr-date {
       display: block;
       font-family: var(--font-title);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-
-    .newsroom-title {
-      font-family: var(--font-title);
-      font-size: 72px;
+      font-size: 12px;
       font-weight: 500;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      line-height: 1;
+      line-height: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nr-title {
+      margin-top: 16px;
+      font-family: var(--font-title);
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
     }
 
-    @media (max-width: 768px) {
-      .newsroom-title {
-        font-size: 44px;
-      }
-    }
-
-    .newsroom-featured {
-      padding: 0 0 100px;
-      background: var(--bg-primary);
-    }
-
-    .newsroom-featured-grid {
+    .nr-feature {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
+      gap: 40px;
+      margin-top: 83px;
     }
-
-    .newsroom-featured-date {
+    .nr-feature-text { display: flex; flex-direction: column; align-items: flex-start; }
+    .nr-feature-title {
+      max-width: 557px;
+      margin-top: 8px;
       font-family: var(--font-title);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .nr-feature-desc {
+      max-width: 334px;
+      margin-top: 48px;
+      font-family: var(--font-title);
+      font-size: 15px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .nr-feature-text .nr-more { margin-top: 48px; }
+    .nr-feature-img {
       display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #1b1b1b;
     }
 
-    .newsroom-featured-title {
-      font-family: var(--font-title);
-      font-size: 38px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      color: var(--text-primary);
-      margin-bottom: 24px;
-    }
-
-    .newsroom-featured-desc {
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--text-secondary);
-      margin-bottom: 32px;
-      max-width: 480px;
-    }
-
-    .newsroom-readmore {
+    .nr-more {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      text-decoration: underline;
-      text-underline-offset: 4px;
+      gap: 10px;
+      font-family: var(--font-title);
+      font-size: 14px;
+      line-height: 15px;
+      letter-spacing: -0.01em;
+      color: #010101;
     }
+    .nr-more, .nr-more:visited { text-decoration: none; }
+    .nr-more { background: linear-gradient(currentColor, currentColor) 0 100% / calc(100% - 20px) 1px no-repeat; padding-bottom: 4px; }
+    .nr-more:hover { opacity: 0.6; }
 
-    .newsroom-readmore:hover {
-      color: var(--accent-green);
-    }
-
-    .newsroom-featured-media {
-      aspect-ratio: 16/11;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    /* Thumbnails: article photos fill the frame, with a slow zoom on hover. */
-    .news-thumb {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      background: #111;
-    }
-
-    .news-thumb img {
+    .nr-feature-img img, .nr-row-img img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
+    img.is-portrait { object-position: 50% 22%; }
+    .nr-feature-img:hover img, .news-row:hover .nr-row-img img { transform: scale(1.03); }
 
-    .news-thumb img.is-portrait {
-      object-position: 50% 22%;
-    }
-
-    .news-row:hover .news-thumb img,
-    .newsroom-featured-media:hover .news-thumb img {
-      transform: scale(1.04);
-    }
-
-    .newsroom-all {
-      padding: 100px 0 140px;
-      background: var(--bg-primary);
-    }
-
-    .newsroom-all-heading {
+    .nr-all-title {
+      margin-top: 68px;
+      padding-bottom: 32px;
       font-family: var(--font-title);
       font-size: 32px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      margin-bottom: 30px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
     }
 
-    .newsroom-search-wrapper {
-      position: relative;
-      background: #0a0a0a;
-      border-radius: 4px;
-      padding: 20px 24px;
+    .nr-bar {
+      position: sticky;
+      top: var(--header-height);
+      z-index: 50;
+      background: #010101;
+      color: #ffffff;
+    }
+    .nr-bar-in {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      padding-top: 28px;
+      padding-bottom: 32px;
+    }
+    .nr-search {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 20px;
+      width: 50%;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
     }
-
-    .newsroom-search-wrapper svg {
-      width: 18px;
-      height: 18px;
-      stroke: rgba(255, 255, 255, 0.5);
-      flex-shrink: 0;
-    }
-
+    .nr-search svg { width: 17px; height: 17px; flex: none; color: rgba(255, 255, 255, 0.7); }
     #newsroom-search {
       flex: 1;
+      min-width: 0;
       background: transparent;
-      border: none;
+      border: 0;
       outline: none;
       color: #ffffff;
       font-family: var(--font-title);
-      font-size: 14px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      -webkit-appearance: none;
+      appearance: none;
     }
-
-    #newsroom-search::placeholder {
-      color: rgba(255, 255, 255, 0.45);
+    #newsroom-search::placeholder { color: rgba(255, 255, 255, 0.5); text-transform: uppercase; }
+    #newsroom-search::-webkit-search-cancel-button { filter: invert(1); }
+    .nr-tabs { display: flex; gap: 32px; }
+    .nr-tab {
+      padding: 0 0 8px;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      background: none;
+      color: rgba(255, 255, 255, 0.5);
+      font-family: var(--font-title);
+      font-size: 15px;
+      line-height: 22px;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
+    .nr-tab:hover { color: #ffffff; }
+    .nr-tab[aria-selected="true"] { color: #ffffff; border-bottom-color: #ffffff; }
 
+    .nr-list { padding-top: 32px; }
     .news-row {
       display: grid;
-      grid-template-columns: 1fr 280px;
+      grid-template-columns: 1fr 212px;
       gap: 40px;
-      align-items: center;
-      padding: 32px 0;
-      border-top: 1px solid var(--border-color);
-      text-decoration: none;
+      align-items: start;
+      padding: 17px 0 44px;
+      border-top: 1px solid rgba(1, 1, 1, 0.35);
       color: inherit;
+      text-decoration: none;
     }
-
-    .news-row:last-child {
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .news-row-date {
-      display: block;
-      font-family: var(--font-title);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 10px;
-    }
-
-    .news-row-title {
+    .nr-row-text { display: flex; flex-direction: column; align-items: flex-start; }
+    .nr-row-title {
+      max-width: 604px;
+      margin: 9px 0 0;
+      min-height: 55px;
       font-family: var(--font-title);
       font-size: 24px;
-      font-weight: 500;
+      font-weight: 400;
+      line-height: 1.15;
       letter-spacing: -0.01em;
-      line-height: 1.3;
-      color: var(--text-primary);
-      margin-bottom: 16px;
     }
-
-    .news-row-media {
-      aspect-ratio: 16/10;
-      border-radius: 4px;
+    .nr-row-text .nr-more { margin-top: 26px; }
+    .nr-row-img {
+      margin: 0;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
+      border-radius: 2px;
+      background: #1b1b1b;
     }
-
-    @media (max-width: 768px) {
-      .newsroom-featured-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .news-row {
-        grid-template-columns: 1fr;
-      }
-
-      .news-row-media {
-        order: -1;
-      }
-    }
-
-    .newsroom-empty {
+    .nr-empty {
       display: none;
       padding: 60px 0;
-      text-align: center;
-      color: var(--text-secondary);
-      font-family: var(--font-body);
+      font-family: var(--font-title);
       font-size: 15px;
+      color: rgba(1, 1, 1, 0.6);
+    }
+
+    @media (max-width: 900px) {
+      .nr-feature { grid-template-columns: 1fr; gap: 32px; }
+      .nr-feature-img { order: -1; }
+      .nr-feature-desc, .nr-feature-text .nr-more { margin-top: 24px; }
+    }
+    @media (max-width: 640px) {
+      .nr-wrap { padding: 0 20px; }
+      .nr-head { padding-top: 120px; }
+      .nr-title { font-size: 40px; }
+      .nr-feature { margin-top: 48px; }
+      .nr-feature-title { font-size: 26px; }
+      .nr-bar-in { flex-direction: column; align-items: stretch; gap: 20px; padding-top: 20px; padding-bottom: 20px; }
+      .nr-search { width: 100%; }
+      .news-row { grid-template-columns: 1fr 104px; gap: 16px; padding-bottom: 28px; }
+      .nr-row-title { font-size: 19px; min-height: 0; }
     }
   </style>
 <script src="js/analytics.js"></script>
@@ -377,189 +348,118 @@
     </div>
   </header>
 
-  <section class="newsroom-hero">
-    <div class="container">
-      <span class="newsroom-eyebrow">Newsroom</span>
-      <h1 class="newsroom-title">News &amp; Insights</h1>
-    </div>
-  </section>
+  <main class="nr">
+    <section class="nr-wrap nr-head">
+      <span class="nr-eyebrow">Newsroom</span>
+      <h1 class="nr-title">News &amp; Insights</h1>
+    </section>
 
-  <section class="newsroom-featured">
-    <div class="container">
-      <div class="newsroom-featured-grid">
-        <div>
-          <span class="newsroom-featured-date">12/22/2026</span>
-          <h2 class="newsroom-featured-title">대한민국 인재상 시상식…국무총리상에 서울과학고 김민재 군</h2>
-          <p class="newsroom-featured-desc">Yonhap News reports on the 2026 Korea Talent Award ceremony, held by the
-            Ministry of Education and the Korea Student Aid Foundation at the Government Sejong Convention Center.
-            Asperitas co-founder and CTO Minjae Kim, a student at Seoul Science High School, received the Prime Minister's Award, the
-            top honor among this year's 100 recipients.</p>
-          <a class="newsroom-readmore" href="https://www.yna.co.kr/view/AKR20261221139000530" rel="noopener noreferrer"
-            target="_blank">Read More <svg fill="none" height="14" stroke="currentColor" stroke-width="2"
-              viewbox="0 0 24 24" width="14">
-              <line x1="7" x2="17" y1="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg></a>
-        </div>
-        <div class="newsroom-featured-media">
-          <figure class="news-thumb"><img class="is-portrait" alt="Minjae Kim, recipient of the 2026 Korea Talent Award Prime Minister's Award" src="assets/news/minjae.jpg" /></figure>
+    <section class="nr-wrap nr-feature">
+      <div class="nr-feature-text">
+        <span class="nr-date">12/22/2026</span>
+        <h2 class="nr-feature-title">대한민국 인재상 시상식…국무총리상에 서울과학고 김민재 군</h2>
+        <p class="nr-feature-desc">Minjae Kim, co-founder and CTO of Asperitas, received the Prime Minister's Award at the 2026 Korea Talent Award.</p>
+        <a class="nr-more" href="https://www.yna.co.kr/view/AKR20261221139000530" rel="noopener noreferrer" target="_blank">Read More <svg aria-hidden="true" fill="none" height="10" viewbox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+      <a class="nr-feature-img" href="https://www.yna.co.kr/view/AKR20261221139000530" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true"><img class="is-portrait" alt="" src="assets/news/minjae.jpg" /></a>
+    </section>
+
+    <h2 class="nr-wrap nr-all-title">All Articles</h2>
+
+    <div class="nr-bar">
+      <div class="nr-wrap nr-bar-in">
+        <label class="nr-search">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" x2="16" y1="20" y2="16"></line></svg>
+          <span class="nr-sr">Search articles</span>
+          <input id="newsroom-search" placeholder="Search" type="search" autocomplete="off" />
+        </label>
+        <div aria-label="Filter articles" class="nr-tabs" role="tablist">
+          <button aria-selected="true" class="nr-tab" data-filter="all" role="tab" type="button">All</button>
+          <button aria-selected="false" class="nr-tab" data-filter="news" role="tab" type="button">News</button>
         </div>
       </div>
     </div>
-  </section>
 
-  <section class="newsroom-all">
-    <div class="container">
-      <h2 class="newsroom-all-heading">All Articles</h2>
-      <div class="newsroom-search-wrapper">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
-        </svg>
-        <input id="newsroom-search" placeholder="Search" type="text" />
-      </div>
+    <section class="nr-wrap nr-list">
+      <!-- Add a company-published article as a row with data-type="insight":
+           it then appears under All only. Press coverage uses data-type="news". -->
       <div id="news-list">
-        <a class="news-row" data-title="김민재 학생 등 대한민국 인재상 수상"
-          href="https://www.hankyung.com/article/2026122262071" rel="noopener noreferrer" target="_blank">
-          <div>
-            <span class="news-row-date">12/22/2026 &middot; Hankyung</span>
-            <h3 class="news-row-title">김민재 학생 등 대한민국 인재상 수상</h3>
-            <span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor"
-                stroke-width="2" viewbox="0 0 24 24" width="14">
-                <line x1="7" x2="17" y1="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg></span>
+        <a class="news-row" data-title="김민재 학생 등 대한민국 인재상 수상" data-type="news" href="https://www.hankyung.com/article/2026122262071" rel="noopener noreferrer" target="_blank">
+          <div class="nr-row-text">
+            <span class="nr-date">12/22/2026 &middot; Hankyung</span>
+            <h3 class="nr-row-title">김민재 학생 등 대한민국 인재상 수상</h3>
+            <span class="nr-more">Read More <svg aria-hidden="true" fill="none" height="10" viewbox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></span>
           </div>
-          <div class="news-row-media">
-            <figure class="news-thumb"><img class="is-portrait" alt="Minjae Kim" src="assets/news/minjae.jpg" loading="lazy" decoding="async" /></figure>
-          </div>
+          <figure class="nr-row-img"><img class="is-portrait" alt="Minjae Kim" decoding="async" loading="lazy" src="assets/news/minjae.jpg" /></figure>
         </a>
-        <a class="news-row" data-title="교육부, 대한민국의 미래를 이끌 청년 인재, 2026년 대한민국 인재상 수여"
-          href="https://www.seoulfocus.kr/news/articleView.html?idxno=316046" rel="noopener noreferrer" target="_blank">
-          <div>
-            <span class="news-row-date">12/22/2026 &middot; Seoul Focus</span>
-            <h3 class="news-row-title">교육부, 대한민국의 미래를 이끌 청년 인재, 2026년 대한민국 인재상 수여</h3>
-            <span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor"
-                stroke-width="2" viewbox="0 0 24 24" width="14">
-                <line x1="7" x2="17" y1="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg></span>
+        <a class="news-row" data-title="교육부, 대한민국의 미래를 이끌 청년 인재, 2026년 대한민국 인재상 수여" data-type="news" href="https://www.seoulfocus.kr/news/articleView.html?idxno=316046" rel="noopener noreferrer" target="_blank">
+          <div class="nr-row-text">
+            <span class="nr-date">12/22/2026 &middot; Seoul Focus</span>
+            <h3 class="nr-row-title">교육부, 대한민국의 미래를 이끌 청년 인재, 2026년 대한민국 인재상 수여</h3>
+            <span class="nr-more">Read More <svg aria-hidden="true" fill="none" height="10" viewbox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></span>
           </div>
-          <div class="news-row-media">
-            <figure class="news-thumb"><img class="is-portrait" alt="Minjae Kim" src="assets/news/minjae.jpg" loading="lazy" decoding="async" /></figure>
-          </div>
+          <figure class="nr-row-img"><img class="is-portrait" alt="Minjae Kim" decoding="async" loading="lazy" src="assets/news/minjae.jpg" /></figure>
         </a>
-        <a class="news-row" data-title="대한민국 인재상 시상식…국무총리상에 서울과학고 김민재 군"
-          href="https://www.yna.co.kr/view/AKR20261221139000530" rel="noopener noreferrer" target="_blank">
-          <div>
-            <span class="news-row-date">12/22/2026 &middot; Yonhap News</span>
-            <h3 class="news-row-title">대한민국 인재상 시상식…국무총리상에 서울과학고 김민재 군</h3>
-            <span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor"
-                stroke-width="2" viewbox="0 0 24 24" width="14">
-                <line x1="7" x2="17" y1="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg></span>
+        <a class="news-row" data-title="대한민국 인재상 시상식…국무총리상에 서울과학고 김민재 군" data-type="news" href="https://www.yna.co.kr/view/AKR20261221139000530" rel="noopener noreferrer" target="_blank">
+          <div class="nr-row-text">
+            <span class="nr-date">12/22/2026 &middot; Yonhap News</span>
+            <h3 class="nr-row-title">대한민국 인재상 시상식…국무총리상에 서울과학고 김민재 군</h3>
+            <span class="nr-more">Read More <svg aria-hidden="true" fill="none" height="10" viewbox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></span>
           </div>
-          <div class="news-row-media">
-            <figure class="news-thumb"><img class="is-portrait" alt="Minjae Kim" src="assets/news/minjae.jpg" loading="lazy" decoding="async" /></figure>
-          </div>
+          <figure class="nr-row-img"><img class="is-portrait" alt="Minjae Kim" decoding="async" loading="lazy" src="assets/news/minjae.jpg" /></figure>
         </a>
-        <a class="news-row" data-title="올림피아드 휩쓴 영재들 의사보다 과학자" href="https://n.news.naver.com/article/020/0003738722"
-          rel="noopener noreferrer" target="_blank">
-          <div>
-            <span class="news-row-date">08/05/2026 &middot; Dong-A Ilbo</span>
-            <h3 class="news-row-title">올림피아드 휩쓴 영재들 "의사보다 과학자"</h3>
-            <span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor"
-                stroke-width="2" viewbox="0 0 24 24" width="14">
-                <line x1="7" x2="17" y1="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg></span>
+        <a class="news-row" data-title="올림피아드 휩쓴 영재들 의사보다 과학자" data-type="news" href="https://n.news.naver.com/article/020/0003738722" rel="noopener noreferrer" target="_blank">
+          <div class="nr-row-text">
+            <span class="nr-date">08/05/2026 &middot; Dong-A Ilbo</span>
+            <h3 class="nr-row-title">올림피아드 휩쓴 영재들 "의사보다 과학자"</h3>
+            <span class="nr-more">Read More <svg aria-hidden="true" fill="none" height="10" viewbox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></span>
           </div>
-          <div class="news-row-media">
-            <figure class="news-thumb"><img alt="2026 International Olympiad medalists ceremony" src="assets/news/donga-20260805.jpg" loading="lazy" decoding="async" /></figure>
-          </div>
+          <figure class="nr-row-img"><img alt="2026 International Olympiad medalists ceremony" decoding="async" loading="lazy" src="assets/news/donga-20260805.jpg" /></figure>
         </a>
-        <a class="news-row" data-title="국제생물올림피아드 전원 금메달…한국 과학영재 저력"
-          href="https://www.yna.co.kr/view/AKR20260721047700017" rel="noopener noreferrer" target="_blank">
-          <div>
-            <span class="news-row-date">07/21/2026 &middot; Yonhap News</span>
-            <h3 class="news-row-title">국제생물올림피아드 전원 금메달…한국 과학영재 저력</h3>
-            <span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor"
-                stroke-width="2" viewbox="0 0 24 24" width="14">
-                <line x1="7" x2="17" y1="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg></span>
+        <a class="news-row" data-title="국제생물올림피아드 전원 금메달…한국 과학영재 저력" data-type="news" href="https://www.yna.co.kr/view/AKR20260721047700017" rel="noopener noreferrer" target="_blank">
+          <div class="nr-row-text">
+            <span class="nr-date">07/21/2026 &middot; Yonhap News</span>
+            <h3 class="nr-row-title">국제생물올림피아드 전원 금메달…한국 과학영재 저력</h3>
+            <span class="nr-more">Read More <svg aria-hidden="true" fill="none" height="10" viewbox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></span>
           </div>
-          <div class="news-row-media">
-            <figure class="news-thumb"><img alt="Korean team at the International Biology Olympiad" src="assets/news/yonhap-20260721.jpg" loading="lazy" decoding="async" /></figure>
-          </div>
+          <figure class="nr-row-img"><img alt="Korean team at the International Biology Olympiad" decoding="async" loading="lazy" src="assets/news/yonhap-20260721.jpg" /></figure>
         </a>
-        <a class="news-row" data-title="韓 과학영재에 세계가 깜짝…생물올림피아드 출전 4명 전원 금메달"
-          href="https://www.donga.com/news/It/article/all/20260721/134336191/1" rel="noopener noreferrer"
-          target="_blank">
-          <div>
-            <span class="news-row-date">07/21/2026 &middot; Dong-A Ilbo</span>
-            <h3 class="news-row-title">韓 과학영재에 세계가 깜짝…생물올림피아드 출전 4명 전원 금메달</h3>
-            <span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor"
-                stroke-width="2" viewbox="0 0 24 24" width="14">
-                <line x1="7" x2="17" y1="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg></span>
+        <a class="news-row" data-title="韓 과학영재에 세계가 깜짝…생물올림피아드 출전 4명 전원 금메달" data-type="news" href="https://www.donga.com/news/It/article/all/20260721/134336191/1" rel="noopener noreferrer" target="_blank">
+          <div class="nr-row-text">
+            <span class="nr-date">07/21/2026 &middot; Dong-A Ilbo</span>
+            <h3 class="nr-row-title">韓 과학영재에 세계가 깜짝…생물올림피아드 출전 4명 전원 금메달</h3>
+            <span class="nr-more">Read More <svg aria-hidden="true" fill="none" height="10" viewbox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></span>
           </div>
-          <div class="news-row-media">
-            <figure class="news-thumb"><img alt="Korean team at the International Biology Olympiad" src="assets/news/donga-20260721.jpg" loading="lazy" decoding="async" /></figure>
-          </div>
+          <figure class="nr-row-img"><img alt="Korean team at the International Biology Olympiad" decoding="async" loading="lazy" src="assets/news/donga-20260721.jpg" /></figure>
         </a>
-        <a class="news-row" data-title="韓 과학영재, 물리 이어 생물올림피아드서도 전원 金"
-          href="https://www.hankyung.com/article/2026072176751" rel="noopener noreferrer" target="_blank">
-          <div>
-            <span class="news-row-date">07/21/2026 &middot; Hankyung</span>
-            <h3 class="news-row-title">韓 과학영재, 물리 이어 생물올림피아드서도 전원 金</h3>
-            <span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor"
-                stroke-width="2" viewbox="0 0 24 24" width="14">
-                <line x1="7" x2="17" y1="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg></span>
+        <a class="news-row" data-title="韓 과학영재, 물리 이어 생물올림피아드서도 전원 金" data-type="news" href="https://www.hankyung.com/article/2026072176751" rel="noopener noreferrer" target="_blank">
+          <div class="nr-row-text">
+            <span class="nr-date">07/21/2026 &middot; Hankyung</span>
+            <h3 class="nr-row-title">韓 과학영재, 물리 이어 생물올림피아드서도 전원 金</h3>
+            <span class="nr-more">Read More <svg aria-hidden="true" fill="none" height="10" viewbox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></span>
           </div>
-          <div class="news-row-media">
-            <figure class="news-thumb"><img alt="Korean team at the International Biology Olympiad" src="assets/news/hankyung-20260721.jpg" loading="lazy" decoding="async" /></figure>
-          </div>
+          <figure class="nr-row-img"><img alt="Korean team at the International Biology Olympiad" decoding="async" loading="lazy" src="assets/news/hankyung-20260721.jpg" /></figure>
         </a>
-        <a class="news-row" data-title="국제생물올림피아드 한국 대표 전원 금메달 쾌거"
-          href="https://www.chosun.com/economy/science/2026/07/21/OQN7LLECXJEJLKXXWLRJIOJRHI/" rel="noopener noreferrer"
-          target="_blank">
-          <div>
-            <span class="news-row-date">07/21/2026 &middot; Chosun Ilbo</span>
-            <h3 class="news-row-title">국제생물올림피아드 한국 대표 전원 금메달 쾌거</h3>
-            <span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor"
-                stroke-width="2" viewbox="0 0 24 24" width="14">
-                <line x1="7" x2="17" y1="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg></span>
+        <a class="news-row" data-title="국제생물올림피아드 한국 대표 전원 금메달 쾌거" data-type="news" href="https://www.chosun.com/economy/science/2026/07/21/OQN7LLECXJEJLKXXWLRJIOJRHI/" rel="noopener noreferrer" target="_blank">
+          <div class="nr-row-text">
+            <span class="nr-date">07/21/2026 &middot; Chosun Ilbo</span>
+            <h3 class="nr-row-title">국제생물올림피아드 한국 대표 전원 금메달 쾌거</h3>
+            <span class="nr-more">Read More <svg aria-hidden="true" fill="none" height="10" viewbox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></span>
           </div>
-          <div class="news-row-media">
-            <figure class="news-thumb"><img alt="Korean team at the International Biology Olympiad" src="assets/news/chosun-20260721.jpg" loading="lazy" decoding="async" /></figure>
-          </div>
+          <figure class="nr-row-img"><img alt="Korean team at the International Biology Olympiad" decoding="async" loading="lazy" src="assets/news/chosun-20260721.jpg" /></figure>
         </a>
-        <a class="news-row" data-title="한 과학영재의 자체 발광 식물 연구 일기" href="https://www.dongascience.com/ko/news/64950"
-          rel="noopener noreferrer" target="_blank">
-          <div>
-            <span class="news-row-date">04/20/2024 &middot; Dongascience</span>
-            <h3 class="news-row-title">한 과학영재의 자체 발광 식물 연구 일기</h3>
-            <span class="newsroom-readmore">Read More <svg fill="none" height="14" stroke="currentColor"
-                stroke-width="2" viewbox="0 0 24 24" width="14">
-                <line x1="7" x2="17" y1="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg></span>
+        <a class="news-row" data-title="한 과학영재의 자체 발광 식물 연구 일기" data-type="news" href="https://www.dongascience.com/ko/news/64950" rel="noopener noreferrer" target="_blank">
+          <div class="nr-row-text">
+            <span class="nr-date">04/20/2024 &middot; Dongascience</span>
+            <h3 class="nr-row-title">한 과학영재의 자체 발광 식물 연구 일기</h3>
+            <span class="nr-more">Read More <svg aria-hidden="true" fill="none" height="10" viewbox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></span>
           </div>
-          <div class="news-row-media">
-            <figure class="news-thumb"><img alt="Autoluminescent plant research feature" src="assets/news/dongascience.jpg" loading="lazy" decoding="async" /></figure>
-          </div>
+          <figure class="nr-row-img"><img alt="Autoluminescent plant research feature" decoding="async" loading="lazy" src="assets/news/dongascience.jpg" /></figure>
         </a>
       </div>
-      <p class="newsroom-empty" id="newsroom-empty">No articles match your search.</p>
-    </div>
-  </section>
+      <p class="nr-empty" id="newsroom-empty">No articles match your search.</p>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">
@@ -613,19 +513,29 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const search = document.getElementById('newsroom-search');
-      const rows = document.querySelectorAll('.news-row');
+      const rows = [...document.querySelectorAll('.news-row')];
+      const tabs = [...document.querySelectorAll('.nr-tab')];
       const empty = document.getElementById('newsroom-empty');
-      if (!search) return;
-      search.addEventListener('input', () => {
-        const term = search.value.toLowerCase();
+      let filter = 'all';
+      const apply = () => {
+        const term = search.value.trim().toLowerCase();
         let visible = 0;
         rows.forEach(row => {
-          const match = row.dataset.title.toLowerCase().includes(term);
-          row.style.display = match ? '' : 'none';
-          if (match) visible++;
+          const typeOk = filter === 'all' || row.dataset.type === filter;
+          const textOk = !term || row.textContent.toLowerCase().includes(term) || (row.dataset.title || '').toLowerCase().includes(term);
+          const show = typeOk && textOk;
+          row.style.display = show ? '' : 'none';
+          if (show) visible++;
         });
-        empty.style.display = visible === 0 ? 'block' : 'none';
-      });
+        empty.textContent = term ? 'No articles match your search.' : 'No articles yet.';
+        empty.style.display = visible ? 'none' : 'block';
+      };
+      tabs.forEach(tab => tab.addEventListener('click', () => {
+        filter = tab.dataset.filter;
+        tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+        apply();
+      }));
+      search.addEventListener('input', apply);
     });
   </script>
 </body>
