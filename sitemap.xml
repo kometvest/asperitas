@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://asperitas.bio/</loc></url>
+  <url><loc>https://asperitas.bio/library-of-life.html</loc></url>
+  <url><loc>https://asperitas.bio/build-the-library.html</loc></url>
   <url><loc>https://asperitas.bio/mission.html</loc></url>
   <url><loc>https://asperitas.bio/technology-biodiversity.html</loc></url>
   <url><loc>https://asperitas.bio/technology-ai.html</loc></url>

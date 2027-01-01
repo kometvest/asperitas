@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Build the Library | Asperitas</title>
+<meta content="PT—2. The living collection, species records, AI and engineering loop behind Asperitas." name="description"/>
+<link href="https://asperitas.bio/build-the-library.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Asperitas" property="og:site_name"/>
+<meta content="Build the Library | Asperitas" property="og:title"/>
+<meta content="PT—2. The living collection, species records, AI and engineering loop behind Asperitas." property="og:description"/>
+<meta content="https://asperitas.bio/build-the-library.html" property="og:url"/>
+<meta content="https://asperitas.bio/assets/essays/poison-frog.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@asperitasbio" name="twitter:site"/>
+<meta content="Build the Library | Asperitas" name="twitter:title"/>
+<meta content="PT—2. The living collection, species records, AI and engineering loop behind Asperitas." name="twitter:description"/>
+<meta content="https://asperitas.bio/assets/essays/poison-frog.jpg" name="twitter:image"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/essay.css" rel="stylesheet"/>
+<link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
+<script src="js/analytics.js"></script>
+</head>
+<body class="es-page page-dark-header">
+<header class="header">
+<div class="container header-container">
+<a class="logo-link" href="index.html">
+<img alt="Asperitas Logo" class="logo-img" src="assets/logo-horizontal-white.png"/>
+</a>
+<button aria-label="Toggle navigation" class="mobile-nav-toggle" id="mobile-toggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<ul class="nav-menu" id="nav-menu">
+<li><a class="nav-link" href="technology-biodiversity.html">Biodiversity</a></li>
+<li class="nav-item-dropdown vertical-item">
+<a class="nav-link" href="technology-ai.html">AI</a>
+<div class="vertical-panel">
+<div class="container vertical-panel-inner vertical-panel-inner-2col">
+<div class="vertical-panel-col vertical-panel-desc">
+<span class="company-panel-heading scramble-text">AI</span>
+<p class="company-panel-desc">AI that reads biological data and research papers to find what is worth building.</p>
+</div>
+<div class="vertical-panel-col vertical-products-col static-visible">
+<span class="company-panel-label scramble-text">Research</span>
+<ul class="vertical-products-list">
+<li><a href="technology-ai.html#labeling"><span class="scramble-text">Context Labeling</span></a></li>
+<li><a href="technology-ai.html#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
+<li><a href="technology-ai.html#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
+<li><a href="technology-ai.html#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+<li class="nav-item-dropdown vertical-item">
+<a class="nav-link" href="research-therapeutics.html">Pharma</a>
+<div class="vertical-panel">
+<div class="container vertical-panel-inner">
+<div class="vertical-panel-col vertical-panel-desc">
+<span class="company-panel-heading scramble-text">Pharma</span>
+<p class="company-panel-desc">New medicines inspired by molecules that wild species already make.</p>
+</div>
+<div class="vertical-panel-col">
+<span class="company-panel-label scramble-text">Pharma</span>
+<ul class="vertical-tech-list">
+<li>Vaccine</li>
+<li class="tech-item-has-products">Epigenetic Therapy</li>
+</ul>
+</div>
+<div class="vertical-panel-col vertical-products-col">
+<span class="company-panel-label scramble-text">Products</span>
+<ul class="vertical-products-list">
+<li class="scramble-text">t-Degron Therapy</li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+<li class="nav-item-dropdown vertical-item">
+<a class="nav-link" href="research-environment.html">Environment</a>
+<div class="vertical-panel">
+<div class="container vertical-panel-inner">
+<div class="vertical-panel-col vertical-panel-desc">
+<span class="company-panel-heading scramble-text">Environment</span>
+<p class="company-panel-desc">Biology that cleans up, monitors and restores the natural environment.</p>
+</div>
+<div class="vertical-panel-col">
+<span class="company-panel-label scramble-text">Environment</span>
+<ul class="vertical-tech-list">
+<li class="tech-item-has-products">Bioplastic</li>
+<li>Biofuel</li>
+<li>Biocatalysts &amp; Biomaterials</li>
+</ul>
+</div>
+<div class="vertical-panel-col vertical-products-col">
+<span class="company-panel-label scramble-text">Products</span>
+<ul class="vertical-products-list">
+<li><a href="biopatch.html"><span class="scramble-text">Biopatch</span></a></li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+<li class="nav-item-dropdown vertical-item">
+<a class="nav-link" href="research-food-agriculture.html">Food &amp; Agriculture</a>
+<div class="vertical-panel">
+<div class="container vertical-panel-inner">
+<div class="vertical-panel-col vertical-panel-desc">
+<span class="company-panel-heading scramble-text">Food &amp; Agriculture</span>
+<p class="company-panel-desc">Plants that grow in harsh places, and plants with new traits such as their own light.</p>
+</div>
+<div class="vertical-panel-col">
+<span class="company-panel-label scramble-text">Food &amp; Agriculture</span>
+<ul class="vertical-tech-list">
+<li class="tech-item-has-products">Autoluminescent Plant</li>
+<li>Lunar Regolith Cultivation</li>
+<li>Precision Fermentation</li>
+</ul>
+</div>
+<div class="vertical-panel-col vertical-products-col">
+<span class="company-panel-label scramble-text">Products</span>
+<ul class="vertical-products-list">
+<li><a href="research-food-agriculture.html#vitraya"><span class="scramble-text">VITRAYA</span></a></li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+</ul>
+<div class="nav-item-dropdown company-item">
+<span class="nav-link company-trigger active">Company <span class="company-plus">+</span></span>
+<div class="company-panel">
+<div class="container company-panel-inner">
+<div class="company-panel-col company-panel-brand">
+<span class="company-panel-heading scramble-text">Asperitas Bioscience</span>
+<p class="company-panel-desc">Asperitas Inc. is a synthetic biology company. We find useful traits in rare, little-studied species and turn them into new products.</p>
+<div class="company-panel-contact">
+<span class="company-panel-label scramble-text">Contact</span>
+<a href="mailto:business@asperitas.bio">business@asperitas.bio</a>
+</div>
+<div class="company-panel-social">
+<span class="company-panel-label scramble-text">Social</span>
+<div class="company-social-links">
+<a href="https://x.com/asperitasbio" rel="noopener noreferrer" target="_blank">X</a>
+<a href="https://www.youtube.com/channel/UC_bVzHAuptraVmTzlAqN8Nw" rel="noopener noreferrer" target="_blank">YT</a>
+<a href="https://www.instagram.com/asperitasbio" rel="noopener noreferrer" target="_blank">IG</a>
+<a href="https://www.linkedin.com/company/asperitasbio/" rel="noopener noreferrer" target="_blank">LI</a>
+</div>
+</div>
+</div>
+<div class="company-panel-col">
+<span class="company-panel-label scramble-text">Company</span>
+<ul class="company-panel-list">
+<li><a href="mission.html">Mission</a></li>
+<li><a href="newsroom.html">Newsroom</a></li>
+<li><a href="leadership.html">Leadership</a></li>
+<li><a href="store.html">Store</a></li>
+</ul>
+</div>
+<div class="company-panel-col">
+<span class="company-panel-label scramble-text">Work with us</span>
+<ul class="company-panel-list">
+<li><a href="careers.html">Careers</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div aria-hidden="true" class="es-progress"></div>
+<div aria-hidden="true" class="es-side"></div>
+<button aria-label="Pause animations" aria-pressed="false" class="es-pause" type="button"><svg aria-hidden="true" class="i-pause" fill="none" viewBox="0 0 12 12"><path d="M3.5 1.5v9M8.5 1.5v9" stroke="currentColor" stroke-width="1.6"/></svg><svg aria-hidden="true" class="i-play" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
+<main class="es-main">
+
+<!-- PT—00 Cover -->
+<section class="es-cover is-dark" data-side="Introduction|PT.0">
+<div class="es-cover-art" aria-hidden="true"><canvas id="cover-dots"></canvas></div>
+<div class="es-pt es-r">PT—00/<br/>04</div>
+<div class="es-cover-side">
+<div>
+<span class="es-mono es-r" style="display:block">Technology doc.</span>
+<p class="es-r">Reading nature's chemistry starts with having nature in hand.</p>
+<p class="es-r">This is what Asperitas has built, and how we intend to use it.</p>
+</div>
+<a aria-label="Start reading" class="es-arrow-link" href="#pt1"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</div>
+<h1 class="es-lines"><span class="es-line"><span>Build the</span></span><span class="es-line"><span>Library</span></span></h1>
+</section>
+
+<!-- PT—1 -->
+<section class="es-part photo" id="pt1" data-side="A living collection|PT.1">
+<div aria-hidden="true" class="es-part-bg" data-speed="0.35"><img alt="" src="assets/essays/madagascar.jpg" style="object-position:50% 30%"/></div>
+<div class="es-pt">PT—01/<br/>04</div>
+<div class="es-part-name">Build the Library</div>
+<div class="es-part-big" aria-hidden="true">PT—1</div>
+<p class="es-part-tag es-r">It starts with living organisms, not a database</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>A Living</span></span><span class="es-line"><span>Collection</span></span></h2>
+<a aria-label="Read part 1" class="es-arrow-link" href="#s1"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec" id="s1" data-side="A living collection|PT.1">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>A living</span></span><span class="es-line"><span>collection</span></span></h2>
+<div class="es-body es-r">
+<p>Most biotech companies begin with a database. Asperitas begins with animals, plants and fungi. Long before the company existed, our founders were importing, keeping and breeding rare reptiles and amphibians, learning the slow craft of keeping difficult species alive, and building relationships with breeders and licensed exporters around the world.</p>
+<p>That network is now the foundation of the company. It lets us work with species that most laboratories will never see, sourced legally and with CITES permits where they are required.</p>
+</div>
+
+<div class="es-gap"></div>
+<figure class="es-fig es-graphic es-r" id="worldmap">
+<div class="es-map"><canvas aria-label="Map: sourcing regions in the Americas, Africa, Europe and Australia, connected by animated arcs to the Asperitas vivarium in Korea." role="img"></canvas>
+<div class="es-map-legend"><span>Sourcing region</span><span class="hub">Asperitas, Korea</span></div></div>
+<div class="es-map-list">
+<button data-lat="55" data-lon="-97" data-note="Reptiles and amphibians" type="button">Canada</button>
+<button data-lat="38.5" data-lon="-98" data-note="Partner breeders" type="button">United States</button>
+<button data-lat="23.6" data-lon="-102.5" data-note="Reptiles and amphibians" type="button">Mexico</button>
+<button data-lat="18.07" data-lon="-63.05" data-note="Partner breeders" type="button">Caribbean</button>
+<button data-lat="-9.2" data-lon="-75" data-note="Reptiles and amphibians" type="button">Peru</button>
+<button data-lat="8.6" data-lon="0.9" data-note="Partner breeders" type="button">West Africa</button>
+<button data-lat="-2.9" data-lon="23.6" data-note="Partner breeders" type="button">Central Africa</button>
+<button data-lat="-18.77" data-lon="46.87" data-note="Reptiles and amphibians" type="button">Madagascar</button>
+<button data-lat="50.5" data-lon="8.5" data-note="Partner breeders" type="button">Europe</button>
+<button data-lat="-25" data-lon="134" data-note="Partner breeders" type="button">Australia</button>
+</div>
+<figcaption class="es-cap"><span><b>[FIG.1]</b>Where our species come from</span><span>Hover a region to trace its route</span><span><b>Map:</b>Natural Earth, public domain</span></figcaption>
+</figure>
+
+<div class="es-gap"></div>
+<div class="es-two">
+<figure class="es-fig tall es-r">
+<div class="es-media"><img alt="Terrariums, plants and enclosures on shelves in the Asperitas vivarium" data-scale="1.08" data-speed="0.12" loading="lazy" src="assets/dajeon.jpg"/></div>
+<figcaption class="es-cap"><span><b>[FIG.2]</b>The Asperitas vivarium</span><span>Daejeon, Korea</span></figcaption>
+</figure>
+<div class="es-col es-r">
+<p>In Daejeon, the collection lives in climate-controlled enclosures built around each species' habitat: humidity for rainforest frogs, dry heat for desert reptiles, tissue culture for plants.</p>
+<p>Keeping a species alive is the first step. Breeding it is the second. Our breeding work, including with internationally endangered species, means research never has to depend on taking more animals from the wild.</p>
+<p>A living collection also does something a database cannot. It can be observed again, sampled again and sequenced again as our questions change.</p>
+</div>
+</div>
+
+<div class="es-gap"></div>
+<div class="es-three">
+<div class="es-r"><span class="k">01</span><div class="glyph"><img alt="Dyeing poison frog" loading="lazy" src="assets/essays/poison-frog.jpg" style="width:100%;height:100%;object-fit:cover"/></div><h3>Source</h3><p>Licensed partners in the regions where the species live, with the permits the law requires.</p></div>
+<div class="es-r"><span class="k">02</span><div class="glyph"><img alt="Poison dart frogs in the Asperitas collection" loading="lazy" src="assets/ai-structure.png" style="width:100%;height:100%;object-fit:cover"/></div><h3>Keep</h3><p>Enclosures tuned to each species, and the husbandry knowledge to keep them healthy for years.</p></div>
+<div class="es-r"><span class="k">03</span><div class="glyph"><img alt="Plants growing in sealed glass jars" loading="lazy" src="assets/home/biodiversity.jpg" style="width:100%;height:100%;object-fit:cover;object-position:80% 50%"/></div><h3>Breed</h3><p>Breeding programmes, including for endangered species, so the collection grows without drawing on the wild.</p></div>
+</div>
+</div>
+</section>
+
+<!-- PT—2 -->
+<section class="es-part sand" id="pt2" data-side="Every species, a record|PT.2">
+<div class="es-pt">PT—02/<br/>04</div>
+<div class="es-part-name">Build the Library</div>
+<div class="es-part-big vert" aria-hidden="true">PT—2</div>
+<p class="es-part-tag es-r">From organism to data that lasts</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>Every Species,</span></span><span class="es-line"><span>a Record</span></span></h2>
+<a aria-label="Read part 2" class="es-arrow-link" href="#s2"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec" id="s2" data-side="Every species, a record|PT.2">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>Every species,</span></span><span class="es-line"><span>a record</span></span></h2>
+<div class="es-body es-r">
+<p>A species in a tank is not yet useful to science. What makes it useful is a record: what it is, where it came from, how it lives, what its genes encode and which molecules it makes. We build that record for the organisms we keep, and we keep adding to it as we learn more.</p>
+<p>The context matters as much as the sequence. A poison frog raised in captivity, fed on ordinary insects, carries almost none of the toxins of its wild relatives, because it takes them from its diet. A sequence alone would never tell you that.</p>
+</div>
+
+<div class="es-gap"></div>
+<div class="es-graphic" id="record">
+<div class="es-tabs es-r" role="tablist">
+<button aria-selected="true" class="es-tab" data-spec="0" role="tab" type="button">Dyeing poison frog</button>
+<button aria-selected="false" class="es-tab" data-spec="1" role="tab" type="button">Glowing mushroom</button>
+<button aria-selected="false" class="es-tab" data-spec="2" role="tab" type="button">Water hyacinth</button>
+</div>
+<div class="es-record es-r">
+<div>
+<div class="es-record-img">
+<img alt="Dyeing poison frog, Dendrobates tinctorius" class="on" src="assets/essays/poison-frog.jpg"/>
+<img alt="Glowing mushroom, Mycena chlorophos" src="assets/essays/mycena.jpg"/>
+<img alt="Water hyacinth, Eichhornia crassipes" src="assets/essays/hyacinth.jpg"/>
+<span aria-hidden="true" class="scan"></span>
+</div>
+<div class="es-genome"><canvas aria-hidden="true" id="genome"></canvas></div>
+</div>
+<dl aria-live="polite">
+<div><dt>Species</dt><dd></dd></div>
+<div><dt>Native range</dt><dd></dd></div>
+<div><dt>Lives in</dt><dd></dd></div>
+<div><dt>Notable chemistry</dt><dd></dd></div>
+<div><dt>Why it matters</dt><dd></dd></div>
+<div><dt>Status</dt><dd></dd></div>
+</dl>
+</div>
+<script type="application/json">[
+["Dendrobates tinctorius", "Guiana Shield, northeastern South America", "Rainforest floor, near streams", "Skin alkaloids, taken up from the insects it eats", "A starting point for pain relief that does not work like opioids", "CITES Appendix II"],
+["Mycena chlorophos", "Tropical Asia and the Pacific", "Decaying wood on the forest floor", "A light-making pathway that recycles its own fuel", "The kind of pathway behind plants that glow on their own", "Not listed"],
+["Eichhornia crassipes", "Amazon basin, South America", "Still fresh water; invasive across the tropics", "Fast-growing biomass rich in cellulose", "With seaweed alginate, a raw material for wound patches", "Listed among the world's worst invasive species"]
+]</script>
+<div class="es-cap" style="margin-top:14px"><span><b>[FIG.3]</b>A record, being written</span><span>Choose a species. The lens over the genome marks annotated genes</span><span><b>Images:</b>Wikimedia Commons, see credits below</span></div>
+</div>
+
+<div class="es-gap"></div>
+<p class="es-quote es-r">A sequence tells you what an organism could make. Context tells you why it makes it, and when.</p>
+</div>
+</section>
+
+<!-- PT—3 -->
+<section class="es-part night" id="pt3" data-side="Reading with AI|PT.3">
+<div class="es-pt">PT—03/<br/>04</div>
+<div class="es-part-name">Build the Library</div>
+<div class="es-part-big" aria-hidden="true">PT—3</div>
+<p class="es-part-tag es-r">AI that understands where data came from</p>
+<h2 class="es-part-h1 es-lines" style="color:#fff"><span class="es-line"><span>Reading</span></span><span class="es-line"><span>with AI</span></span></h2>
+<a aria-label="Read part 3" class="es-arrow-link" href="#s3" style="color:#fff"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec dark" id="s3" data-side="Reading with AI|PT.3">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>Reading</span></span><span class="es-line"><span>with AI</span></span></h2>
+<div class="es-body es-r">
+<p>Our AI work is built for one job: connecting what an organism is to what it could become. It reads genomic and biological data alongside the scientific literature, keeps track of the context each fact came from, and weighs the evidence behind every claim before it points to a trait worth building.</p>
+<p>The result is a map from species to products, one that grows with every organism we record.</p>
+</div>
+<div class="es-gap s"></div>
+<figure class="es-fig es-net es-graphic es-r" id="net">
+<script type="application/json">{
+"label": "Network linking species to traits, molecules and products.",
+"heads": ["Species", "Trait", "Pathway or molecule", "Where it goes"],
+"nodes": [
+{"id":"frog","c":0,"t":"Poison dart frogs"},{"id":"fungi","c":0,"t":"Glowing fungi"},{"id":"hyac","c":0,"t":"Water hyacinth"},{"id":"algae","c":0,"t":"Brown seaweed"},{"id":"extr","c":0,"t":"Extremophiles"},
+{"id":"t1","c":1,"t":"Skin alkaloids"},{"id":"t2","c":1,"t":"Bioluminescence"},{"id":"t3","c":1,"t":"Fast-growing biomass"},{"id":"t4","c":1,"t":"Gel-forming sugars"},{"id":"t5","c":1,"t":"Stress tolerance"},
+{"id":"m1","c":2,"t":"Alkaloid pathways"},{"id":"m2","c":2,"t":"Fungal light pathway"},{"id":"m3","c":2,"t":"Cellulose"},{"id":"m4","c":2,"t":"Alginate"},{"id":"m5","c":2,"t":"Protective proteins"},
+{"id":"p1","c":3,"t":"Non-opioid pain relief"},{"id":"p2","c":3,"t":"VITRAYA glowing plant"},{"id":"p3","c":3,"t":"Biopatch wound gel"},{"id":"p4","c":3,"t":"Crops for lunar soil"}
+],
+"edges": [["frog","t1"],["t1","m1"],["m1","p1"],["fungi","t2"],["t2","m2"],["m2","p2"],["hyac","t3"],["t3","m3"],["m3","p3"],["algae","t4"],["t4","m4"],["m4","p3"],["extr","t5"],["t5","m5"],["m5","p4"]]
+}</script>
+<figcaption class="es-cap"><span><b>[FIG.4]</b>From species to product</span><span>Hover or tap a species to follow its path</span><span><b>Graphic:</b>Asperitas</span></figcaption>
+</figure>
+
+<div class="es-gap"></div>
+<div class="es-acc" style="border-color:rgba(255,255,255,.25)">
+<div class="es-acc-row es-r" style="border-color:rgba(255,255,255,.25)"><button aria-expanded="false" class="es-acc-btn" type="button"><span class="n">01</span><span class="t">Biological Context Labeling</span><span aria-hidden="true" class="pm"></span></button><div class="es-acc-body"><div><p>Scientific literature turned into AI-ready data, with its context intact: which organism, which conditions, which experiment.</p></div></div></div>
+<div class="es-acc-row es-r" style="border-color:rgba(255,255,255,.25)"><button aria-expanded="false" class="es-acc-btn" type="button"><span class="n">02</span><span class="t">Reasoning Intelligence</span><span aria-hidden="true" class="pm"></span></button><div class="es-acc-body"><div><p>How expert biologists decide what to try next, captured so it can be reused across problems.</p></div></div></div>
+<div class="es-acc-row es-r" style="border-color:rgba(255,255,255,.25)"><button aria-expanded="false" class="es-acc-btn" type="button"><span class="n">03</span><span class="t">Evidence Engine</span><span aria-hidden="true" class="pm"></span></button><div class="es-acc-body"><div><p>Every answer tied to the evidence behind it, so a suggestion can be checked before anything is built.</p></div></div></div>
+<div class="es-acc-row es-r" style="border-color:rgba(255,255,255,.25)"><button aria-expanded="false" class="es-acc-btn" type="button"><span class="n">04</span><span class="t">FedPSMA</span><span aria-hidden="true" class="pm"></span></button><div class="es-acc-body"><div><p>Federated learning for medical imaging: models trained across separate data sources without moving patient data.</p></div></div></div>
+</div>
+<div class="es-gap s"></div>
+<figure class="es-fig wide es-r">
+<div class="es-media" style="background:#000"><img alt="PET/CT scans from the FedPSMA study" data-scale="1.08" data-speed="0.1" loading="lazy" src="assets/home/fedpsma.jpg" style="object-fit:contain"/></div>
+<figcaption class="es-cap"><span><b>[FIG.5]</b>FedPSMA</span><span>Lesion segmentation compared across imaging domains</span><span><b>Figure:</b>Asperitas research</span></figcaption>
+</figure>
+<div class="es-gap s"></div>
+<div style="text-align:right"><a class="es-more" href="technology-ai.html"><span>More on Asperitas AI</span> ↗</a></div>
+</div>
+</section>
+
+<!-- PT—4 -->
+<section class="es-part stone" id="pt4" data-side="Design, build, test, learn|PT.4">
+<div class="es-pt">PT—04/<br/>04</div>
+<div class="es-part-name">Build the Library</div>
+<div class="es-part-big vert" aria-hidden="true">PT—4</div>
+<p class="es-part-tag es-r">From a promising trait to a product</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>Design, Build,</span></span><span class="es-line"><span>Test, Learn</span></span></h2>
+<a aria-label="Read part 4" class="es-arrow-link" href="#s4"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec" id="s4" data-side="Design, build, test, learn|PT.4">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>Design, build,</span></span><span class="es-line"><span>test, learn</span></span></h2>
+<div class="es-two">
+<div class="es-cycle es-graphic es-r" id="cycle">
+<svg aria-label="A cycle of four steps: design, build, test, learn." role="img"></svg>
+<script type="application/json">[{"t":"Design","d":"Choose the trait and plan the DNA"},{"t":"Build","d":"Write the DNA into a living cell"},{"t":"Test","d":"Measure what the cell makes"},{"t":"Learn","d":"Feed the results into the next design"}]</script>
+</div>
+<div class="es-col es-r">
+<p>Every trait we choose goes through the same loop that drives all of synthetic biology. We design the genetic change, build it into a microbe or a plant, test what it makes, and learn from the result.</p>
+<p>What makes our loop different is where it starts. Because the trait comes from an organism we keep and have recorded, we can go back to the source whenever a design behaves unexpectedly: observe it again, sample it again, and ask a better question.</p>
+<p>That is how a glow in a mushroom becomes a glowing plant, and how seaweed becomes a wound dressing.</p>
+</div>
+</div>
+
+<div class="es-gap"></div>
+<h3 class="es-lines" style="font-size:clamp(40px,4.4vw,64px);font-weight:500;letter-spacing:-0.04em;line-height:1;margin-bottom:40px"><span class="es-line"><span>What we are building</span></span></h3>
+<div class="es-products">
+<a class="es-product es-r" href="research-food-agriculture.html#vitraya"><span class="k">Food &amp; Agriculture · Product</span><div class="media"><img alt="VITRAYA, a purple autoluminescent flower" loading="lazy" src="assets/flower-purple.jpg"/></div><h4>VITRAYA</h4><p>Plants that glow on their own, using a light-making pathway found in fungi.</p></a>
+<a class="es-product es-r" href="biopatch.html" style="transition-delay:.06s"><span class="k">Environment · Product</span><div class="media"><img alt="Kelp forest" loading="lazy" src="assets/essays/kelp.jpg"/></div><h4>Biopatch</h4><p>A soft gel made from seaweed and water plants that protects a wound while it heals.</p></a>
+<a class="es-product es-r" href="research-therapeutics.html" style="transition-delay:.12s"><span class="k">Pharma · Research</span><div class="media"><img alt="Dyeing poison frog" loading="lazy" src="assets/essays/poison-frog.jpg"/></div><h4>Pain relief from frogs</h4><p>Studying poison frog toxins as a route to strong painkillers that are not opioids.</p></a>
+<a class="es-product es-r" href="research-therapeutics.html"><span class="k">Pharma · Product</span><div class="media"><canvas aria-hidden="true" data-gfx="degron"></canvas></div><h4>t-Degron Therapy</h4><p>Tools that switch specific genes on or off, and keep them that way.</p></a>
+<a class="es-product es-r" href="research-food-agriculture.html" style="transition-delay:.06s"><span class="k">Food &amp; Agriculture · Research</span><div class="media"><canvas aria-hidden="true" data-gfx="lunar"></canvas></div><h4>Lunar soil crops</h4><p>Tougher plants for low gravity and high radiation, using genes from organisms that survive the harshest places on Earth.</p></a>
+<a class="es-product es-r" href="research-food-agriculture.html" style="transition-delay:.12s"><span class="k">Food &amp; Agriculture · In development</span><div class="media"><canvas aria-hidden="true" data-gfx="ferment"></canvas></div><h4>Precision fermentation</h4><p>New proteins and food ingredients made by microbes.</p></a>
+</div>
+</div>
+</section>
+
+<div class="es-band" aria-hidden="true"><div class="es-band-track">Source <span>—</span> Keep <span>—</span> Record <span>—</span> Read <span>—</span> Build <span>—</span> Source <span>—</span> Keep <span>—</span> Record <span>—</span> Read <span>—</span> Build <span>—</span>&nbsp;Source <span>—</span> Keep <span>—</span> Record <span>—</span> Read <span>—</span> Build <span>—</span> Source <span>—</span> Keep <span>—</span> Record <span>—</span> Read <span>—</span> Build <span>—</span>&nbsp;</div></div>
+
+<section class="es-bleed" data-side="What comes next|PT.4">
+<img alt="Bioluminescent mushrooms glowing green in the dark" data-speed="0.25" loading="lazy" src="assets/essays/mycena.jpg"/>
+<span class="es-bleed-cap">Mycena chlorophos · Image: Anonymous Powered, CC BY-SA 3.0</span>
+<p class="es-bleed-text es-lines"><span class="es-line"><span>Every species we keep is a book</span></span><span class="es-line"><span>we can open again.</span></span><span class="es-line"><span>We are building the library.</span></span></p>
+</section>
+
+<section class="es-sec" data-side="Work with us|PT.4">
+<div class="es-wrap">
+<div class="es-two">
+<p class="es-stat es-r" style="font-size:clamp(36px,4.4vw,64px)">Build it with us.</p>
+<div class="es-col es-r">
+<p>We work with researchers, companies and institutions who want access to species, data or engineered traits that do not exist anywhere else.</p>
+<p style="margin-top:28px"><a class="es-more" href="mailto:business@asperitas.bio"><span>business@asperitas.bio</span> ↗</a></p>
+</div>
+</div>
+<div class="es-gap s"></div>
+<div class="es-cap" style="grid-template-columns:1fr 2fr">
+<span><b>Image credits</b>Wikimedia Commons, unless noted</span>
+<span style="line-height:1.5">
+<a href="https://commons.wikimedia.org/wiki/File:Baobabs,_Spiny_Forest,_Madagascar_(21412073099).jpg" rel="noopener" target="_blank">Madagascar spiny forest</a>: Rod Waddington, CC BY-SA 2.0 ·
+<a href="https://commons.wikimedia.org/wiki/File:Dendrobates_azureus_(Dendrobates_tinctorius)_Edit.jpg" rel="noopener" target="_blank">Dyeing poison frog</a>: Michael Gäbler, CC BY 3.0 ·
+<a href="https://commons.wikimedia.org/wiki/File:Mycena_chlorophos.jpg" rel="noopener" target="_blank">Mycena chlorophos</a>: Anonymous Powered, CC BY-SA 3.0 ·
+<a href="https://commons.wikimedia.org/wiki/File:Eichhornia_crassipes.jpg" rel="noopener" target="_blank">Water hyacinth</a>: Katia, CC BY 2.0 ·
+<a href="https://commons.wikimedia.org/wiki/File:Kelp_forest_Cojo_Anchorage.PNG" rel="noopener" target="_blank">Kelp forest</a>: Robert Schwemmer / NOAA, public domain ·
+World map: Natural Earth, public domain · Vivarium, frogs, VITRAYA and FedPSMA: Asperitas
+</span>
+</div>
+</div>
+</section>
+
+<a class="es-next" href="library-of-life.html">
+<span class="es-pt">Back to · PT—1</span>
+<span class="es-next-title">The Unread<br/>Library of Life →</span>
+<span class="es-next-links"><span class="es-more"><span>Why synthetic biology needs biodiversity</span></span></span>
+<span class="es-next-img"><img alt="" loading="lazy" src="assets/essays/jellyfish.jpg"/></span>
+</a>
+
+</main>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-logo-col">
+<img alt="Asperitas Logo" class="footer-logo" src="assets/logo-horizontal-white.png"/>
+</div>
+<div class="footer-company-col">
+<span class="footer-col-title">Company</span>
+<ul class="footer-link-list">
+<li><a href="mission.html">Mission</a></li>
+<li><a href="newsroom.html">Newsroom</a></li>
+<li><a href="leadership.html">Leadership</a></li>
+<li><a href="store.html">Store</a></li>
+</ul>
+</div>
+<div class="footer-work-col">
+<span class="footer-col-title">Work With Us</span>
+<ul class="footer-link-list">
+<li><a href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="footer-social-col">
+<span class="footer-col-title">Social</span>
+<ul class="footer-link-list">
+<li><a href="https://x.com/asperitasbio" rel="noopener noreferrer" target="_blank">X</a></li>
+<li><a href="https://www.youtube.com/channel/UC_bVzHAuptraVmTzlAqN8Nw" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+<li><a href="https://www.instagram.com/asperitasbio" rel="noopener noreferrer" target="_blank">Instagram</a></li>
+<li><a href="https://www.linkedin.com/company/asperitasbio/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+</ul>
+</div>
+<div class="footer-contact-col">
+<span class="footer-col-title">Contact</span>
+<a href="mailto:business@asperitas.bio">business@asperitas.bio</a>
+</div>
+<div class="footer-bottom-col">
+<p class="footer-copyright">COPYRIGHT &copy; 2026 ASPERITAS</p>
+<div class="footer-legal-links">
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms Of Use</a>
+<button data-cookie-settings="" type="button">Cookie Settings</button>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<script src="js/main.js"></script>
+<script src="assets/essays/data/worlddots.js"></script>
+<script src="js/essay.js"></script>
+</body>
+</html>

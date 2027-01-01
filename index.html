@@ -188,7 +188,7 @@
   .hm-feature-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 
   /* ---------- Partners ---------- */
-  .hm-partners { background: #f1f0ea; color: #010101; padding: 0 0 96px; }
+  .hm-partners { background: #f1f0ea; color: #010101; padding: 64px 0 96px; }
   .hm-partners-head { padding-top: 24px; border-top: 1px solid rgba(1, 1, 1, 0.35); font-size: 12px; font-weight: 500; text-transform: uppercase; }
   .hm-logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; align-items: center; margin-top: 40px; }
   .hm-logos img[src$="gyeonggi.svg"] { height: 72px; }
@@ -197,6 +197,23 @@
   @media (max-width: 1024px) {
     .hm-card-wide { height: 46vw; }
   }
+  /* ---------- Essays (PT) ---------- */
+  .hm-essays { display: grid; grid-template-columns: 1fr 1fr; }
+  .hm-essay { display: flex; flex-direction: column; gap: 48px; padding: 32px 32px 40px; color: #fff; text-decoration: none; }
+  .hm-essay.olive { background: #50533f; }
+  .hm-essay.grey { background: #8e928f; color: #010101; }
+  .hm-essay-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; }
+  .hm-essay h2 { margin-top: 20px; max-width: 560px; font-size: clamp(40px, 4.4vw, 64px); font-weight: 700; line-height: 0.98; letter-spacing: -0.045em; }
+  .hm-essay p { margin-top: 20px; max-width: 440px; font-size: 16px; line-height: 1.35; opacity: 0.85; }
+  .hm-essay .hm-link { margin-top: 28px; }
+  .hm-essay-img { margin-top: auto; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 2px; background: #000; }
+  .hm-essay-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-essay:hover .hm-essay-img img { transform: scale(1.03); }
+  @media (max-width: 760px) {
+    .hm-essays { grid-template-columns: 1fr; }
+    .hm-essay { padding: 24px 16px 28px; gap: 32px; }
+  }
+
   @media (max-width: 760px) {
     .hm-wrap { padding: 0 16px; }
     .hm-hero { padding: var(--header-height, 80px) 12px 0; }
@@ -417,6 +434,28 @@
 <a aria-hidden="true" class="hm-feature-img" href="https://www.yna.co.kr/view/AKR20261221139000530" rel="noopener noreferrer" tabindex="-1" target="_blank"><img alt="" loading="lazy" src="assets/news/minjae.jpg"/></a>
 </div>
 </div>
+</section>
+
+<!-- Essays -->
+<section aria-label="Essays" class="hm-essays">
+<a class="hm-essay olive" href="library-of-life.html">
+<div>
+<div class="hm-essay-top"><span>PT—1</span><span>Why Asperitas</span></div>
+<h2>The Unread Library of Life</h2>
+<p>What synthetic biology is, why it still copies from only a few pages of life, and how we plan to read the rest.</p>
+<span class="hm-link"><span>Read More</span><svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></span>
+</div>
+<div class="hm-essay-img"><img alt="Sunset over a river in the Amazon rainforest" loading="lazy" src="assets/essays/amazon.jpg"/></div>
+</a>
+<a class="hm-essay grey" href="build-the-library.html">
+<div>
+<div class="hm-essay-top"><span>PT—2</span><span>Our technology</span></div>
+<h2>Build the Library</h2>
+<p>The living collection we have built, how every species becomes a record, and how AI turns it into products.</p>
+<span class="hm-link"><span>Read More</span><svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></span>
+</div>
+<div class="hm-essay-img"><img alt="Bioluminescent Mycena chlorophos mushrooms glowing green" loading="lazy" src="assets/essays/mycena.jpg"/></div>
+</a>
 </section>
 
 <!-- Partners -->

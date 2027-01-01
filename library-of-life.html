@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Unread Library of Life | Asperitas</title>
+<meta content="PT—1. What synthetic biology is, why it keeps engineering the same few organisms, and how Asperitas reads the rest of the library of life." name="description"/>
+<link href="https://asperitas.bio/library-of-life.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Asperitas" property="og:site_name"/>
+<meta content="The Unread Library of Life | Asperitas" property="og:title"/>
+<meta content="PT—1. What synthetic biology is, why it keeps engineering the same few organisms, and how Asperitas reads the rest of the library of life." property="og:description"/>
+<meta content="https://asperitas.bio/library-of-life.html" property="og:url"/>
+<meta content="https://asperitas.bio/assets/essays/jellyfish.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@asperitasbio" name="twitter:site"/>
+<meta content="The Unread Library of Life | Asperitas" name="twitter:title"/>
+<meta content="PT—1. What synthetic biology is, why it keeps engineering the same few organisms, and how Asperitas reads the rest of the library of life." name="twitter:description"/>
+<meta content="https://asperitas.bio/assets/essays/jellyfish.jpg" name="twitter:image"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/essay.css" rel="stylesheet"/>
+<link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
+<script src="js/analytics.js"></script>
+</head>
+<body class="es-page">
+<header class="header">
+<div class="container header-container">
+<a class="logo-link" href="index.html">
+<img alt="Asperitas Logo" class="logo-img" src="assets/logo-horizontal-white.png"/>
+</a>
+<button aria-label="Toggle navigation" class="mobile-nav-toggle" id="mobile-toggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<ul class="nav-menu" id="nav-menu">
+<li><a class="nav-link" href="technology-biodiversity.html">Biodiversity</a></li>
+<li class="nav-item-dropdown vertical-item">
+<a class="nav-link" href="technology-ai.html">AI</a>
+<div class="vertical-panel">
+<div class="container vertical-panel-inner vertical-panel-inner-2col">
+<div class="vertical-panel-col vertical-panel-desc">
+<span class="company-panel-heading scramble-text">AI</span>
+<p class="company-panel-desc">AI that reads biological data and research papers to find what is worth building.</p>
+</div>
+<div class="vertical-panel-col vertical-products-col static-visible">
+<span class="company-panel-label scramble-text">Research</span>
+<ul class="vertical-products-list">
+<li><a href="technology-ai.html#labeling"><span class="scramble-text">Context Labeling</span></a></li>
+<li><a href="technology-ai.html#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
+<li><a href="technology-ai.html#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
+<li><a href="technology-ai.html#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+<li class="nav-item-dropdown vertical-item">
+<a class="nav-link" href="research-therapeutics.html">Pharma</a>
+<div class="vertical-panel">
+<div class="container vertical-panel-inner">
+<div class="vertical-panel-col vertical-panel-desc">
+<span class="company-panel-heading scramble-text">Pharma</span>
+<p class="company-panel-desc">New medicines inspired by molecules that wild species already make.</p>
+</div>
+<div class="vertical-panel-col">
+<span class="company-panel-label scramble-text">Pharma</span>
+<ul class="vertical-tech-list">
+<li>Vaccine</li>
+<li class="tech-item-has-products">Epigenetic Therapy</li>
+</ul>
+</div>
+<div class="vertical-panel-col vertical-products-col">
+<span class="company-panel-label scramble-text">Products</span>
+<ul class="vertical-products-list">
+<li class="scramble-text">t-Degron Therapy</li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+<li class="nav-item-dropdown vertical-item">
+<a class="nav-link" href="research-environment.html">Environment</a>
+<div class="vertical-panel">
+<div class="container vertical-panel-inner">
+<div class="vertical-panel-col vertical-panel-desc">
+<span class="company-panel-heading scramble-text">Environment</span>
+<p class="company-panel-desc">Biology that cleans up, monitors and restores the natural environment.</p>
+</div>
+<div class="vertical-panel-col">
+<span class="company-panel-label scramble-text">Environment</span>
+<ul class="vertical-tech-list">
+<li class="tech-item-has-products">Bioplastic</li>
+<li>Biofuel</li>
+<li>Biocatalysts &amp; Biomaterials</li>
+</ul>
+</div>
+<div class="vertical-panel-col vertical-products-col">
+<span class="company-panel-label scramble-text">Products</span>
+<ul class="vertical-products-list">
+<li><a href="biopatch.html"><span class="scramble-text">Biopatch</span></a></li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+<li class="nav-item-dropdown vertical-item">
+<a class="nav-link" href="research-food-agriculture.html">Food &amp; Agriculture</a>
+<div class="vertical-panel">
+<div class="container vertical-panel-inner">
+<div class="vertical-panel-col vertical-panel-desc">
+<span class="company-panel-heading scramble-text">Food &amp; Agriculture</span>
+<p class="company-panel-desc">Plants that grow in harsh places, and plants with new traits such as their own light.</p>
+</div>
+<div class="vertical-panel-col">
+<span class="company-panel-label scramble-text">Food &amp; Agriculture</span>
+<ul class="vertical-tech-list">
+<li class="tech-item-has-products">Autoluminescent Plant</li>
+<li>Lunar Regolith Cultivation</li>
+<li>Precision Fermentation</li>
+</ul>
+</div>
+<div class="vertical-panel-col vertical-products-col">
+<span class="company-panel-label scramble-text">Products</span>
+<ul class="vertical-products-list">
+<li><a href="research-food-agriculture.html#vitraya"><span class="scramble-text">VITRAYA</span></a></li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+</ul>
+<div class="nav-item-dropdown company-item">
+<span class="nav-link company-trigger active">Company <span class="company-plus">+</span></span>
+<div class="company-panel">
+<div class="container company-panel-inner">
+<div class="company-panel-col company-panel-brand">
+<span class="company-panel-heading scramble-text">Asperitas Bioscience</span>
+<p class="company-panel-desc">Asperitas Inc. is a synthetic biology company. We find useful traits in rare, little-studied species and turn them into new products.</p>
+<div class="company-panel-contact">
+<span class="company-panel-label scramble-text">Contact</span>
+<a href="mailto:business@asperitas.bio">business@asperitas.bio</a>
+</div>
+<div class="company-panel-social">
+<span class="company-panel-label scramble-text">Social</span>
+<div class="company-social-links">
+<a href="https://x.com/asperitasbio" rel="noopener noreferrer" target="_blank">X</a>
+<a href="https://www.youtube.com/channel/UC_bVzHAuptraVmTzlAqN8Nw" rel="noopener noreferrer" target="_blank">YT</a>
+<a href="https://www.instagram.com/asperitasbio" rel="noopener noreferrer" target="_blank">IG</a>
+<a href="https://www.linkedin.com/company/asperitasbio/" rel="noopener noreferrer" target="_blank">LI</a>
+</div>
+</div>
+</div>
+<div class="company-panel-col">
+<span class="company-panel-label scramble-text">Company</span>
+<ul class="company-panel-list">
+<li><a href="mission.html">Mission</a></li>
+<li><a href="newsroom.html">Newsroom</a></li>
+<li><a href="leadership.html">Leadership</a></li>
+<li><a href="store.html">Store</a></li>
+</ul>
+</div>
+<div class="company-panel-col">
+<span class="company-panel-label scramble-text">Work with us</span>
+<ul class="company-panel-list">
+<li><a href="careers.html">Careers</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div aria-hidden="true" class="es-progress"></div>
+<div aria-hidden="true" class="es-side"></div>
+<button aria-label="Pause animations" aria-pressed="false" class="es-pause" type="button"><svg aria-hidden="true" class="i-pause" fill="none" viewBox="0 0 12 12"><path d="M3.5 1.5v9M8.5 1.5v9" stroke="currentColor" stroke-width="1.6"/></svg><svg aria-hidden="true" class="i-play" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
+<main class="es-main">
+
+<!-- PT—00 Cover -->
+<section class="es-cover" data-side="Introduction|PT.0">
+<div class="es-cover-art" aria-hidden="true"><canvas id="cover-letters"></canvas></div>
+<div class="es-pt es-r">PT—00/<br/>04</div>
+<div class="es-cover-side">
+<div>
+<p class="es-r">Synthetic biology has learned to write DNA. It still copies from only a few pages of life.</p>
+<p class="es-r">Asperitas exists to read the rest.</p>
+</div>
+<a aria-label="Start reading" class="es-arrow-link" href="#pt1"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</div>
+<h1 class="es-lines"><span class="es-line"><span>The Unread</span></span><span class="es-line"><span>Library</span></span><span class="es-line"><span>of Life</span></span></h1>
+</section>
+
+<!-- PT—1 -->
+<section class="es-part sand" id="pt1" data-side="What is synthetic biology|PT.1">
+<div class="es-pt">PT—01/<br/>04</div>
+<div class="es-part-name">The Unread Library of Life</div>
+<div class="es-part-big vert" aria-hidden="true">PT—1</div>
+<p class="es-part-tag es-r">Biology is becoming something we can engineer</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>What Is Synthetic</span></span><span class="es-line"><span>Biology?</span></span></h2>
+<a aria-label="Read part 1" class="es-arrow-link" href="#s1"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec" id="s1" data-side="What is synthetic biology|PT.1">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>What is synthetic</span></span><span class="es-line"><span>biology?</span></span></h2>
+<div class="es-body es-r">
+<p>Every living thing runs on instructions written in DNA, a code of four chemical letters: A, T, G and C. A stretch of that code, a gene, tells a cell how to build a protein. Proteins do the work of life. They digest food, build shells, make venom, fight infection and turn sunlight into sugar. Change the code, and you change what the cell makes.</p>
+<p>Synthetic biology is the practice of designing that code on purpose. Instead of breeding for generations or waiting for a lucky mutation, a synthetic biologist reads an organism's DNA, decides what to change, writes new DNA and places it in a living cell. The cell becomes a small factory. It copies itself, runs on sugar and produces the molecule it was designed to make.</p>
+<p>It is already part of daily life. Most of the insulin used by people with diabetes has been made by engineered microbes since the 1980s. Enzymes made the same way are in laundry detergent and cheese. In 2013, yeast engineered to make a precursor of artemisinin, a frontline malaria drug, entered commercial production. The mRNA vaccines of 2020 were designed on a computer and written as code.</p>
+</div>
+
+<div class="es-gap"></div>
+<figure class="es-fig es-graphic es-r" id="dogma">
+<div class="es-dogma-canvas"><canvas aria-label="Animation: DNA is read into RNA, RNA is translated into a protein, and the protein produces a trait." role="img"></canvas></div>
+<div class="es-dogma">
+<div class="es-dogma-step"><span class="k">01 · Store</span><h4>DNA</h4><p>The permanent instructions, copied every time a cell divides.</p></div>
+<div class="es-dogma-step"><span class="k">02 · Read</span><h4>RNA</h4><p>A working copy of one gene, carried to the cell's protein machinery.</p></div>
+<div class="es-dogma-step"><span class="k">03 · Build</span><h4>Protein</h4><p>A chain of amino acids that folds into a machine with one job.</p></div>
+<div class="es-dogma-step"><span class="k">04 · Express</span><h4>Trait</h4><p>What we see: a colour, a toxin, a glow, a tolerance to heat.</p></div>
+</div>
+<figcaption class="es-cap"><span><b>[FIG.1]</b>The code of life</span><span>Hover a step to follow one gene from instruction to trait</span><span><b>Graphic:</b>Asperitas</span></figcaption>
+</figure>
+
+<div class="es-gap"></div>
+<div class="es-three">
+<div class="es-r"><span class="k">01</span><div class="glyph"><canvas aria-hidden="true" data-glyph="read" style="width:100%;height:100%"></canvas></div><h3>Read</h3><p>Sequencing turns DNA into text. The first human genome took thirteen years and billions of dollars. Today a genome can be read in about a day.</p></div>
+<div class="es-r"><span class="k">02</span><div class="glyph"><canvas aria-hidden="true" data-glyph="write" style="width:100%;height:100%"></canvas></div><h3>Write</h3><p>DNA synthesis prints new genetic code to order, letter by letter, from a file on a computer.</p></div>
+<div class="es-r"><span class="k">03</span><div class="glyph"><canvas aria-hidden="true" data-glyph="edit" style="width:100%;height:100%"></canvas></div><h3>Edit</h3><p>Tools like CRISPR change a chosen letter inside a living cell, the way a cursor changes one word in a document.</p></div>
+</div>
+
+<div class="es-gap"></div>
+<div class="es-two">
+<figure class="es-fig es-chart es-graphic es-r" id="seq-chart">
+<figcaption class="es-cap" style="grid-template-columns:1fr 1fr"><span><b>[FIG.2]</b>Cost to sequence one human genome</span><span>Approximate, log scale. Source: NHGRI</span></figcaption>
+</figure>
+<div class="es-col es-r">
+<p>The price of reading DNA has fallen faster than the price of computing. In 2001 a human genome cost close to a hundred million dollars to sequence. By 2022 it cost a few hundred. Writing and editing DNA have followed the same curve.</p>
+<p>That collapse changed what biology is. For most of history, living things could only be observed and bred. Now they can be read, redesigned and rebuilt, and the limits are set less by tools than by ideas: which genes to use, and where to find them.</p>
+<p>This is the question at the center of Asperitas. The tools to write biology are ready. What to write is still wide open.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Timeline -->
+<section class="es-tl" data-side="Fifty years of engineering life|PT.1" aria-label="Timeline of synthetic biology">
+<div class="es-tl-pin">
+<div class="es-tl-head"><h3>Fifty years of<br/>engineering life</h3><span class="es-mono">Scroll to move through time →</span></div>
+<div class="es-tl-track">
+<div class="es-tl-item"><div class="yr">1973</div><div class="img gfx dark" style="background:#0b0d0c"><canvas aria-hidden="true" data-glyph="edit" style="width:100%;height:100%"></canvas></div><p>Stanley Cohen and Herbert Boyer move a gene from one organism into another. Recombinant DNA is born.</p></div>
+<div class="es-tl-item"><div class="yr">1982</div><div class="img"><img alt="Escherichia coli bacteria under a scanning electron microscope" loading="lazy" src="assets/essays/ecoli.jpg"/></div><p>Human insulin made by engineered bacteria is approved, the first medicine of its kind.</p></div>
+<div class="es-tl-item"><div class="yr">1983</div><div class="img"><img alt="Grand Prismatic Spring, Yellowstone" loading="lazy" src="assets/essays/hot-spring.jpg"/></div><p>PCR lets scientists copy DNA millions of times. It soon runs on an enzyme from Thermus aquaticus, a microbe found in Yellowstone's hot springs.</p></div>
+<div class="es-tl-item"><div class="yr">2000</div><div class="img gfx dark" style="background:#0b0d0c"><canvas aria-hidden="true" data-glyph="write" style="width:100%;height:100%"></canvas></div><p>The first synthetic gene circuits, a genetic switch and a genetic clock, are built inside bacteria.</p></div>
+<div class="es-tl-item"><div class="yr">2003</div><div class="img gfx dark" style="background:#0b0d0c"><canvas aria-hidden="true" data-glyph="read" style="width:100%;height:100%"></canvas></div><p>The Human Genome Project is completed after thirteen years of work.</p></div>
+<div class="es-tl-item"><div class="yr">2008</div><div class="img"><img alt="Crystal jelly, Aequorea victoria" loading="lazy" src="assets/essays/jellyfish.jpg"/></div><p>A Nobel Prize for green fluorescent protein, taken from a jellyfish, which lets scientists watch genes at work.</p></div>
+<div class="es-tl-item"><div class="yr">2010</div><div class="img gfx dark" style="background:#0b0d0c"><canvas aria-hidden="true" data-glyph="write" style="width:100%;height:100%"></canvas></div><p>A bacterial cell runs on a genome that was synthesized entirely from scratch.</p></div>
+<div class="es-tl-item"><div class="yr">2012</div><div class="img gfx dark" style="background:#0b0d0c"><canvas aria-hidden="true" data-glyph="edit" style="width:100%;height:100%"></canvas></div><p>CRISPR-Cas9 is shown to cut DNA at a site of the researcher's choosing.</p></div>
+<div class="es-tl-item"><div class="yr">2020</div><div class="img gfx dark" style="background:#0b0d0c"><canvas aria-hidden="true" data-glyph="read" style="width:100%;height:100%"></canvas></div><p>mRNA vaccines, designed as code, are authorized within a year of the virus being sequenced.</p></div>
+</div>
+<div class="es-tl-bar"><i></i></div>
+</div>
+</section>
+
+<!-- PT—2 -->
+<section class="es-part photo" id="pt2" data-side="The narrow toolkit|PT.2">
+<div aria-hidden="true" class="es-part-bg" data-speed="0.35"><img alt="" src="assets/essays/ecoli.jpg"/></div>
+<div class="es-pt">PT—02/<br/>04</div>
+<div class="es-part-name">The Unread Library of Life</div>
+<div class="es-part-big" aria-hidden="true">PT—2</div>
+<p class="es-part-tag es-r">Almost everyone is engineering the same few organisms</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>The Narrow</span></span><span class="es-line"><span>Toolkit</span></span></h2>
+<a aria-label="Read part 2" class="es-arrow-link" href="#s2"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec" id="s2" data-side="The narrow toolkit|PT.2">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>The narrow</span></span><span class="es-line"><span>toolkit</span></span></h2>
+<div class="es-body es-r">
+<p>Synthetic biology has become very good at writing. What it writes from is another matter. Most of the field still works inside a handful of model organisms: the gut bacterium E. coli, baker's yeast, a hamster ovary cell line, a small weed called Arabidopsis. They were chosen decades ago because they grow quickly and behave predictably in a lab, not because they are the most capable organisms on Earth.</p>
+<p>The most remarkable chemistry on the planet is happening elsewhere. In frogs whose skin carries compounds that act on pain. In jellyfish that glow. In microbes that live in boiling water and plants that survive drought, salt and radiation. Much of it has never been read, and some of it is disappearing before anyone gets the chance.</p>
+</div>
+
+<div class="es-gap"></div>
+<figure class="es-fig wide es-r">
+<div class="es-media"><img alt="Escherichia coli bacteria, scanning electron micrograph" data-scale="1.08" data-speed="0.12" loading="lazy" src="assets/essays/ecoli.jpg"/></div>
+<figcaption class="es-cap"><span><b>[FIG.3]</b>Escherichia coli</span><span>The most engineered organism in history, chosen because it grows fast in a flask</span><span><b>Image:</b><a href="https://commons.wikimedia.org/wiki/File:EscherichiaColi_NIAID.jpg" rel="noopener" target="_blank">NIAID</a>, public domain</span></figcaption>
+</figure>
+
+<div class="es-gap"></div>
+<p class="es-stat es-r">About <em>86%</em> of species on land and <em>91%</em> in the ocean have not yet been described by science.</p>
+<p class="es-src es-r">Estimate: Mora et al., PLOS Biology, 2011</p>
+
+<div class="es-gap s"></div>
+<div class="es-two">
+<div class="es-graphic es-r">
+<div class="es-tabs" role="tablist" style="margin-bottom:28px">
+<button aria-selected="true" class="es-tab" data-label="of land species still undescribed" data-matrix="14" data-pct="86" role="tab" type="button">On land</button>
+<button aria-selected="false" class="es-tab" data-label="of ocean species still undescribed" data-matrix="9" data-pct="91" role="tab" type="button">In the ocean</button>
+</div>
+<div aria-label="Of every 100 species, only about 14 on land and 9 in the ocean have been described." class="es-matrix" id="matrix" role="img"></div>
+<div class="es-matrix-legend"><span class="k">Described</span><span>Not yet described</span></div>
+</div>
+<div class="es-col es-r">
+<div class="es-count"><span data-suffix="%" id="matrix-num">0%</span></div>
+<p id="matrix-lab" style="margin-top:8px">of land species still undescribed</p>
+<p style="margin-top:40px">Of an estimated 8.7 million species of plants, animals and fungi, only about 1.2 million have even been named. Far fewer have had their genomes read, and fewer still have been studied for what their cells can make.</p>
+<p>Each unread species is a set of instructions that evolution spent millions of years testing. Synthetic biology can now copy those instructions. It cannot copy what it has never seen.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="es-sec tint" data-side="From species to medicine|PT.2">
+<div class="es-wrap">
+<div class="es-two" style="margin-bottom:56px">
+<h3 class="es-lines" style="font-size:clamp(40px,4.4vw,64px);font-weight:500;letter-spacing:-0.04em;line-height:1"><span class="es-line"><span>One species,</span></span><span class="es-line"><span>one breakthrough</span></span></h3>
+<p class="es-r" style="font-size:16.8px;line-height:1.2;max-width:460px">Some of the most important tools in medicine and science began as a molecule made by one overlooked organism. Hover a card to see what it became.</p>
+</div>
+<div class="es-cards">
+<div class="es-card es-r" tabindex="0"><img alt="Gila monster" loading="lazy" src="assets/essays/gila.jpg"/><div class="es-card-t"><span class="k">Venomous lizard</span><h4>Gila monster</h4><span class="arrow">↓</span><div class="to">GLP-1 medicines</div><p>A hormone in its saliva, exendin-4, became exenatide, the first drug of the GLP-1 class for type 2 diabetes.</p></div></div>
+<div class="es-card es-r" tabindex="0" style="transition-delay:.06s"><img alt="Cone snail shell, Conus geographus" loading="lazy" src="assets/essays/conus.jpg"/><div class="es-card-t"><span class="k">Marine snail</span><h4>Cone snails</h4><span class="arrow">↓</span><div class="to">A non-opioid painkiller</div><p>Ziconotide, a peptide from the venom of the cone snail Conus magus, treats severe chronic pain without opioids.</p></div></div>
+<div class="es-card es-r" tabindex="0" style="transition-delay:.12s"><img alt="Bark of the Pacific yew" loading="lazy" src="assets/essays/yew.jpg"/><div class="es-card-t"><span class="k">Slow-growing tree</span><h4>Pacific yew</h4><span class="arrow">↓</span><div class="to">Paclitaxel</div><p>A compound in its bark became one of the most widely used cancer drugs in the world.</p></div></div>
+<div class="es-card es-r" tabindex="0" style="transition-delay:.18s"><img alt="Crystal jelly" loading="lazy" src="assets/essays/jellyfish.jpg"/><div class="es-card-t"><span class="k">Jellyfish</span><h4>Crystal jelly</h4><span class="arrow">↓</span><div class="to">Green fluorescent protein</div><p>Its glowing protein lets researchers see genes switch on inside living cells, and earned a Nobel Prize.</p></div></div>
+<div class="es-card es-r" tabindex="0" style="transition-delay:.24s"><img alt="Grand Prismatic Spring" loading="lazy" src="assets/essays/hot-spring.jpg"/><div class="es-card-t"><span class="k">Hot-spring microbe</span><h4>Thermus aquaticus</h4><span class="arrow">↓</span><div class="to">PCR</div><p>An enzyme that survives near-boiling water made it possible to copy DNA at scale, from diagnostics to forensics.</p></div></div>
+</div>
+<div class="es-cap" style="margin-top:14px;grid-template-columns:1fr 1fr 1fr"><span><b>[FIG.4]</b>Nature's prototypes</span><span>Cone snail shown: Conus geographus</span><span><b>Images:</b>Wikimedia Commons, see credits below</span></div>
+</div>
+</section>
+
+<section class="es-sec" data-side="Four problems|PT.2">
+<div class="es-wrap">
+<div class="es-body es-r" style="margin-bottom:72px">
+<p>Four problems keep synthetic biology inside its narrow toolkit. Each one is a reason Asperitas exists.</p>
+</div>
+<div class="es-acc">
+<div class="es-acc-row es-r" data-peek="assets/essays/ecoli.jpg"><button aria-expanded="false" class="es-acc-btn" type="button"><span class="n">01</span><span class="t">The same few organisms.</span><span aria-hidden="true" class="pm"></span></button><div class="es-acc-body"><div><p>Nearly every engineered product starts in the same small set of lab organisms. They are easy to grow, but they were never built to make venom peptides, survive radiation or glow. When the chassis is narrow, so is everything built on it.</p></div></div></div>
+<div class="es-acc-row es-r" data-peek="assets/essays/yew.jpg"><button aria-expanded="false" class="es-acc-btn" type="button"><span class="n">02</span><span class="t">Nature's chemistry goes unread.</span><span aria-hidden="true" class="pm"></span></button><div class="es-acc-body"><div><p>A large share of today's medicines began as a molecule made by another species. Yet most species have never been studied for what they make. The richest source of new ideas in biology is also the least explored.</p></div></div></div>
+<div class="es-acc-row es-r" data-peek="assets/essays/amazon-orbit.jpg"><button aria-expanded="false" class="es-acc-btn" type="button"><span class="n">03</span><span class="t">Data without context.</span><span aria-hidden="true" class="pm"></span></button><div class="es-acc-body"><div><p>Public databases hold enormous numbers of DNA sequences, but most arrive stripped of the life they came from: where the organism lived, what it ate, what it defended against. AI trained on bare sequences learns only part of the story, and points to the wrong places.</p></div></div></div>
+<div class="es-acc-row es-r" data-peek="assets/essays/madagascar.jpg"><button aria-expanded="false" class="es-acc-btn" type="button"><span class="n">04</span><span class="t">No access to the organisms.</span><span aria-hidden="true" class="pm"></span></button><div class="es-acc-body"><div><p>The species with the strangest chemistry are often rare, protected or hard to keep alive. Working with them legally, under rules like CITES and the Nagoya Protocol, takes years of relationships and care. Most labs never start.</p></div></div></div>
+</div>
+<div class="es-gap"></div>
+<p class="es-quote es-r">The hard part of synthetic biology is no longer writing DNA. It is knowing what is worth writing, and having the organism that wrote it first.</p>
+</div>
+</section>
+
+<!-- PT—3 -->
+<section class="es-part moss" id="pt3" data-side="Reading the rest|PT.3">
+<div class="es-pt">PT—03/<br/>04</div>
+<div class="es-part-name">The Unread Library of Life</div>
+<div class="es-part-big vert" aria-hidden="true">PT—3</div>
+<p class="es-part-tag es-r">Start from everything else</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>Reading</span></span><span class="es-line"><span>the Rest</span></span></h2>
+<a aria-label="Read part 3" class="es-arrow-link" href="#s3"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec" id="s3" data-side="Reading the rest|PT.3">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>Reading</span></span><span class="es-line"><span>the rest</span></span></h2>
+<div class="es-body es-r">
+<p>Asperitas starts where the toolkit ends: with living species that few labs have ever worked with. We bring them into a setting where they can be kept, observed and studied. We record each one in depth. We use AI to point to the traits worth building. Then we engineer those traits into organisms that can be grown at scale.</p>
+<p>Each turn of the loop adds to a record no one else has, and makes the next turn faster.</p>
+</div>
+<div class="es-gap s"></div>
+<div class="es-loop" id="loop">
+<div class="es-loop-vis"><svg aria-label="A loop of four steps: collect, record, read, build." role="img"></svg></div>
+<div class="es-loop-steps">
+<div data-name="Collect"><span class="k">Step 01</span><h3>Collect</h3><p>Living species from the least-explored ecosystems, sourced legally through our own network of partners and kept alive in our vivarium.</p></div>
+<div data-name="Record"><span class="k">Step 02</span><h3>Record</h3><p>Each organism becomes a permanent record: its genome, the molecules it makes, and the context of how it lives.</p></div>
+<div data-name="Read"><span class="k">Step 03</span><h3>Read</h3><p>AI that reads biological data and the scientific literature together, weighs the evidence, and points to the traits worth building.</p></div>
+<div data-name="Build"><span class="k">Step 04</span><h3>Build</h3><p>We engineer those traits into microbes and plants, test them in the lab, and carry them into medicine, materials and food.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="es-band" aria-hidden="true"><div class="es-band-track">Collect <span>—</span> Record <span>—</span> Read <span>—</span> Build <span>—</span> Collect <span>—</span> Record <span>—</span> Read <span>—</span> Build <span>—</span>&nbsp;Collect <span>—</span> Record <span>—</span> Read <span>—</span> Build <span>—</span> Collect <span>—</span> Record <span>—</span> Read <span>—</span> Build <span>—</span>&nbsp;</div></div>
+
+<!-- PT—4 -->
+<section class="es-part photo" id="pt4" data-side="Grown, not taken|PT.4">
+<div aria-hidden="true" class="es-part-bg" data-speed="0.35"><img alt="" src="assets/essays/amazon.jpg"/></div>
+<div class="es-pt">PT—04/<br/>04</div>
+<div class="es-part-name">The Unread Library of Life</div>
+<div class="es-part-big" aria-hidden="true">PT—4</div>
+<p class="es-part-tag es-r">The world we want to build</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>Grown,</span></span><span class="es-line"><span>Not Taken</span></span></h2>
+<a aria-label="Read part 4" class="es-arrow-link" href="#s4"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec" id="s4" data-side="Grown, not taken|PT.4">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>Grown,</span></span><span class="es-line"><span>not taken</span></span></h2>
+<div class="es-body es-r">
+<p>We imagine a world where the medicines, materials and food we need are grown by engineered cells, instead of being taken from the wild or made from oil. A world where a rare frog's chemistry can reach patients without a single frog leaving the forest, and where keeping a species alive is understood as keeping an idea alive.</p>
+</div>
+<div class="es-gap s"></div>
+<div class="es-rows">
+<div class="es-r" data-peek="assets/essays/yew.jpg"><h3><span>1—</span>Medicine without harvest</h3><div><p>When paclitaxel was discovered, supplying it meant stripping the bark of slow-growing yew trees. Today it is made in plant cell cultures.</p><p>We want every useful molecule found in a rare species to reach patients the same way: made in a cell, while the species stays where it lives.</p></div></div>
+<div class="es-r" data-peek="assets/essays/kelp.jpg"><h3><span>2—</span>Materials without oil</h3><div><p>Seaweed and invasive water plants can become gels, films and wound dressings. What is a nuisance in one place becomes a resource in another.</p></div></div>
+<div class="es-r" data-peek="assets/plant-blue.jpg"><h3><span>3—</span>Plants that do more</h3><div><p>Crops that borrow traits from the toughest organisms on Earth could grow through drought and salt, and one day in lunar soil. Plants that make their own light could change how we think about a living room.</p></div></div>
+<div class="es-r" data-peek="assets/essays/poison-frog.jpg"><h3><span>4—</span>Conservation that pays for itself</h3><div><p>When a living species is understood as a source of medicines and materials, protecting it stops being a cost and becomes an investment. Breeding programmes, not collection, keep research supplied.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="es-bleed" data-side="Grown, not taken|PT.4">
+<img alt="Clouds over the Amazon rainforest, seen from orbit" data-speed="0.25" loading="lazy" src="assets/essays/amazon-orbit.jpg"/>
+<span class="es-bleed-cap">The Amazon from orbit · Image: NASA / MODIS, public domain</span>
+<p class="es-bleed-text es-lines"><span class="es-line"><span>Biodiversity is the largest library</span></span><span class="es-line"><span>of engineering ideas ever written.</span></span><span class="es-line"><span>We intend to read it.</span></span></p>
+</section>
+
+<section class="es-sec" data-side="Credits|PT.4">
+<div class="es-wrap">
+<div class="es-cap" style="grid-template-columns:1fr 2fr">
+<span><b>Image credits</b>All via Wikimedia Commons</span>
+<span style="line-height:1.5">
+<a href="https://commons.wikimedia.org/wiki/File:EscherichiaColi_NIAID.jpg" rel="noopener" target="_blank">E. coli</a>: NIAID, public domain ·
+<a href="https://commons.wikimedia.org/wiki/File:Grand_prismatic_spring.jpg" rel="noopener" target="_blank">Grand Prismatic Spring</a>: Jim Peaco, NPS, public domain ·
+<a href="https://commons.wikimedia.org/wiki/File:DSC26476,_Crystal_Jelly_(%22Aequorea_Victoria%22),_Monterey_Bay_Aquarium,_Monterey,_California,_USA_(5084797073).jpg" rel="noopener" target="_blank">Crystal jelly</a>: Jim G, CC BY 2.0 ·
+<a href="https://commons.wikimedia.org/wiki/File:RETICULATE_GILA_MONSTER_(Heloderma_suspectum_suspectum)_(5-17-11)_patagonia_lake,_scc,_az_-04_(5731530095).jpg" rel="noopener" target="_blank">Gila monster</a>: Alan Schmierer, CC0 ·
+<a href="https://commons.wikimedia.org/wiki/File:Conus_geographus_2.jpg" rel="noopener" target="_blank">Conus geographus</a>: Almed2, CC BY-SA 3.0 ·
+<a href="https://commons.wikimedia.org/wiki/File:Taxus_brevifolia_bark_-_Flickr_-_theforestprimeval.jpg" rel="noopener" target="_blank">Pacific yew bark</a>: Joe Blowe, CC BY-SA 2.0 ·
+<a href="https://commons.wikimedia.org/wiki/File:Sunset_at_Amazon_rainforest,_Brazil_-_2026.jpg" rel="noopener" target="_blank">Amazon sunset</a>: flowcomm, CC BY 4.0 ·
+<a href="https://commons.wikimedia.org/wiki/File:Afternoon_Clouds_over_the_Amazon_Rainforest.jpg" rel="noopener" target="_blank">Amazon from orbit</a>: NASA / MODIS, public domain ·
+<a href="https://commons.wikimedia.org/wiki/File:Kelp_forest_Cojo_Anchorage.PNG" rel="noopener" target="_blank">Kelp forest</a>: Robert Schwemmer / NOAA, public domain ·
+<a href="https://commons.wikimedia.org/wiki/File:Baobabs,_Spiny_Forest,_Madagascar_(21412073099).jpg" rel="noopener" target="_blank">Madagascar spiny forest</a>: Rod Waddington, CC BY-SA 2.0 ·
+<a href="https://commons.wikimedia.org/wiki/File:Dendrobates_azureus_(Dendrobates_tinctorius)_Edit.jpg" rel="noopener" target="_blank">Dyeing poison frog</a>: Michael Gäbler, CC BY 3.0
+</span>
+</div>
+</div>
+</section>
+
+<a class="es-next" href="build-the-library.html">
+<span class="es-pt">Next · PT—2</span>
+<span class="es-next-title">Build the<br/>Library →</span>
+<span class="es-next-links"><span class="es-more"><span>What Asperitas has built, and how it works</span></span></span>
+<span class="es-next-img"><img alt="" loading="lazy" src="assets/dajeon.jpg"/></span>
+</a>
+
+</main>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-logo-col">
+<img alt="Asperitas Logo" class="footer-logo" src="assets/logo-horizontal-white.png"/>
+</div>
+<div class="footer-company-col">
+<span class="footer-col-title">Company</span>
+<ul class="footer-link-list">
+<li><a href="mission.html">Mission</a></li>
+<li><a href="newsroom.html">Newsroom</a></li>
+<li><a href="leadership.html">Leadership</a></li>
+<li><a href="store.html">Store</a></li>
+</ul>
+</div>
+<div class="footer-work-col">
+<span class="footer-col-title">Work With Us</span>
+<ul class="footer-link-list">
+<li><a href="careers.html">Careers</a></li>
+</ul>
+</div>
+<div class="footer-social-col">
+<span class="footer-col-title">Social</span>
+<ul class="footer-link-list">
+<li><a href="https://x.com/asperitasbio" rel="noopener noreferrer" target="_blank">X</a></li>
+<li><a href="https://www.youtube.com/channel/UC_bVzHAuptraVmTzlAqN8Nw" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+<li><a href="https://www.instagram.com/asperitasbio" rel="noopener noreferrer" target="_blank">Instagram</a></li>
+<li><a href="https://www.linkedin.com/company/asperitasbio/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+</ul>
+</div>
+<div class="footer-contact-col">
+<span class="footer-col-title">Contact</span>
+<a href="mailto:business@asperitas.bio">business@asperitas.bio</a>
+</div>
+<div class="footer-bottom-col">
+<p class="footer-copyright">COPYRIGHT &copy; 2026 ASPERITAS</p>
+<div class="footer-legal-links">
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms Of Use</a>
+<button data-cookie-settings="" type="button">Cookie Settings</button>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/essay.js"></script>
+</body>
+</html>
