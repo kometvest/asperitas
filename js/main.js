@@ -408,3 +408,126 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
 });
+
+/* ---------------------------------------------------------------------
+   Header v3 (see "Header v3" in style.css): hover-intent mega menus that
+   turn the header into one black block, blur the page behind, align the
+   panel columns to the nav, and roll link labels on hover. Also the
+   mobile sheet (with the Company links) and the one-time page entrance.
+   --------------------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('.header');
+  if (!header) return;
+  const desktop = window.matchMedia('(min-width: 769px)');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // rolling labels
+  const roll = (el) => {
+    if (!el || el.querySelector('.rl')) return;
+    const txt = el.textContent.trim();
+    if (!txt) return;
+    const wrap = document.createElement('span');
+    wrap.className = 'rl';
+    const a = document.createElement('span'); a.className = 'rl-a'; a.textContent = txt;
+    const b = document.createElement('span'); b.className = 'rl-b'; b.textContent = txt; b.setAttribute('aria-hidden', 'true');
+    wrap.append(a, b);
+    el.textContent = '';
+    el.appendChild(wrap);
+  };
+  header.querySelectorAll('.nav-menu > li > a.nav-link, .company-panel-list a, .company-panel-contact a, .company-social-links a').forEach(roll);
+  header.querySelectorAll('.vertical-products-list a > span').forEach(roll);
+  const trig = header.querySelector('.company-trigger');
+  if (trig && trig.firstChild && trig.firstChild.nodeType === 3) {
+    const s = document.createElement('span'); s.textContent = trig.firstChild.textContent.trim();
+    trig.replaceChild(s, trig.firstChild); trig.insertBefore(document.createTextNode(''), s.nextSibling);
+    roll(s); trig.classList.add('rl-host');
+  }
+  document.querySelectorAll('.footer a').forEach((a) => { if (!a.children.length && a.textContent.trim().length < 40) roll(a); });
+
+  // mega menus
+  const scrim = document.createElement('div');
+  scrim.className = 'nav-scrim';
+  document.body.appendChild(scrim);
+  const items = [...header.querySelectorAll('.nav-item-dropdown')];
+  const navMenu = header.querySelector('.nav-menu');
+  let current = null, openT = 0, closeT = 0;
+  const setCol = () => {
+    if (!navMenu) return;
+    const x = navMenu.getBoundingClientRect().left;
+    header.style.setProperty('--nav-col', Math.max(280, Math.round(x - 32)) + 'px');
+  };
+  const openItem = (item) => {
+    if (!desktop.matches || current === item) return;
+    setCol();
+    if (current) {
+      header.classList.add('switching');
+      current.classList.remove('is-active');
+      requestAnimationFrame(() => requestAnimationFrame(() => header.classList.remove('switching')));
+    }
+    current = item;
+    item.classList.add('is-active');
+    header.classList.add('is-open');
+    scrim.classList.add('on');
+  };
+  const closeAll = () => {
+    clearTimeout(openT);
+    if (current) current.classList.remove('is-active');
+    current = null;
+    header.classList.remove('is-open');
+    scrim.classList.remove('on');
+  };
+  items.forEach((item) => {
+    item.addEventListener('mouseenter', () => {
+      clearTimeout(closeT); clearTimeout(openT);
+      openT = setTimeout(() => openItem(item), current ? 0 : 70);
+    });
+    item.addEventListener('focusin', () => openItem(item));
+  });
+  header.querySelectorAll('.nav-menu > li:not(.nav-item-dropdown)').forEach((li) => li.addEventListener('mouseenter', () => { clearTimeout(openT); closeT = setTimeout(closeAll, 120); }));
+  header.addEventListener('mouseleave', () => { clearTimeout(openT); closeT = setTimeout(closeAll, 160); });
+  header.addEventListener('mouseenter', () => clearTimeout(closeT));
+  scrim.addEventListener('click', closeAll);
+  if (trig) trig.addEventListener('click', () => {
+    const item = trig.closest('.nav-item-dropdown');
+    if (current === item) closeAll(); else openItem(item);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  window.addEventListener('resize', () => { if (!desktop.matches) closeAll(); else setCol(); });
+  window.addEventListener('scroll', () => { if (current && trig && current !== trig.closest('.nav-item-dropdown')) closeAll(); }, { passive: true });
+
+  // mobile sheet: add the Company links, black header while open
+  const toggle = document.getElementById('mobile-toggle');
+  if (navMenu && !navMenu.querySelector('.m-sub')) {
+    const groups = [...header.querySelectorAll('.company-panel-col:not(.company-panel-brand)')];
+    groups.forEach((g) => {
+      const li = document.createElement('li');
+      li.className = 'm-only m-sub';
+      const label = g.querySelector('.company-panel-label');
+      li.innerHTML = '<span class="m-label"></span>';
+      li.firstChild.textContent = label ? label.textContent : '';
+      g.querySelectorAll('a').forEach((a) => { const c = document.createElement('a'); c.href = a.getAttribute('href'); const t = a.querySelector('.rl-a'); c.textContent = (t ? t.textContent : a.textContent).trim(); li.appendChild(c); });
+      navMenu.appendChild(li);
+    });
+  }
+  if (toggle && navMenu) {
+    const sync = () => {
+      const open = navMenu.classList.contains('open');
+      header.classList.toggle('is-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    toggle.addEventListener('click', () => setTimeout(sync, 0));
+    navMenu.addEventListener('click', (e) => { if (e.target.closest('a')) setTimeout(sync, 0); });
+  }
+
+  // page entrance: the first block of content rises in once
+  if (!reduce) {
+    const skip = /^(es-progress|es-side|es-pause|nav-scrim|ck)$/;
+    let first = header.nextElementSibling;
+    while (first && (first.tagName === 'SCRIPT' || [...first.classList].some((c) => skip.test(c)) || first.offsetHeight === 0)) first = first.nextElementSibling;
+    if (first && first.tagName !== 'FOOTER') {
+      const target = first.tagName === 'MAIN' && first.firstElementChild ? first.firstElementChild : first;
+      target.classList.add('pe-in');
+      target.addEventListener('animationend', () => target.classList.remove('pe-in'), { once: true });
+    }
+  }
+});

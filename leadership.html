@@ -186,6 +186,24 @@
   }
   .ld-panel-detail p + p { margin-top: 17px; }
 
+  /* opening motion: photo wipes in, name and lead rise word by word, details follow */
+  .ld-panel .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .ld-panel .w > span { display: inline-block; }
+  .ld-panel.ld-in .w > span { animation: ld-rise 0.9s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: calc(0.18s + var(--i) * 28ms); }
+  .ld-panel.ld-in .ld-panel-lead .w > span { animation-delay: calc(0.38s + var(--i) * 14ms); }
+  .ld-panel.ld-in .ld-panel-photo img { animation: ld-wipe 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.1s both; }
+  .ld-panel.ld-in .ld-panel-role, .ld-panel.ld-in .ld-panel-link { animation: ld-fade 0.8s ease 0.42s both; }
+  .ld-panel.ld-in .ld-panel-detail p { animation: ld-up 0.9s cubic-bezier(0.19, 1, 0.22, 1) both; }
+  .ld-panel.ld-in .ld-panel-detail p:nth-child(1) { animation-delay: 0.62s; }
+  .ld-panel.ld-in .ld-panel-detail p:nth-child(2) { animation-delay: 0.72s; }
+  .ld-panel.ld-in .ld-panel-detail p:nth-child(3) { animation-delay: 0.82s; }
+  .ld-panel.ld-in .ld-panel-detail p:nth-child(n+4) { animation-delay: 0.92s; }
+  @keyframes ld-rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes ld-wipe { from { clip-path: inset(100% 0 0 0); transform: scale(1.18); } to { clip-path: inset(0 0 0 0); transform: scale(1); } }
+  @keyframes ld-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ld-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .ld-panel.ld-in * { animation: none !important; } }
+
   @media (max-width: 1024px) {
     .ld-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -246,16 +264,16 @@
 <p class="company-panel-desc">New medicines inspired by molecules that wild species already make.</p>
 </div>
 <div class="vertical-panel-col">
-<span class="company-panel-label scramble-text">Pharma</span>
+<span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li>Vaccine</li>
-<li class="tech-item-has-products">Epigenetic Therapy</li>
+<li><a href="research-therapeutics#analgesics">Non-opioid Pain Relief</a></li>
+<li class="tech-item-has-products"><a href="research-therapeutics#epigenetic">Epigenetic Therapy</a></li>
 </ul>
 </div>
 <div class="vertical-panel-col vertical-products-col">
 <span class="company-panel-label scramble-text">Products</span>
 <ul class="vertical-products-list">
-<li class="scramble-text">t-Degron Therapy</li>
+<li><a href="research-therapeutics#epigenetic"><span class="scramble-text">t-Degron Therapy</span></a></li>
 </ul>
 </div>
 </div>
@@ -270,11 +288,11 @@
 <p class="company-panel-desc">Biology that cleans up, monitors and restores the natural environment.</p>
 </div>
 <div class="vertical-panel-col">
-<span class="company-panel-label scramble-text">Environment</span>
+<span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li class="tech-item-has-products">Bioplastic</li>
-<li>Biofuel</li>
-<li>Biocatalysts &amp; Biomaterials</li>
+<li class="tech-item-has-products"><a href="research-environment#bioplastic">Bioplastic</a></li>
+<li><a href="research-environment#biofuel">Biofuel</a></li>
+<li><a href="research-environment#biomaterials">Biocatalysts &amp; Biomaterials</a></li>
 </ul>
 </div>
 <div class="vertical-panel-col vertical-products-col">
@@ -295,11 +313,11 @@
 <p class="company-panel-desc">Plants that grow in harsh places, and plants with new traits such as their own light.</p>
 </div>
 <div class="vertical-panel-col">
-<span class="company-panel-label scramble-text">Food &amp; Agriculture</span>
+<span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li class="tech-item-has-products">Autoluminescent Plant</li>
-<li>Lunar Regolith Cultivation</li>
-<li>Precision Fermentation</li>
+<li class="tech-item-has-products"><a href="research-food-agriculture#vitraya">Autoluminescent Plant</a></li>
+<li><a href="research-food-agriculture#lunar">Lunar Regolith Cultivation</a></li>
+<li><a href="research-food-agriculture#fermentation">Precision Fermentation</a></li>
 </ul>
 </div>
 <div class="vertical-panel-col vertical-products-col">
@@ -443,7 +461,7 @@
 <p class="footer-copyright">COPYRIGHT &copy; 2026 ASPERITAS</p>
 <div class="footer-legal-links">
 <a href="privacy-policy">Privacy Policy</a>
-<a href="terms">Terms Of Use</a>
+<a href="terms">Terms Of Use</a><a href="terms#image-credits">Image Credits</a>
 <button data-cookie-settings="" type="button">Cookie Settings</button>
 </div>
 </div>
@@ -523,18 +541,29 @@
     const detailEl = $('#ld-panel-detail');
     let lastFocus = null;
 
+    const words = (el, text) => {
+      el.replaceChildren();
+      text.split(' ').forEach((t, i) => {
+        const w = document.createElement('span'), inner = document.createElement('span');
+        w.className = 'w'; inner.textContent = t; inner.style.setProperty('--i', i);
+        w.appendChild(inner); el.appendChild(w); el.appendChild(document.createTextNode(' '));
+      });
+      el.setAttribute('aria-label', text);
+    };
     const open = key => {
       const l = leaders[key];
       if (!l) return;
       lastFocus = document.activeElement;
       img.src = l.img;
       img.alt = l.name;
-      nameEl.textContent = l.name;
+      words(nameEl, l.name);
       roleEl.textContent = l.role;
-      bioEl.textContent = l.bio;
+      words(bioEl, l.bio);
       link.href = l.linkedin;
       detailEl.replaceChildren(...(l.detail || []).map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
       scroller.scrollTop = 0;
+      const panel = overlay.querySelector('.ld-panel');
+      panel.classList.remove('ld-in'); void panel.offsetWidth; panel.classList.add('ld-in');
       overlay.classList.add('open');
       overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
