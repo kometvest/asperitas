@@ -477,14 +477,19 @@
 
     // card photos and the country list
     const imgBox = $('.og-card-img', og);
-    imgBox.innerHTML = steps.map(s => `<img alt="${s.alt}" loading="lazy" src="assets/essays/${s.img}.jpg"/>`).join('');
+    imgBox.innerHTML = steps.map(s => `<img alt="${s.alt || s.name}" loading="lazy" src="assets/essays/${s.img}.jpg"/>`).join('');
     const imgs = $$('img', imgBox);
-    list.innerHTML = steps.map((s, i) => `<li><button type="button" data-i="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${s.name}${s.soon ? ' <em>Upcoming</em>' : ''}</button></li>`).join('');
+    // the list groups countries by region; each button jumps to the region's first country
+    const regions = [...new Set(steps.map(s => s.r || ''))];
+    list.innerHTML = regions.map(r => {
+      const i = steps.findIndex(s => (s.r || '') === r), c = steps.filter(s => (s.r || '') === r).length;
+      return `<li><button type="button" data-i="${i}" data-r="${r}"><span>${String(c).padStart(2, '0')}</span>${r}</button></li>`;
+    }).join('');
     const btns = $$('button', list);
     $('.og-t', og).textContent = String(n).padStart(2, '0');
 
     const total = () => Math.max(1, og.offsetHeight - window.innerHeight);
-    const size = () => { og.style.height = `calc(${n + 1} * 70svh + 100svh)`; };
+    const size = () => { og.style.height = `calc(${n + 1} * 45svh + 100svh)`; };
     size();
     btns.forEach(b => b.addEventListener('click', () => {
       const i = +b.dataset.i, top = og.getBoundingClientRect().top + window.scrollY;
@@ -531,7 +536,7 @@
       });
       arcs.forEach((a, k) => a.classList.toggle('on', i < 0 ? !steps[k].soon : k === i));
       pins.forEach((g, k) => g.classList.toggle('on', i < 0 ? !steps[k].soon : k === i));
-      btns.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('seen', k < i); });
+      btns.forEach(b => { const on = i >= 0 && b.dataset.r === (steps[i].r || ''); b.classList.toggle('on', on); b.classList.toggle('seen', i >= 0 && !on && +b.dataset.i < i); });
       if (i >= 0) {
         const s = steps[i];
         imgs.forEach((im, k) => im.classList.toggle('on', k === i));
@@ -539,6 +544,8 @@
         $('.og-i', og).textContent = String(i + 1).padStart(2, '0');
         $('.og-card-name', og).textContent = s.name;
         $('.og-card-note', og).textContent = s.note;
+        $('.og-soon', og).textContent = typeof s.soon === 'string' ? s.soon : 'Upcoming';
+        $('.og-card-r', og).textContent = s.r || '';
         card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
       }
       fly();

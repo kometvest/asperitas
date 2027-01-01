@@ -1079,3 +1079,11 @@ body.es-paused .og-pins .ring { animation: none; opacity: 0; }
 /* Section heading inside a two-column row (AI page) */
 .es-two > .es-h2 { text-align: left; font-size: clamp(40px, 4.6vw, 76px); align-self: start; }
 @media (max-width: 768px) { .es-two > .es-h2 { font-size: 40px; } }
+
+@media (min-width: 801px) { .es-products:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.og-card-r { margin-top: 14px; font-family: var(--es-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--es-gold); }
+.og-card-r + .og-card-name { margin-top: 6px; }
+.og-list button { font-size: 15px; padding: 5px 0; }
+@media (max-width: 768px) { .og-card-r { margin-top: 8px; font-size: 10px; } }
+.rs-prod-l .rs-code:first-child { margin-top: 0; }
