@@ -4,214 +4,28 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Mission | Asperitas Inc.</title>
-<link href="https://asperitas.bio/mission.html" rel="canonical"/>
+<meta content="Asperitas Inc. is unlocking the world&#x27;s biodiversity for biotechnology: finding and engineering useful biology that most of the industry never touches." name="description"/>
+<link href="https://www.asperitas.bio/mission" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Asperitas" property="og:site_name"/>
 <meta content="Mission | Asperitas Inc." property="og:title"/>
-<meta content="Asperitas Inc. is unlocking the world's biodiversity for biotechnology, discovering and engineering novel biological functions most of biotech never touches." property="og:description"/>
-<meta content="https://asperitas.bio/mission.html" property="og:url"/>
-<meta content="https://asperitas.bio/assets/flower-purple.jpg" property="og:image"/>
+<meta content="Asperitas Inc. is unlocking the world&#x27;s biodiversity for biotechnology: finding and engineering useful biology that most of the industry never touches." property="og:description"/>
+<meta content="https://www.asperitas.bio/mission" property="og:url"/>
+<meta content="https://www.asperitas.bio/assets/essays/coral.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@asperitasbio" name="twitter:site"/>
-<meta content="Asperitas Inc. is unlocking the world's biodiversity for biotechnology, discovering and engineering novel biological functions most of biotech never touches." name="description"/>
-<script>document.documentElement.classList.add('bx-js');</script>
+<meta content="Mission | Asperitas Inc." name="twitter:title"/>
+<meta content="Asperitas Inc. is unlocking the world&#x27;s biodiversity for biotechnology: finding and engineering useful biology that most of the industry never touches." name="twitter:description"/>
+<meta content="https://www.asperitas.bio/assets/essays/coral.jpg" name="twitter:image"/>
 <link href="css/style.css" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
-<link href="css/bx.css" rel="stylesheet"/>
+<link href="css/essay.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
-<style>
-  /* Mission — page-specific sections. Shared motion layer: css/bx.css. */
-
-  /* ---------- 01 / 02 Statements ---------- */
-  .ms-statement {
-    font-family: var(--font-title);
-    font-size: clamp(28px, 3.3vw, 52px);
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 1.22;
-    max-width: 1180px;
-    color: #ffffff;
-  }
-  .ms-statements .bx-section + .bx-section { padding-top: 0; }
-
-  /* ---------- 03 Why it matters (light) ---------- */
-  .ms-why { padding: 40px 0 150px; }
-  .ms-why-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 60px;
-    align-items: end;
-    margin-bottom: 80px;
-  }
-  .ms-why-title {
-    font-family: var(--font-title);
-    font-size: clamp(40px, 5.6vw, 92px);
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 0.98;
-    color: var(--text-primary);
-  }
-  .ms-tagline {
-    font-family: var(--font-title);
-    font-size: clamp(19px, 1.8vw, 26px);
-    line-height: 1.35;
-    color: var(--text-secondary);
-    padding-bottom: 8px;
-  }
-  .ms-ledger { border-top: 1px solid #0a0a0a; }
-  .ms-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1.25fr) minmax(0, 0.75fr) minmax(0, 1.4fr);
-    gap: 32px;
-    align-items: baseline;
-    padding: 34px 0;
-    border-bottom: 1px solid var(--border-color);
-    isolation: isolate;
-    cursor: default;
-  }
-  .ms-row::before {
-    content: '';
-    position: absolute;
-    inset: 0 -24px;
-    background: #0a0a0a;
-    transform: scaleY(0);
-    transform-origin: 50% 100%;
-    transition: transform 0.6s var(--bx-ease);
-    z-index: -1;
-  }
-  .ms-row:hover::before { transform: scaleY(1); }
-  .ms-row > * { transition: color 0.35s ease, transform 0.7s var(--bx-ease); }
-  .ms-row .idx { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
-  .ms-row .prod {
-    font-family: var(--font-title);
-    font-size: clamp(30px, 3.4vw, 56px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    color: var(--text-primary);
-  }
-  .ms-row .sp {
-    font-family: var(--font-title);
-    font-size: 17px;
-    font-style: italic;
-    color: var(--text-secondary);
-  }
-  .ms-row .res {
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--text-secondary);
-  }
-  .ms-row:hover .prod { color: var(--bx-point); transform: translateX(12px); }
-  .ms-row:hover .sp { color: #ffffff; }
-  .ms-row:hover .res, .ms-row:hover .idx { color: rgba(255, 255, 255, 0.7); }
-
-  /* ---------- Paths: three panels, the hovered one widens ---------- */
-  .ms-paths {
-    display: flex;
-    height: min(80vh, 760px);
-    border-bottom: 1px solid var(--bx-line);
-  }
-  .ms-path {
-    position: relative;
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 40px 36px 34px;
-    border-right: 1px solid var(--bx-line);
-    background: #070707;
-    overflow: hidden;
-    transition: flex-grow 0.9s var(--bx-ease), background 0.5s ease;
-  }
-  .ms-path:last-child { border-right: none; }
-  .ms-path::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background: var(--bx-point);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    transition: transform 0.9s var(--bx-ease);
-  }
-  .ms-paths:hover .ms-path { flex-grow: 0.8; }
-  .ms-paths .ms-path:hover { flex-grow: 1.9; background: #0d0d0d; }
-  .ms-path:hover::after { transform: scaleX(1); }
-  .ms-path-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid var(--bx-line);
-  }
-  .ms-path-title {
-    font-family: var(--font-title);
-    font-size: clamp(24px, 2.4vw, 38px);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    color: #ffffff;
-    white-space: nowrap;
-  }
-  .ms-path-more { white-space: nowrap; padding-top: 8px; transition: color 0.3s ease, opacity 0.3s ease; }
-  .ms-paths:hover .ms-path:not(:hover) .ms-path-more { opacity: 0; }
-  .ms-path-top { overflow: hidden; }
-  .ms-path:hover .ms-path-more { color: #ffffff; }
-  .ms-path-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
-  }
-  .ms-path-num {
-    font-family: var(--bx-display);
-    font-size: clamp(120px, 24vh, 260px);
-    line-height: 0.78;
-    color: rgba(255, 255, 255, 0.1);
-    transition: color 0.5s ease, transform 0.9s var(--bx-ease);
-    transform-origin: 0 100%;
-  }
-  .ms-path:hover .ms-path-num { color: var(--bx-point); transform: scaleY(1.12); }
-
-  /* ---------- We believe ---------- */
-  .ms-believe { padding: 40px 0 120px; }
-  .ms-believe-list { border-bottom: 1px solid var(--bx-line); }
-  .ms-believe-list p {
-    font-family: var(--font-title);
-    font-size: clamp(24px, 2.7vw, 44px);
-    font-weight: 400;
-    letter-spacing: -0.022em;
-    line-height: 1.24;
-    color: #ffffff;
-    padding: 38px 0;
-    border-top: 1px solid var(--bx-line);
-    max-width: 1180px;
-  }
-
-  @media (max-width: 900px) {
-    .ms-why-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 56px; }
-    .ms-row { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
-    .ms-row .idx { display: none; }
-    .ms-paths { flex-direction: column; height: auto; }
-    .ms-path { min-height: 300px; border-right: none; border-bottom: 1px solid var(--bx-line); }
-    .ms-paths:hover .ms-path, .ms-paths .ms-path:hover { flex-grow: 1; }
-    .ms-path-title { white-space: normal; }
-  }
-</style>
 <script src="js/analytics.js"></script>
 </head>
-<body class="page-dark-header bx-page">
+<body class="es-page page-dark-header">
 <header class="header">
 <div class="container header-container">
-<a class="logo-link" href="index.html">
+<a class="logo-link" href="/">
 <img alt="Asperitas Logo" class="logo-img" src="assets/logo-horizontal-white.png"/>
 </a>
 <button aria-label="Toggle navigation" class="mobile-nav-toggle" id="mobile-toggle">
@@ -220,9 +34,9 @@
 <span></span>
 </button>
 <ul class="nav-menu" id="nav-menu">
-<li><a class="nav-link" href="technology-biodiversity.html">Biodiversity</a></li>
+<li><a class="nav-link" href="technology-biodiversity">Biodiversity</a></li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="technology-ai.html">AI</a>
+<a class="nav-link" href="technology-ai">AI</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner vertical-panel-inner-2col">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -232,17 +46,17 @@
 <div class="vertical-panel-col vertical-products-col static-visible">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-products-list">
-<li><a href="technology-ai.html#labeling"><span class="scramble-text">Context Labeling</span></a></li>
-<li><a href="technology-ai.html#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
-<li><a href="technology-ai.html#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
-<li><a href="technology-ai.html#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+<li><a href="technology-ai#labeling"><span class="scramble-text">Context Labeling</span></a></li>
+<li><a href="technology-ai#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
+<li><a href="technology-ai#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
+<li><a href="technology-ai#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
 </ul>
 </div>
 </div>
 </div>
 </li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-therapeutics.html">Pharma</a>
+<a class="nav-link" href="research-therapeutics">Pharma</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -266,7 +80,7 @@
 </div>
 </li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-environment.html">Environment</a>
+<a class="nav-link" href="research-environment">Environment</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -284,14 +98,14 @@
 <div class="vertical-panel-col vertical-products-col">
 <span class="company-panel-label scramble-text">Products</span>
 <ul class="vertical-products-list">
-<li><a href="biopatch.html"><span class="scramble-text">Biopatch</span></a></li>
+<li><a href="biopatch"><span class="scramble-text">Biopatch</span></a></li>
 </ul>
 </div>
 </div>
 </div>
 </li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-food-agriculture.html">Food &amp; Agriculture</a>
+<a class="nav-link" href="research-food-agriculture">Food &amp; Agriculture</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -309,7 +123,7 @@
 <div class="vertical-panel-col vertical-products-col">
 <span class="company-panel-label scramble-text">Products</span>
 <ul class="vertical-products-list">
-<li><a href="research-food-agriculture.html#vitraya"><span class="scramble-text">VITRAYA</span></a></li>
+<li><a href="research-food-agriculture#vitraya"><span class="scramble-text">VITRAYA</span></a></li>
 </ul>
 </div>
 </div>
@@ -340,16 +154,16 @@
 <div class="company-panel-col">
 <span class="company-panel-label scramble-text">Company</span>
 <ul class="company-panel-list">
-<li><a href="mission.html">Mission</a></li>
-<li><a href="newsroom.html">Newsroom</a></li>
-<li><a href="leadership.html">Leadership</a></li>
-<li><a href="store.html">Store</a></li>
+<li><a href="mission">Mission</a></li>
+<li><a href="newsroom">Newsroom</a></li>
+<li><a href="leadership">Leadership</a></li>
+<li><a href="store">Store</a></li>
 </ul>
 </div>
 <div class="company-panel-col">
 <span class="company-panel-label scramble-text">Work with us</span>
 <ul class="company-panel-list">
-<li><a href="careers.html">Careers</a></li>
+<li><a href="careers">Careers</a></li>
 </ul>
 </div>
 </div>
@@ -357,91 +171,192 @@
 </div>
 </div>
 </header>
-<section class="bx-hero is-min" id="bx-hero">
-<div aria-hidden="true" class="bx-hero-field"></div>
-<div class="bx-hero-stack bx-hero-move">
-<span class="bx-mono bx-point bx-hero-eyebrow bx-fade">Mission</span>
-<h1 aria-label="Unlocking Biodiversity for Biotechnology.">
-<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.24">Unlocking Biodiversity</span>
-<span aria-hidden="true" class="bx-hero-title bx-outline bx-split bx-fit" data-fit-vh="0.2">for Biotechnology.</span>
-</h1>
+<div aria-hidden="true" class="es-progress"></div>
+<div aria-hidden="true" class="es-side"></div>
+<button aria-label="Pause animations" aria-pressed="false" class="es-pause" type="button"><svg aria-hidden="true" class="i-pause" fill="none" viewBox="0 0 12 12"><path d="M3.5 1.5v9M8.5 1.5v9" stroke="currentColor" stroke-width="1.6"/></svg><svg aria-hidden="true" class="i-play" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
+<main class="es-main">
+
+<!-- 00 Cover -->
+<section class="es-cover is-dark" data-side="Mission|00">
+<div class="es-cover-art" aria-hidden="true"><canvas id="cover-field" data-named='["E. coli","Yeast","Thale cress","Fruit fly","Nematode","Zebrafish","Mouse"]'></canvas></div>
+<div class="es-pt es-r">00/<br/>04</div>
+<div class="es-cover-side">
+<div>
+<span class="es-mono es-r" style="display:block">Our mission</span>
+<p class="es-r">Every dot is a species. The gold ones are the few that biotechnology actually works with.</p>
+<p class="es-r">We are here for the rest.</p>
 </div>
-<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
+<a aria-label="Start" class="es-arrow-link" href="#pt1"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</div>
+<h1 class="es-lines" style="font-size:clamp(48px,6.6vw,104px)"><span class="es-line"><span>Unlocking</span></span><span class="es-line"><span>Biodiversity</span></span><span class="es-line"><span>for Biotechnology.</span></span></h1>
 </section>
 
-<div class="bx-main" id="bx-main">
-
-<div class="ms-statements">
-<section class="bx-section">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">Who We Are</span></div>
-<p class="ms-statement bx-scrub">As biotechnology exhausts the same narrow set of model organisms, Asperitas delivers exclusive biodiversity access, computational biology, and synthetic engineering to pharma, agriculture, and industrial partners, turning overlooked species into new products.</p>
-</div>
+<!-- 01 -->
+<section class="es-part sand" id="pt1" data-side="Who we are|01">
+<div class="es-pt">01/<br/>04</div>
+<div class="es-part-name">Mission</div>
+<div class="es-part-big vert" aria-hidden="true">01</div>
+<p class="es-part-tag es-r">A biotech company that starts from the species</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>Who We Are</span></span></h2>
+<a aria-label="Read section 1" class="es-arrow-link" href="#s1"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
 </section>
-<section class="bx-section">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">The Problem</span></div>
-<p class="ms-statement bx-scrub">Biotechnology keeps engineering the same narrow set of model organisms: a handful of species asked to solve problems across medicine, agriculture, and industry. Meanwhile, more than eight million species on Earth remain functionally unexplored, each carrying millions of years of chemistry no lab has ever tested.</p>
-</div>
-</section>
-</div>
 
-<section class="bx-light ms-why">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono">Why It Matters</span></div>
-<div class="ms-why-head">
-<h2 class="ms-why-title bx-r">One species can change an entire industry.</h2>
-<p class="ms-tagline bx-r" style="transition-delay:0.12s">"The next one hasn't been discovered yet."</p>
+<section class="es-sec" id="s1" data-side="Who we are|01">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>Who we are</span></span></h2>
+<div class="es-body es-r">
+<p>As biotechnology keeps returning to the same narrow set of model organisms, Asperitas brings three things together: access to rare and little-studied species, the computational biology to read them, and the synthetic engineering to turn what we find into products.</p>
+<p>We work with partners in pharma, agriculture and industry who need something the usual organisms cannot give them.</p>
 </div>
-<div class="ms-ledger">
-<div class="ms-row bx-r"><span class="idx">01</span><span class="prod">GLP-1</span><span class="sp">Gila Monster</span><span class="res">The venom compound behind exenatide and the modern GLP-1 drug class, a category analysts project could exceed $100B in annual sales by 2030.</span></div>
-<div class="ms-row bx-r"><span class="idx">02</span><span class="prod">Ziconotide</span><span class="sp">Cone Snail</span><span class="res">A non-opioid painkiller roughly 1,000x more potent than morphine, approved for patients who don't respond to other therapies.</span></div>
-<div class="ms-row bx-r"><span class="idx">03</span><span class="prod">GFP</span><span class="sp">Jellyfish</span><span class="res">The fluorescent protein that won the 2008 Nobel Prize in Chemistry and now underlies cell imaging in labs worldwide.</span></div>
-<div class="ms-row bx-r"><span class="idx">04</span><span class="prod">LAL Test</span><span class="sp">Horseshoe Crab</span><span class="res">The industry-standard assay that still screens nearly every injectable drug and implantable device for contamination.</span></div>
-<div class="ms-row bx-r"><span class="idx">05</span><span class="prod">Taxol</span><span class="sp">Pacific Yew</span><span class="res">One of the best-selling cancer drugs in history, generating billions of dollars in cumulative sales.</span></div>
-<div class="ms-row bx-r"><span class="idx">06</span><span class="prod">Taq Polymerase</span><span class="sp">Thermus aquaticus</span><span class="res">The enzyme that makes PCR possible and the foundation of a multi-billion dollar genomics and diagnostics industry.</span></div>
+<div class="es-gap"></div>
+<figure class="es-fig wide es-r">
+<div class="es-media" style="aspect-ratio:21/9"><img alt="A coral reef outcrop crowded with corals and fish" data-scale="1.08" data-speed="0.12" loading="lazy" src="assets/essays/coral.jpg"/></div>
+<figcaption class="es-cap"><span><b>[FIG.1]</b>A single reef</span><span>Thousands of species, most of them never tested for anything</span></figcaption>
+</figure>
+<div class="es-gap"></div>
+<div class="es-three">
+<div class="es-r"><span class="es-mono">01</span><h3 style="font-size:28px;font-weight:500;letter-spacing:-.03em;margin:12px 0 10px">Access</h3><p>Living species from the world's least-explored ecosystems, kept alive and breeding.</p></div>
+<div class="es-r" style="transition-delay:.06s"><span class="es-mono">02</span><h3 style="font-size:28px;font-weight:500;letter-spacing:-.03em;margin:12px 0 10px">Computation</h3><p>AI that reads genomes and literature together, and points to the traits worth building.</p></div>
+<div class="es-r" style="transition-delay:.12s"><span class="es-mono">03</span><h3 style="font-size:28px;font-weight:500;letter-spacing:-.03em;margin:12px 0 10px">Engineering</h3><p>Synthetic biology that moves those traits into cells and plants that can be grown at scale.</p></div>
 </div>
 </div>
 </section>
 
-<div class="ms-paths">
-<a class="ms-path" href="technology-biodiversity.html">
-<div class="ms-path-top"><span class="ms-path-title">How We Discover</span><span class="bx-mono ms-path-more">Read More ↗</span></div>
-<div class="ms-path-foot"><span class="ms-path-num">01</span></div>
+<!-- 02 -->
+<section class="es-part night" id="pt2" data-side="The problem|02">
+<div class="es-pt">02/<br/>04</div>
+<div class="es-part-name">Mission</div>
+<div class="es-part-big vert" aria-hidden="true">02</div>
+<p class="es-part-tag es-r">The same few organisms, asked to do everything</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>The Problem</span></span></h2>
+<a aria-label="Read section 2" class="es-arrow-link" href="#s2"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec dark" id="s2" data-side="The problem|02">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>Seven organisms,</span></span><span class="es-line"><span>one industry</span></span></h2>
+<div class="es-body es-r">
+<p>Biotechnology keeps engineering the same handful of species, asked to solve problems across medicine, agriculture and industry. They were chosen decades ago because they grow fast and behave predictably in a lab, not because they hold the best chemistry.</p>
+</div>
+<div class="es-gap s"></div>
+<div class="es-strip">
+<figure class="es-r"><div class="ph"><img alt="Escherichia coli bacteria" loading="lazy" src="assets/essays/mo-ecoli.jpg"/></div><figcaption>Bacterium<i>Escherichia coli</i></figcaption></figure>
+<figure class="es-r" style="transition-delay:.04s"><div class="ph"><img alt="Baker's yeast cells" loading="lazy" src="assets/essays/mo-yeast.jpg"/></div><figcaption>Yeast<i>Saccharomyces cerevisiae</i></figcaption></figure>
+<figure class="es-r" style="transition-delay:.08s"><div class="ph"><img alt="Thale cress plant" loading="lazy" src="assets/essays/mo-arabidopsis.jpg"/></div><figcaption>Thale cress<i>Arabidopsis thaliana</i></figcaption></figure>
+<figure class="es-r" style="transition-delay:.12s"><div class="ph"><img alt="Fruit fly" loading="lazy" src="assets/essays/mo-fly.jpg"/></div><figcaption>Fruit fly<i>Drosophila melanogaster</i></figcaption></figure>
+<figure class="es-r" style="transition-delay:.16s"><div class="ph"><img alt="Nematode worm under a microscope" loading="lazy" src="assets/essays/mo-worm.jpg"/></div><figcaption>Nematode<i>Caenorhabditis elegans</i></figcaption></figure>
+<figure class="es-r" style="transition-delay:.2s"><div class="ph"><img alt="Zebrafish" loading="lazy" src="assets/essays/mo-zebrafish.jpg"/></div><figcaption>Zebrafish<i>Danio rerio</i></figcaption></figure>
+<figure class="es-r" style="transition-delay:.24s"><div class="ph"><img alt="A researcher holding a laboratory mouse" loading="lazy" src="assets/essays/mo-mouse.jpg"/></div><figcaption>Mouse<i>Mus musculus</i></figcaption></figure>
+</div>
+<div class="es-cap" style="margin-top:18px"><span><b>[FIG.2]</b>The usual suspects</span><span>Hover to see each one in colour</span></div>
+<div class="es-gap"></div>
+<div class="es-two">
+<div class="es-r"><div class="es-count"><span data-count="8" data-suffix="M+">0</span></div><p class="es-mono" style="margin-top:10px">Species estimated on Earth</p></div>
+<div class="es-col es-r"><p>More than eight million species are thought to live on Earth, and most remain functionally unexplored. Each one carries millions of years of chemistry that no lab has ever tested.</p><p class="es-src">Estimate: Mora et al., PLOS Biology, 2011.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 03 -->
+<section class="es-part photo" id="pt3" data-side="Why it matters|03">
+<div aria-hidden="true" class="es-part-bg" data-speed="0.35"><img alt="" src="assets/essays/dinoflagellates.jpg"/></div>
+<div class="es-pt">03/<br/>04</div>
+<div class="es-part-name">Mission</div>
+<div class="es-part-big vert" aria-hidden="true">03</div>
+<p class="es-part-tag es-r">One species can change an entire industry</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>Why It Matters</span></span></h2>
+<a aria-label="Read section 3" class="es-arrow-link" href="#s3"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec" id="s3" data-side="Why it matters|03">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>One species can change</span></span><span class="es-line"><span>an entire industry</span></span></h2>
+<div class="es-swap">
+<div class="es-swap-list">
+<div class="es-swap-item"><div class="mimg"><img alt="Gila monster" loading="lazy" src="assets/essays/case-gila.jpg"/></div><div class="row"><span class="n">01</span><span class="from">Gila monster · <i>Heloderma suspectum</i></span></div><h3>GLP-1</h3><p>A compound in the lizard's venom became exenatide, the first drug of the GLP-1 class, which now treats diabetes and obesity for millions of people.</p></div>
+<div class="es-swap-item"><div class="mimg"><img alt="Textile cone snail" loading="lazy" src="assets/essays/case-conus.jpg"/></div><div class="row"><span class="n">02</span><span class="from">Cone snail · <i>Conus magus</i></span></div><h3>Ziconotide</h3><p>A non-opioid painkiller roughly a thousand times more potent than morphine, approved for patients who do not respond to other therapies.</p></div>
+<div class="es-swap-item"><div class="mimg"><img alt="Crystal jelly" loading="lazy" src="assets/essays/case-aequorea.jpg"/></div><div class="row"><span class="n">03</span><span class="from">Jellyfish · <i>Aequorea victoria</i></span></div><h3>GFP</h3><p>The fluorescent protein that won the 2008 Nobel Prize in Chemistry and now lets labs worldwide watch genes at work inside living cells.</p></div>
+<div class="es-swap-item"><div class="mimg"><img alt="Atlantic horseshoe crab" loading="lazy" src="assets/essays/case-limulus.jpg"/></div><div class="row"><span class="n">04</span><span class="from">Horseshoe crab · <i>Limulus polyphemus</i></span></div><h3>LAL test</h3><p>The industry-standard assay that still screens nearly every injectable drug and implanted device for contamination.</p></div>
+<div class="es-swap-item"><div class="mimg"><img alt="Pacific yew tree" loading="lazy" src="assets/essays/case-yew.jpg"/></div><div class="row"><span class="n">05</span><span class="from">Pacific yew · <i>Taxus brevifolia</i></span></div><h3>Taxol</h3><p>A compound from the tree's bark became one of the best-selling cancer drugs in history.</p></div>
+<div class="es-swap-item"><div class="mimg"><img alt="Hot springs in Yellowstone's Lower Geyser Basin" loading="lazy" src="assets/essays/case-geyser.jpg"/></div><div class="row"><span class="n">06</span><span class="from">Hot-spring microbe · <i>Thermus aquaticus</i></span></div><h3>Taq polymerase</h3><p>An enzyme from a Yellowstone microbe that makes PCR possible, and the foundation of modern genomics and diagnostics.</p></div>
+</div>
+<div class="es-swap-vis" aria-hidden="true">
+<span class="es-swap-num">01</span>
+<figure><img alt="" loading="lazy" src="assets/essays/case-gila.jpg"/><figcaption>Gila monster</figcaption></figure>
+<figure><img alt="" loading="lazy" src="assets/essays/case-conus.jpg"/><figcaption>Cone snail (shown: Conus textile)</figcaption></figure>
+<figure><img alt="" loading="lazy" src="assets/essays/case-aequorea.jpg"/><figcaption>Crystal jelly</figcaption></figure>
+<figure><img alt="" loading="lazy" src="assets/essays/case-limulus.jpg"/><figcaption>Atlantic horseshoe crab</figcaption></figure>
+<figure><img alt="" loading="lazy" src="assets/essays/case-yew.jpg"/><figcaption>Pacific yew</figcaption></figure>
+<figure><img alt="" loading="lazy" src="assets/essays/case-geyser.jpg"/><figcaption>Lower Geyser Basin, Yellowstone</figcaption></figure>
+</div>
+</div>
+<p class="es-quote es-r">The next one hasn't been discovered yet.</p>
+</div>
+</section>
+
+<!-- 04 -->
+<section class="es-part moss" id="pt4" data-side="We believe|04">
+<div class="es-pt">04/<br/>04</div>
+<div class="es-part-name">Mission</div>
+<div class="es-part-big vert" aria-hidden="true">04</div>
+<p class="es-part-tag es-r">The future we are building toward</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>We Believe</span></span></h2>
+<a aria-label="Read section 4" class="es-arrow-link" href="#s4"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-bleed" id="s4" data-side="We believe|04">
+<img alt="Sunlight through a kelp forest" data-speed="0.25" loading="lazy" src="assets/essays/kelp-ci.jpg"/>
+<span class="es-bleed-cap">Kelp forest, Channel Islands</span>
+<p class="es-bleed-text es-lines"><span class="es-line"><span>Nature has already solved</span></span><span class="es-line"><span>most of our hardest problems.</span></span><span class="es-line"><span>We intend to find the answers.</span></span></p>
+</section>
+
+<section class="es-sec dark" data-side="We believe|04">
+<div class="es-wrap">
+<ol class="es-beliefs">
+<li class="es-r"><span class="n">01</span><p>The next generation of biotechnology will not be built from a narrow set of model organisms, but from the full diversity of life.</p></li>
+<li class="es-r"><span class="n">02</span><p>Asperitas is building the discovery and engineering platform to make that future possible.</p></li>
+<li class="es-r"><span class="n">03</span><p>Nature has already created solutions to problems across medicine, materials, agriculture and industry.</p></li>
+<li class="es-r"><span class="n">04</span><p>Our mission is to find them, understand them, and turn them into products that scale.</p></li>
+</ol>
+<div class="es-gap"></div>
+<div class="es-links">
+<a class="es-r" href="technology-biodiversity"><span class="n">01</span><div class="ph"><img alt="Enclosures in the Asperitas vivarium" loading="lazy" src="assets/home/biodiversity.jpg"/></div><h4>How we discover <span>↗</span></h4><p>The living collection and the chain from the wild to the dataset.</p></a>
+<a class="es-r" href="technology-ai" style="transition-delay:.06s"><span class="n">02</span><div class="ph"><img alt="Medical scans compared across imaging domains" loading="lazy" src="assets/home/fedpsma.jpg"/></div><h4>Our platform <span>↗</span></h4><p>AI that connects what an organism is to what it could become.</p></a>
+<a class="es-r" href="research-therapeutics" style="transition-delay:.12s"><span class="n">03</span><div class="ph"><img alt="Poison dart frogs" loading="lazy" src="assets/ai-structure.png"/></div><h4>Where it applies <span>↗</span></h4><p>Medicine, environment, food and agriculture.</p></a>
+</div>
+</div>
+</section>
+
+<section class="es-sources"><div class="es-wrap">
+<div class="es-sources-head"><h2>Image sources</h2><p>Photographs below come from Wikimedia Commons and are used under the licence shown; follow each link for the original file and its full terms. All other photographs, figures and graphics on this page are by Asperitas.</p></div>
+<ol>
+<li><span class="n">01</span><span class="t"><b>Coral outcrop, Flynn Reef</b><br/><span>Toby Hudson · CC BY-SA 3.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">02</span><span class="t"><b>Escherichia coli</b><br/><span>Eric Erbe, digital colorization by Christopher Pooley, both of USDA, ARS, EMU. · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">03</span><span class="t"><b>Baker&#x27;s yeast, Saccharomyces cerevisiae</b><br/><span>Mogana Das Murtey and Patchamuthu Ramasamy · CC BY 3.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Saccharomyces_cerevisiae_SEM.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">04</span><span class="t"><b>Thale cress, Arabidopsis thaliana</b><br/><span>Original uploader was Brona at en.wikipedia. User:Roepers at nl.wikipedia · CC BY-SA 3.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Arabidopsis_thaliana.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">05</span><span class="t"><b>Fruit fly, Drosophila melanogaster</b><br/><span>André Karwath aka Aka · CC BY-SA 2.5</span></span><a href="https://commons.wikimedia.org/wiki/File:Drosophila_melanogaster_-_side_(aka).jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">06</span><span class="t"><b>Nematode, Caenorhabditis elegans</b><br/><span>Bob Goldstein, UNC Chapel Hill http://bio.unc.edu/people/faculty/goldstein/ · CC BY-SA 3.0</span></span><a href="https://commons.wikimedia.org/wiki/File:CelegansGoldsteinLabUNC.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">07</span><span class="t"><b>Zebrafish, Danio rerio</b><br/><span>Azul · Copyrighted free use</span></span><a href="https://commons.wikimedia.org/wiki/File:Zebrafisch.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">08</span><span class="t"><b>Laboratory mouse</b><br/><span>Andrey Chernogorodov · CC BY 4.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Researcher_holding_a_lab_mouse_-_Crimean_Federal_University_-_ANDY7392.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">09</span><span class="t"><b>Bioluminescent dinoflagellates</b><br/><span>catalano82 · CC BY 2.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Bioluminescent_dinoflagellates.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">10</span><span class="t"><b>Gila monster, Heloderma suspectum</b><br/><span>Theo Kruse / Burgers&#x27; Zoo · CC BY-SA 4.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Gila_monster_(Heloderma_suspectum).jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">11</span><span class="t"><b>Textile cone snail, Conus textile</b><br/><span>Rickard Zerpe · CC BY 2.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Conus_textile_(42243046934).jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">12</span><span class="t"><b>Crystal jelly, Aequorea victoria</b><br/><span>Mnolf · CC BY-SA 3.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Aequorea_victoria.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">13</span><span class="t"><b>Atlantic horseshoe crab, Limulus polyphemus</b><br/><span>James St. John · CC BY 2.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Limulus_polyphemus_(Atlantic_horseshoe_crab)_(Sanibel_Island,_Florida,_USA)_2.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">14</span><span class="t"><b>Pacific yew, Taxus brevifolia</b><br/><span>brewbooks from near Seattle, USA · CC BY-SA 2.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Taxus_brevifolia_(Pacific_yew)_-_Flickr_-_brewbooks.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">15</span><span class="t"><b>Lower Geyser Basin, Yellowstone</b><br/><span>Miguel Hermoso Cuesta · CC BY-SA 4.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Lower_Geyser_Basin_05.JPG" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">16</span><span class="t"><b>Kelp forest, Channel Islands</b><br/><span>NOAA Photo Library · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Kelp_forest,_Channel_Islands_NMS.jpg" rel="noopener" target="_blank">Commons</a></li>
+</ol>
+</div></section>
+<a class="es-next" href="newsroom">
+<span class="es-pt">Next</span>
+<span class="es-next-title">Newsroom →</span>
+<span class="es-next-links"><span class="es-more"><span>Latest news and insights</span></span></span>
+<span class="es-next-img"><img alt="" loading="lazy" src="assets/news/minjae.jpg"/></span>
 </a>
-<a class="ms-path" href="technology-ai.html">
-<div class="ms-path-top"><span class="ms-path-title">Our Platform</span><span class="bx-mono ms-path-more">Read More ↗</span></div>
-<div class="ms-path-foot"><span class="ms-path-num">02</span></div>
-</a>
-<a class="ms-path" href="research-therapeutics.html">
-<div class="ms-path-top"><span class="ms-path-title">Where It Applies</span><span class="bx-mono ms-path-more">Read More ↗</span></div>
-<div class="ms-path-foot"><span class="ms-path-num">03</span></div>
-</a>
-</div>
 
-<section class="ms-believe">
-<div class="container">
-<span aria-hidden="true" class="bx-elastic">We believe</span>
-<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">We believe...</h2>
-<div class="ms-believe-list">
-<p class="bx-scrub">The next generation of biotechnology will not be built from a narrow set of model organisms, but from the full diversity of life.</p>
-<p class="bx-scrub">Asperitas is building the discovery and engineering platform to make that future possible.</p>
-<p class="bx-scrub">Nature has already created solutions to problems across medicine, materials, agriculture, and industry.</p>
-<p class="bx-scrub">Our mission is to find them, understand them, and turn them into scalable products.</p>
-</div>
-</div>
-</section>
+</main>
 
-<section class="bx-next">
-<div class="container">
-<a class="bx-next-link" href="newsroom.html">
-<span class="bx-mono">Next</span>
-<span class="bx-next-title">Newsroom <span class="arr">→</span></span>
-</a>
-</div>
-</section>
-
-</div>
 <footer class="footer">
 <div class="container">
 <div class="footer-grid">
@@ -451,16 +366,16 @@
 <div class="footer-company-col">
 <span class="footer-col-title">Company</span>
 <ul class="footer-link-list">
-<li><a href="mission.html">Mission</a></li>
-<li><a href="newsroom.html">Newsroom</a></li>
-<li><a href="leadership.html">Leadership</a></li>
-<li><a href="store.html">Store</a></li>
+<li><a href="mission">Mission</a></li>
+<li><a href="newsroom">Newsroom</a></li>
+<li><a href="leadership">Leadership</a></li>
+<li><a href="store">Store</a></li>
 </ul>
 </div>
 <div class="footer-work-col">
 <span class="footer-col-title">Work With Us</span>
 <ul class="footer-link-list">
-<li><a href="careers.html">Careers</a></li>
+<li><a href="careers">Careers</a></li>
 </ul>
 </div>
 <div class="footer-social-col">
@@ -479,8 +394,8 @@
 <div class="footer-bottom-col">
 <p class="footer-copyright">COPYRIGHT &copy; 2026 ASPERITAS</p>
 <div class="footer-legal-links">
-<a href="privacy-policy.html">Privacy Policy</a>
-<a href="terms.html">Terms Of Use</a>
+<a href="privacy-policy">Privacy Policy</a>
+<a href="terms">Terms Of Use</a>
 <button data-cookie-settings="" type="button">Cookie Settings</button>
 </div>
 </div>
@@ -488,6 +403,6 @@
 </div>
 </footer>
 <script src="js/main.js"></script>
-<script src="js/bx.js"></script>
+<script src="js/essay.js"></script>
 </body>
 </html>

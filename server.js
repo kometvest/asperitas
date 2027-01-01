@@ -13,15 +13,29 @@ const MIME_TYPES = {
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
+  '.pdf': 'application/pdf',
+  '.json': 'application/json',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain',
 };
 
 const server = http.createServer((req, res) => {
   console.log(`${req.method} ${req.url}`);
 
   // Normalize URL path
-  let filePath = '.' + req.url;
+  // Clean URLs, as on Vercel (cleanUrls): /mission serves mission.html
+  let urlPath = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
+  if (urlPath.endsWith('.html') && urlPath !== '/404.html') {
+    res.writeHead(308, { Location: urlPath.replace(/\/index\.html$/, '/').replace(/\.html$/, '') });
+    return res.end();
+  }
+  let filePath = '.' + urlPath;
   if (filePath === './') {
     filePath = './index.html';
+  } else if (!path.extname(filePath)) {
+    filePath += '.html';
   }
 
   const extname = String(path.extname(filePath)).toLowerCase();

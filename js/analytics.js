@@ -100,7 +100,7 @@
     el.innerHTML =
       '<span class="ck-k">Cookies</span>' +
       '<p>We use analytics cookies to see how people use this site, so we can improve it. ' +
-      'Nothing is used for advertising. <a href="privacy-policy.html#cookies">Privacy Policy</a></p>' +
+      'Nothing is used for advertising. <a href="privacy-policy#cookies">Privacy Policy</a></p>' +
       '<div class="ck-row"><button class="ck-no" type="button">Decline</button>' +
       '<button class="ck-yes" type="button">Accept</button></div>';
     el.querySelector('.ck-no').addEventListener('click', function () { choose('denied'); });

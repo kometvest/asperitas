@@ -4,717 +4,28 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Biodiversity | Asperitas Inc.</title>
-<link href="https://asperitas.bio/technology-biodiversity.html" rel="canonical"/>
+<meta content="Asperitas finds, imports and keeps living species from the world&#x27;s least-explored ecosystems, and turns each one into a permanent biological and genomic record. Request a species for your research." name="description"/>
+<link href="https://www.asperitas.bio/technology-biodiversity" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Asperitas" property="og:site_name"/>
 <meta content="Biodiversity | Asperitas Inc." property="og:title"/>
-<meta content="Asperitas locates, sources, imports and sustains living species from the world's least-explored ecosystems and turns each one into a permanent biological and genomic record. Request a species or explore our import record." property="og:description"/>
-<meta content="https://asperitas.bio/technology-biodiversity.html" property="og:url"/>
-<meta content="https://asperitas.bio/assets/flower-purple.jpg" property="og:image"/>
+<meta content="Asperitas finds, imports and keeps living species from the world&#x27;s least-explored ecosystems, and turns each one into a permanent biological and genomic record. Request a species for your research." property="og:description"/>
+<meta content="https://www.asperitas.bio/technology-biodiversity" property="og:url"/>
+<meta content="https://www.asperitas.bio/assets/essays/monteverde.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@asperitasbio" name="twitter:site"/>
-<meta content="Asperitas locates, sources, imports and sustains living species from the world's least-explored ecosystems and turns each one into a permanent biological and genomic record. Request a species or explore our import record." name="description"/>
-<script>document.documentElement.classList.add('bx-js');</script>
+<meta content="Biodiversity | Asperitas Inc." name="twitter:title"/>
+<meta content="Asperitas finds, imports and keeps living species from the world&#x27;s least-explored ecosystems, and turns each one into a permanent biological and genomic record. Request a species for your research." name="twitter:description"/>
+<meta content="https://www.asperitas.bio/assets/essays/monteverde.jpg" name="twitter:image"/>
 <link href="css/style.css" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
-<link href="css/bx.css" rel="stylesheet"/>
+<link href="css/essay.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
-<style>
-  /* Biodiversity page — sections specific to this page. The shared motion
-     layer (intro, hero, reveals, display titles, marquee) is css/bx.css. */
-  /* ---------- Stats ---------- */
-  .bx-stats {
-    position: relative;
-    border-top: 1px solid var(--bx-line);
-    border-bottom: 1px solid var(--bx-line);
-    overflow: hidden;
-  }
-  .bx-stats::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 50%, rgba(255, 255, 255, 0.022) 50%);
-    background-size: 100% 4px;
-    pointer-events: none;
-  }
-  .bx-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .bx-stat {
-    padding: 44px 32px 40px 0;
-    border-right: 1px solid var(--bx-line-soft);
-    border-bottom: 1px solid var(--bx-line-soft);
-  }
-  .bx-stat:nth-child(3n) { border-right: none; }
-  .bx-stat:nth-child(n+4) { border-bottom: none; }
-  .bx-stat:not(:nth-child(3n+1)) { padding-left: 32px; }
-  .bx-stat-num {
-    display: block;
-    font-family: var(--font-title);
-    font-size: clamp(56px, 7.4vw, 124px);
-    font-weight: 800;
-    letter-spacing: -0.055em;
-    line-height: 0.9;
-    color: #ffffff;
-    font-variant-numeric: tabular-nums;
-    margin-bottom: 18px;
-  }
-  .bx-stat-num sup { font-size: 0.42em; vertical-align: top; color: var(--bx-point); letter-spacing: 0; margin-left: 4px; position: relative; top: 0.12em; }
-
-  /* ---------- 02 What we do (timeline) ---------- */
-  .bx-steps { border-top: 1px solid var(--bx-line); }
-  .bx-step {
-    display: grid;
-    grid-template-columns: 200px minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 40px;
-    padding: 40px 0 38px;
-    border-bottom: 1px solid var(--bx-line-soft);
-    transition: border-color 0.3s ease;
-  }
-  .bx-step:hover { border-color: rgba(255, 255, 255, 0.3); }
-  .bx-step-idx { display: flex; flex-direction: column; gap: 8px; }
-  .bx-step-num {
-    font-family: var(--font-title);
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--bx-dim);
-    transition: color 0.3s ease;
-  }
-  .bx-step:hover .bx-step-num { color: var(--bx-point); }
-  .bx-step-verb {
-    font-family: var(--font-title);
-    font-size: clamp(30px, 3vw, 44px);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1;
-    color: #ffffff;
-  }
-  .bx-step-body h3 {
-    font-family: var(--font-title);
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
-    color: #ffffff;
-    margin-bottom: 12px;
-  }
-  .bx-step-body p {
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.6);
-  }
-  .bx-step-list { list-style: none; display: flex; flex-direction: column; gap: 7px; padding-top: 4px; }
-  .bx-step-list li {
-    font-family: var(--font-body);
-    font-size: 14.5px;
-    font-weight: 300;
-    color: #8f8f8b;
-    transition: color 0.2s ease, transform 0.2s ease, text-shadow 0.2s ease;
-  }
-  .bx-step-list li::before { content: '-'; margin-right: 10px; color: #444; }
-  .bx-step-list li:hover { color: #ffffff; transform: translateX(5px); text-shadow: 0 0 8px rgba(255, 255, 255, 0.3); }
-  .bx-step-body a { color: #ffffff; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
-  .bx-step-body a:hover { color: var(--bx-point); border-color: var(--bx-point); }
-
-  /* ---------- 03 Chain of custody (film strip) ---------- */
-  .bx-strip-sec { padding: 40px 0 120px; }
-  .bx-strip {
-    position: relative;
-    overflow: hidden;
-    height: 52vh;
-    min-height: 340px;
-    margin-top: 8px;
-  }
-  .bx-strip-inner {
-    display: flex;
-    gap: 28px;
-    height: 100%;
-    width: max-content;
-    padding-left: 40px;
-    will-change: transform;
-  }
-  .bx-frame {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin: 0;
-  }
-  .bx-frame-img {
-    position: relative;
-    flex: 1;
-    aspect-ratio: var(--ar, 4 / 5);
-    background: #000000;
-    border: 1px solid #141414;
-    overflow: hidden;
-  }
-  .bx-frame-img .bx-mono {
-    position: absolute;
-    left: 16px;
-    top: 14px;
-    color: #3d3d3a;
-  }
-  .bx-frame-img::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, transparent 40%, rgba(255, 255, 255, 0.035) 50%, transparent 60%);
-    transform: translateX(-100%);
-    transition: transform 1.2s var(--bx-ease);
-  }
-  .bx-frame:hover .bx-frame-img::after { transform: translateX(100%); }
-  .bx-frame figcaption { display: flex; flex-direction: column; gap: 4px; max-width: 34ch; }
-  .bx-frame figcaption b {
-    font-family: var(--font-title);
-    font-size: 15px;
-    font-weight: 600;
-    color: #ffffff;
-  }
-  .bx-frame figcaption span {
-    font-family: var(--font-body);
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--bx-gray);
-  }
-
-  /* ---------- 04 Import record (map) ---------- */
-  .bx-map-sec { padding: 60px 0 120px; }
-  .bx-map-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 60px;
-    align-items: end;
-    margin-bottom: 40px;
-  }
-  .bx-map-head p {
-    font-family: var(--font-title);
-    font-size: clamp(20px, 1.9vw, 26px);
-    line-height: 1.4;
-    letter-spacing: -0.01em;
-    color: rgba(255, 255, 255, 0.85);
-  }
-  .bx-tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-  .bx-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
-    border: 1px solid var(--bx-line);
-    border-radius: 999px;
-    color: var(--bx-gray);
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 500;
-    transition: all 0.3s ease;
-  }
-  .bx-tab b {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    color: inherit;
-    opacity: 0.8;
-  }
-  .bx-tab:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.4); }
-  .bx-tab.active { background: #ffffff; border-color: #ffffff; color: #050505; }
-
-  .bx-map-frame {
-    position: relative;
-    border: 1px solid var(--bx-line);
-    background: #030303;
-  }
-  .bx-map-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--bx-line);
-  }
-  .bx-map-bar .bx-live { display: inline-flex; align-items: center; gap: 10px; }
-  .bx-map-bar .bx-live::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--bx-point);
-    box-shadow: 0 0 10px var(--bx-point);
-    animation: bx-blink 1.6s ease-in-out infinite;
-  }
-  @keyframes bx-blink { 50% { opacity: 0.25; } }
-  .bx-map {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 2 / 1;
-    overflow: hidden;
-  }
-  .bx-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .bx-map-loading {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.6s ease;
-  }
-  .bx-map.ready .bx-map-loading { opacity: 0; pointer-events: none; }
-  .bx-markers { position: absolute; inset: 0; }
-  .bx-marker {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    width: 28px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    z-index: 2;
-    opacity: 0;
-    transition: opacity 0.6s ease;
-  }
-  .bx-map.ready .bx-marker { opacity: 1; }
-  .bx-marker .dot {
-    width: var(--s, 8px);
-    height: var(--s, 8px);
-    border-radius: 50%;
-    background: var(--bx-point);
-    box-shadow: 0 0 0 4px rgba(var(--bx-point-rgb), 0.12), 0 0 18px rgba(var(--bx-point-rgb), 0.5);
-    transition: transform 0.3s var(--bx-ease), background 0.3s ease;
-  }
-  .bx-marker.sched .dot { background: transparent; border: 1.5px solid #ffffff; box-shadow: none; }
-  .bx-marker.net .dot { background: rgba(255, 255, 255, 0.75); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06); }
-  .bx-marker.dest .dot { background: #ffffff; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.12), 0 0 22px rgba(255, 255, 255, 0.6); }
-  .bx-marker.paused .dot { background: transparent; border: 1px solid #5a5a57; box-shadow: none; }
-  .bx-marker .lbl {
-    position: absolute;
-    white-space: nowrap;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.7);
-    pointer-events: none;
-    transition: color 0.25s ease;
-  }
-  .bx-marker .lbl b { color: var(--bx-point); font-weight: 500; margin-left: 6px; }
-  .bx-marker.sched .lbl b { color: #ffffff; }
-  .bx-marker .lbl.r { left: 24px; top: 50%; transform: translateY(-50%); }
-  .bx-marker .lbl.l { right: 24px; top: 50%; transform: translateY(-50%); }
-  .bx-marker .lbl.t { bottom: 22px; left: 50%; transform: translateX(-50%); }
-  .bx-marker .lbl.b { top: 22px; left: 50%; transform: translateX(-50%); }
-  .bx-marker:hover .dot, .bx-marker.focus .dot { transform: scale(1.5); }
-  .bx-marker:hover .lbl, .bx-marker.focus .lbl { color: #ffffff; }
-  .bx-markers.has-focus .bx-marker:not(.focus):not(.dest) { opacity: 0.35; }
-  .bx-net-mode .bx-marker.net .lbl { display: none; }
-  .bx-net-mode .bx-marker.net:hover .lbl, .bx-net-mode .bx-marker.net.focus .lbl { display: block; }
-
-  .bx-map-card {
-    position: absolute;
-    left: 20px;
-    bottom: 20px;
-    width: 280px;
-    padding: 18px 20px 20px;
-    background: rgba(5, 5, 5, 0.78);
-    -webkit-backdrop-filter: blur(14px);
-            backdrop-filter: blur(14px);
-    border: 1px solid var(--bx-line);
-    z-index: 3;
-    pointer-events: none;
-  }
-  .bx-map-card-name {
-    display: block;
-    font-family: var(--font-title);
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: #ffffff;
-    margin: 8px 0 4px;
-  }
-  .bx-map-card-num {
-    font-family: var(--bx-display);
-    font-size: 64px;
-    line-height: 0.9;
-    color: var(--bx-point);
-    display: block;
-    margin: 10px 0 8px;
-  }
-  .bx-map-card-desc {
-    font-family: var(--font-body);
-    font-size: 13px;
-    line-height: 1.55;
-    color: rgba(255, 255, 255, 0.66);
-  }
-
-  .bx-ledger { margin-top: 0; border: 1px solid var(--bx-line); border-top: none; }
-  .bx-ledger-head, .bx-ledger-row {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.3fr) 56px;
-    gap: 20px;
-    align-items: center;
-    padding: 0 20px;
-  }
-  .bx-ledger-head { height: 44px; border-bottom: 1px solid var(--bx-line); }
-  .bx-ledger-row {
-    min-height: 62px;
-    border-bottom: 1px solid var(--bx-line-soft);
-    cursor: default;
-    transition: background 0.25s ease;
-  }
-  .bx-ledger-row:last-child { border-bottom: none; }
-  .bx-ledger-row:hover, .bx-ledger-row.focus { background: rgba(255, 255, 255, 0.035); }
-  .bx-ledger-row .rk { font-family: var(--font-mono); font-size: 12px; color: var(--bx-dim); }
-  .bx-ledger-row .ct {
-    font-family: var(--font-title);
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .bx-ledger-row .ct small { font-family: var(--font-mono); font-size: 10px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bx-gray); }
-  .bx-ledger-row .fc { font-family: var(--font-body); font-size: 13.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.6); }
-  .bx-ledger-row .br { height: 2px; background: rgba(255, 255, 255, 0.07); position: relative; }
-  .bx-ledger-row .br i {
-    position: absolute;
-    left: 0;
-    top: -1px;
-    height: 4px;
-    width: 0;
-    background: var(--bx-point);
-    transition: width 1.4s var(--bx-ease);
-  }
-  .bx-ledger-row.sched .br i { background: #ffffff; }
-  .bx-ledger.in .bx-ledger-row .br i { width: var(--w); }
-  .bx-ledger-row .nm {
-    font-family: var(--bx-display);
-    font-size: 34px;
-    line-height: 1;
-    color: #ffffff;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-  .bx-ledger-foot {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding: 16px 20px;
-    border-top: 1px solid var(--bx-line);
-  }
-  .bx-net-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    border-top: none;
-  }
-  .bx-net-col { padding: 24px 20px 28px; border-right: 1px solid var(--bx-line-soft); }
-  .bx-net-col:last-child { border-right: none; }
-  .bx-net-col ul { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
-  .bx-net-col li { display: flex; flex-direction: column; gap: 2px; cursor: default; }
-  .bx-net-col li b { font-family: var(--font-title); font-size: 15px; font-weight: 600; color: #ffffff; transition: color 0.2s ease; }
-  .bx-net-col li span { font-family: var(--font-body); font-size: 12px; color: var(--bx-gray); }
-  .bx-net-col li:hover b, .bx-net-col li.focus b { color: var(--bx-point); }
-  .bx-net-col li.paused b { color: #5a5a57; text-decoration: line-through; }
-
-  /* ---------- 05 Lineages (light) ---------- */
-  .bx-light {
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    padding: 40px 0 130px;
-  }
-  .bx-light .bx-rowhead { border-color: var(--border-color); }
-  .bx-light .bx-mono { color: var(--text-muted); }
-  .bx-light .bx-rowhead .bx-idx { color: var(--bx-point-ink); }
-  .bx-lin-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 40px;
-    margin-bottom: 64px;
-  }
-  .bx-lin-intro p {
-    grid-column: 2;
-    font-family: var(--font-title);
-    font-size: clamp(22px, 2.3vw, 32px);
-    line-height: 1.38;
-    letter-spacing: -0.012em;
-    color: var(--text-primary);
-  }
-  .bx-lin { border-top: 1px solid var(--border-color); }
-  .bx-lin-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.8fr) 120px;
-    gap: 40px;
-    align-items: start;
-    padding: 30px 0;
-    border-bottom: 1px solid var(--border-color);
-    transition: background 0.3s ease;
-  }
-  .bx-lin-fam {
-    font-family: var(--font-title);
-    font-size: clamp(22px, 2.1vw, 28px);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-  }
-  .bx-lin-fam small {
-    display: block;
-    margin-top: 6px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-  .bx-lin-gen { font-family: var(--font-title); font-size: 16px; font-style: italic; line-height: 1.55; color: var(--text-secondary); padding-top: 4px; }
-  .bx-lin-why { font-family: var(--font-body); font-size: 15px; line-height: 1.65; color: var(--text-secondary); padding-top: 4px; }
-  .bx-lin-add {
-    justify-self: end;
-    margin-top: 2px;
-    padding: 9px 14px;
-    border: 1px solid #0a0a0a;
-    border-radius: 999px;
-    font-family: var(--font-body);
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #0a0a0a;
-    white-space: nowrap;
-    transition: all 0.25s ease;
-  }
-  .bx-lin-add:hover { background: #0a0a0a; color: #ffffff; }
-  .bx-lin-add.added { background: var(--bx-point-ink); border-color: var(--bx-point-ink); color: #ffffff; }
-
-  /* ---------- 06 Request ---------- */
-  .bx-req-sec { padding: 60px 0 140px; }
-  .bx-req-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 72px;
-    align-items: start;
-  }
-  .bx-req-lede {
-    font-family: var(--font-title);
-    font-size: clamp(22px, 2.2vw, 30px);
-    line-height: 1.38;
-    letter-spacing: -0.012em;
-    color: #ffffff;
-    margin-bottom: 28px;
-  }
-  .bx-req-process {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--bx-line);
-    margin-bottom: 64px;
-  }
-  .bx-req-process li { padding: 18px 18px 0 0; display: flex; flex-direction: column; gap: 8px; }
-  .bx-req-process b { font-family: var(--font-title); font-size: 15px; font-weight: 600; color: #ffffff; }
-  .bx-req-process span:last-child { font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: var(--bx-gray); }
-
-  .bx-form { display: flex; flex-direction: column; gap: 40px; }
-  .bx-field { display: flex; flex-direction: column; gap: 14px; }
-  .bx-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-  .bx-label { display: flex; justify-content: space-between; gap: 12px; }
-  .bx-label .req { color: var(--bx-point); }
-  .bx-input, .bx-textarea {
-    width: 100%;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid #2c2c2a;
-    color: #ffffff;
-    font-family: var(--font-title);
-    font-size: 20px;
-    letter-spacing: -0.01em;
-    padding: 6px 0 12px;
-    outline: none;
-    border-radius: 0;
-    transition: border-color 0.3s ease;
-  }
-  .bx-textarea { min-height: 110px; resize: vertical; font-size: 17px; line-height: 1.5; }
-  .bx-input::placeholder, .bx-textarea::placeholder { color: #3e3e3b; }
-  .bx-input:focus, .bx-textarea:focus { border-color: var(--bx-point); }
-  .bx-field.err .bx-input, .bx-field.err .bx-chipbox { border-color: #ff5a36; }
-  .bx-field .bx-err { display: none; color: #ff5a36; }
-  .bx-field.err .bx-err { display: inline; }
-  .bx-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .bx-pill {
-    padding: 9px 16px;
-    border: 1px solid #2c2c2a;
-    border-radius: 999px;
-    font-family: var(--font-body);
-    font-size: 13.5px;
-    color: rgba(255, 255, 255, 0.7);
-    transition: all 0.25s ease;
-  }
-  .bx-pill:hover { border-color: rgba(255, 255, 255, 0.5); color: #ffffff; }
-  .bx-pill[aria-pressed="true"] { background: #ffffff; border-color: #ffffff; color: #050505; }
-  .bx-chipbox {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    border-bottom: 1px solid #2c2c2a;
-    padding: 4px 0 10px;
-    transition: border-color 0.3s ease;
-  }
-  .bx-chipbox:focus-within { border-color: var(--bx-point); }
-  .bx-chipbox .bx-input { border: none; flex: 1; min-width: 220px; padding: 6px 0; }
-  .bx-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 8px 6px 12px;
-    background: rgba(var(--bx-point-rgb), 0.1);
-    border: 1px solid rgba(var(--bx-point-rgb), 0.45);
-    border-radius: 999px;
-    font-family: var(--font-title);
-    font-size: 14px;
-    font-style: italic;
-    color: var(--bx-point);
-    animation: bx-chip-in 0.4s var(--bx-ease);
-  }
-  @keyframes bx-chip-in { from { opacity: 0; transform: scale(0.85); } }
-  .bx-chip button { color: inherit; font-style: normal; font-size: 14px; line-height: 1; width: 18px; height: 18px; border-radius: 50%; opacity: 0.7; }
-  .bx-chip button:hover { opacity: 1; background: rgba(var(--bx-point-rgb), 0.2); }
-  .bx-submit {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    padding: 26px 28px;
-    background: #ffffff;
-    color: #050505;
-    font-family: var(--font-title);
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    overflow: hidden;
-    transition: color 0.4s ease;
-  }
-  .bx-submit::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--bx-point);
-    transform: translateY(101%);
-    transition: transform 0.55s var(--bx-ease);
-  }
-  .bx-submit:hover::before { transform: translateY(0); }
-  .bx-submit span { position: relative; }
-  .bx-submit .arr { transition: transform 0.4s var(--bx-ease); }
-  .bx-submit:hover .arr { transform: translateX(8px); }
-  .bx-form-note { font-family: var(--font-body); font-size: 12.5px; line-height: 1.6; color: var(--bx-dim); }
-  .bx-form-note a { color: var(--bx-gray); border-bottom: 1px solid #333; }
-
-  /* Live manifest */
-  .bx-manifest {
-    position: sticky;
-    top: calc(var(--header-height) + 24px);
-    border: 1px solid var(--bx-line);
-    background: #080808;
-    padding: 26px 26px 22px;
-  }
-  .bx-manifest-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px dashed #2a2a28; }
-  .bx-manifest-ref {
-    font-family: var(--bx-display);
-    font-size: 58px;
-    line-height: 0.9;
-    letter-spacing: 0.03em;
-    color: #ffffff;
-    margin: 22px 0 6px;
-  }
-  .bx-status { display: inline-flex; align-items: center; gap: 8px; }
-  .bx-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #6a6a66; }
-  .bx-status.ok { color: var(--bx-point); }
-  .bx-status.ok::before { background: var(--bx-point); box-shadow: 0 0 10px var(--bx-point); }
-  .bx-manifest dl { margin: 18px 0 20px; border-top: 1px dashed #2a2a28; }
-  .bx-manifest dl div {
-    display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 14px;
-    padding: 11px 0;
-    border-bottom: 1px dashed #1e1e1c;
-  }
-  .bx-manifest dd {
-    font-family: var(--font-body);
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: #ffffff;
-    word-break: break-word;
-  }
-  .bx-manifest dd.empty { color: #3e3e3b; }
-  .bx-manifest dd i { font-style: italic; color: var(--bx-point); }
-  .bx-barcode { display: flex; align-items: stretch; height: 44px; gap: 0; margin-top: 4px; }
-  .bx-barcode i { display: block; background: #ffffff; height: 100%; }
-  .bx-manifest-foot { display: flex; justify-content: space-between; margin-top: 10px; }
-  .bx-sent {
-    display: none;
-    margin-top: 18px;
-    padding: 16px 18px;
-    border: 1px solid rgba(var(--bx-point-rgb), 0.4);
-    background: rgba(var(--bx-point-rgb), 0.06);
-    font-family: var(--font-body);
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.85);
-  }
-  .bx-sent.show { display: block; }
-  .bx-sent a { color: var(--bx-point); border-bottom: 1px solid rgba(var(--bx-point-rgb), 0.4); }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 1100px) {
-    .bx-step { grid-template-columns: 160px 1fr; }
-    .bx-step-list { grid-column: 2; }
-    .bx-ledger-head, .bx-ledger-row { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.2fr) 46px; }
-    .bx-ledger-head .h-bar, .bx-ledger-row .br { display: none; }
-    .bx-net-grid { grid-template-columns: repeat(3, 1fr); }
-    .bx-req-grid { grid-template-columns: 1fr; }
-    .bx-manifest { position: relative; top: 0; }
-  }
-  @media (max-width: 800px) {
-    .bx-map-head, .bx-lin-intro { grid-template-columns: 1fr; gap: 36px; }
-    .bx-lin-intro p { grid-column: 1; }
-    .bx-tabs { justify-content: flex-start; }
-    .bx-stats-grid { grid-template-columns: repeat(2, 1fr); }
-    .bx-stat, .bx-stat:not(:nth-child(3n+1)) { padding: 30px 16px 28px; border-right: 1px solid var(--bx-line-soft); border-bottom: 1px solid var(--bx-line-soft); }
-    .bx-stat:nth-child(2n) { border-right: none; }
-    .bx-stat:nth-child(n+5) { border-bottom: none; }
-    .bx-step { grid-template-columns: 1fr; gap: 16px; padding: 30px 0; }
-    .bx-step-list { grid-column: 1; }
-    .bx-strip { height: 42vh; }
-    .bx-strip-inner { padding-left: 24px; gap: 18px; }
-    .bx-map { aspect-ratio: 1.6 / 1; }
-    .bx-marker .lbl { display: none; }
-    .bx-marker.focus .lbl, .bx-marker.dest .lbl { display: block; }
-    .bx-map-card { display: none; }
-    .bx-ledger-head { display: none; }
-    .bx-ledger-head, .bx-ledger-row { grid-template-columns: 30px minmax(0, 1fr) 40px; padding: 12px 16px; }
-    .bx-ledger-row .fc { grid-column: 2 / 4; grid-row: 2; }
-    .bx-net-grid { grid-template-columns: 1fr 1fr; }
-    .bx-lin-row { grid-template-columns: 1fr; gap: 10px; }
-    .bx-lin-add { justify-self: start; }
-    .bx-field-row { grid-template-columns: 1fr; gap: 40px; }
-    .bx-req-process { grid-template-columns: 1fr 1fr; row-gap: 20px; }
-  }
-</style>
 <script src="js/analytics.js"></script>
 </head>
-<body class="page-dark-header bx-page">
-<!-- Intro curtain: a short count-up, then six columns lift away -->
-<!-- Header -->
+<body class="es-page">
 <header class="header">
 <div class="container header-container">
-<a class="logo-link" href="index.html">
+<a class="logo-link" href="/">
 <img alt="Asperitas Logo" class="logo-img" src="assets/logo-horizontal-white.png"/>
 </a>
 <button aria-label="Toggle navigation" class="mobile-nav-toggle" id="mobile-toggle">
@@ -723,9 +34,9 @@
 <span></span>
 </button>
 <ul class="nav-menu" id="nav-menu">
-<li><a class="nav-link active" href="technology-biodiversity.html">Biodiversity</a></li>
+<li><a class="nav-link" href="technology-biodiversity">Biodiversity</a></li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="technology-ai.html">AI</a>
+<a class="nav-link" href="technology-ai">AI</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner vertical-panel-inner-2col">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -735,17 +46,17 @@
 <div class="vertical-panel-col vertical-products-col static-visible">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-products-list">
-<li><a href="technology-ai.html#labeling"><span class="scramble-text">Context Labeling</span></a></li>
-<li><a href="technology-ai.html#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
-<li><a href="technology-ai.html#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
-<li><a href="technology-ai.html#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+<li><a href="technology-ai#labeling"><span class="scramble-text">Context Labeling</span></a></li>
+<li><a href="technology-ai#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
+<li><a href="technology-ai#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
+<li><a href="technology-ai#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
 </ul>
 </div>
 </div>
 </div>
 </li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-therapeutics.html">Pharma</a>
+<a class="nav-link" href="research-therapeutics">Pharma</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -769,7 +80,7 @@
 </div>
 </li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-environment.html">Environment</a>
+<a class="nav-link" href="research-environment">Environment</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -787,14 +98,14 @@
 <div class="vertical-panel-col vertical-products-col">
 <span class="company-panel-label scramble-text">Products</span>
 <ul class="vertical-products-list">
-<li><a href="biopatch.html"><span class="scramble-text">Biopatch</span></a></li>
+<li><a href="biopatch"><span class="scramble-text">Biopatch</span></a></li>
 </ul>
 </div>
 </div>
 </div>
 </li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-food-agriculture.html">Food &amp; Agriculture</a>
+<a class="nav-link" href="research-food-agriculture">Food &amp; Agriculture</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -812,7 +123,7 @@
 <div class="vertical-panel-col vertical-products-col">
 <span class="company-panel-label scramble-text">Products</span>
 <ul class="vertical-products-list">
-<li><a href="research-food-agriculture.html#vitraya"><span class="scramble-text">VITRAYA</span></a></li>
+<li><a href="research-food-agriculture#vitraya"><span class="scramble-text">VITRAYA</span></a></li>
 </ul>
 </div>
 </div>
@@ -820,7 +131,7 @@
 </li>
 </ul>
 <div class="nav-item-dropdown company-item">
-<span class="nav-link company-trigger">Company <span class="company-plus">+</span></span>
+<span class="nav-link company-trigger active">Company <span class="company-plus">+</span></span>
 <div class="company-panel">
 <div class="container company-panel-inner">
 <div class="company-panel-col company-panel-brand">
@@ -843,16 +154,16 @@
 <div class="company-panel-col">
 <span class="company-panel-label scramble-text">Company</span>
 <ul class="company-panel-list">
-<li><a href="mission.html">Mission</a></li>
-<li><a href="newsroom.html">Newsroom</a></li>
-<li><a href="leadership.html">Leadership</a></li>
-<li><a href="store.html">Store</a></li>
+<li><a href="mission">Mission</a></li>
+<li><a href="newsroom">Newsroom</a></li>
+<li><a href="leadership">Leadership</a></li>
+<li><a href="store">Store</a></li>
 </ul>
 </div>
 <div class="company-panel-col">
 <span class="company-panel-label scramble-text">Work with us</span>
 <ul class="company-panel-list">
-<li><a href="careers.html">Careers</a></li>
+<li><a href="careers">Careers</a></li>
 </ul>
 </div>
 </div>
@@ -860,388 +171,250 @@
 </div>
 </div>
 </header>
-<!-- Hero: stays pinned while the rest of the page slides up over it -->
-<section class="bx-hero is-min" id="bx-hero">
-<div aria-hidden="true" class="bx-hero-field"></div>
-<div class="bx-hero-stack bx-hero-move">
-<h1 aria-label="Biodiversity">
-<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.42">Biodiversity</span>
-</h1>
-<p class="bx-hero-sub bx-fade">Asperitas finds, sources, keeps and decodes the species that new biotechnology starts from.</p>
-</div>
-<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
-</section>
+<div aria-hidden="true" class="es-progress"></div>
+<div aria-hidden="true" class="es-side"></div>
+<button aria-label="Pause animations" aria-pressed="false" class="es-pause" type="button"><svg aria-hidden="true" class="i-pause" fill="none" viewBox="0 0 12 12"><path d="M3.5 1.5v9M8.5 1.5v9" stroke="currentColor" stroke-width="1.6"/></svg><svg aria-hidden="true" class="i-play" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
+<main class="es-main">
 
-<div class="bx-main" id="bx-main">
-
-<!-- 01 Statement -->
-<section class="bx-section">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">What the biodiversity layer is</span></div>
-<div class="bx-statement-grid">
-<p class="bx-statement bx-r">Most of biotechnology is built on fewer than a dozen model organisms. <em>Asperitas works from everything else.</em> We locate living species in the world's least-explored ecosystems, keep them alive and breeding, and turn each one into a permanent biological record our AI and engineering teams build on.</p>
-</div>
-</div>
-</section>
-
-
-
-<!-- 02 What we do -->
-<section class="bx-section">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">What we do</span></div>
-<span aria-hidden="true" class="bx-elastic">From the wild to the dataset</span>
-<div class="bx-steps">
-<article class="bx-step bx-r">
-<div class="bx-step-idx"><span class="bx-step-num">01</span><span class="bx-step-verb">Discover</span></div>
-<div class="bx-step-body">
-<h3>We start from a trait.</h3>
-<p>Every program begins with a biological function worth having: a toxin that resists its own effect, a pigment that changes with light, a tissue that regrows. We map which lineages evolved it, where they live and how much of that diversity has ever been studied.</p>
-</div>
-<ul class="bx-step-list">
-<li>Trait-first target selection across vertebrates</li>
-<li>Endemism and range mapping by region</li>
-<li>Literature and genome-availability gap analysis</li>
-<li>Prioritisation by novelty, feasibility and conservation status</li>
-</ul>
-</article>
-<article class="bx-step bx-r">
-<div class="bx-step-idx"><span class="bx-step-num">02</span><span class="bx-step-verb">Source</span></div>
-<div class="bx-step-body">
-<h3>A network built over years.</h3>
-<p>We work with exporters, breeders and in-country partners across our supply network. Captive-bred lines come first, and every animal arrives with its origin and lineage on record.</p>
-</div>
-<ul class="bx-step-list">
-<li>Exporters, breeders and field partners worldwide</li>
-<li>Captive-bred origin preferred over wild collection</li>
-<li>Locality and lineage documented per individual</li>
-<li>Health checks before anything ships</li>
-</ul>
-</article>
-<article class="bx-step bx-r">
-<div class="bx-step-idx"><span class="bx-step-num">03</span><span class="bx-step-verb">Import</span></div>
-<div class="bx-step-body">
-<h3>We run the whole route ourselves.</h3>
-<p>From packing at origin, through live-animal air freight, to veterinary intake at our vivarium. Each arrival is health-checked and acclimated before it joins a collection.</p>
-</div>
-<ul class="bx-step-list">
-<li>Temperature-buffered live-animal freight</li>
-<li>Door-to-vivarium handling by our own team</li>
-<li>Veterinary intake, isolation and acclimation</li>
-<li>Arrival record linked to origin and lineage</li>
-</ul>
-</article>
-<article class="bx-step bx-r">
-<div class="bx-step-idx"><span class="bx-step-num">04</span><span class="bx-step-verb">Sustain</span></div>
-<div class="bx-step-body">
-<h3>We keep species alive.</h3>
-<p>Our husbandry facility keeps species alive, healthy and breeding, so the same lineage can be studied again and again, and so we rarely have to return to the wild for the same animal.</p>
-</div>
-<ul class="bx-step-list">
-<li>Climate-controlled racks and bioactive terraria</li>
-<li>Ex situ breeding lines for priority species</li>
-<li>Diet, temperature and humidity logged per enclosure</li>
-<li>Tissue culture vessels for cell-line work</li>
-</ul>
-</article>
-<article class="bx-step bx-r">
-<div class="bx-step-idx"><span class="bx-step-num">05</span><span class="bx-step-verb">Decode</span></div>
-<div class="bx-step-body">
-<h3>Every animal becomes a permanent dataset.</h3>
-<p>Non-lethal sampling (skin secretions, shed skin, tissue biopsies) feeds genomic, transcriptomic, proteomic and metabolomic profiling. Phenotypes are photographed and measured, so the data outlives the individual.</p>
-</div>
-<ul class="bx-step-list">
-<li>Genome and transcriptome sequencing</li>
-<li>Proteomic and metabolomic profiling of secretions</li>
-<li>Standardised phenotype imaging and measurements</li>
-<li>Tissue and DNA biobank with lineage IDs</li>
-</ul>
-</article>
-<article class="bx-step bx-r">
-<div class="bx-step-idx"><span class="bx-step-num">06</span><span class="bx-step-verb">Translate</span></div>
-<div class="bx-step-body">
-<h3>Data goes straight into the platform.</h3>
-<p>Our datasets feed our <a href="technology-ai.html">AI</a>, which points to candidate genes and pathways, and our synthetic biology programs, which build and test them, from venom peptides to bioluminescent plants.</p>
-</div>
-<ul class="bx-step-list">
-<li>Candidate gene and pathway discovery</li>
-<li>Structure prediction and protein design</li>
-<li>Expression in tractable host organisms</li>
-<li>Pharma, food, agriculture and industrial programs</li>
-</ul>
-</article>
-<article class="bx-step bx-r">
-<div class="bx-step-idx"><span class="bx-step-num">07</span><span class="bx-step-verb">Return</span></div>
-<div class="bx-step-body">
-<h3>Biodiversity has to be worth more alive.</h3>
-<p>We supply live specimens and data to zoos, aquariums and research labs, work closely with the communities where species come from, and invest in captive breeding that takes pressure off wild populations.</p>
-</div>
-<ul class="bx-step-list">
-<li>Supply to zoos, aquariums and research institutions</li>
-<li>Long-term partnerships with source communities</li>
-<li>Captive breeding for threatened species</li>
-<li>Local field employment through partner hubs</li>
-</ul>
-</article>
-</div>
-</div>
-</section>
-
-<!-- 03 Chain of custody: film strip that slides sideways as you scroll -->
-<section class="bx-strip-sec">
-<div class="container">
-<div class="bx-rowhead bx-r" style="margin-bottom:28px"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Chain of custody</span></div>
-</div>
-<div class="bx-strip" id="bx-strip">
-<div class="bx-strip-inner" id="bx-strip-inner">
-<figure class="bx-frame" style="--ar:4/5"><div class="bx-frame-img"></div><figcaption><b>Field survey</b><span>Locating target populations with in-country partners.</span></figcaption></figure>
-<figure class="bx-frame" style="--ar:16/11"><div class="bx-frame-img"></div><figcaption><b>Packing</b><span>Species prepared for travel by partners at origin.</span></figcaption></figure>
-<figure class="bx-frame" style="--ar:1/1"><div class="bx-frame-img"></div><figcaption><b>Health check</b><span>Health and identity checks before departure.</span></figcaption></figure>
-<figure class="bx-frame" style="--ar:3/4"><div class="bx-frame-img"></div><figcaption><b>Live-animal freight</b><span>Temperature-buffered transport, door to door.</span></figcaption></figure>
-<figure class="bx-frame" style="--ar:16/10"><div class="bx-frame-img"></div><figcaption><b>Arrival</b><span>Unpacking, isolation and veterinary checks.</span></figcaption></figure>
-<figure class="bx-frame" style="--ar:4/5"><div class="bx-frame-img"></div><figcaption><b>Vivarium</b><span>Acclimation, husbandry and breeding.</span></figcaption></figure>
-<figure class="bx-frame" style="--ar:1/1"><div class="bx-frame-img"></div><figcaption><b>Sampling</b><span>Non-lethal secretion and tissue collection.</span></figcaption></figure>
-<figure class="bx-frame" style="--ar:16/11"><div class="bx-frame-img"></div><figcaption><b>Sequencing</b><span>Genome, transcriptome and proteome profiling.</span></figcaption></figure>
-<figure class="bx-frame" style="--ar:3/4"><div class="bx-frame-img"></div><figcaption><b>Dataset</b><span>A permanent record, linked to its lineage ID.</span></figcaption></figure>
-</div>
-</div>
-</section>
-
-<!-- 04 Import record: dot-matrix world map + ledger -->
-<section class="bx-map-sec" id="import-record">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">04</span><span class="bx-mono bx-scr">Import record</span></div>
-<span aria-hidden="true" class="bx-elastic">Where our species come from</span>
-<div class="bx-map-head">
-<p class="bx-r">Every shipment below was sourced, packed, flown and received by Asperitas, and every one ends at our Daejeon vivarium. Counts show completed import shipments per source region.</p>
-<div aria-label="Map view" class="bx-tabs bx-r" role="tablist">
-<button aria-selected="true" class="bx-tab active" data-mode="done" role="tab" type="button">Completed <b>49</b></button>
-<button aria-selected="false" class="bx-tab" data-mode="next" role="tab" type="button">Scheduled <b>02</b></button>
-<button aria-selected="false" class="bx-tab" data-mode="net" role="tab" type="button">Supply network <b>32+</b></button>
-</div>
-</div>
-<div class="bx-map-frame bx-r">
-<div class="bx-map-bar">
-<span class="bx-mono bx-live" id="bx-map-status">Completed imports → Daejeon, KR</span>
-</div>
-<div class="bx-map" id="bx-map">
-<canvas id="bx-map-dots"></canvas>
-<canvas id="bx-map-fx"></canvas>
-<div class="bx-markers" id="bx-markers"></div>
-<div class="bx-map-loading"><span class="bx-mono">Loading map…</span></div>
-<div class="bx-map-card" id="bx-map-card">
-<span class="bx-mono" id="bx-card-k">Total · completed</span>
-<span class="bx-map-card-num" id="bx-card-n">49</span>
-<span class="bx-map-card-name" id="bx-card-t">10 source regions</span>
-<p class="bx-map-card-desc" id="bx-card-d">Hover a region on the map or in the list to see what we bring in from it.</p>
-</div>
-</div>
-</div>
-<div class="bx-ledger" id="bx-ledger"></div>
-</div>
-</section>
-
-<!-- 05 Lineages (light) -->
-<section class="bx-light">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">05</span><span class="bx-mono">What we hold</span></div>
-<span aria-hidden="true" class="bx-elastic is-dark">Lineages</span>
-<div class="bx-lin-intro">
-<p class="bx-r">Our collection is concentrated in amphibians and reptiles, lineages that evolved extreme chemistry, colour and physiology on islands, in cloud forests and in rainforest canopies, and that remain thinly sequenced.</p>
-</div>
-<div class="bx-lin" id="bx-lin">
-<div class="bx-lin-row bx-r">
-<div class="bx-lin-fam">Dendrobatidae<small>Poison dart frogs</small></div>
-<div class="bx-lin-gen">Oophaga, Dendrobates, Ranitomeya, Phyllobates, Ameerega, Epipedobates</div>
-<div class="bx-lin-why">Sequester lipophilic alkaloids from their diet and resist their own toxins. This is the lineage behind batrachotoxin and epibatidine. A model for toxin transport, autoresistance and novel ion-channel ligands.</div>
-<button class="bx-lin-add" data-species="Dendrobatidae (poison dart frogs)" type="button">+ Request</button>
-</div>
-<div class="bx-lin-row bx-r">
-<div class="bx-lin-fam">Mantellidae<small>Madagascan frogs</small></div>
-<div class="bx-lin-gen">Mantella</div>
-<div class="bx-lin-why">Evolved alkaloid sequestration independently of dart frogs on another continent, a natural replicate for asking which genes make chemical defence possible.</div>
-<button class="bx-lin-add" data-species="Mantella sp." type="button">+ Request</button>
-</div>
-<div class="bx-lin-row bx-r">
-<div class="bx-lin-fam">Phyllomedusidae &amp; Hylidae<small>Tree frogs</small></div>
-<div class="bx-lin-gen">Phyllomedusa, Cruziohyla, Boana, Dendropsophus</div>
-<div class="bx-lin-why">Skin secretions rich in bioactive peptides, the source of dermaseptin antimicrobials and deltorphin opioid peptides.</div>
-<button class="bx-lin-add" data-species="Phyllomedusa bicolor" type="button">+ Request</button>
-</div>
-<div class="bx-lin-row bx-r">
-<div class="bx-lin-fam">Gekkonidae &amp; Sphaerodactylidae<small>Geckos</small></div>
-<div class="bx-lin-gen">Uroplatus, Lygodactylus, Sphaerodactylus, Gonatodes, Thecadactylus</div>
-<div class="bx-lin-why">Dry adhesion, extreme camouflage, tail regeneration and some of the smallest amniotes on Earth, many of them island endemics.</div>
-<button class="bx-lin-add" data-species="Uroplatus sp." type="button">+ Request</button>
-</div>
-<div class="bx-lin-row bx-r">
-<div class="bx-lin-fam">Chamaeleonidae<small>Chameleons</small></div>
-<div class="bx-lin-gen">Furcifer, Palleon</div>
-<div class="bx-lin-why">Active colour change driven by tunable photonic nanocrystals in the skin, a living template for structural colour.</div>
-<button class="bx-lin-add" data-species="Furcifer sp." type="button">+ Request</button>
-</div>
-<div class="bx-lin-row bx-r">
-<div class="bx-lin-fam">Anguidae<small>Arboreal alligator lizards</small></div>
-<div class="bx-lin-gen">Abronia</div>
-<div class="bx-lin-why">Cloud-forest canopy specialists with narrow ranges and cold-tolerant physiology; most species are threatened and barely studied.</div>
-<button class="bx-lin-add" data-species="Abronia sp." type="button">+ Request</button>
-</div>
-<div class="bx-lin-row bx-r">
-<div class="bx-lin-fam">Testudinidae<small>Tortoises</small></div>
-<div class="bx-lin-gen">Astrochelys, Geochelone</div>
-<div class="bx-lin-why">Exceptional longevity and slow ageing; priority species for conservation breeding and long-term genomic banking.</div>
-<button class="bx-lin-add" data-species="Astrochelys radiata" type="button">+ Request</button>
-</div>
-</div>
-</div>
-</section>
-
-<!-- 06 Request a species -->
-<section class="bx-req-sec" id="request">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">06</span><span class="bx-mono bx-scr">Request a species</span></div>
-<span aria-hidden="true" class="bx-elastic">Request a species</span>
-<div class="bx-req-grid">
+<!-- 00 Cover -->
+<section class="es-cover" data-side="Biodiversity|00">
+<div class="es-cover-art" aria-hidden="true"><canvas id="cover-tree" data-clades='["Amphibians","Reptiles","Fungi","Plants","Insects","Fish","Microbes","Marine life"]'></canvas></div>
+<div class="es-pt es-r">00/<br/>04</div>
+<div class="es-cover-side">
 <div>
-<p class="bx-req-lede bx-r">Tell us what you need. We check our living collection, captive-breeding lines and supply network, then come back with availability, lead time and a sourcing plan.</p>
-<ol class="bx-req-process bx-r">
-<li><span class="bx-mono bx-point">01</span><b>Submit</b><span>Species, purpose and destination.</span></li>
-<li><span class="bx-mono bx-point">02</span><b>Feasibility</b><span>Availability, origin and lead time.</span></li>
-<li><span class="bx-mono bx-point">03</span><b>Sourcing</b><span>Collection, captive-bred line or partner.</span></li>
-<li><span class="bx-mono bx-point">04</span><b>Delivery</b><span>Freight, acclimation and handover.</span></li>
+<span class="es-mono es-r" style="display:block">The biodiversity layer</span>
+<p class="es-r">Most of biotechnology is built on fewer than a dozen model organisms. Asperitas works from everything else.</p>
+<p class="es-r">We find, source, keep and decode the species that new biotechnology starts from.</p>
+</div>
+<a aria-label="Start" class="es-arrow-link" href="#pt1"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</div>
+<h1 class="es-lines"><span class="es-line"><span>Biodiversity</span></span></h1>
+</section>
+
+<!-- 01 -->
+<section class="es-part photo" id="pt1" data-side="From the wild to the dataset|01">
+<div aria-hidden="true" class="es-part-bg" data-speed="0.35"><img alt="" src="assets/essays/monteverde.jpg" style="object-position:50% 40%"/></div>
+<div class="es-pt">01/<br/>04</div>
+<div class="es-part-name">Biodiversity</div>
+<div class="es-part-big vert" aria-hidden="true">01</div>
+<p class="es-part-tag es-r">Seven steps, one chain of custody</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>From the Wild</span></span><span class="es-line"><span>to the Dataset</span></span></h2>
+<a aria-label="Read section 1" class="es-arrow-link" href="#s1"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec" id="s1" data-side="From the wild to the dataset|01">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>What the</span></span><span class="es-line"><span>biodiversity layer is</span></span></h2>
+<div class="es-body es-r">
+<p>We locate living species in the world's least-explored ecosystems, keep them alive and breeding, and turn each one into a permanent biological record that our AI and engineering teams build on.</p>
+<p>It is slow, physical work. Every animal travels with its origin and lineage on record, and every sample we take is non-lethal, so the same lineage can be studied again as our questions change.</p>
+</div>
+</div>
+</section>
+
+<section class="es-tl dark" data-side="Seven steps|01" aria-label="Seven steps from the wild to the dataset">
+<div class="es-tl-pin">
+<div class="es-tl-head"><h3>Seven steps,<br/>one record</h3><span class="es-mono">Scroll to move along the chain →</span></div>
+<div class="es-tl-track">
+<div class="es-tl-item"><div class="yr s">01 · Discover</div><div class="img"><img alt="Cloud forest along a trail in Panama" loading="lazy" src="assets/essays/bio-cloudforest.jpg"/></div><h4>We start from a trait.</h4><p>Every program begins with a biological function worth having: a toxin that resists its own effect, a pigment that changes with light, a tissue that regrows. We map which lineages evolved it, where they live and how much of that diversity has ever been studied.</p><ul><li>Trait-first target selection</li><li>Endemism and range mapping by region</li><li>Literature and genome gap analysis</li><li>Priority by novelty, feasibility and conservation status</li></ul></div>
+<div class="es-tl-item"><div class="yr s">02 · Source</div><div class="img"><img alt="Biologists searching a wetland for toads" loading="lazy" src="assets/essays/bio-fieldsearch.jpg"/></div><h4>A network built over years.</h4><p>We work with exporters, breeders and in-country partners. Captive-bred lines come first, and every animal arrives with its origin and lineage on record.</p><ul><li>Exporters, breeders and field partners worldwide</li><li>Captive-bred origin preferred over wild collection</li><li>Locality and lineage documented per individual</li><li>Health checks before anything ships</li></ul></div>
+<div class="es-tl-item"><div class="yr s">03 · Import</div><div class="img"><img alt="A cargo loader lifting freight to an aircraft" loading="lazy" src="assets/essays/bio-cargo.jpg"/></div><h4>We run the whole route ourselves.</h4><p>From packing at origin, through live-animal air freight, to veterinary intake at our vivarium. Each arrival is checked and acclimated before it joins a collection.</p><ul><li>Temperature-buffered live-animal freight</li><li>Door-to-vivarium handling by our own team</li><li>Veterinary intake, isolation and acclimation</li><li>Arrival record linked to origin and lineage</li></ul></div>
+<div class="es-tl-item"><div class="yr s">04 · Sustain</div><div class="img"><img alt="Enclosures and plants on shelves in the Asperitas vivarium" loading="lazy" src="assets/home/biodiversity.jpg"/></div><h4>We keep species alive.</h4><p>Our husbandry facility keeps species healthy and breeding, so the same lineage can be studied again and again, and so we rarely have to return to the wild for the same animal.</p><ul><li>Climate-controlled racks and bioactive terraria</li><li>Breeding lines for priority species</li><li>Diet, temperature and humidity logged per enclosure</li><li>Tissue culture vessels for cell-line work</li></ul></div>
+<div class="es-tl-item"><div class="yr s">05 · Decode</div><div class="img"><img alt="A DNA sequencing instrument" loading="lazy" src="assets/essays/bio-sequencer.jpg"/></div><h4>Every animal becomes a dataset.</h4><p>Non-lethal sampling (skin secretions, shed skin, small biopsies) feeds genomic, transcriptomic, proteomic and metabolomic profiling. Phenotypes are photographed and measured, so the data outlives the individual.</p><ul><li>Genome and transcriptome sequencing</li><li>Proteomic and metabolomic profiling of secretions</li><li>Standardised phenotype imaging</li><li>Tissue and DNA biobank with lineage IDs</li></ul></div>
+<div class="es-tl-item"><div class="yr s">06 · Translate</div><div class="img"><img alt="Micropipettes on a laboratory stand" loading="lazy" src="assets/essays/bio-pipettes.jpg"/></div><h4>Data goes straight into the platform.</h4><p>Our datasets feed our <a href="technology-ai" style="border-bottom:1px solid currentColor">AI</a>, which points to candidate genes and pathways, and our synthetic biology programs, which build and test them, from venom peptides to glowing plants.</p><ul><li>Candidate gene and pathway discovery</li><li>Structure prediction and protein design</li><li>Expression in easy-to-grow host organisms</li><li>Pharma, food and agriculture programs</li></ul></div>
+<div class="es-tl-item"><div class="yr s">07 · Return</div><div class="img"><img alt="Biologists surveying a toad breeding site" loading="lazy" src="assets/essays/bio-breeding.jpg"/></div><h4>Worth more alive.</h4><p>We supply specimens and data to zoos, aquariums and research labs, work closely with the communities species come from, and invest in captive breeding that takes pressure off wild populations.</p><ul><li>Supply to zoos, aquariums and research institutions</li><li>Long-term partnerships with source communities</li><li>Captive breeding for threatened species</li><li>Local field work through partner hubs</li></ul></div>
+</div>
+<div class="es-tl-bar"><i></i></div>
+</div>
+</section>
+
+<section class="es-sec" data-side="Chain of custody|01">
+<div class="es-wrap">
+<div class="es-two">
+<h2 class="es-h2 es-lines" style="text-align:left;margin:0"><span class="es-line"><span>Chain of</span></span><span class="es-line"><span>custody</span></span></h2>
+<div class="es-col es-r"><p>Nothing changes hands without a record. From the first field survey to the finished dataset, every step is logged against the animal's lineage ID, so any result can be traced back to a living individual and its origin.</p></div>
+</div>
+<div class="es-gap s"></div>
+<figure class="es-fig es-r" style="margin:0">
+<div class="es-chain">
+<div class="es-chain-line" aria-hidden="true"><span class="es-chain-fill"></span><span class="es-chain-dot"></span></div>
+<ol>
+<li><span class="n">01</span><h4>Field survey</h4><p>Locating target populations with in-country partners.</p></li>
+<li><span class="n">02</span><h4>Packing</h4><p>Species prepared for travel by partners at origin.</p></li>
+<li><span class="n">03</span><h4>Health check</h4><p>Health and identity checks before departure.</p></li>
+<li><span class="n">04</span><h4>Live freight</h4><p>Temperature-buffered transport, door to door.</p></li>
+<li><span class="n">05</span><h4>Arrival</h4><p>Unpacking, isolation and veterinary checks.</p></li>
+<li><span class="n">06</span><h4>Vivarium</h4><p>Acclimation, husbandry and breeding.</p></li>
+<li><span class="n">07</span><h4>Sampling</h4><p>Non-lethal secretion and tissue collection.</p></li>
+<li><span class="n">08</span><h4>Sequencing</h4><p>Genome, transcriptome and proteome profiling.</p></li>
+<li><span class="n">09</span><h4>Dataset</h4><p>A permanent record, linked to its lineage ID.</p></li>
 </ol>
-<form class="bx-form bx-r" id="bx-form" novalidate="">
-<div class="bx-field" data-name="type">
-<div class="bx-label"><span class="bx-mono">What do you need</span><span class="bx-mono">Select any</span></div>
-<div class="bx-pills" data-multi="true">
-<button aria-pressed="false" class="bx-pill" type="button">Live specimens</button>
-<button aria-pressed="false" class="bx-pill" type="button">Captive-bred lines</button>
-<button aria-pressed="false" class="bx-pill" type="button">Tissue / genetic material</button>
-<button aria-pressed="false" class="bx-pill" type="button">Genomic &amp; phenotypic data</button>
-<button aria-pressed="false" class="bx-pill" type="button">Custom field sourcing</button>
 </div>
+<figcaption class="es-cap" style="margin-top:28px"><span><b>[FIG.1]</b>Chain of custody</span><span>Hover a step to stop the route there</span></figcaption>
+</figure>
 </div>
-<div class="bx-field" data-name="species">
-<div class="bx-label"><span class="bx-mono">Species <span class="req">*</span></span><span class="bx-mono bx-err">Add at least one species</span></div>
-<div class="bx-chipbox" id="bx-chipbox">
-<input autocomplete="off" class="bx-input" id="bx-species-input" list="bx-species-list" placeholder="Species name, press Enter" type="text"/>
+</section>
+
+<!-- 02 -->
+<section class="es-part moss" id="pt2" data-side="Where our species come from|02">
+<div class="es-pt">02/<br/>04</div>
+<div class="es-part-name">Biodiversity</div>
+<div class="es-part-big vert" aria-hidden="true">02</div>
+<p class="es-part-tag es-r">Sourced, packed, flown and received by us</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>Where Our Species</span></span><span class="es-line"><span>Come From</span></span></h2>
+<a aria-label="Read section 2" class="es-arrow-link" href="#s2"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec dark" id="s2" data-side="Where our species come from|02">
+<div class="es-wrap">
+<div class="es-two">
+<div class="es-r"><div class="es-count"><span data-count="10">0</span></div><p class="es-mono" style="margin-top:10px">Source regions</p></div>
+<div class="es-col es-r"><p>Every import route below was sourced, packed, flown and received by Asperitas, and every one ends at our vivarium in Daejeon, Korea. Captive-bred lines and licensed exporters come first, with CITES permits wherever they are required.</p></div>
 </div>
-<datalist id="bx-species-list"></datalist>
+<div class="es-gap s"></div>
+<figure class="es-fig es-graphic es-r" id="worldmap">
+<div class="es-map"><canvas aria-label="Map: source regions connected by animated arcs to the Asperitas vivarium in Korea." role="img"></canvas>
+<div class="es-map-legend"><span>Source region</span><span class="hub">Asperitas vivarium, Korea</span></div></div>
+<div class="es-map-list">
+<button data-lat="55" data-lon="-97" data-note="Captive-bred poison dart frogs" type="button">Canada</button>
+<button data-lat="-18.77" data-lon="46.87" data-note="Mantella frogs, chameleons, leaf-tailed geckos and tortoises" type="button">Madagascar</button>
+<button data-lat="18.07" data-lon="-63.05" data-note="Island-endemic dwarf geckos and small reptiles" type="button">Saint Martin</button>
+<button data-lat="23.6" data-lon="-102.5" data-note="Arboreal alligator lizards and regional endemics" type="button">Mexico</button>
+<button data-lat="-2.9" data-lon="23.6" data-note="Central African endemic species" type="button">DR Congo</button>
+<button data-lat="-9.2" data-lon="-75" data-note="Amazonian poison dart frogs and tree frogs" type="button">Peru</button>
+<button data-lat="8.6" data-lon="0.9" data-note="West African reptiles and amphibians" type="button">Togo</button>
+<button data-lat="50.5" data-lon="8.5" data-note="Captive-bred poison dart frogs from European breeders" type="button">Europe</button>
+<button data-lat="-25" data-lon="134" data-note="Captive-bred specimens" type="button">Australia</button>
+<button data-lat="38.5" data-lon="-98" data-note="Captive-bred lines from licensed breeders" type="button">United States</button>
 </div>
-<div class="bx-field-row">
-<div class="bx-field" data-name="qty">
-<div class="bx-label"><span class="bx-mono">Quantity / sex ratio</span></div>
-<input class="bx-input" id="bx-qty" placeholder="e.g. 2.2 (2 males, 2 females)" type="text"/>
+<figcaption class="es-cap"><span><b>[FIG.2]</b>Completed import routes into Daejeon</span><span>Hover a region to trace its route</span></figcaption>
+</figure>
 </div>
-<div class="bx-field" data-name="dest">
-<div class="bx-label"><span class="bx-mono">Destination country</span></div>
-<input class="bx-input" id="bx-dest" placeholder="e.g. South Korea" type="text"/>
+</section>
+
+<!-- 03 -->
+<section class="es-part photo" id="pt3" data-side="What we hold|03">
+<div aria-hidden="true" class="es-part-bg" data-speed="0.35"><img alt="" src="assets/essays/haeckel-batrachia.jpg" style="object-position:50% 30%"/></div>
+<div class="es-pt">03/<br/>04</div>
+<div class="es-part-name">Biodiversity</div>
+<div class="es-part-big vert" aria-hidden="true">03</div>
+<p class="es-part-tag es-r">Extreme chemistry, colour and physiology</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>What We Hold</span></span></h2>
+<a aria-label="Read section 3" class="es-arrow-link" href="#s3"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec" id="s3" data-side="What we hold|03">
+<div class="es-wrap">
+<h2 class="es-h2 es-lines"><span class="es-line"><span>Lineages</span></span></h2>
+<div class="es-body es-r">
+<p>Our collection is concentrated in amphibians and reptiles: lineages that evolved extreme chemistry, colour and physiology on islands, in cloud forests and in rainforest canopies, and that remain thinly sequenced.</p>
 </div>
+<div class="es-gap s"></div>
+<div class="es-lineages">
+<article class="es-lineage es-r"><div class="ph"><img alt="Strawberry poison dart frog" loading="lazy" src="assets/essays/lin-oophaga.jpg"/></div><span class="fam">Dendrobatidae</span><h4>Poison dart frogs</h4><div class="gen">Oophaga, Dendrobates, Ranitomeya, Phyllobates, Ameerega, Epipedobates</div><p>Take up alkaloids from their diet and resist their own toxins. The lineage behind batrachotoxin and epibatidine, and a model for new ion-channel ligands.</p><button data-request="Dendrobatidae (poison dart frogs)" type="button">+ Request</button></article>
+<article class="es-lineage es-r" style="transition-delay:.05s"><div class="ph"><img alt="Golden mantella frog" loading="lazy" src="assets/essays/lin-mantella.jpg"/></div><span class="fam">Mantellidae</span><h4>Madagascan frogs</h4><div class="gen">Mantella</div><p>Evolved the same chemical defence as dart frogs on another continent: a natural replicate for asking which genes make it possible.</p><button data-request="Mantella (Madagascan frogs)" type="button">+ Request</button></article>
+<article class="es-lineage es-r" style="transition-delay:.1s"><div class="ph"><img alt="Waxy monkey tree frog" loading="lazy" src="assets/essays/lin-phyllomedusa.jpg"/></div><span class="fam">Phyllomedusidae &amp; Hylidae</span><h4>Tree frogs</h4><div class="gen">Phyllomedusa, Cruziohyla, Boana, Dendropsophus</div><p>Skin secretions rich in bioactive peptides: the source of dermaseptin antimicrobials and deltorphin opioid peptides.</p><button data-request="Phyllomedusidae / Hylidae (tree frogs)" type="button">+ Request</button></article>
+<article class="es-lineage es-r" style="transition-delay:.15s"><div class="ph"><img alt="Leaf-tailed gecko" loading="lazy" src="assets/essays/lin-uroplatus.jpg"/></div><span class="fam">Gekkonidae &amp; Sphaerodactylidae</span><h4>Geckos</h4><div class="gen">Uroplatus, Lygodactylus, Sphaerodactylus, Gonatodes, Thecadactylus</div><p>Dry adhesion, extreme camouflage, tail regeneration and some of the smallest reptiles on Earth, many of them island endemics.</p><button data-request="Geckos (Gekkonidae / Sphaerodactylidae)" type="button">+ Request</button></article>
+<article class="es-lineage es-r"><div class="ph"><img alt="Panther chameleon" loading="lazy" src="assets/essays/lin-furcifer.jpg"/></div><span class="fam">Chamaeleonidae</span><h4>Chameleons</h4><div class="gen">Furcifer, Palleon</div><p>Colour change driven by tunable nanocrystals in the skin: a living template for structural colour.</p><button data-request="Chamaeleonidae (chameleons)" type="button">+ Request</button></article>
+<article class="es-lineage es-r" style="transition-delay:.05s"><div class="ph"><img alt="Arboreal alligator lizard" loading="lazy" src="assets/essays/lin-abronia.jpg"/></div><span class="fam">Anguidae</span><h4>Arboreal alligator lizards</h4><div class="gen">Abronia</div><p>Cloud-forest canopy specialists with narrow ranges and cold-tolerant physiology. Most species are threatened and barely studied.</p><button data-request="Abronia (arboreal alligator lizards)" type="button">+ Request</button></article>
+<article class="es-lineage es-r" style="transition-delay:.1s"><div class="ph"><img alt="Radiated tortoise" loading="lazy" src="assets/essays/lin-astrochelys.jpg"/></div><span class="fam">Testudinidae</span><h4>Tortoises</h4><div class="gen">Astrochelys, Geochelone</div><p>Exceptional longevity and slow ageing; priority species for conservation breeding and long-term genomic banking.</p><button data-request="Testudinidae (tortoises)" type="button">+ Request</button></article>
+<article class="es-lineage es-r" style="transition-delay:.15s"><div class="ph"><img alt="Plate of lizards from Ernst Haeckel's Kunstformen der Natur" loading="lazy" src="assets/essays/haeckel-lacertilia.jpg" style="object-position:50% 20%"/></div><span class="fam">Something else</span><h4>Not listed here?</h4><div class="gen">Our supply network reaches well beyond these lineages</div><p>Tell us the trait or species you are after. We check our living collection, breeding lines and partners, and come back with a plan.</p><button onclick="document.getElementById('rq-form').scrollIntoView({behavior:'smooth'})" type="button">Request a species ↓</button></article>
 </div>
-<div class="bx-field" data-name="stage">
-<div class="bx-label"><span class="bx-mono">Life stage</span></div>
-<div class="bx-pills">
-<button aria-pressed="false" class="bx-pill" type="button">Adult</button>
-<button aria-pressed="false" class="bx-pill" type="button">Sub-adult</button>
-<button aria-pressed="false" class="bx-pill" type="button">Juvenile</button>
-<button aria-pressed="false" class="bx-pill" type="button">Eggs / larvae</button>
-<button aria-pressed="false" class="bx-pill" type="button">Any</button>
+<div class="es-gap"></div>
+<p class="es-quote es-r">A species in a tank is a book we can open again: sampled, sequenced and studied as our questions change.</p>
 </div>
+</section>
+
+<!-- 04 -->
+<section class="es-part sand" id="pt4" data-side="Request a species|04">
+<div class="es-pt">04/<br/>04</div>
+<div class="es-part-name">Biodiversity</div>
+<div class="es-part-big vert" aria-hidden="true">04</div>
+<p class="es-part-tag es-r">Tell us what you need</p>
+<h2 class="es-part-h1 es-lines"><span class="es-line"><span>Request</span></span><span class="es-line"><span>a Species</span></span></h2>
+<a aria-label="Go to the request form" class="es-arrow-link" href="#s4"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</section>
+
+<section class="es-sec" id="s4" data-side="Request a species|04">
+<div class="es-wrap">
+<div class="es-rq-steps es-r">
+<div><span class="n">01</span><b>Submit</b>Species, purpose and destination.</div>
+<div><span class="n">02</span><b>Feasibility</b>Availability, origin and lead time.</div>
+<div><span class="n">03</span><b>Sourcing</b>Collection, captive-bred line or partner.</div>
+<div><span class="n">04</span><b>Delivery</b>Freight, acclimation and handover.</div>
 </div>
-<div class="bx-field" data-name="purpose">
-<div class="bx-label"><span class="bx-mono">Purpose</span></div>
-<div class="bx-pills">
-<button aria-pressed="false" class="bx-pill" type="button">Academic research</button>
-<button aria-pressed="false" class="bx-pill" type="button">Pharma / biotech R&amp;D</button>
-<button aria-pressed="false" class="bx-pill" type="button">Zoo / aquarium</button>
-<button aria-pressed="false" class="bx-pill" type="button">Conservation breeding</button>
-<button aria-pressed="false" class="bx-pill" type="button">Education</button>
-</div>
-</div>
-<div class="bx-field" data-name="time">
-<div class="bx-label"><span class="bx-mono">Timeline</span></div>
-<div class="bx-pills">
-<button aria-pressed="false" class="bx-pill" type="button">ASAP</button>
-<button aria-pressed="false" class="bx-pill" type="button">1–3 months</button>
-<button aria-pressed="false" class="bx-pill" type="button">3–6 months</button>
-<button aria-pressed="false" class="bx-pill" type="button">Flexible</button>
-</div>
-</div>
-<div class="bx-field-row">
-<div class="bx-field" data-name="name">
-<div class="bx-label"><span class="bx-mono">Name</span></div>
-<input autocomplete="name" class="bx-input" id="bx-name" placeholder="Full name" type="text"/>
-</div>
-<div class="bx-field" data-name="org">
-<div class="bx-label"><span class="bx-mono">Organization</span></div>
-<input autocomplete="organization" class="bx-input" id="bx-org" placeholder="Institution or company" type="text"/>
-</div>
-</div>
-<div class="bx-field" data-name="email">
-<div class="bx-label"><span class="bx-mono">Email <span class="req">*</span></span><span class="bx-mono bx-err">Enter a valid email</span></div>
-<input autocomplete="email" class="bx-input" id="bx-email" placeholder="you@institution.org" type="email"/>
-</div>
-<div class="bx-field" data-name="notes">
-<div class="bx-label"><span class="bx-mono">Notes</span></div>
-<textarea class="bx-textarea" id="bx-notes" placeholder="Locality or morph preferences, husbandry setup, research question…"></textarea>
-</div>
-<button class="bx-submit" type="submit"><span>Send request</span><span class="arr">→</span></button>
-<p class="bx-form-note">Submitting opens your email app with the request filled in, addressed to <a href="mailto:business@asperitas.bio">business@asperitas.bio</a>. Nothing is sent until you press send there.</p>
+<div class="es-rq">
+<form id="rq-form" novalidate>
+<fieldset class="full"><legend>What do you need</legend><div class="opts">
+<label><input name="need" type="checkbox" value="Live specimens"/><span>Live specimens</span></label>
+<label><input name="need" type="checkbox" value="Captive-bred lines"/><span>Captive-bred lines</span></label>
+<label><input name="need" type="checkbox" value="Tissue / genetic material"/><span>Tissue / genetic material</span></label>
+<label><input name="need" type="checkbox" value="Genomic and phenotypic data"/><span>Genomic &amp; phenotypic data</span></label>
+<label><input name="need" type="checkbox" value="Custom field sourcing"/><span>Custom field sourcing</span></label>
+</div></fieldset>
+<div class="full"><label for="rq-species-in">Species *</label><input autocomplete="off" id="rq-species-in" placeholder="Type a species or genus and press Enter" type="text"/><div class="es-chips" id="rq-chips"></div></div>
+<div><label for="rq-qty">Quantity / sex ratio</label><input id="rq-qty" name="qty" placeholder="e.g. 2.2" type="text"/></div>
+<div><label for="rq-dest">Destination country</label><input id="rq-dest" name="dest" type="text"/></div>
+<div><label for="rq-stage">Life stage</label><select id="rq-stage" name="stage"><option value="">Select</option><option>Adult</option><option>Sub-adult</option><option>Juvenile</option><option>Eggs / larvae</option><option>Any</option></select></div>
+<div><label for="rq-purpose">Purpose</label><select id="rq-purpose" name="purpose"><option value="">Select</option><option>Academic research</option><option>Pharma / biotech R&amp;D</option><option>Zoo / aquarium</option><option>Conservation breeding</option><option>Education</option></select></div>
+<div><label for="rq-time">Timeline</label><select id="rq-time" name="time"><option value="">Select</option><option>As soon as possible</option><option>1–3 months</option><option>3–6 months</option><option>Flexible</option></select></div>
+<div><label for="rq-name">Name</label><input autocomplete="name" id="rq-name" name="name" type="text"/></div>
+<div><label for="rq-org">Organization</label><input autocomplete="organization" id="rq-org" name="org" type="text"/></div>
+<div><label for="rq-email">Email *</label><input autocomplete="email" id="rq-email" name="email" type="email"/></div>
+<div class="full"><label for="rq-notes">Notes</label><textarea id="rq-notes" name="notes"></textarea></div>
+<div class="submit"><button type="submit">Send request →</button><span aria-live="polite" class="err" id="rq-err"></span></div>
+<p class="note">Sending opens your email app with the request filled in, addressed to <a href="mailto:business@asperitas.bio">business@asperitas.bio</a>. Nothing is sent until you press send there.</p>
 </form>
-</div>
-<aside aria-live="polite" class="bx-manifest bx-r" id="bx-manifest">
-<div class="bx-manifest-top">
-<span class="bx-mono">Asperitas / Species request</span>
-<span class="bx-mono bx-status" id="bx-m-status">Draft</span>
-</div>
-<div class="bx-manifest-ref" id="bx-m-ref">ASP-RQ-0000</div>
-<span class="bx-mono">Request summary (updates as you type)</span>
+<aside aria-label="Request summary" class="es-ticket">
+<div class="es-ticket-head"><span>Asperitas · Species request</span><span>Draft</span></div>
+<div class="es-ticket-ref" id="rq-ref">ASP-RQ</div>
 <dl>
-<div><dt class="bx-mono">Type</dt><dd class="empty" id="bx-m-type">—</dd></div>
-<div><dt class="bx-mono">Species</dt><dd class="empty" id="bx-m-species">—</dd></div>
-<div><dt class="bx-mono">Quantity</dt><dd class="empty" id="bx-m-qty">—</dd></div>
-<div><dt class="bx-mono">Life stage</dt><dd class="empty" id="bx-m-stage">—</dd></div>
-<div><dt class="bx-mono">Purpose</dt><dd class="empty" id="bx-m-purpose">—</dd></div>
-<div><dt class="bx-mono">Destination</dt><dd class="empty" id="bx-m-dest">—</dd></div>
-<div><dt class="bx-mono">Timeline</dt><dd class="empty" id="bx-m-time">—</dd></div>
-<div><dt class="bx-mono">Requester</dt><dd class="empty" id="bx-m-who">—</dd></div>
+<div><dt>Need</dt><dd data-rq="need">—</dd></div>
+<div><dt>Species</dt><dd data-rq="species">—</dd></div>
+<div><dt>Quantity</dt><dd data-rq="qty">—</dd></div>
+<div><dt>Life stage</dt><dd data-rq="stage">—</dd></div>
+<div><dt>Purpose</dt><dd data-rq="purpose">—</dd></div>
+<div><dt>Destination</dt><dd data-rq="dest">—</dd></div>
+<div><dt>Timeline</dt><dd data-rq="time">—</dd></div>
+<div><dt>Requester</dt><dd data-rq="who">—</dd></div>
 </dl>
-<div aria-hidden="true" class="bx-barcode" id="bx-barcode"></div>
-<div class="bx-manifest-foot"><span class="bx-mono" id="bx-m-code">*ASPRQ0000*</span><span class="bx-mono">To Daejeon, KR</span></div>
-<div class="bx-sent" id="bx-sent">Your email app should now be open with this request. If nothing happened, write to <a href="mailto:business@asperitas.bio">business@asperitas.bio</a> and quote the reference above.</div>
+<div class="es-ticket-foot"><span>Updates as you type</span><span>To: Daejeon, KR</span></div>
+<p class="es-ticket-done" hidden id="rq-done">Your email app should now be open with this request. If nothing happened, write to <a href="mailto:business@asperitas.bio">business@asperitas.bio</a> and quote the reference above.</p>
 </aside>
 </div>
 </div>
 </section>
 
-<!-- Marquee -->
-<div aria-hidden="true" class="bx-marquee">
-<div class="bx-marquee-track"><span>Discover</span><span class="sep">/</span><span>Source</span><span class="sep">/</span><span>Import</span><span class="sep">/</span><span>Sustain</span><span class="sep">/</span><span>Decode</span><span class="sep">/</span><span>Translate</span><span class="sep">/</span><span>Return</span><span class="sep">/</span></div>
-<div class="bx-marquee-track"><span>Discover</span><span class="sep">/</span><span>Source</span><span class="sep">/</span><span>Import</span><span class="sep">/</span><span>Sustain</span><span class="sep">/</span><span>Decode</span><span class="sep">/</span><span>Translate</span><span class="sep">/</span><span>Return</span><span class="sep">/</span></div>
-</div>
-
-<!-- Next layer -->
-<section class="bx-doc-sec">
-<div class="container">
-<a class="bx-doc bx-r" data-doc="" download="" href="assets/docs/asperitas-biodiversity.pdf">
-<span class="bx-mono bx-doc-k">Technical brief</span>
-<span class="bx-doc-t">Biodiversity at Asperitas</span>
-<span class="bx-doc-side"><span class="bx-mono bx-doc-meta">PDF</span><span class="bx-doc-ico"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6" stroke="currentColor" stroke-width="1.4"></path></svg></span></span>
+<section class="es-sources"><div class="es-wrap">
+<div class="es-sources-head"><h2>Image sources</h2><p>Photographs below come from Wikimedia Commons and are used under the licence shown; follow each link for the original file and its full terms. All other photographs, figures and graphics on this page are by Asperitas. Map outlines are drawn from Natural Earth (public domain).</p></div>
+<ol>
+<li><span class="n">01</span><span class="t"><b>Cloud forest, Monteverde, Costa Rica</b><br/><span>HeavyMetalChicken · CC0</span></span><a href="https://commons.wikimedia.org/wiki/File:Cloud_forest_monteverde.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">02</span><span class="t"><b>Cloud forest, Baru Volcano National Park, Panama</b><br/><span>RB Photo · CC BY 2.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Cloud_forest,_Los_Quetzales_Trail,_Baru_Volcano_National_Park,_Panama.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">03</span><span class="t"><b>Field survey for Wyoming toads</b><br/><span>USFWS Mountain Prairie · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Searching_for_Wyoming_Toads_(41900621835).jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">04</span><span class="t"><b>Air cargo loader</b><br/><span>Jamesshliu · CC BY-SA 3.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Aircraft_cargo_(ULD)_loader_in_operaton.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">05</span><span class="t"><b>Illumina HiSeq 2500 sequencer</b><br/><span>Konrad Förstner · CC0</span></span><a href="https://commons.wikimedia.org/wiki/File:Illumina_HiSeq_2500.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">06</span><span class="t"><b>Micropipettes on a stand</b><br/><span>Gannu03 · CC BY-SA 4.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Micropipettes_on_a_pipette_stand_01.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">07</span><span class="t"><b>Wyoming toad breeding survey</b><br/><span>USFWS Mountain Prairie · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Wyoming_Toad_Breeding_Survey_(42801043831).jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">08</span><span class="t"><b>Ernst Haeckel, Batrachia (Kunstformen der Natur, 1904)</b><br/><span>Ernst Haeckel · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Haeckel_Batrachia.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">09</span><span class="t"><b>Strawberry poison dart frog, Oophaga pumilio</b><br/><span>Rhododendrites · CC BY-SA 4.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Strawberry_poison_dart_frog_(70539).jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">10</span><span class="t"><b>Golden mantella, Mantella aurantiaca</b><br/><span>Paul Albertella from Manchester, UK · CC BY 2.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Golden_Mantella_(Mantella_aurantiaca)_(6354469621).jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">11</span><span class="t"><b>Waxy monkey tree frog, Phyllomedusa bicolor</b><br/><span>Cedricguppy - Loury Cédric · CC BY-SA 4.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Phyllomedusa_bicolor_-_rainette_singe_-_M%C3%A9nagerie_Paris_01.JPG" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">12</span><span class="t"><b>Leaf-tailed gecko, Uroplatus fimbriatus</b><br/><span>TimVickers · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Uroplatus_fimbriatus_(3).jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">13</span><span class="t"><b>Panther chameleon, Furcifer pardalis</b><br/><span>Charles J. Sharp · CC BY-SA 4.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">14</span><span class="t"><b>Arboreal alligator lizard, Abronia graminea</b><br/><span>Any Colour You Dislike · CC0</span></span><a href="https://commons.wikimedia.org/wiki/File:Abronia_graminea.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">15</span><span class="t"><b>Radiated tortoise, Astrochelys radiata</b><br/><span>gailhampshire from Cradley, Malvern, U.K · CC BY 2.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Astrochelys_radiata._Radiated_Tortoise_-_Flickr_-_gailhampshire.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">16</span><span class="t"><b>Ernst Haeckel, Lacertilia (Kunstformen der Natur, 1904)</b><br/><span>Ernst Haeckel · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Haeckel_Lacertilia.jpg" rel="noopener" target="_blank">Commons</a></li>
+</ol>
+</div></section>
+<a class="es-next" href="technology-ai">
+<span class="es-pt">Next</span>
+<span class="es-next-title">AI →</span>
+<span class="es-next-links"><span class="es-more"><span>How our models turn records into candidates</span></span></span>
+<span class="es-next-img"><img alt="" loading="lazy" src="assets/home/fedpsma.jpg"/></span>
 </a>
-</div>
-</section>
 
-<section class="bx-next">
-<div class="container">
-<a class="bx-next-link" href="technology-ai.html">
-<span class="bx-mono">Next</span>
-<span class="bx-next-title">AI <span class="arr">→</span></span>
-</a>
-</div>
-</section>
+</main>
 
-</div>
-<!-- Footer -->
 <footer class="footer">
 <div class="container">
 <div class="footer-grid">
@@ -1251,16 +424,16 @@
 <div class="footer-company-col">
 <span class="footer-col-title">Company</span>
 <ul class="footer-link-list">
-<li><a href="mission.html">Mission</a></li>
-<li><a href="newsroom.html">Newsroom</a></li>
-<li><a href="leadership.html">Leadership</a></li>
-<li><a href="store.html">Store</a></li>
+<li><a href="mission">Mission</a></li>
+<li><a href="newsroom">Newsroom</a></li>
+<li><a href="leadership">Leadership</a></li>
+<li><a href="store">Store</a></li>
 </ul>
 </div>
 <div class="footer-work-col">
 <span class="footer-col-title">Work With Us</span>
 <ul class="footer-link-list">
-<li><a href="careers.html">Careers</a></li>
+<li><a href="careers">Careers</a></li>
 </ul>
 </div>
 <div class="footer-social-col">
@@ -1279,8 +452,8 @@
 <div class="footer-bottom-col">
 <p class="footer-copyright">COPYRIGHT &copy; 2026 ASPERITAS</p>
 <div class="footer-legal-links">
-<a href="privacy-policy.html">Privacy Policy</a>
-<a href="terms.html">Terms Of Use</a>
+<a href="privacy-policy">Privacy Policy</a>
+<a href="terms">Terms Of Use</a>
 <button data-cookie-settings="" type="button">Cookie Settings</button>
 </div>
 </div>
@@ -1288,641 +461,7 @@
 </div>
 </footer>
 <script src="js/main.js"></script>
-<script src="js/bx.js"></script>
-<script>
-(function () {
-  'use strict';
-  const { $, $$, clamp01, reduceMotion, fmtCoord, loadScript } = window.BX;
-
-  /* ------------------------------------------------------------------
-     Data — import record (shipment counts only) and supply network
-     ------------------------------------------------------------------ */
-  const DEST = { name: 'Daejeon', lon: 127.38, lat: 36.35 };
-  const SOURCES = [
-    { key: 'canada', name: 'Canada', region: 'North America', iso: '124', lon: -97, lat: 55, done: 20, next: 1, lbl: 't',
-      focus: 'Captive-bred poison dart frogs (Dendrobatidae)' },
-    { key: 'madagascar', name: 'Madagascar', region: 'Africa', iso: '450', lon: 46.87, lat: -18.77, done: 10, next: 0, lbl: 'r',
-      focus: 'Mantella frogs, chameleons, leaf-tailed geckos and tortoises' },
-    { key: 'saintmartin', name: 'Saint Martin', region: 'Caribbean', iso: null, lon: -63.05, lat: 18.07, done: 5, next: 0, lbl: 'r',
-      focus: 'Island-endemic dwarf geckos and small reptiles' },
-    { key: 'mexico', name: 'Mexico', region: 'North America', iso: '484', lon: -102.5, lat: 23.6, done: 4, next: 0, lbl: 'l',
-      focus: 'Arboreal alligator lizards (Abronia) and regional endemics' },
-    { key: 'drc', name: 'DR Congo', region: 'Central Africa', iso: '180', lon: 23.6, lat: -2.9, done: 3, next: 0, lbl: 'l',
-      focus: 'Central African endemic species' },
-    { key: 'peru', name: 'Peru', region: 'South America', iso: '604', lon: -75, lat: -9.2, done: 2, next: 0, lbl: 'l',
-      focus: 'Amazonian poison dart frogs and tree frogs' },
-    { key: 'togo', name: 'Togo', region: 'West Africa', iso: '768', lon: 0.9, lat: 8.6, done: 2, next: 0, lbl: 'l',
-      focus: 'West African reptiles and amphibians' },
-    { key: 'europe', name: 'Europe', region: 'European breeders', iso: null, lon: 8.5, lat: 50.5, done: 1, next: 0, lbl: 't',
-      focus: 'Captive-bred poison dart frogs from European breeders' },
-    { key: 'australia', name: 'Australia', region: 'Oceania', iso: '036', lon: 134, lat: -25, done: 1, next: 0, lbl: 'r',
-      focus: 'Captive-bred specimens' },
-    { key: 'usa', name: 'United States', region: 'North America', iso: '840', lon: -98, lat: 38.5, done: 1, next: 0, lbl: 'l',
-      focus: 'Captive-bred lines from licensed breeders' },
-    { key: 'somalia', name: 'Somalia', region: 'East Africa', iso: '706', lon: 46.2, lat: 5.2, done: 0, next: 1, lbl: 'r',
-      focus: 'East African arid-zone species, first shipment' }
-  ];
-  const TOTAL_DONE = SOURCES.reduce((a, s) => a + s.done, 0);
-  const DONE_REGIONS = SOURCES.filter(s => s.done > 0).length;
-
-  const NETWORK = [
-    { r: 'Americas', name: 'United States', iso: '840', lon: -98, lat: 38.5, d: 'All species' },
-    { r: 'Americas', name: 'Canada', iso: '124', lon: -97, lat: 55, d: 'Poison dart frogs' },
-    { r: 'Americas', name: 'Mexico', iso: '484', lon: -102.5, lat: 23.6, d: 'Regional endemic species' },
-    { r: 'Americas', name: 'Nicaragua', iso: '558', lon: -85.2, lat: 12.9, d: 'Regional endemic species' },
-    { r: 'Americas', name: 'Barbados', iso: '052', lon: -59.5, lat: 13.2, d: 'Small lizards' },
-    { r: 'Americas', name: 'Saint Martin', iso: null, lon: -63.05, lat: 18.07, d: 'Regional endemic species' },
-    { r: 'Americas', name: 'Colombia', iso: '170', lon: -74.3, lat: 4.6, d: 'Regional endemic species' },
-    { r: 'Americas', name: 'Peru', iso: '604', lon: -75, lat: -9.2, d: 'Regional endemic species' },
-    { r: 'Americas', name: 'Brazil', iso: '076', lon: -51.9, lat: -14.2, d: 'Varies by state; please inquire' },
-    { r: 'Americas', name: 'Suriname', iso: '740', lon: -56, lat: 3.9, d: 'Under review' },
-    { r: 'Americas', name: 'Guyana', iso: '328', lon: -58.9, lat: 4.9, d: 'Under review' },
-    { r: 'Africa', name: 'Madagascar', iso: '450', lon: 46.87, lat: -18.77, d: 'Regional endemic species' },
-    { r: 'Africa', name: 'Cameroon', iso: '120', lon: 12.35, lat: 7.37, d: 'Regional endemic species' },
-    { r: 'Africa', name: 'DR Congo', iso: '180', lon: 23.6, lat: -2.9, d: 'Endemic species, mammals' },
-    { r: 'Africa', name: 'Guinea', iso: '324', lon: -9.7, lat: 9.95, d: 'Regional endemic species' },
-    { r: 'Africa', name: 'Nigeria', iso: '566', lon: 8.7, lat: 9.1, d: 'Regional endemic species' },
-    { r: 'Africa', name: 'Tanzania', iso: '834', lon: 34.9, lat: -6.4, d: 'Regional endemic species' },
-    { r: 'Africa', name: 'Togo', iso: '768', lon: 0.9, lat: 8.6, d: 'Regional endemic species' },
-    { r: 'Europe & Middle East', name: 'Germany', iso: '276', lon: 10.45, lat: 51.16, d: 'Australian species' },
-    { r: 'Europe & Middle East', name: 'Netherlands', iso: '528', lon: 5.29, lat: 52.13, d: 'Rare poison dart frogs' },
-    { r: 'Europe & Middle East', name: 'Czech Republic', iso: '203', lon: 15.47, lat: 49.82, d: 'Small reptiles' },
-    { r: 'Europe & Middle East', name: 'Spain', iso: '724', lon: -3.75, lat: 40.46, d: 'Birds' },
-    { r: 'Europe & Middle East', name: 'Syria', iso: '760', lon: 39, lat: 34.8, d: 'Reptiles' },
-    { r: 'Europe & Middle East', name: 'Ukraine', iso: '804', lon: 31.17, lat: 48.38, d: 'Paused (conflict)', paused: true },
-    { r: 'Asia', name: 'Indonesia', iso: '360', lon: 113.9, lat: -0.8, d: 'Regional endemic species' },
-    { r: 'Asia', name: 'Vietnam', iso: '704', lon: 108.3, lat: 14.1, d: 'Regional endemic species' },
-    { r: 'Asia', name: 'South Korea', iso: '410', lon: 127.8, lat: 36.4, d: 'Domestic breeders, supplies' },
-    { r: 'Asia', name: 'Japan', iso: '392', lon: 138.25, lat: 36.2, d: 'All species, supplies' },
-    { r: 'Asia', name: 'China', iso: '156', lon: 104.2, lat: 35.9, d: 'All species, supplies' },
-    { r: 'Asia', name: 'Sri Lanka', iso: '144', lon: 80.8, lat: 7.9, d: 'Endemic fish' },
-    { r: 'Oceania', name: 'Papua New Guinea', iso: '598', lon: 143.95, lat: -6.3, d: 'Regional endemic species' },
-    { r: 'Oceania', name: 'Solomon Islands', iso: '090', lon: 160, lat: -9.4, d: 'Regional endemic species' }
-  ];
-
-  window.BX.ticker = SOURCES.map(s => `${s.name.toUpperCase()} ${fmtCoord(s.lat, s.lon)}`);
-
-  /* ------------------------------------------------------------------
-     Film strip: horizontal travel tied to vertical scroll
-     ------------------------------------------------------------------ */
-  function initStrip() {
-    const wrap = $('#bx-strip'), inner = $('#bx-strip-inner');
-    if (!wrap || !inner) return;
-    let target = 0, cur = 0, raf = null, maxMove = 0, inView = false;
-    const measure = () => { maxMove = Math.max(0, inner.scrollWidth - window.innerWidth + 80); };
-    const calc = () => {
-      const r = wrap.getBoundingClientRect();
-      const p = clamp01((window.innerHeight - r.top) / (window.innerHeight + r.height));
-      target = p * maxMove;
-      wake();
-    };
-    const render = () => {
-      cur += (target - cur) * (reduceMotion ? 1 : 0.08);
-      inner.style.transform = `translate3d(${-cur.toFixed(2)}px,0,0)`;
-      raf = (inView && Math.abs(target - cur) > 0.1) ? requestAnimationFrame(render) : null;
-    };
-    const wake = () => { if (inView && !raf) raf = requestAnimationFrame(render); };
-    new IntersectionObserver(en => {
-      inView = en[0].isIntersecting;
-      if (inView) { measure(); calc(); }
-    }).observe(wrap);
-    window.addEventListener('scroll', () => { if (inView) calc(); }, { passive: true });
-    window.addEventListener('resize', () => { measure(); calc(); });
-    measure(); calc(); cur = target;
-  }
-
-  /* ------------------------------------------------------------------
-     Import record map
-     ------------------------------------------------------------------ */
-  const mapState = { mode: 'done', focus: null };
-  const ledger = $('#bx-ledger');
-  const markersEl = $('#bx-markers');
-
-  function renderLedger() {
-    const mode = mapState.mode;
-    ledger.classList.remove('in');
-    if (mode === 'net') {
-      const regions = ['Americas', 'Africa', 'Europe & Middle East', 'Asia', 'Oceania'];
-      ledger.innerHTML = `<div class="bx-net-grid">${regions.map(r => {
-        const items = NETWORK.filter(n => n.r === r);
-        return `<div class="bx-net-col"><span class="bx-mono">${r} · ${String(items.length).padStart(2, '0')}</span><ul>${
-          items.map(n => `<li class="${n.paused ? 'paused' : ''}" data-key="net-${n.name}"><b>${n.name}</b><span>${n.d}</span></li>`).join('')
-        }</ul></div>`;
-      }).join('')}</div>
-      <div class="bx-ledger-foot"><span class="bx-mono">32 countries · licensed exporters, breeders and field partners</span><a class="bx-mono bx-point" href="#request">Ask about a country →</a></div>`;
-    } else {
-      const rows = SOURCES.filter(s => (mode === 'done' ? s.done : s.next) > 0)
-        .sort((a, b) => mode === 'done' ? b.done - a.done : b.done - a.done);
-      const max = Math.max(...rows.map(s => mode === 'done' ? s.done : s.next));
-      ledger.innerHTML = `
-        <div class="bx-ledger-head"><span class="bx-mono">#</span><span class="bx-mono">Source</span><span class="bx-mono">What we import</span><span class="bx-mono h-bar">${mode === 'done' ? 'Shipments' : 'Status'}</span><span class="bx-mono" style="text-align:right">${mode === 'done' ? 'Ship.' : 'Next'}</span></div>
-        ${rows.map((s, i) => {
-          const n = mode === 'done' ? s.done : s.next;
-          const w = mode === 'done' ? (n / max * 100) : 100;
-          const focus = mode === 'next'
-            ? (s.done ? `Next shipment scheduled · ${s.done} completed to date` : 'First shipment scheduled (new source region)')
-            : s.focus;
-          return `<div class="bx-ledger-row ${mode === 'next' ? 'sched' : ''}" data-key="${s.key}">
-            <span class="rk">${String(i + 1).padStart(2, '0')}</span>
-            <span class="ct">${s.name}<small>${s.region}</small></span>
-            <span class="fc">${focus}</span>
-            <span class="br"><i style="--w:${w.toFixed(1)}%"></i></span>
-            <span class="nm">${String(n).padStart(2, '0')}</span>
-          </div>`;
-        }).join('')}
-        <div class="bx-ledger-foot"><span class="bx-mono">${mode === 'done'
-          ? `Total · ${TOTAL_DONE} completed import shipments from ${DONE_REGIONS} source regions`
-          : 'Scheduled · 2 shipments, including one new source region'}</span><a class="bx-mono bx-point" href="#request">Request a species →</a></div>`;
-    }
-    requestAnimationFrame(() => requestAnimationFrame(() => ledger.classList.add('in')));
-    $$('[data-key]', ledger).forEach(row => {
-      row.addEventListener('mouseenter', () => setFocus(row.dataset.key));
-      row.addEventListener('mouseleave', () => setFocus(null));
-    });
-  }
-
-  function setCard(key) {
-    const k = $('#bx-card-k'), n = $('#bx-card-n'), t = $('#bx-card-t'), d = $('#bx-card-d');
-    const mode = mapState.mode;
-    if (key && key.startsWith('net-')) {
-      const c = NETWORK.find(x => 'net-' + x.name === key);
-      if (!c) return;
-      k.textContent = `${c.r} · supply network`;
-      n.textContent = fmtCoord(c.lat, c.lon).split(' ')[0];
-      t.textContent = c.name;
-      d.textContent = c.d + '.';
-      return;
-    }
-    const s = key ? SOURCES.find(x => x.key === key) : null;
-    if (s) {
-      const v = mode === 'next' ? s.next : s.done;
-      k.textContent = `${s.region} · ${mode === 'next' ? 'scheduled' : 'completed shipments'}`;
-      n.textContent = String(v).padStart(2, '0');
-      t.textContent = s.name;
-      d.textContent = mode === 'next' && !s.done ? s.focus : s.focus + '.';
-    } else if (mode === 'done') {
-      k.textContent = 'Total · completed';
-      n.textContent = String(TOTAL_DONE);
-      t.textContent = `${DONE_REGIONS} source regions`;
-      d.textContent = 'Hover a region on the map or in the list to see what we bring in from it.';
-    } else if (mode === 'next') {
-      k.textContent = 'Total · scheduled';
-      n.textContent = '02';
-      t.textContent = 'Canada, Somalia';
-      d.textContent = 'Somalia opens as a new source region with its first shipment.';
-    } else {
-      k.textContent = 'Supply network';
-      n.textContent = '32+';
-      t.textContent = 'Countries';
-      d.textContent = 'Licensed exporters, breeders and field partners we can source through on request.';
-    }
-  }
-
-  let mapApi = null;
-  function setFocus(key) {
-    mapState.focus = key;
-    $$('.bx-marker', markersEl).forEach(m => m.classList.toggle('focus', !!key && m.dataset.key === key));
-    markersEl.classList.toggle('has-focus', !!key);
-    $$('[data-key]', ledger).forEach(r => r.classList.toggle('focus', !!key && r.dataset.key === key));
-    setCard(key);
-    if (mapApi) mapApi.redrawDots();
-  }
-
-  function setMode(mode) {
-    if (mode === mapState.mode) return;
-    mapState.mode = mode;
-    mapState.focus = null;
-    $$('.bx-tab').forEach(t => {
-      const on = t.dataset.mode === mode;
-      t.classList.toggle('active', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    const status = $('#bx-map-status');
-    status.textContent = mode === 'done' ? 'Completed imports → Daejeon, KR'
-      : mode === 'next' ? 'Scheduled shipments → Daejeon, KR' : 'Supply network · 32 countries';
-    if (window.TextScramble) new window.TextScramble(status).run();
-    $('#bx-map').classList.toggle('bx-net-mode', mode === 'net');
-    renderLedger();
-    setCard(null);
-    if (mapApi) { mapApi.buildMarkers(); mapApi.redrawDots(); mapApi.resetFx(); }
-  }
-
-  function initMap() {
-    const mapEl = $('#bx-map');
-    const dotsCv = $('#bx-map-dots'), fxCv = $('#bx-map-fx');
-    if (!mapEl || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
-    const dctx = dotsCv.getContext('2d'), fctx = fxCv.getContext('2d');
-    let W = 0, H = 0, DPR = 1, projection = null, dots = [], world = null, landFeature = null;
-    let arcs = [], inView = false, raf = null, t0 = performance.now();
-
-    // Index colours used to tag each dot with the country it sits on
-    const tracked = new Map();
-    let idx = 1;
-    [...SOURCES, ...NETWORK].forEach(s => { if (s.iso && !tracked.has(s.iso)) tracked.set(s.iso, idx++); });
-    const isoByIdx = new Map([...tracked].map(([k, v]) => [v, k]));
-    const LAND = 250;
-
-    function activeIsos() {
-      const set = new Map(); // iso -> key
-      if (mapState.mode === 'net') NETWORK.forEach(n => n.iso && set.set(n.iso, 'net-' + n.name));
-      else SOURCES.forEach(s => {
-        const v = mapState.mode === 'done' ? s.done : s.next;
-        if (v > 0 && s.iso) set.set(s.iso, s.key);
-      });
-      return set;
-    }
-
-    function layout() {
-      const r = mapEl.getBoundingClientRect();
-      W = Math.round(r.width); H = Math.round(r.height);
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      [dotsCv, fxCv].forEach(c => { c.width = W * DPR; c.height = H * DPR; });
-      dctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      projection = d3.geoNaturalEarth1().fitExtent([[12, 18], [W - 12, H - 8]], landFeature);
-
-      // Rasterise countries in index colours, then sample on a grid
-      const off = document.createElement('canvas');
-      off.width = W; off.height = H;
-      const o = off.getContext('2d');
-      const path = d3.geoPath(projection, o);
-      world.features.forEach(f => {
-        if (f.id === '010') return; // Antarctica
-        const id = tracked.get(f.id) || LAND;
-        o.fillStyle = `rgb(${id},0,0)`;
-        o.beginPath(); path(f); o.fill();
-      });
-      const img = o.getImageData(0, 0, W, H).data;
-      const step = W > 1100 ? 7 : W > 760 ? 6 : 5;
-      dots = [];
-      for (let y = Math.floor(step / 2); y < H; y += step) {
-        for (let x = Math.floor(step / 2); x < W; x += step) {
-          const i = (y * W + x) * 4;
-          if (img[i + 3] < 255) continue;
-          const v = img[i];
-          dots.push({ x, y, iso: v === LAND ? null : (isoByIdx.get(v) || null), ph: Math.random() * Math.PI * 2 });
-        }
-      }
-      buildMarkers();
-      redrawDots();
-      resetFx();
-    }
-
-    function redrawDots() {
-      if (!projection) return;
-      dctx.clearRect(0, 0, W, H);
-      const act = activeIsos();
-      const focusKey = mapState.focus;
-      const groups = { base: [], act: [], foc: [] };
-      dots.forEach(d => {
-        const k = d.iso ? act.get(d.iso) : null;
-        if (!k) groups.base.push(d);
-        else if (focusKey && k === focusKey) groups.foc.push(d);
-        else groups.act.push(d);
-      });
-      const draw = (list, color, r) => {
-        if (!list.length) return;
-        dctx.fillStyle = color;
-        dctx.beginPath();
-        list.forEach(d => { dctx.moveTo(d.x + r, d.y); dctx.arc(d.x, d.y, r, 0, Math.PI * 2); });
-        dctx.fill();
-      };
-      const netMode = mapState.mode === 'net';
-      draw(groups.base, netMode ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.13)', 1.05);
-      draw(groups.act, focusKey ? `rgba(${window.BX.pt},0.28)` : (netMode ? 'rgba(255,255,255,0.55)' : `rgba(${window.BX.pt},0.62)`), 1.3);
-      draw(groups.foc, netMode ? '#ffffff' : `rgb(${window.BX.pt})`, 1.55);
-    }
-
-    function lblSide(s) { return s.lbl || 'r'; }
-    function buildMarkers() {
-      if (!projection) return;
-      const mode = mapState.mode;
-      let html = '';
-      const pos = (lon, lat) => { const p = projection([lon, lat]); return `left:${(p[0] / W * 100).toFixed(2)}%;top:${(p[1] / H * 100).toFixed(2)}%`; };
-      if (mode === 'net') {
-        NETWORK.forEach(n => {
-          html += `<button type="button" class="bx-marker net ${n.paused ? 'paused' : ''}" data-key="net-${n.name}" style="${pos(n.lon, n.lat)};--s:6px" aria-label="${n.name}"><span class="dot"></span><span class="lbl r">${n.name}</span></button>`;
-        });
-      } else {
-        SOURCES.forEach(s => {
-          const v = mode === 'done' ? s.done : s.next;
-          if (!v) return;
-          const size = (mode === 'done' ? (6 + Math.sqrt(v) * 2.6) : 9) * (W < 600 ? 0.6 : 1);
-          html += `<button type="button" class="bx-marker ${mode === 'next' ? 'sched' : ''}" data-key="${s.key}" style="${pos(s.lon, s.lat)};--s:${size.toFixed(1)}px" aria-label="${s.name}: ${v}"><span class="dot"></span><span class="lbl ${lblSide(s)}">${s.name}<b>${String(v).padStart(2, '0')}</b></span></button>`;
-        });
-      }
-      if (mode !== 'net') html += `<span class="bx-marker dest" data-key="dest" style="${pos(DEST.lon, DEST.lat)};--s:9px"><span class="dot"></span><span class="lbl r">Daejeon · KR</span></span>`;
-      markersEl.innerHTML = html;
-      $$('.bx-marker[data-key]', markersEl).forEach(m => {
-        if (m.dataset.key === 'dest') return;
-        m.addEventListener('mouseenter', () => setFocus(m.dataset.key));
-        m.addEventListener('mouseleave', () => setFocus(null));
-        m.addEventListener('focus', () => setFocus(m.dataset.key));
-        m.addEventListener('blur', () => setFocus(null));
-        m.addEventListener('click', () => setFocus(m.dataset.key));
-      });
-    }
-
-    // Arcs: screen-space quadratic curves from each source to Daejeon
-    function resetFx() {
-      arcs = [];
-      if (!projection || mapState.mode === 'net') { drawFx(performance.now()); return; }
-      const d = projection([DEST.lon, DEST.lat]);
-      SOURCES.forEach(s => {
-        const v = mapState.mode === 'done' ? s.done : s.next;
-        if (!v) return;
-        const a = projection([s.lon, s.lat]);
-        const dx = d[0] - a[0], dy = d[1] - a[1];
-        const len = Math.hypot(dx, dy);
-        const lift = Math.min(len * 0.32, H * 0.42);
-        const c = [(a[0] + d[0]) / 2, (a[1] + d[1]) / 2 - lift];
-        const particles = mapState.mode === 'done' ? Math.max(1, Math.round(Math.sqrt(v) * 1.4)) : 1;
-        arcs.push({ key: s.key, a, c, d, n: v, particles, speed: 0.07 + 0.25 / Math.sqrt(len / 100 + 1), seed: Math.random() });
-      });
-      t0 = performance.now();
-      drawFx(t0);
-    }
-    const qb = (a, c, d, t) => {
-      const u = 1 - t;
-      return [u * u * a[0] + 2 * u * t * c[0] + t * t * d[0], u * u * a[1] + 2 * u * t * c[1] + t * t * d[1]];
-    };
-    function drawFx(now) {
-      fctx.clearRect(0, 0, W, H);
-      const time = (now - t0) / 1000;
-      const sched = mapState.mode === 'next';
-      const focus = mapState.focus;
-      arcs.forEach(arc => {
-        const dim = focus && focus !== arc.key;
-        const intro = reduceMotion ? 1 : clamp01((time - arc.seed * 0.4) / 1.4);
-        const ease = 1 - Math.pow(1 - intro, 3);
-        // base curve, drawn in as it appears
-        fctx.beginPath();
-        const steps = 48;
-        for (let i = 0; i <= steps * ease; i++) {
-          const p = qb(arc.a, arc.c, arc.d, i / steps);
-          if (i === 0) fctx.moveTo(p[0], p[1]); else fctx.lineTo(p[0], p[1]);
-        }
-        if (sched) {
-          fctx.setLineDash([3, 5]);
-          fctx.lineDashOffset = reduceMotion ? 0 : -time * 14;
-          fctx.strokeStyle = dim ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.6)';
-        } else {
-          fctx.setLineDash([]);
-          fctx.strokeStyle = dim ? `rgba(${window.BX.pt},0.06)` : (focus ? `rgba(${window.BX.pt},0.55)` : `rgba(${window.BX.pt},0.2)`);
-        }
-        fctx.lineWidth = focus === arc.key ? 1.4 : 1;
-        fctx.stroke();
-        fctx.setLineDash([]);
-        if (sched || reduceMotion || intro < 1) return;
-        // travelling particles with short tails
-        for (let k = 0; k < arc.particles; k++) {
-          const t = ((time * arc.speed) + k / arc.particles + arc.seed) % 1;
-          for (let j = 0; j < 7; j++) {
-            const tt = t - j * 0.012;
-            if (tt < 0) continue;
-            const p = qb(arc.a, arc.c, arc.d, tt);
-            const al = (1 - j / 7) * (dim ? 0.15 : 0.95);
-            fctx.fillStyle = `rgba(${window.BX.pt},${al.toFixed(3)})`;
-            fctx.beginPath();
-            fctx.arc(p[0], p[1], (1 - j / 9) * 1.7, 0, Math.PI * 2);
-            fctx.fill();
-          }
-        }
-      });
-      // destination pulse
-      if (projection && mapState.mode !== 'net' && !reduceMotion) {
-        const d = projection([DEST.lon, DEST.lat]);
-        const ph = (time % 2) / 2;
-        fctx.beginPath();
-        fctx.arc(d[0], d[1], 6 + ph * 26, 0, Math.PI * 2);
-        fctx.strokeStyle = `rgba(255,255,255,${(0.5 * (1 - ph)).toFixed(3)})`;
-        fctx.lineWidth = 1;
-        fctx.stroke();
-      }
-    }
-    function loop(now) {
-      drawFx(now);
-      raf = inView ? requestAnimationFrame(loop) : null;
-    }
-
-    mapApi = { redrawDots, buildMarkers, resetFx };
-
-    d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(topo => {
-      world = topojson.feature(topo, topo.objects.countries);
-      landFeature = { type: 'FeatureCollection', features: world.features.filter(f => f.id !== '010') };
-      layout();
-      mapEl.classList.add('ready');
-      new IntersectionObserver(en => {
-        inView = en[0].isIntersecting;
-        if (inView && !raf) { resetFx(); raf = requestAnimationFrame(loop); }
-      }, { threshold: 0.15 }).observe(mapEl);
-      let rt;
-      new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(layout, 120); }).observe(mapEl);
-    }).catch(() => {
-      $('.bx-map-loading span', mapEl).textContent = 'Map unavailable. See the list below.';
-    });
-  }
-
-  function initMapSection() {
-    renderLedger();
-    setCard(null);
-    $$('.bx-tab').forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
-    const sec = $('#import-record');
-    let started = false;
-    const start = () => {
-      if (started) return; started = true;
-      const need = [];
-      if (typeof d3 === 'undefined') need.push(loadScript('https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js'));
-      Promise.all(need)
-        .then(() => typeof topojson === 'undefined' ? loadScript('https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js') : null)
-        .then(initMap)
-        .catch(() => { $('.bx-map-loading span').textContent = 'Map unavailable. See the list below.'; });
-    };
-    new IntersectionObserver(en => { if (en[0].isIntersecting) start(); }, { rootMargin: '900px 0px' }).observe(sec);
-  }
-
-  /* ------------------------------------------------------------------
-     Species request form + live manifest
-     ------------------------------------------------------------------ */
-  function initRequest() {
-    const form = $('#bx-form');
-    if (!form) return;
-    const SPECIES = ['Oophaga histrionica', 'Oophaga granulifera', 'Oophaga sylvatica', 'Oophaga lehmanni', 'Dendrobates tinctorius',
-      'Dendrobates auratus', 'Dendrobates leucomelas', 'Ranitomeya sirensis', 'Ranitomeya fantastica', 'Ranitomeya flavovittata',
-      'Phyllobates terribilis', 'Phyllobates aurotaenia', 'Phyllobates bicolor', 'Phyllobates lugubris', 'Ameerega pepperi',
-      'Ameerega silverstonei', 'Ameerega hahneli', 'Epipedobates tricolor', 'Allobates zaparo', 'Mantella expectata',
-      'Phyllomedusa bicolor', 'Cruziohyla calcarifer', 'Boana punctata', 'Dendropsophus triangulum', 'Stenocercus fimbriatus',
-      'Enyalioides laticeps', 'Palleon nasus', 'Furcifer campani', 'Gonatodes daudini', 'Lygodactylus williamsi',
-      'Abronia graminea', 'Abronia taeniata', 'Abronia mixteca', 'Abronia deppii', 'Abronia lythrochila', 'Abronia vasconcelosii',
-      'Abronia aurita', 'Abronia smithi', 'Abronia frosti', 'Abronia fimbriata', 'Sphaerodactylus fantasticus',
-      'Sphaerodactylus microlepis', 'Sphaerodactylus sputator', 'Sphaerodactylus parvus', 'Coleodactylus septentrionalis',
-      'Phyllodactylus pulcher', 'Thecadactylus oskrobapreinorum', 'Astrochelys radiata', 'Geochelone elegans',
-      'Ebenavia inunguis', 'Uroplatus henkeli', 'Uroplatus ebenaui', 'Uroplatus giganteus'];
-    $('#bx-species-list').innerHTML = SPECIES.map(s => `<option value="${s}"></option>`).join('');
-
-    const ref = 'ASP-RQ-' + Math.random().toString(36).slice(2, 7).toUpperCase().replace(/[^A-Z0-9]/g, 'X').padEnd(5, '0');
-    $('#bx-m-ref').textContent = ref;
-    $('#bx-m-code').textContent = '*' + ref.replace(/-/g, '') + '*';
-    // barcode from the reference
-    (function barcode() {
-      let h = 0;
-      for (const ch of ref) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-      let html = '';
-      for (let i = 0; i < 64; i++) {
-        h = (h * 1103515245 + 12345) >>> 0;
-        const w = 1 + (h >>> 29) % 3;
-        const gap = 1 + (h >>> 26) % 3;
-        html += `<i style="width:${w}px;margin-right:${gap}px"></i>`;
-      }
-      $('#bx-barcode').innerHTML = html;
-    })();
-
-    const species = [];
-    const chipbox = $('#bx-chipbox'), sInput = $('#bx-species-input');
-    function renderChips() {
-      $$('.bx-chip', chipbox).forEach(c => c.remove());
-      species.forEach((s, i) => {
-        const c = document.createElement('span');
-        c.className = 'bx-chip';
-        c.innerHTML = `${s.replace(/</g, '&lt;')}<button type="button" aria-label="Remove ${s.replace(/"/g, '')}">×</button>`;
-        c.querySelector('button').addEventListener('click', () => { species.splice(i, 1); renderChips(); update(); });
-        chipbox.insertBefore(c, sInput);
-      });
-    }
-    function addSpecies(v) {
-      v = (v || '').trim().replace(/\s+/g, ' ');
-      if (!v || species.some(s => s.toLowerCase() === v.toLowerCase())) return false;
-      species.push(v);
-      renderChips();
-      update();
-      return true;
-    }
-    sInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ',') {
-        e.preventDefault();
-        if (addSpecies(sInput.value)) sInput.value = '';
-      } else if (e.key === 'Backspace' && !sInput.value && species.length) {
-        species.pop(); renderChips(); update();
-      }
-    });
-    sInput.addEventListener('input', () => {
-      // picking from the datalist fills the whole value at once
-      if (SPECIES.includes(sInput.value)) { addSpecies(sInput.value); sInput.value = ''; }
-    });
-    sInput.addEventListener('blur', () => { if (addSpecies(sInput.value)) sInput.value = ''; });
-    chipbox.addEventListener('click', e => { if (e.target === chipbox) sInput.focus(); });
-
-    // pills
-    $$('.bx-field .bx-pills', form).forEach(group => {
-      const multi = group.dataset.multi === 'true';
-      $$('.bx-pill', group).forEach(p => p.addEventListener('click', () => {
-        const on = p.getAttribute('aria-pressed') === 'true';
-        if (!multi) $$('.bx-pill', group).forEach(x => x.setAttribute('aria-pressed', 'false'));
-        p.setAttribute('aria-pressed', on ? 'false' : 'true');
-        update();
-      }));
-    });
-    const picked = name => $$(`.bx-field[data-name="${name}"] .bx-pill[aria-pressed="true"]`, form).map(p => p.textContent.trim());
-    const val = id => $('#' + id).value.trim();
-
-    const scramblers = {};
-    function setM(id, text, html) {
-      const el = $('#bx-m-' + id);
-      const empty = !text;
-      el.classList.toggle('empty', empty);
-      if (html && !empty) { el.innerHTML = html; return; }
-      const next = empty ? '—' : text;
-      if (el.textContent === next) return;
-      if (window.TextScramble && !reduceMotion && !empty) {
-        scramblers[id] = scramblers[id] || new window.TextScramble(el);
-        scramblers[id].setText(next);
-        scramblers[id].run();
-      } else el.textContent = next;
-    }
-    function update() {
-      setM('type', picked('type').join(', '));
-      setM('species', species.join(', '), species.map(s => `<i>${s.replace(/</g, '&lt;')}</i>`).join(', '));
-      setM('qty', val('bx-qty'));
-      setM('stage', picked('stage').join(''));
-      setM('purpose', picked('purpose').join(''));
-      setM('dest', val('bx-dest'));
-      setM('time', picked('time').join(''));
-      setM('who', [val('bx-name'), val('bx-org'), val('bx-email')].filter(Boolean).join(' · '));
-      const ready = species.length && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('bx-email'));
-      const st = $('#bx-m-status');
-      if (!st.classList.contains('sent')) {
-        st.textContent = ready ? 'Ready to send' : 'Draft';
-        st.classList.toggle('ok', !!ready);
-      }
-    }
-    ['bx-qty', 'bx-dest', 'bx-name', 'bx-org', 'bx-email'].forEach(id => $('#' + id).addEventListener('input', update));
-
-    // lineage "+ Request" buttons pre-fill the species list
-    $$('.bx-lin-add').forEach(b => b.addEventListener('click', () => {
-      addSpecies(b.dataset.species);
-      b.classList.add('added');
-      b.textContent = '✓ Added';
-      document.getElementById('request').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-    }));
-
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      if (sInput.value.trim()) { addSpecies(sInput.value); sInput.value = ''; }
-      const checks = [
-        ['species', species.length > 0],
-        ['email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('bx-email'))]
-      ];
-      let firstBad = null;
-      checks.forEach(([n, ok]) => {
-        const f = $(`.bx-field[data-name="${n}"]`, form);
-        f.classList.toggle('err', !ok);
-        if (!ok && !firstBad) firstBad = f;
-      });
-      if (firstBad) { firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-
-      const line = (k, v) => `${k.padEnd(13, ' ')}${v || '—'}`;
-      const lines = [
-        `ASPERITAS SPECIES REQUEST — ${ref}`,
-        '',
-        line('Type:', picked('type').join(', ')),
-        line('Species:', species.join('; ')),
-        line('Quantity:', val('bx-qty')),
-        line('Life stage:', picked('stage').join('')),
-        line('Purpose:', picked('purpose').join('')),
-        line('Destination:', val('bx-dest')),
-        line('Timeline:', picked('time').join('')),
-        '',
-        line('Name:', val('bx-name')),
-        line('Organization:', val('bx-org')),
-        line('Email:', val('bx-email')),
-        '',
-        'Notes:',
-        val('bx-notes') || '—',
-
-      ];
-      const subject = `[Species Request] ${ref} — ${species.slice(0, 3).join(', ')}${species.length > 3 ? ' +' + (species.length - 3) : ''}`;
-      window.location.href = `mailto:business@asperitas.bio?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-      const st = $('#bx-m-status');
-      st.classList.add('ok', 'sent');
-      st.textContent = 'Opened in email';
-      $('#bx-sent').classList.add('show');
-    });
-    $$('.bx-field input, .bx-field textarea', form).forEach(i =>
-      i.addEventListener('input', () => i.closest('.bx-field').classList.remove('err')));
-    update();
-  }
-
-  /* ------------------------------------------------------------------
-     Boot (shared intro / hero / reveals live in js/bx.js)
-     ------------------------------------------------------------------ */
-  function boot() {
-    initStrip();
-    initMapSection();
-    initRequest();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
-})();
-</script>
+<script src="assets/essays/data/worlddots.js"></script>
+<script src="js/essay.js"></script>
 </body>
 </html>

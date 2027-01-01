@@ -4,114 +4,29 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Store | Asperitas Inc.</title>
-<link href="https://asperitas.bio/store.html" rel="canonical"/>
+<meta content="Educational kits, natural-history prints and Asperitas goods. The store opens soon: join the wait list for first access." name="description"/>
+<link href="https://www.asperitas.bio/store" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Asperitas" property="og:site_name"/>
 <meta content="Store | Asperitas Inc." property="og:title"/>
-<meta content="The Asperitas store is being rebuilt." property="og:description"/>
-<meta content="https://asperitas.bio/store.html" property="og:url"/>
-<meta content="https://asperitas.bio/assets/flower-purple.jpg" property="og:image"/>
+<meta content="Educational kits, natural-history prints and Asperitas goods. The store opens soon: join the wait list for first access." property="og:description"/>
+<meta content="https://www.asperitas.bio/store" property="og:url"/>
+<meta content="https://www.asperitas.bio/assets/essays/butterfly.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@asperitasbio" name="twitter:site"/>
-<meta content="The Asperitas store is being rebuilt." name="description"/>
-<script>document.documentElement.classList.add('bx-js');</script>
+<meta content="Store | Asperitas Inc." name="twitter:title"/>
+<meta content="Educational kits, natural-history prints and Asperitas goods. The store opens soon: join the wait list for first access." name="twitter:description"/>
+<meta content="https://www.asperitas.bio/assets/essays/butterfly.jpg" name="twitter:image"/>
 <link href="css/style.css" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
-<link href="css/bx.css" rel="stylesheet"/>
+<link href="css/essay.css" rel="stylesheet"/>
+<link href="css/store.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
-<style>
-  /* Store — "still working", in the Biodiversity page's language. */
-
-  /* Dot field that answers the pointer; click sends a ripple through it. */
-  .st-field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
-  .st-hero .bx-hero-stack { z-index: 1; pointer-events: none; }
-  .st-hero .bx-hero-sub { color: rgba(255, 255, 255, 0.75); }
-  .st-hint { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); color: var(--bx-gray); pointer-events: none; }
-
-  /* Shelves: black placeholders with a light that follows the pointer */
-  .st-shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .st-shelf {
-    --x: 50%;
-    --y: 50%;
-    --rx: 0deg;
-    --ry: 0deg;
-    position: relative;
-    aspect-ratio: 4 / 5;
-    background: #000000;
-    border: 1px solid var(--bx-line-soft);
-    overflow: hidden;
-    transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
-    transition: transform 0.5s var(--bx-ease), border-color 0.4s ease;
-    isolation: isolate;
-  }
-  .st-shelf::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(circle 340px at var(--x) var(--y), rgba(var(--bx-point-rgb), 0.16), transparent 70%);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-  .st-shelf::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -30%;
-    height: 30%;
-    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-    animation: st-scan 4.8s linear infinite;
-  }
-  @keyframes st-scan { to { transform: translateY(440%); } }
-  .st-shelf:hover { border-color: rgba(var(--bx-point-rgb), 0.5); }
-  .st-shelf:hover::before { opacity: 1; }
-  .st-shelf .bx-mono { position: absolute; top: 26px; left: 28px; }
-  .st-shelf b {
-    position: absolute;
-    left: 28px;
-    right: 28px;
-    bottom: 22px;
-    font-family: var(--bx-display);
-    font-size: clamp(64px, 7vw, 120px);
-    font-weight: 400;
-    line-height: 0.86;
-    text-transform: uppercase;
-    color: #ffffff;
-  }
-  .st-shelf .soon { position: absolute; top: 26px; left: auto; right: 28px; color: var(--bx-point); }
-  .st-shelf .soon::before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--bx-point);
-    margin-right: 9px;
-    vertical-align: 1px;
-    animation: st-blink 1.6s ease-in-out infinite;
-  }
-  @keyframes st-blink { 50% { opacity: 0.2; } }
-
-  .bx-doc-ico { font-size: 20px; }
-
-  @media (max-width: 800px) {
-    .st-shelves { grid-template-columns: 1fr; }
-    .st-shelf { aspect-ratio: 4 / 3; }
-    .st-hint { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .st-shelf::after, .st-shelf .soon::before { animation: none; }
-  }
-</style>
 <script src="js/analytics.js"></script>
 </head>
-<body class="page-dark-header bx-page">
+<body class="st-page">
 <header class="header">
 <div class="container header-container">
-<a class="logo-link" href="index.html">
+<a class="logo-link" href="/">
 <img alt="Asperitas Logo" class="logo-img" src="assets/logo-horizontal-white.png"/>
 </a>
 <button aria-label="Toggle navigation" class="mobile-nav-toggle" id="mobile-toggle">
@@ -120,9 +35,9 @@
 <span></span>
 </button>
 <ul class="nav-menu" id="nav-menu">
-<li><a class="nav-link" href="technology-biodiversity.html">Biodiversity</a></li>
+<li><a class="nav-link" href="technology-biodiversity">Biodiversity</a></li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="technology-ai.html">AI</a>
+<a class="nav-link" href="technology-ai">AI</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner vertical-panel-inner-2col">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -132,17 +47,17 @@
 <div class="vertical-panel-col vertical-products-col static-visible">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-products-list">
-<li><a href="technology-ai.html#labeling"><span class="scramble-text">Context Labeling</span></a></li>
-<li><a href="technology-ai.html#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
-<li><a href="technology-ai.html#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
-<li><a href="technology-ai.html#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+<li><a href="technology-ai#labeling"><span class="scramble-text">Context Labeling</span></a></li>
+<li><a href="technology-ai#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
+<li><a href="technology-ai#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
+<li><a href="technology-ai#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
 </ul>
 </div>
 </div>
 </div>
 </li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-therapeutics.html">Pharma</a>
+<a class="nav-link" href="research-therapeutics">Pharma</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -166,7 +81,7 @@
 </div>
 </li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-environment.html">Environment</a>
+<a class="nav-link" href="research-environment">Environment</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -184,14 +99,14 @@
 <div class="vertical-panel-col vertical-products-col">
 <span class="company-panel-label scramble-text">Products</span>
 <ul class="vertical-products-list">
-<li><a href="biopatch.html"><span class="scramble-text">Biopatch</span></a></li>
+<li><a href="biopatch"><span class="scramble-text">Biopatch</span></a></li>
 </ul>
 </div>
 </div>
 </div>
 </li>
 <li class="nav-item-dropdown vertical-item">
-<a class="nav-link" href="research-food-agriculture.html">Food &amp; Agriculture</a>
+<a class="nav-link" href="research-food-agriculture">Food &amp; Agriculture</a>
 <div class="vertical-panel">
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
@@ -209,7 +124,7 @@
 <div class="vertical-panel-col vertical-products-col">
 <span class="company-panel-label scramble-text">Products</span>
 <ul class="vertical-products-list">
-<li><a href="research-food-agriculture.html#vitraya"><span class="scramble-text">VITRAYA</span></a></li>
+<li><a href="research-food-agriculture#vitraya"><span class="scramble-text">VITRAYA</span></a></li>
 </ul>
 </div>
 </div>
@@ -240,16 +155,16 @@
 <div class="company-panel-col">
 <span class="company-panel-label scramble-text">Company</span>
 <ul class="company-panel-list">
-<li><a href="mission.html">Mission</a></li>
-<li><a href="newsroom.html">Newsroom</a></li>
-<li><a href="leadership.html">Leadership</a></li>
-<li><a href="store.html">Store</a></li>
+<li><a href="mission">Mission</a></li>
+<li><a href="newsroom">Newsroom</a></li>
+<li><a href="leadership">Leadership</a></li>
+<li><a href="store">Store</a></li>
 </ul>
 </div>
 <div class="company-panel-col">
 <span class="company-panel-label scramble-text">Work with us</span>
 <ul class="company-panel-list">
-<li><a href="careers.html">Careers</a></li>
+<li><a href="careers">Careers</a></li>
 </ul>
 </div>
 </div>
@@ -257,53 +172,212 @@
 </div>
 </div>
 </header>
-<section class="bx-hero is-min st-hero" id="bx-hero">
-<canvas aria-hidden="true" class="st-field" id="st-field"></canvas>
-<div class="bx-hero-stack bx-hero-move">
-<span class="bx-mono bx-point bx-hero-eyebrow bx-fade">Store</span>
-<h1 aria-label="Still working">
-<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.3">Still</span>
-<span aria-hidden="true" class="bx-hero-title bx-outline bx-split bx-fit" data-fit-vh="0.3">Working</span>
-</h1>
-<p class="bx-hero-sub bx-fade">Our store is being rebuilt.</p>
-</div>
-<span class="bx-mono st-hint bx-fade">Click anywhere</span>
-<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
-</section>
+<main class="st-main">
 
-<div class="bx-main" id="bx-main">
+<div class="st-bar"><span class="st-bar-track"><span>The Asperitas Store opens soon</span><span>Educational kits, prints and goods</span><span>Join the list for first access</span></span></div>
 
-<section class="bx-section">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">Store</span></div>
-<p class="bx-statement bx-scrub" style="max-width:1100px;margin-bottom:80px">Lab-grade reagents and Asperitas goods.</p>
-<div class="st-shelves">
-<div class="bx-r"><div class="st-shelf"><span class="bx-mono">01</span><span class="bx-mono soon">In preparation</span><b>Reagents</b></div></div>
-<div class="bx-r" style="transition-delay:0.1s"><div class="st-shelf"><span class="bx-mono">02</span><span class="bx-mono soon">In preparation</span><b>Merchandise</b></div></div>
+<nav aria-label="Store" class="st-nav">
+<ul class="st-nav-links">
+<li><a class="on" data-jump="all" href="#shop">Shop All</a></li>
+<li><a data-jump="kits" href="#shop">Kits</a></li>
+<li><a data-jump="prints" href="#shop">Prints</a></li>
+<li><a data-jump="apparel" href="#shop">Apparel</a></li>
+<li><a data-jump="tools" href="#shop">Field Tools</a></li>
+</ul>
+<div class="st-nav-icons">
+<button aria-label="Search the store" class="st-ico" data-search type="button"><svg fill="none" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<a aria-label="Notify me when the store opens" class="st-ico" href="#notify"><svg fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 20c1.2-3.6 4-5.2 7-5.2s5.8 1.6 7 5.2" stroke="currentColor" stroke-width="1.5"/></svg></a>
+<span aria-label="Cart, 0 items" class="st-ico st-cart" role="img"><svg fill="none" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z" stroke="currentColor" stroke-width="1.5"/><path d="M9 10V6.5a3 3 0 016 0V10" stroke="currentColor" stroke-width="1.5"/></svg><i>0</i></span>
 </div>
-</div>
-</section>
+<form class="st-search" role="search"><input aria-label="Search products" autocomplete="off" placeholder="Search kits, prints, apparel" type="search"/><button aria-label="Close search" data-close type="button">Close</button></form>
+</nav>
 
-<section class="bx-doc-sec">
-<div class="container">
-<a class="bx-doc bx-r" href="mailto:business@asperitas.bio?subject=Store">
-<span class="bx-mono bx-doc-k">Get notified</span>
-<span class="bx-doc-t">Tell me when the store opens</span>
-<span class="bx-doc-side"><span class="bx-mono bx-doc-meta">Email</span><span class="bx-doc-ico"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M4 12h14M12 6l6 6-6 6" stroke="currentColor" stroke-width="1.4"></path></svg></span></span>
-</a>
+<section class="st-hero">
+<div class="st-hero-img"><img alt="A child looking closely at a butterfly" src="assets/essays/butterfly.jpg"/></div>
+<div class="st-hero-copy">
+<span class="st-kicker st-r">Asperitas Store · Opening soon</span>
+<h1 class="st-hero-h st-r">Science you<br/>can hold.</h1>
+<p class="st-hero-p st-r">Kits for growing, looking and recording, prints from the history of natural science, and goods for the people who like this stuff.</p>
+<a class="st-btn st-r" href="#notify">Get notified <span aria-hidden="true">↗</span></a>
 </div>
 </section>
 
-<section class="bx-next">
-<div class="container">
-<a class="bx-next-link" href="index.html">
-<span class="bx-mono">Back to</span>
-<span class="bx-next-title">Home <span class="arr">→</span></span>
-</a>
+<section class="st-sec" id="shop">
+<div class="st-head">
+<h2 class="st-h st-r">First drop</h2>
+<a class="st-btn ghost st-r" href="#notify">Notify me <span aria-hidden="true">↗</span></a>
+</div>
+<div class="st-filters" role="tablist">
+<button aria-selected="true" class="on" data-filter="all" role="tab" type="button">All <i>12</i></button>
+<button aria-selected="false" data-filter="kits" role="tab" type="button">Kits <i>4</i></button>
+<button aria-selected="false" data-filter="prints" role="tab" type="button">Prints <i>3</i></button>
+<button aria-selected="false" data-filter="apparel" role="tab" type="button">Apparel <i>3</i></button>
+<button aria-selected="false" data-filter="tools" role="tab" type="button">Field Tools <i>2</i></button>
+</div>
+<p class="st-empty" hidden>Nothing matches yet. Everything here is still being made.</p>
+<div class="st-grid">
+
+<article class="st-card" data-cat="kits" data-name="agar art starter kit petri dish microbes">
+<a class="st-tile" href="#notify"><span class="st-badge">Coming soon</span>
+<svg class="st-svg v1" viewBox="0 0 200 200" fill="none" aria-hidden="true"><rect x="38" y="62" width="124" height="96" rx="3" fill="#fff" stroke="#111" stroke-width="2"/><path d="M38 86h124" stroke="#111" stroke-width="2"/><text x="100" y="79" font-size="9" letter-spacing="2" text-anchor="middle" fill="#111" font-family="Helvetica,Arial">AGAR ART KIT</text><circle cx="78" cy="122" r="20" stroke="#111" stroke-width="2"/><circle cx="122" cy="122" r="20" stroke="#111" stroke-width="2"/><circle cx="72" cy="117" r="3" fill="#f4b942"/><circle cx="84" cy="127" r="4" fill="#4f5440"/><circle cx="118" cy="116" r="5" fill="#f4b942"/><circle cx="127" cy="129" r="3" fill="#8e928f"/></svg>
+<svg class="st-svg v2" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="58" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="100" cy="100" r="50" stroke="#111" stroke-width="1"/><path d="M70 96c10-14 22 8 32-4s20 4 26-6" stroke="#f4b942" stroke-width="6" stroke-linecap="round"/><circle cx="84" cy="124" r="7" fill="#4f5440"/><circle cx="118" cy="120" r="5" fill="#8e928f"/><circle cx="104" cy="72" r="4" fill="#f4b942"/></svg>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>Agar Art Starter Kit</h3><span class="st-price">—</span></div>
+<span class="st-cat">Kits</span>
+</article>
+
+<article class="st-card" data-cat="kits" data-name="dna extraction kit strawberry">
+<a class="st-tile" href="#notify"><span class="st-badge">Coming soon</span>
+<svg class="st-svg v1" viewBox="0 0 200 200" fill="none" aria-hidden="true"><rect x="52" y="54" width="96" height="104" rx="3" fill="#fff" stroke="#111" stroke-width="2"/><text x="100" y="73" font-size="7.5" letter-spacing="1.2" text-anchor="middle" fill="#111" font-family="Helvetica,Arial">DNA EXTRACTION</text><path d="M100 88v52" stroke="#111" stroke-width="2"/><path d="M86 92c28 8 0 16 28 24s-28 16 0 24" stroke="#111" stroke-width="2"/><path d="M114 92c-28 8 0 16-28 24s28 16 0 24" stroke="#f4b942" stroke-width="2"/></svg>
+<svg class="st-svg v2" viewBox="0 0 200 200" fill="none" aria-hidden="true"><rect x="88" y="40" width="24" height="112" rx="12" fill="#fff" stroke="#111" stroke-width="2"/><rect x="84" y="34" width="32" height="10" rx="2" fill="#111"/><path d="M89 110h22v30a11 11 0 01-22 0z" fill="#e0c9c4"/><path d="M95 96c4-6 6 6 10 0" stroke="#f4b942" stroke-width="3" stroke-linecap="round"/></svg>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>Strawberry DNA Extraction Kit</h3><span class="st-price">—</span></div>
+<span class="st-cat">Kits</span>
+</article>
+
+<article class="st-card" data-cat="kits" data-name="prepared microscope slide set species">
+<a class="st-tile" href="#notify"><span class="st-badge">Coming soon</span>
+<svg class="st-svg v1" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g transform="rotate(-8 100 100)"><rect x="36" y="70" width="128" height="40" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="40" y="76" width="26" height="28" fill="#eaeaea"/><circle cx="110" cy="90" r="9" fill="#f4b942" opacity=".8"/></g><g transform="rotate(4 100 120)"><rect x="40" y="104" width="128" height="40" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="44" y="110" width="26" height="28" fill="#eaeaea"/><circle cx="116" cy="124" r="9" fill="#4f5440" opacity=".8"/></g></svg>
+<svg class="st-svg v2" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="60" fill="#fff" stroke="#111" stroke-width="2"/><path d="M62 86c14-10 30 6 42-2s22-6 32 4M60 110c16 8 28-6 44 2s24 8 36-2" stroke="#4f5440" stroke-width="2"/><circle cx="84" cy="98" r="6" stroke="#111" stroke-width="1.5"/><circle cx="118" cy="96" r="8" stroke="#111" stroke-width="1.5"/><circle cx="102" cy="122" r="5" stroke="#111" stroke-width="1.5"/></svg>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>Prepared Slide Set, 12 Species</h3><span class="st-price">—</span></div>
+<span class="st-cat">Kits</span>
+</article>
+
+<article class="st-card" data-cat="prints" data-name="haeckel print orchids kunstformen">
+<a class="st-tile photo" href="#notify"><span class="st-badge">Coming soon</span>
+<span class="st-frame"><img alt="Ernst Haeckel plate of orchids" loading="lazy" src="assets/essays/haeckel-orchidae.jpg"/></span>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>Haeckel Print: Orchidae</h3><span class="st-price">—</span></div>
+<span class="st-cat">Prints</span>
+</article>
+
+<article class="st-card" data-cat="apparel" data-name="logo tee t-shirt">
+<a class="st-tile" href="#notify"><span class="st-badge">Coming soon</span>
+<svg class="st-svg v1" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M74 44l-38 20 14 30 14-6v70h72V88l14 6 14-30-38-20c-4 10-14 16-26 16s-22-6-26-16z" fill="#111"/><text x="100" y="96" font-size="8" letter-spacing="2.4" text-anchor="middle" fill="#fff" font-family="Helvetica,Arial">ASPERITAS</text></svg>
+<svg class="st-svg v2" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M74 44l-38 20 14 30 14-6v70h72V88l14 6 14-30-38-20c-4 6-14 8-26 8s-22-2-26-8z" fill="#111"/><circle cx="100" cy="110" r="24" stroke="#f4b942" stroke-width="1.5"/><path d="M100 86v48M76 110h48" stroke="#f4b942" stroke-width="1"/><text x="100" y="150" font-size="6" letter-spacing="2" text-anchor="middle" fill="#fff" font-family="Helvetica,Arial">UNLOCKING BIODIVERSITY</text></svg>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>Asperitas Logo Tee</h3><span class="st-price">—</span></div>
+<span class="st-cat">Apparel</span>
+</article>
+
+<article class="st-card" data-cat="tools" data-name="field notebook waterproof">
+<a class="st-tile" href="#notify"><span class="st-badge">Coming soon</span>
+<svg class="st-svg v1" viewBox="0 0 200 200" fill="none" aria-hidden="true"><rect x="58" y="40" width="88" height="120" rx="3" fill="#4f5440"/><rect x="58" y="40" width="10" height="120" fill="#3c4030"/><rect x="74" y="60" width="58" height="30" fill="#eaeaea"/><text x="103" y="73" font-size="6" letter-spacing="0.8" text-anchor="middle" fill="#111" font-family="Helvetica,Arial">FIELD NOTES</text><text x="103" y="83" font-size="4" letter-spacing="0.4" text-anchor="middle" fill="#565654" font-family="Helvetica,Arial">SPECIES · SITE · DATE</text><path d="M140 40v64l-6-6-6 6V40" fill="#f4b942"/></svg>
+<svg class="st-svg v2" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M30 58h68v96H30zM102 58h68v96h-68z" fill="#fff" stroke="#111" stroke-width="2"/><path d="M40 76h48M40 88h48M40 100h30M112 76h48M112 88h48" stroke="#8e928f" stroke-width="1"/><path d="M118 110c8-10 18 6 26-4s12 6 14 0" stroke="#111" stroke-width="1.5"/><circle cx="60" cy="126" r="12" stroke="#4f5440" stroke-width="1.5"/></svg>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>Waterproof Field Notebook</h3><span class="st-price">—</span></div>
+<span class="st-cat">Field Tools</span>
+</article>
+
 </div>
 </section>
 
+<section class="st-feature">
+<div class="st-head">
+<h2 class="st-h big st-r">Go look.</h2>
+<a class="st-btn st-r" href="#notify">Get notified <span aria-hidden="true">↗</span></a>
 </div>
+<div class="st-feature-img"><img alt="Students looking through binoculars outdoors" loading="lazy" src="assets/essays/binoculars.jpg"/></div>
+<div class="st-feature-cap"><span class="st-kicker">Why a store</span><p>Most people who end up in biology started by looking closely at something alive. The store exists to put that moment in more hands: simple kits that work, tools for recording what you find, and prints from the naturalists who came first.</p></div>
+</section>
+
+<section class="st-sec">
+<div class="st-grid">
+
+<article class="st-card" data-cat="prints" data-name="haeckel print hummingbirds trochilidae">
+<a class="st-tile photo" href="#notify"><span class="st-badge">Coming soon</span>
+<span class="st-frame"><img alt="Ernst Haeckel plate of hummingbirds" loading="lazy" src="assets/essays/haeckel-trochilidae.jpg"/></span>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>Haeckel Print: Trochilidae</h3><span class="st-price">—</span></div>
+<span class="st-cat">Prints</span>
+</article>
+
+<article class="st-card" data-cat="apparel" data-name="field crewneck sweatshirt">
+<a class="st-tile" href="#notify"><span class="st-badge">Coming soon</span>
+<svg class="st-svg v1" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M76 42l-34 16-16 88 20 4 12-56v74h84V94l12 56 20-4-16-88-34-16c-4 8-14 12-24 12s-20-4-24-12z" fill="#bcb39c"/><path d="M58 168h84" stroke="#a29a84" stroke-width="6"/><text x="100" y="86" font-size="7" letter-spacing="2" text-anchor="middle" fill="#111" font-family="Helvetica,Arial">FIELD TEAM</text></svg>
+<svg class="st-svg v2" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M76 42l-34 16-16 88 20 4 12-56v74h84V94l12 56 20-4-16-88-34-16c-4 4-14 6-24 6s-20-2-24-6z" fill="#bcb39c"/><path d="M58 168h84" stroke="#a29a84" stroke-width="6"/><path d="M72 104c10-14 22-6 28 4s20 14 28-2" stroke="#111" stroke-width="1.4"/><circle cx="100" cy="128" r="3" fill="#111"/></svg>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>Field Team Crewneck</h3><span class="st-price">—</span></div>
+<span class="st-cat">Apparel</span>
+</article>
+
+<article class="st-card" data-cat="tools" data-name="specimen loupe magnifier 10x">
+<a class="st-tile" href="#notify"><span class="st-badge">Coming soon</span>
+<svg class="st-svg v1" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="90" cy="90" r="42" fill="#fff" stroke="#111" stroke-width="6"/><circle cx="90" cy="90" r="34" stroke="#f4b942" stroke-width="1"/><path d="M120 120l38 38" stroke="#111" stroke-width="12" stroke-linecap="round"/><path d="M74 78a20 20 0 0116-10" stroke="#8e928f" stroke-width="3" stroke-linecap="round"/></svg>
+<svg class="st-svg v2" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="62" fill="#fff" stroke="#111" stroke-width="6"/><path d="M60 118c10-30 30-46 40-46s30 16 40 46" stroke="#4f5440" stroke-width="2"/><path d="M100 72v74M76 96l24 14 24-14M70 120l30 12 30-12" stroke="#4f5440" stroke-width="1.2"/></svg>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>10x Specimen Loupe</h3><span class="st-price">—</span></div>
+<span class="st-cat">Field Tools</span>
+</article>
+
+<article class="st-card" data-cat="kits" data-name="seed germination kit plants">
+<a class="st-tile" href="#notify"><span class="st-badge">Coming soon</span>
+<svg class="st-svg v1" viewBox="0 0 200 200" fill="none" aria-hidden="true"><rect x="44" y="70" width="112" height="84" rx="3" fill="#fff" stroke="#111" stroke-width="2"/><path d="M44 92h112" stroke="#111" stroke-width="2"/><text x="100" y="85" font-size="7.5" letter-spacing="1.2" text-anchor="middle" fill="#111" font-family="Helvetica,Arial">GERMINATION KIT</text><path d="M72 140v-22M100 140v-30M128 140v-18" stroke="#4f5440" stroke-width="2"/><path d="M72 124c-8-2-10-8-8-12 6 0 8 6 8 12zM100 116c8-2 10-10 8-14-6 0-8 8-8 14zM128 128c-8-2-10-8-8-12 6 0 8 6 8 12z" fill="#4f5440"/></svg>
+<svg class="st-svg v2" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="104" r="54" fill="#fff" stroke="#111" stroke-width="2"/><path d="M100 140V96" stroke="#4f5440" stroke-width="2.5"/><path d="M100 104c-18-2-24-18-20-26 14 0 20 14 20 26zM100 96c16-4 22-20 16-28-12 2-16 16-16 28z" fill="#4f5440"/><path d="M76 140c8 4 40 4 48 0" stroke="#bcb39c" stroke-width="6" stroke-linecap="round"/></svg>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>Seed Germination Kit</h3><span class="st-price">—</span></div>
+<span class="st-cat">Kits</span>
+</article>
+
+<article class="st-card" data-cat="prints" data-name="haeckel print fungi basimycetes mushrooms">
+<a class="st-tile photo" href="#notify"><span class="st-badge">Coming soon</span>
+<span class="st-frame"><img alt="Ernst Haeckel plate of fungi" loading="lazy" src="assets/essays/haeckel-basimycetes.jpg"/></span>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>Haeckel Print: Basimycetes</h3><span class="st-price">—</span></div>
+<span class="st-cat">Prints</span>
+</article>
+
+<article class="st-card" data-cat="apparel" data-name="expedition cap hat">
+<a class="st-tile" href="#notify"><span class="st-badge">Coming soon</span>
+<svg class="st-svg v1" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M50 120c0-34 22-56 50-56s50 22 50 56z" fill="#111"/><path d="M40 120h120c8 0 14 6 14 10H36c0-6 0-10 4-10z" fill="#222"/><circle cx="100" cy="64" r="4" fill="#111"/><circle cx="100" cy="98" r="9" stroke="#f4b942" stroke-width="1.5"/></svg>
+<svg class="st-svg v2" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M44 124c4-36 28-58 56-58s52 22 56 58z" fill="#111"/><path d="M60 124c-20 2-30 10-30 16 30 6 90 6 140 0 0-6-10-14-30-16z" fill="#222"/><text x="100" y="110" font-size="7" letter-spacing="2.2" text-anchor="middle" fill="#fff" font-family="Helvetica,Arial">ASPERITAS</text></svg>
+<span class="st-notify">Notify me</span></a>
+<div class="st-meta"><h3>Expedition Cap</h3><span class="st-price">—</span></div>
+<span class="st-cat">Apparel</span>
+</article>
+
+</div>
+</section>
+
+<section class="st-cats">
+<h2 class="st-h st-r">Shop by category</h2>
+<div class="st-cat-grid">
+<a class="st-cat-tile st-r" data-jump="kits" href="#shop"><img alt="" loading="lazy" src="assets/essays/petri-dishes.jpg"/><span>Kits</span><b aria-hidden="true">↗</b></a>
+<a class="st-cat-tile st-r" data-jump="prints" href="#shop"><img alt="" loading="lazy" src="assets/essays/haeckel-discomedusae.jpg"/><span>Prints</span><b aria-hidden="true">↗</b></a>
+<a class="st-cat-tile st-r" data-jump="tools" href="#shop"><img alt="" loading="lazy" src="assets/essays/magnifier.jpg"/><span>Field Tools</span><b aria-hidden="true">↗</b></a>
+<a class="st-cat-tile st-r" data-jump="apparel" href="#shop"><img alt="" loading="lazy" src="assets/essays/labcoats.jpg"/><span>Apparel</span><b aria-hidden="true">↗</b></a>
+</div>
+</section>
+
+<section class="st-notify-sec" id="notify">
+<div>
+<h2 class="st-h st-r">Be first in line.</h2>
+<p class="st-r">We'll send one email when the store opens. Nothing else.</p>
+</div>
+<form class="st-form st-r" id="st-form" novalidate>
+<label class="st-kicker" for="st-email">Email</label>
+<div class="st-form-row"><input autocomplete="email" id="st-email" placeholder="you@example.com" required type="email"/><button type="submit">Notify me <span aria-hidden="true">↗</span></button></div>
+<p class="st-form-msg" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="es-sources"><div class="es-wrap">
+<div class="es-sources-head"><h2>Image sources</h2><p>Photographs below come from Wikimedia Commons and are used under the licence shown; follow each link for the original file and its full terms. All other photographs, figures and graphics on this page are by Asperitas.</p></div>
+<ol>
+<li><span class="n">01</span><span class="t"><b>Child looking at a butterfly</b><br/><span>BLMUtah · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Child_looking_at_butterfly_(53013225758).jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">02</span><span class="t"><b>Ernst Haeckel, Orchidae (Kunstformen der Natur, 1904)</b><br/><span>Ernst Haeckel · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Haeckel_Orchidae.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">03</span><span class="t"><b>Students using binoculars outdoors</b><br/><span>Santa Monica Mountains National Recreation Area · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Students_using_binoculars_outdoors_(50853374833).jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">04</span><span class="t"><b>Ernst Haeckel, Trochilidae (Kunstformen der Natur, 1904)</b><br/><span>Ernst Haeckel · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Haeckel_Trochilidae.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">05</span><span class="t"><b>Ernst Haeckel, Basimycetes (Kunstformen der Natur, 1904)</b><br/><span>Ernst Haeckel · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Haeckel_Basimycetes.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">06</span><span class="t"><b>Petri dishes</b><br/><span>Suneksiriaaron · CC BY 4.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Petri_dishes.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">07</span><span class="t"><b>Ernst Haeckel, Discomedusae (Kunstformen der Natur, 1904)</b><br/><span>Original: Ernst Haeckel. Scan: Ragesoss. Cleanup: Ilmari Karonen. · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Haeckel_Discomedusae_8.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">08</span><span class="t"><b>Magnifying glass, Museum für Naturkunde Berlin</b><br/><span>Sebastian Wallroth · Public domain</span></span><a href="https://commons.wikimedia.org/wiki/File:Magnifying_glass_in_Museum_f%C3%BCr_Naturkunde_Berlin_001.jpg" rel="noopener" target="_blank">Commons</a></li>
+<li><span class="n">09</span><span class="t"><b>Lab coats</b><br/><span>Pi. from Leiden, Holland · CC BY 2.0</span></span><a href="https://commons.wikimedia.org/wiki/File:Lab_coats.jpg" rel="noopener" target="_blank">Commons</a></li>
+</ol>
+</div></section>
+</main>
+
 <footer class="footer">
 <div class="container">
 <div class="footer-grid">
@@ -313,16 +387,16 @@
 <div class="footer-company-col">
 <span class="footer-col-title">Company</span>
 <ul class="footer-link-list">
-<li><a href="mission.html">Mission</a></li>
-<li><a href="newsroom.html">Newsroom</a></li>
-<li><a href="leadership.html">Leadership</a></li>
-<li><a href="store.html">Store</a></li>
+<li><a href="mission">Mission</a></li>
+<li><a href="newsroom">Newsroom</a></li>
+<li><a href="leadership">Leadership</a></li>
+<li><a href="store">Store</a></li>
 </ul>
 </div>
 <div class="footer-work-col">
 <span class="footer-col-title">Work With Us</span>
 <ul class="footer-link-list">
-<li><a href="careers.html">Careers</a></li>
+<li><a href="careers">Careers</a></li>
 </ul>
 </div>
 <div class="footer-social-col">
@@ -341,8 +415,8 @@
 <div class="footer-bottom-col">
 <p class="footer-copyright">COPYRIGHT &copy; 2026 ASPERITAS</p>
 <div class="footer-legal-links">
-<a href="privacy-policy.html">Privacy Policy</a>
-<a href="terms.html">Terms Of Use</a>
+<a href="privacy-policy">Privacy Policy</a>
+<a href="terms">Terms Of Use</a>
 <button data-cookie-settings="" type="button">Cookie Settings</button>
 </div>
 </div>
@@ -350,89 +424,6 @@
 </div>
 </footer>
 <script src="js/main.js"></script>
-<script src="js/bx.js"></script>
-<script>
-  (() => {
-    const { $, $$, reduceMotion } = window.BX;
-    const PT = window.BX.rgb;
-
-    /* ---------- Hero dot field ---------- */
-    const cv = $('#st-field'), hero = $('#bx-hero');
-    if (cv && hero) {
-      const ctx = cv.getContext('2d');
-      const GAP = 22, SIG = 110;
-      let W = 0, H = 0, dpr = 1, px = -9999, py = -9999, tx = -9999, ty = -9999, pointer = false;
-      const ripples = [];
-      const size = () => {
-        dpr = Math.min(2, window.devicePixelRatio || 1);
-        W = hero.clientWidth; H = hero.clientHeight;
-        cv.width = W * dpr; cv.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      };
-      size();
-      window.addEventListener('resize', size);
-      hero.addEventListener('pointermove', e => {
-        const r = cv.getBoundingClientRect();
-        tx = e.clientX - r.left; ty = e.clientY - r.top;
-        if (!pointer) { px = tx; py = ty; }
-        pointer = true;
-      });
-      hero.addEventListener('pointerleave', () => { pointer = false; });
-      hero.addEventListener('pointerdown', e => {
-        if (e.target.closest('a')) return;
-        const r = cv.getBoundingClientRect();
-        ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
-        if (ripples.length > 6) ripples.shift();
-      });
-      const t0 = performance.now();
-      let visible = true;
-      new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
-      (function frame(now) {
-        requestAnimationFrame(frame);
-        if (!visible) return;
-        if (!pointer) {
-          const t = (now - t0) / 1000;
-          tx = W * (0.5 + Math.cos(t * 0.3) * 0.3);
-          ty = H * (0.5 + Math.sin(t * 0.47) * 0.25);
-        }
-        const k = reduceMotion ? 1 : 0.12;
-        px += (tx - px) * k; py += (ty - py) * k;
-        for (let i = ripples.length - 1; i >= 0; i--) if (now - ripples[i].t > 2600) ripples.splice(i, 1);
-        ctx.clearRect(0, 0, W, H);
-        const ox = (W % GAP) / 2, oy = (H % GAP) / 2;
-        for (let y = oy; y < H; y += GAP) {
-          for (let x = ox; x < W; x += GAP) {
-            const dx = x - px, dy = y - py;
-            let e = Math.exp(-(dx * dx + dy * dy) / (2 * SIG * SIG));
-            for (const rp of ripples) {
-              const age = (now - rp.t) / 1000, R = age * 520;
-              const d = Math.hypot(x - rp.x, y - rp.y);
-              e = Math.max(e, Math.exp(-((d - R) ** 2) / 900) * Math.max(0, 1 - age / 2.6));
-            }
-            const r = 0.9 + e * 2.6;
-            const a = 0.2 + e * 0.75;
-            ctx.fillStyle = e > 0.05 ? `rgba(${PT[0]},${PT[1]},${PT[2]},${a})` : `rgba(255,255,255,${a})`;
-            ctx.beginPath();
-            ctx.arc(x, y, r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      })(t0);
-    }
-
-    /* ---------- Shelves: tilt + light follow the pointer ---------- */
-    if (!reduceMotion) $$('.st-shelf').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        el.style.setProperty('--x', (x * 100).toFixed(1) + '%');
-        el.style.setProperty('--y', (y * 100).toFixed(1) + '%');
-        el.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
-        el.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
-      });
-      el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
-    });
-  })();
-</script>
+<script src="js/store.js"></script>
 </body>
 </html>

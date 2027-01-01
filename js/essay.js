@@ -215,15 +215,29 @@
   /* Cover (dark): world dots that glow one by one */
   const glow = $('#cover-dots');
   if (glow && window.WORLD_DOTS) {
-    const c = canvas2d(glow), W = window.WORLD_DOTS;
+    const c = canvas2d(glow), W = window.WORLD_DOTS, pins = JSON.parse(glow.dataset.pins || '[]');
     const seeds = W.pts.map((_, i) => (Math.sin(i * 12.9898) * 43758.5453) % 1);
     animate(glow, t => {
       const { ctx, w, h } = c; ctx.clearRect(0, 0, w, h);
-      const s = Math.max(w / W.w, h / W.h) * 0.95, ox = (w - W.w * s) / 2 + w * 0.08, oy = (h - W.h * s) / 2;
+      const fit = pins.length && w > 700;
+      const s = fit ? Math.min(w / W.w, h / W.h) * 0.92 : Math.max(w / W.w, h / W.h) * 0.95;
+      const ox = (w - W.w * s) / 2 + (fit ? 0 : w * 0.08), oy = (h - W.h * s) / 2 + (fit ? h * 0.04 : 0);
       W.pts.forEach((p, i) => {
-        const g = Math.max(0, Math.sin(t * 0.7 + Math.abs(seeds[i]) * 40)) ** 40;
+        const g = pins.length ? 0 : Math.max(0, Math.sin(t * 0.7 + Math.abs(seeds[i]) * 40)) ** 40;
         ctx.fillStyle = g > 0.05 ? `rgba(244,185,66,${0.15 + g * 0.6})` : 'rgba(255,255,255,0.11)';
         ctx.beginPath(); ctx.arc(ox + p[0] * s, oy + p[1] * s, 1.3 + g * 1.6, 0, 6.283); ctx.fill();
+      });
+      pins.forEach((pin, i) => {
+        const x = ox + (pin[0] + 180) / 360 * W.w * s, y = oy + (W.latTop - pin[1]) / (W.latTop - W.latBot) * W.h * s;
+        const k = (t * 0.6 + i * 0.27) % 1;
+        ctx.strokeStyle = 'rgba(244,185,66,' + (1 - k) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(x, y, 5 + k * 22, 0, 6.283); ctx.stroke();
+        ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(x, y, 4, 0, 6.283); ctx.fill();
+        if (pin[2] && w > 700) {
+          ctx.font = '500 11px ui-monospace, Menlo, monospace'; ctx.fillStyle = '#fff';
+          const right = pin[3] === 'l';
+          ctx.textAlign = right ? 'right' : 'left'; ctx.fillText(pin[2], x + (right ? -12 : 12), y - 10 + (pin[4] || 0)); ctx.textAlign = 'left';
+        }
       });
     });
   }
@@ -652,4 +666,217 @@
       }
     });
   });
+  /* ======================================================================
+     Modules for the Biodiversity, Mission and Careers pages
+     ====================================================================== */
+
+  /* Cover: a radial tree of life that grows, turns, and lights a lineage under the pointer */
+  const tree = $('#cover-tree');
+  if (tree) {
+    const c = canvas2d(tree), D = 7, CL = JSON.parse(tree.dataset.clades || '[]');
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const nodes = [], leaves = [];
+    (function grow(a0, a1, d, parent, clade) {
+      const n = { a0, a1, a: (a0 + a1) / 2, d, parent, kids: [], clade };
+      nodes.push(n); if (parent) parent.kids.push(n);
+      if (d >= D) { leaves.push(n); return; }
+      let parts = d === 0 ? (CL.length || 8) : (rnd() < 0.3 ? 3 : 2);
+      if (d > 2 && rnd() < 0.12) parts = 1;
+      let cur = a0;
+      for (let i = 0; i < parts; i++) {
+        const span = (a1 - a0) / parts * (0.75 + rnd() * 0.5);
+        const end = i === parts - 1 ? a1 : Math.min(a1, cur + span);
+        grow(cur, end, d + 1, n, d === 0 ? i : clade); cur = end;
+      }
+    })(0, Math.PI * 2, 0, null, -1);
+    for (let k = 0; k < D + 1; k++) nodes.slice().reverse().forEach(n => { if (n.kids.length) n.a = (n.kids[0].a + n.kids[n.kids.length - 1].a) / 2; });
+    let px = -1e4, py = -1e4, hot = null, auto = -9, rot = 0;
+    tree.parentElement.addEventListener('pointermove', e => { const r = tree.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; });
+    tree.parentElement.addEventListener('pointerleave', () => { px = py = -1e4; });
+    animate(tree, (t, dt) => {
+      const { ctx, w, h } = c; ctx.clearRect(0, 0, w, h);
+      const narrow = w < 800, cx = narrow ? w * 0.5 : w * 0.7, cy = narrow ? h * 0.69 : h * 0.65;
+      const R = Math.min(narrow ? Math.min(w * 0.27, h * 0.13) : Math.min(h * 0.26, w * 0.18), narrow ? 240 : 280), grow = reduce ? 1 : clamp(t / 2.6);
+      rot += (dt || 0) * 0.025;
+      const rad = d => R * Math.pow(d / D, 0.9), P = (a, r) => [cx + Math.cos(a + rot) * r, cy + Math.sin(a + rot) * r];
+      const dx = px - cx, dy = py - cy, pr = Math.hypot(dx, dy);
+      if (pr < R * 1.2 && pr > R * 0.12) {
+        let ang = Math.atan2(dy, dx) - rot; ang = ((ang % 6.2832) + 6.2832) % 6.2832;
+        hot = leaves.reduce((b, l) => Math.abs(l.a - ang) < Math.abs(b.a - ang) ? l : b, leaves[0]);
+      } else if (t - auto > 2.2) { auto = t; hot = leaves[Math.floor(Math.random() * leaves.length)]; }
+      const path = new Set(); for (let n = hot; n; n = n.parent) path.add(n);
+      const lim = grow * D;
+      for (const n of nodes) {
+        if (!n.kids.length || n.d >= lim) continue;
+        const r0 = rad(n.d), r1 = rad(n.d + 1), kids = n.kids;
+        ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(1,1,1,0.2)';
+        if (kids.length > 1) { ctx.beginPath(); ctx.arc(cx, cy, Math.max(0.01, r0), kids[0].a + rot, kids[kids.length - 1].a + rot); ctx.stroke(); }
+        for (const k of kids) {
+          const f = clamp(lim - n.d), a = P(k.a, r0), b = P(k.a, r0 + (r1 - r0) * f), on = path.has(k);
+          ctx.strokeStyle = on ? GOLD : 'rgba(1,1,1,0.2)'; ctx.lineWidth = on ? 2 : 1;
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+          if (on && r0 > 0) { ctx.beginPath(); ctx.arc(cx, cy, r0, Math.min(n.a, k.a) + rot, Math.max(n.a, k.a) + rot); ctx.stroke(); }
+        }
+      }
+      if (grow >= 1) {
+        for (const l of leaves) {
+          const p = P(l.a, rad(D) + 5), on = l === hot;
+          ctx.fillStyle = on ? GOLD : 'rgba(1,1,1,0.3)'; ctx.beginPath(); ctx.arc(p[0], p[1], on ? 4.5 : 1.5, 0, 6.2832); ctx.fill();
+        }
+        ctx.font = '500 11px ui-monospace, Menlo, monospace'; ctx.textBaseline = 'middle';
+        nodes.filter(n => n.d === 1).forEach((n, i) => {
+          const a = n.a + rot, p = [cx + Math.cos(a) * (rad(D) + 22), cy + Math.sin(a) * (rad(D) + 22)];
+          const on = hot && hot.clade === i;
+          ctx.fillStyle = on ? INK : 'rgba(1,1,1,0.42)'; ctx.textAlign = Math.cos(a) >= 0 ? 'left' : 'right';
+          if (!narrow || on) ctx.fillText((CL[i] || '').toUpperCase(), p[0], p[1]);
+        });
+        ctx.textAlign = 'left';
+      }
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 6.2832); ctx.fill();
+    });
+  }
+
+  /* Chain of custody: a dot travels the route and lights each step */
+  $$('.es-chain').forEach(ch => {
+    const steps = $$('li', ch), dot = $('.es-chain-dot', ch), fill = $('.es-chain-fill', ch);
+    const vert = window.matchMedia('(max-width: 800px)');
+    let hold = -1;
+    steps.forEach((li, i) => { li.addEventListener('pointerenter', () => { hold = i; }); li.addEventListener('pointerleave', () => { hold = -1; }); });
+    animate(ch, t => {
+      const n = steps.length, k = hold >= 0 ? hold / (n - 1) : (reduce ? 1 : (t / 16) % 1.08);
+      const p = clamp(k) * 100;
+      if (vert.matches) { dot.style.top = p + '%'; dot.style.left = ''; fill.style.height = p + '%'; fill.style.width = ''; }
+      else { dot.style.left = p + '%'; dot.style.top = ''; fill.style.width = p + '%'; fill.style.height = ''; }
+      steps.forEach((li, i) => li.classList.toggle('on', i / (n - 1) <= clamp(k) + 0.001));
+    });
+  });
+
+  /* Sticky image swap: the row in the middle of the screen (or under the pointer) picks the image */
+  $$('.es-swap').forEach(sw => {
+    const items = $$('.es-swap-item', sw), figs = $$('.es-swap-vis figure', sw), num = $('.es-swap-num', sw);
+    const set = i => {
+      items.forEach((o, k) => o.classList.toggle('on', k === i));
+      figs.forEach((o, k) => o.classList.toggle('on', k === i));
+      if (num) num.textContent = String(i + 1).padStart(2, '0');
+    };
+    set(0);
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(items.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach((it, i) => { io.observe(it); it.addEventListener('pointerenter', () => set(i)); });
+  });
+
+  /* Tabs that advance on their own (Careers: how we work) */
+  $$('.es-values').forEach(v => {
+    const tabs = $$('.es-values-tabs button', v), panes = $$('[data-pane]', v), figs = $$('.es-values-img figure', v);
+    let cur = 0, tStart = 0, manual = false;
+    const set = i => {
+      cur = i; tStart = clock;
+      tabs.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); if (k !== i) $('i', b).style.transform = 'scaleX(0)'; });
+      panes.forEach((p, k) => p.classList.toggle('on', k === i));
+      figs.forEach((f, k) => f.classList.toggle('on', k === i));
+    };
+    tabs.forEach((b, i) => b.addEventListener('click', () => { manual = true; set(i); $('i', b).style.transform = 'scaleX(1)'; }));
+    set(0);
+    animate(v, t => {
+      if (manual) return;
+      const k = (t - tStart) / 7;
+      $('i', tabs[cur]).style.transform = 'scaleX(' + clamp(k) + ')';
+      if (k >= 1) set((cur + 1) % tabs.length);
+    });
+  });
+
+  /* Local clocks */
+  const clocks = $$('[data-tz]');
+  if (clocks.length) {
+    const fmt = {};
+    const tick = () => clocks.forEach(el => {
+      const tz = el.dataset.tz;
+      fmt[tz] = fmt[tz] || new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      el.textContent = fmt[tz].format(new Date());
+    });
+    tick(); setInterval(tick, 1000);
+  }
+
+  /* Mission cover: a field of species; only a handful have ever been studied */
+  const field = $('#cover-field');
+  if (field) {
+    const c = canvas2d(field), named = JSON.parse(field.dataset.named || '[]');
+    let pts = [], lastW = 0, lastH = 0, px = -1e4, py = -1e4;
+    field.parentElement.addEventListener('pointermove', e => { const r = field.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; });
+    field.parentElement.addEventListener('pointerleave', () => { px = py = -1e4; });
+    const build = (w, h) => {
+      pts = []; const gap = w < 800 ? 14 : 18;
+      for (let y = gap; y < h; y += gap) for (let x = gap; x < w; x += gap) {
+        const j = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453, r = j - Math.floor(j);
+        pts.push({ x: x + (r - 0.5) * 6, y: y + (((r * 7) % 1) - 0.5) * 6, r });
+      }
+      const zone = w < 800 ? pts.filter(p => p.x > w * 0.12 && p.x < w * 0.88 && p.y > h * 0.54 && p.y < h * 0.68) : pts.filter(p => (p.x > w * 0.5 && p.x < w * 0.68 && p.y > h * 0.2 && p.y < h * 0.56) || (p.x > w * 0.72 && p.x < w * 0.88 && p.y > h * 0.4 && p.y < h * 0.6));
+      named.forEach((nm, i) => { const p = zone[Math.floor(((i * 0.618 + 0.13) % 1) * zone.length)]; if (p) p.name = nm; });
+    };
+    animate(field, t => {
+      const { ctx, w, h } = c;
+      if (w !== lastW || h !== lastH) { build(w, h); lastW = w; lastH = h; }
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        if (p.name) continue;
+        const near = clamp(1 - Math.hypot(p.x - px, p.y - py) / 160), tw = 0.5 + 0.5 * Math.sin(t * 1.2 + p.r * 50);
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.09 + near * 0.55 + tw * 0.05) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.1 + near * 1.4, 0, 6.2832); ctx.fill();
+      }
+      ctx.font = '500 11px ui-monospace, Menlo, monospace'; ctx.textBaseline = 'middle';
+      pts.filter(p => p.name).forEach((p, i) => {
+        const k = (t * 0.5 + i * 0.19) % 1;
+        ctx.strokeStyle = 'rgba(244,185,66,' + ((1 - k) * 0.9) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4 + k * 16, 0, 6.2832); ctx.stroke();
+        ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, 6.2832); ctx.fill();
+        if (w > 700) { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillText(p.name.toUpperCase(), p.x + 10, p.y); }
+      });
+    });
+  }
+
+  /* Species request form: builds an email, with a live ticket */
+  const rq = $('#rq-form');
+  if (rq) {
+    const out = k => $('[data-rq="' + k + '"]'), chips = $('#rq-chips'), spIn = $('#rq-species-in');
+    const species = [];
+    const ref = 'ASP-RQ-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 900) + 100);
+    $('#rq-ref').textContent = ref;
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    const val = n => {
+      const list = rq.querySelectorAll('[name="' + n + '"]');
+      if (!list.length) return '';
+      if (list[0].type === 'checkbox') return Array.from(list).filter(x => x.checked).map(x => x.value).join(', ');
+      return (list[0].value || '').trim();
+    };
+    const drawChips = () => {
+      chips.innerHTML = species.map((s, i) => '<span class="es-chip">' + esc(s) + '<button type="button" aria-label="Remove ' + esc(s) + '" data-i="' + i + '">×</button></span>').join('');
+    };
+    const F = { need: 'need', qty: 'qty', stage: 'stage', purpose: 'purpose', dest: 'dest', time: 'time' };
+    const sync = () => {
+      Object.keys(F).forEach(k => { const el = out(k), v = val(F[k]); if (el) { el.textContent = v || '—'; el.classList.toggle('set', !!v); } });
+      const sp = out('species'); sp.textContent = species.join(', ') || '—'; sp.classList.toggle('set', species.length > 0);
+      const who = [val('name'), val('org')].filter(Boolean).join(' · '), wo = out('who'); wo.textContent = who || '—'; wo.classList.toggle('set', !!who);
+    };
+    const add = s => { s = s.trim(); if (s && species.indexOf(s) < 0) { species.push(s); drawChips(); sync(); } };
+    spIn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(spIn.value); spIn.value = ''; } });
+    spIn.addEventListener('blur', () => { if (spIn.value.trim()) { add(spIn.value); spIn.value = ''; } });
+    chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { species.splice(+b.dataset.i, 1); drawChips(); sync(); } });
+    rq.addEventListener('input', sync); rq.addEventListener('change', sync); sync();
+    $$('[data-request]').forEach(b => b.addEventListener('click', () => {
+      add(b.dataset.request);
+      rq.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }));
+    rq.addEventListener('submit', e => {
+      e.preventDefault();
+      if (spIn.value.trim()) { add(spIn.value); spIn.value = ''; }
+      const email = val('email'), err = $('#rq-err');
+      const bad = !species.length ? 'Add at least one species.' : (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Enter a valid email address.' : '');
+      err.textContent = bad; if (bad) return;
+      const lines = ['Reference: ' + ref, 'Need: ' + (val('need') || '-'), 'Species: ' + species.join(', '), 'Quantity / sex ratio: ' + (val('qty') || '-'),
+        'Life stage: ' + (val('stage') || '-'), 'Purpose: ' + (val('purpose') || '-'), 'Destination: ' + (val('dest') || '-'), 'Timeline: ' + (val('time') || '-'), '',
+        'Name: ' + (val('name') || '-'), 'Organization: ' + (val('org') || '-'), 'Email: ' + email, '', val('notes')];
+      location.href = 'mailto:business@asperitas.bio?subject=' + encodeURIComponent('Species request ' + ref) + '&body=' + encodeURIComponent(lines.join('\n'));
+      $('#rq-done').hidden = false;
+    });
+  }
+
 })();
