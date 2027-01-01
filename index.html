@@ -37,308 +37,181 @@
 <link href="css/style.css" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;display=swap" rel="stylesheet"/>
 <link href="css/bx.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <style>
-  /* Home — in the Biodiversity page's language (shared layer: css/bx.css). */
+  /* Home: framed film, image cards, product rows, latest news. Quiet motion only. */
+  body.bx-home { background: #000; }
+  body.bx-home .bx-r { filter: none; transform: translateY(16px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  body.bx-home .bx-r.in { transform: none; }
+  body.bx-home .bx-main { background: #000; border-top: 0; }
+  body.bx-home .footer { border-top: 0; }
+  .hm-wrap { padding: 0 32px; }
 
-  /* ---------- Hero: the film shows through a light that follows the pointer ---------- */
-  .hm-hero-media { position: absolute; inset: 0; pointer-events: none; }
-  .hm-hero-media video::-webkit-media-controls,
-  .hm-hero-media video::-webkit-media-controls-panel,
-  .hm-hero-media video::-webkit-media-controls-play-button,
-  .hm-hero-media video::-webkit-media-controls-start-playback-button,
-  .hm-hero-media video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
-  .hm-hero-media video {
+  /* ---------- Hero ---------- */
+  .hm-hero { padding: var(--header-height, 80px) 32px 0; background: #000; }
+  .hm-frame {
+    position: relative;
+    height: calc(100svh - var(--header-height, 80px) - 36px);
+    min-height: 480px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #0b0d0c;
+  }
+  .hm-frame video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    pointer-events: none;
   }
-  .hm-hero-media { --mx: 50%; --my: 50%; --mr: 300px; }
-  /* A dark veil with a soft hole where the pointer is. */
-  .hm-veil {
+  .hm-frame video::-webkit-media-controls,
+  .hm-frame video::-webkit-media-controls-panel,
+  .hm-frame video::-webkit-media-controls-play-button,
+  .hm-frame video::-webkit-media-controls-start-playback-button,
+  .hm-frame video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+  .hm-shade { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.38); }
+  .hm-hero-text {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle var(--mr) at var(--mx) var(--my), rgba(5, 5, 5, 0.05) 0%, rgba(5, 5, 5, 0.55) 50%, rgba(5, 5, 5, 0.9) 100%);
-  }
-  .hm-hero-media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(5, 5, 5, 0.5) 0%, transparent 30%, transparent 70%, rgba(5, 5, 5, 0.8) 100%);
-  }
-  .hm-hero .bx-hero-stack { z-index: 1; }
-  .hm-hero .bx-hero-sub { color: rgba(255, 255, 255, 0.78); }
-
-  /* ---------- 99% ---------- */
-  .hm-big {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 60px;
-    align-items: end;
-  }
-  .hm-big-num {
-    font-family: var(--bx-display);
-    font-size: clamp(220px, 30vw, 460px);
-    line-height: 0.78;
-    color: var(--bx-point);
-    letter-spacing: 0.01em;
-  }
-  .hm-big p {
-    font-family: var(--font-title);
-    font-size: clamp(26px, 2.8vw, 44px);
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    color: #ffffff;
-    padding-bottom: 14px;
-  }
-  .hm-big p em { font-style: normal; color: var(--bx-gray); }
-
-  /* ---------- Platform loop ---------- */
-  .hm-loop { position: relative; margin-top: 30px; }
-  .hm-loop-nodes {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .hm-loop-line {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 37px;
-    height: 1px;
-    background: var(--bx-line);
-    overflow: hidden;
-  }
-  .hm-loop-line i {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 1px;
-    width: 0;
-    background: var(--bx-point);
-    transition: width 0.9s var(--bx-ease);
-  }
-  .hm-node {
-    position: relative;
-    display: block;
-    align-self: start;
-    text-align: left;
-    padding: 0 24px 0 0;
-    color: var(--bx-gray);
-    cursor: pointer;
-    background: none;
-    border: 0;
-    font: inherit;
-  }
-  .hm-node .dot {
-    position: relative;
-    display: block;
-    width: 75px;
-    height: 75px;
-    border-radius: 50%;
-    border: 1px solid var(--bx-line);
-    background: var(--bx-bg);
-    display: grid;
-    place-items: center;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    transition: border-color 0.4s ease, color 0.4s ease, background 0.4s ease, transform 0.6s var(--bx-ease);
-  }
-  .hm-node b {
-    display: block;
-    margin-top: 26px;
-    font-family: var(--bx-display);
-    font-size: clamp(54px, 6vw, 96px);
-    font-weight: 400;
-    line-height: 0.86;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.28);
-    transition: color 0.4s ease;
-  }
-  .hm-node.on .dot { border-color: var(--bx-point); background: var(--bx-point); color: #050505; transform: scale(1.08); }
-  .hm-node.on b { color: #ffffff; }
-  .hm-node.done .dot { border-color: var(--bx-point); color: var(--bx-point); }
-  .hm-node:hover b { color: #ffffff; }
-  .hm-loop-pane {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 60px;
-    margin-top: 56px;
-    padding-top: 34px;
-    border-top: 1px solid var(--bx-line);
-    min-height: 150px;
-  }
-  .hm-loop-pane p {
-    font-family: var(--font-title);
-    font-size: clamp(20px, 1.9vw, 28px);
-    line-height: 1.35;
-    letter-spacing: -0.015em;
-    color: #ffffff;
-    max-width: 620px;
-  }
-  .hm-loop-pane a { justify-self: end; align-self: start; }
-  .hm-apps-head { margin: 100px 0 22px; }
-  .hm-swap { animation: hm-swap 0.7s var(--bx-ease); }
-  @keyframes hm-swap { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-
-  /* ---------- Areas: rows that open on hover ---------- */
-  .hm-areas { border-top: 1px solid var(--bx-line); }
-  .hm-area {
-    position: relative;
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1fr) auto;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0 32px;
-    padding: 30px 28px;
-    border-bottom: 1px solid var(--bx-line);
-    color: #ffffff;
-    overflow: hidden;
-    isolation: isolate;
+    justify-content: center;
+    padding: 0 24px;
+    text-align: center;
+    color: #fff;
   }
-  .hm-area::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--bx-point);
-    transform: scaleY(0);
-    transform-origin: bottom center;
-    transition: transform 0.55s var(--bx-ease);
-  }
-  .hm-area .idx { font-family: var(--font-mono); font-size: 12px; color: var(--bx-gray); transition: color 0.4s ease; }
-  .hm-area h3 {
-    font-family: var(--bx-display);
-    font-size: clamp(64px, 8vw, 132px);
-    font-weight: 400;
-    line-height: 0.86;
+  .hm-hero h1 {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: clamp(34px, 4.6vw, 72px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
     text-transform: uppercase;
-    transition: transform 0.7s var(--bx-ease), color 0.4s ease;
   }
-  .hm-area p {
-    grid-column: 2;
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    font-family: var(--font-title);
-    font-size: 18px;
-    line-height: 1.45;
-    max-width: 560px;
-    transition: max-height 0.6s var(--bx-ease), opacity 0.4s ease, margin 0.6s var(--bx-ease);
-  }
-  .hm-area .arr {
-    grid-column: 3;
-    grid-row: 1;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    border: 1px solid currentColor;
-    display: grid;
-    place-items: center;
-    font-size: 20px;
-    transform: rotate(-45deg);
-    transition: transform 0.6s var(--bx-ease);
-  }
-  .hm-area:hover::before, .hm-area:focus-visible::before { transform: scaleY(1); }
-  .hm-area:hover, .hm-area:focus-visible { color: #050505; }
-  .hm-area:hover .idx, .hm-area:focus-visible .idx { color: #050505; }
-  .hm-area:hover h3, .hm-area:focus-visible h3 { transform: translateX(14px); }
-  .hm-area:hover p, .hm-area:focus-visible p { max-height: 120px; opacity: 1; margin-top: 14px; }
-  .hm-area:hover .arr, .hm-area:focus-visible .arr { transform: rotate(0deg); }
-
-  /* ---------- Featured product ---------- */
-  .hm-feat-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 60px;
-    align-items: end;
-    margin-bottom: 56px;
-  }
-  .hm-feat-head h2 {
-    font-family: var(--bx-display);
-    font-size: clamp(110px, 14vw, 230px);
-    font-weight: 400;
-    line-height: 0.8;
-    color: #ffffff;
-  }
-  .hm-feat-head p {
-    font-family: var(--font-title);
-    font-size: clamp(19px, 1.7vw, 24px);
-    line-height: 1.4;
-    color: rgba(255, 255, 255, 0.78);
+  .hm-hero-sub {
+    margin-top: 28px;
     max-width: 520px;
-  }
-  .hm-feat-head a { display: inline-flex; gap: 8px; margin-top: 26px; font-size: 14px; font-weight: 600; padding-bottom: 5px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); transition: color 0.3s ease, border-color 0.3s ease; }
-  .hm-feat-head a:hover { color: var(--bx-point); border-color: var(--bx-point); }
-  body.bx-home .slider-section { background: var(--bx-bg); }
-  body.bx-home .slider-container, body.bx-home .slide, body.bx-home .slide-img-wrapper { background: var(--bx-bg); }
-  body.bx-home .slide { height: 72vh; }
-  body.bx-home .slider-arrow {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: rgba(5, 5, 5, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.35);
     font-size: 16px;
-    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.82);
   }
-  body.bx-home .slider-arrow:hover { background: var(--bx-point); border-color: var(--bx-point); color: #050505; }
+  .hm-hero h1, .hm-hero-sub { opacity: 0; animation: hm-up 1s ease 0.2s forwards; }
+  .hm-hero-sub { animation-delay: 0.45s; }
+  @keyframes hm-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-  .hm-cap {
+  /* ---------- Area cards ---------- */
+  .hm-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px 32px 128px;
+    background: #000;
+  }
+  .hm-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #111;
+    color: #fff;
+  }
+  .hm-card-wide { grid-column: 1 / -1; aspect-ratio: auto; height: min(440px, 32vw); }
+  .hm-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-card:hover img { transform: scale(1.03); }
+  .hm-card::after {
+    content: '';
     position: absolute;
-    left: 40px;
-    bottom: 34px;
-    z-index: 2;
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    font-family: var(--font-title);
-    font-size: clamp(16px, 1.4vw, 20px);
-    font-weight: 500;
-    color: #ffffff;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.7) 100%);
+    pointer-events: none;
   }
-  .hm-cap .bx-mono { color: var(--bx-point); }
+  .hm-card-txt { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; }
+  .hm-card h2 { font-size: 24px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+  .hm-card p { margin-top: 8px; max-width: 380px; font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, 0.78); }
 
-  /* ---------- Partnership ---------- */
-  .marquee-wrapper { display: flex; overflow: hidden; width: 100%; margin-top: 20px; }
-  .marquee-content {
-    display: flex;
-    flex-shrink: 0;
-    justify-content: space-around;
+  /* ---------- Product rows ---------- */
+  .hm-band { background: #8e928f; color: #010101; padding: 48px 0 64px; }
+  .hm-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.37fr);
+    gap: 32px;
+    padding: 32px 0;
+    border-top: 1px solid rgba(1, 1, 1, 0.3);
+    color: inherit;
+  }
+  .hm-row-text { display: flex; flex-direction: column; justify-content: space-between; min-height: 100%; }
+  .hm-row h3 { font-size: clamp(40px, 3.9vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+  .hm-row-sub { margin-top: 24px; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; }
+  .hm-row-img { aspect-ratio: 786 / 250; overflow: hidden; border-radius: 2px; background: #000; }
+  .hm-row-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-row:hover .hm-row-img img { transform: scale(1.03); }
+
+  /* ---------- Links ---------- */
+  .hm-link {
+    display: inline-flex;
     align-items: center;
-    min-width: 100%;
-    animation: hm-marquee 26s linear infinite;
+    gap: 10px;
+    font-size: 14px;
+    color: inherit;
   }
-  .marquee-wrapper:hover .marquee-content { animation-play-state: paused; }
-  .marquee-content img {
-    height: 50px;
-    width: auto;
-    object-fit: contain;
-    margin: 0 44px;
-    /* Dark line-art logos: inverted on black; hover shows the true colours. */
-    filter: grayscale(100%) invert(1) opacity(0.6);
-    transition: filter 0.3s ease;
-  }
-  .marquee-content img:hover { filter: none; }
-  @keyframes hm-marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  .hm-link span { border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+  .hm-link svg { transition: transform 0.3s ease; }
+  .hm-link:hover svg { transform: translate(2px, -2px); }
 
-  @media (max-width: 900px) {
-    .hm-big, .hm-feat-head, .hm-loop-pane { grid-template-columns: 1fr; gap: 30px; }
-    .hm-loop-pane a { justify-self: start; }
-    .hm-loop-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 0; }
-    .hm-loop-line { display: none; }
-    .hm-area { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 14px; padding: 24px 12px; }
-    .hm-area .arr { width: 46px; height: 46px; }
-    .hm-area p { max-height: none; opacity: 1; margin-top: 10px; font-size: 16px; color: rgba(255, 255, 255, 0.7); }
-    .hm-area:hover p { color: #050505; }
-    body.bx-home .slide { height: 52vh; }
+  /* ---------- News ---------- */
+  .hm-news { background: #f1f0ea; color: #010101; padding: 48px 0 88px; }
+  .hm-news-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: end;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(1, 1, 1, 0.35);
+  }
+  .hm-news-head h2 { font-size: clamp(32px, 2.8vw, 40px); font-weight: 400; line-height: 1.1; letter-spacing: -0.03em; }
+  .hm-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 32px; }
+  .hm-date { font-size: 12px; font-weight: 500; }
+  .hm-feature h3 {
+    margin-top: 24px;
+    max-width: 560px;
+    font-size: clamp(26px, 2.5vw, 34px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .hm-feature p { margin: 28px 0 40px; max-width: 340px; font-size: 15px; line-height: 1.3; }
+  .hm-feature-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; background: #ddd; }
+  .hm-feature-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+
+  /* ---------- Partners ---------- */
+  .hm-partners { background: #f1f0ea; color: #010101; padding: 0 0 96px; }
+  .hm-partners-head { padding-top: 24px; border-top: 1px solid rgba(1, 1, 1, 0.35); font-size: 12px; font-weight: 500; text-transform: uppercase; }
+  .hm-logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; align-items: center; margin-top: 40px; }
+  .hm-logos img[src$="gyeonggi.svg"] { height: 72px; }
+  .hm-logos img { height: 48px; width: auto; max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: 0.75; }
+
+  @media (max-width: 1024px) {
+    .hm-card-wide { height: 46vw; }
+  }
+  @media (max-width: 760px) {
+    .hm-wrap { padding: 0 16px; }
+    .hm-hero { padding: var(--header-height, 80px) 12px 0; }
+    .hm-frame { height: 78svh; min-height: 420px; }
+    .hm-cards { grid-template-columns: 1fr; gap: 12px; padding: 12px 12px 80px; }
+    .hm-card-wide { height: auto; aspect-ratio: 4 / 3; }
+    .hm-card { aspect-ratio: 4 / 3; }
+    .hm-row, .hm-news-head, .hm-feature { grid-template-columns: 1fr; gap: 20px; }
+    .hm-row-img { aspect-ratio: 16 / 9; }
+    .hm-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+    .hm-logos img { height: 40px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .marquee-content { animation: none; }
+    .hm-hero h1, .hm-hero-sub { animation: none; opacity: 1; }
+    .hm-card img, .hm-row-img img { transition: none; }
   }
 </style>
 <script src="js/analytics.js"></script>
@@ -492,137 +365,70 @@
 </div>
 </div>
 </header>
-<section class="bx-hero is-min hm-hero" id="bx-hero">
-<div aria-hidden="true" class="hm-hero-media" id="hm-media">
-<video autoplay="" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture="" disableremoteplayback="" id="hm-video" loop="" muted="" playsinline="" preload="auto" tabindex="-1" webkit-playsinline=""><source src="assets/hero-video.mp4" type="video/mp4"/></video>
-<div class="hm-veil"></div>
+<section class="hm-hero">
+<div class="hm-frame">
+<video aria-hidden="true" autoplay="" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture="" disableremoteplayback="" id="hm-video" loop="" muted="" playsinline="" preload="auto" tabindex="-1" webkit-playsinline=""><source src="assets/hero-video.mp4" type="video/mp4"/></video>
+<div aria-hidden="true" class="hm-shade"></div>
+<div class="hm-hero-text">
+<h1>Asperitas<br/>Unlocking biodiversity<br/>for biotechnology</h1>
+<p class="hm-hero-sub">We find useful traits in rare, little-studied species and turn them into medicines, materials and crops.</p>
 </div>
-<div class="bx-hero-stack bx-hero-move">
-<h1 aria-label="Unlocking biodiversity for biotechnology">
-<span aria-hidden="true" class="bx-hero-title bx-split bx-fit" data-fit-vh="0.26">Unlocking</span>
-<span aria-hidden="true" class="bx-hero-title bx-outline bx-split bx-fit" data-fit-vh="0.26">Biodiversity</span>
-</h1>
-<p class="bx-hero-sub bx-fade">for biotechnology.</p>
 </div>
-<a aria-label="Scroll down" class="bx-cue bx-fade" href="#bx-main"><svg fill="none" viewbox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" stroke="currentColor" stroke-width="1.4"></path></svg></a>
 </section>
 
 <div class="bx-main" id="bx-main">
 
-<!-- Statement -->
-<section class="bx-section">
-<div class="container">
-<p class="bx-statement bx-scrub" style="max-width:1180px">Biotechnology keeps engineering the same narrow biology. Nature has already solved billions of years of chemistry. <em>Asperitas works from everything else.</em></p>
-</div>
+<!-- What we work on -->
+<section aria-label="What we work on" class="hm-cards">
+<a class="hm-card hm-card-wide bx-r" href="technology-biodiversity.html"><img alt="Terrariums and plants on shelves in the Asperitas vivarium" src="assets/home/biodiversity.jpg"/><div class="hm-card-txt"><h2>Biodiversity</h2><p>Rare species, sourced through our own network and kept alive in our vivarium.</p></div></a>
+<a class="hm-card bx-r" href="research-therapeutics.html"><img alt="Poison dart frogs" loading="lazy" src="assets/ai-structure.png"/><div class="hm-card-txt"><h2>Pharma</h2><p>New medicines inspired by molecules that wild species already make.</p></div></a>
+<a class="hm-card bx-r" href="research-environment.html"><img alt="A culture plate held in a gloved hand" loading="lazy" src="assets/frog.jpg"/><div class="hm-card-txt"><h2>Environment</h2><p>Useful materials from seaweed and invasive water plants.</p></div></a>
+<a class="hm-card bx-r" href="research-food-agriculture.html"><img alt="An autoluminescent plant glowing in the dark" loading="lazy" src="assets/plant-blue.jpg"/><div class="hm-card-txt"><h2>Food &amp; Agriculture</h2><p>Plants and foods with traits nature already evolved.</p></div></a>
 </section>
 
-<!-- 99% -->
-<section class="bx-section" style="padding-top:0">
-<div class="container">
-<div class="hm-big">
-<div class="hm-big-num bx-r" data-count="99" data-suffix="%">0</div>
-<p class="bx-r" style="transition-delay:0.12s">of the world's biodiversity remains unexplored. <em>Asperitas studies the rest.</em></p>
-</div>
-</div>
-</section>
-
-<!-- Platform loop -->
-<section class="bx-section">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">01</span><span class="bx-mono bx-scr">Platform</span></div>
-<span aria-hidden="true" class="bx-elastic">A closed loop</span>
-<div class="hm-loop bx-r" id="hm-loop">
-<div class="hm-loop-line"><i id="hm-loop-fill"></i></div>
-<div class="hm-loop-nodes" role="tablist">
-<button class="hm-node" role="tab" type="button"><span class="dot">01</span><b>Biodiversity</b></button>
-<button class="hm-node" role="tab" type="button"><span class="dot">02</span><b>Data</b></button>
-<button class="hm-node" role="tab" type="button"><span class="dot">03</span><b>AI</b></button>
-<button class="hm-node" role="tab" type="button"><span class="dot">04</span><b>Synthetic biology</b></button>
-</div>
-<div class="hm-loop-pane">
-<p id="hm-loop-text"></p>
-<a class="bx-item-link" href="technology-biodiversity.html" id="hm-loop-link">Explore <span>→</span></a>
-</div>
-</div>
-<div class="hm-apps-head bx-r" id="hm-apps"><span class="bx-mono">Where it goes</span></div>
-<nav aria-label="Application areas" class="hm-areas">
-<a class="hm-area bx-r" href="research-therapeutics.html"><span class="idx">01</span><h3>Pharma</h3><span aria-hidden="true" class="arr">→</span><p>New medicines inspired by molecules that wild species already make.</p></a>
-<a class="hm-area bx-r" href="research-environment.html"><span class="idx">02</span><h3>Environment</h3><span aria-hidden="true" class="arr">→</span><p>Useful materials from seaweed and invasive water plants.</p></a>
-<a class="hm-area bx-r" href="research-food-agriculture.html"><span class="idx">03</span><h3>Food &amp; Agriculture</h3><span aria-hidden="true" class="arr">→</span><p>Plants and foods with traits nature already evolved.</p></a>
-</nav>
-</div>
-</section>
-
-<!-- Featured -->
-<section class="bx-section" style="padding-bottom:60px">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">02</span><span class="bx-mono bx-scr">Featured</span></div>
-<div class="hm-feat-head">
-<h2 class="bx-r">VITRAYA</h2>
-<div class="bx-r" style="transition-delay:0.12s">
-<p>A synthetic autoluminescent plant. The light comes from the plant itself, with no chemical substrate.</p>
-<a href="research-food-agriculture.html#vitraya">Food &amp; Agriculture <span>→</span></a>
-</div>
-</div>
-</div>
-<div class="slider-section">
-<div class="slider-container bx-r">
-<div class="slider-track" id="slider-track">
-<div class="slide active"><div class="slide-img-wrapper"><img alt="VITRAYA, purple autoluminescent flower" class="slide-img" src="assets/flower-purple.jpg"/></div><p class="hm-cap"><span class="bx-mono">01 / 02</span>Purple autoluminescent flower</p></div>
-<div class="slide"><div class="slide-img-wrapper"><img alt="VITRAYA, blue autoluminescent flower" class="slide-img" src="assets/flower-blue.jpg"/></div><p class="hm-cap"><span class="bx-mono">02 / 02</span>Blue autoluminescent flower</p></div>
-</div>
-<button aria-label="Previous slide" class="slider-arrow slider-arrow-left" id="prev-slide" type="button">←</button>
-<button aria-label="Next slide" class="slider-arrow slider-arrow-right" id="next-slide" type="button">→</button>
-</div>
-</div>
-</section>
-
-<!-- Partnership -->
-<section class="bx-section" style="padding-bottom:40px">
-<div class="container">
-<div class="bx-rowhead bx-r"><span class="bx-mono bx-idx">03</span><span class="bx-mono bx-scr">Partnership</span></div>
-<span aria-hidden="true" class="bx-elastic">Partnership</span>
-</div>
-<div class="marquee-wrapper">
-<div class="marquee-content">
-<img alt="Korea Science Academy of KAIST" src="assets/logo01.png"/>
-<img alt="KAIST" src="assets/logo02.png"/>
-<img alt="Gyeonggi Science High School for the Gifted" src="assets/gyeonggi.svg"/>
-<img alt="Seoul Science High School" src="assets/seoul.png"/>
-<img alt="Korea Science Academy of KAIST" src="assets/logo01.png"/>
-<img alt="KAIST" src="assets/logo02.png"/>
-<img alt="Gyeonggi Science High School for the Gifted" src="assets/gyeonggi.svg"/>
-<img alt="Seoul Science High School" src="assets/seoul.png"/>
-</div>
-<div aria-hidden="true" class="marquee-content">
-<img alt="" src="assets/logo01.png"/>
-<img alt="" src="assets/logo02.png"/>
-<img alt="" src="assets/gyeonggi.svg"/>
-<img alt="" src="assets/seoul.png"/>
-<img alt="" src="assets/logo01.png"/>
-<img alt="" src="assets/logo02.png"/>
-<img alt="" src="assets/gyeonggi.svg"/>
-<img alt="" src="assets/seoul.png"/>
-</div>
-</div>
-</section>
-
-<section class="bx-doc-sec">
-<div class="container">
-<a class="bx-doc bx-r" data-doc="" download="" href="assets/docs/asperitas-overview.pdf">
-<span class="bx-mono bx-doc-k">Technical brief</span>
-<span class="bx-doc-t">Asperitas company overview</span>
-<span class="bx-doc-side"><span class="bx-mono bx-doc-meta">PDF</span><span class="bx-doc-ico"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6" stroke="currentColor" stroke-width="1.4"></path></svg></span></span>
+<!-- Featured work -->
+<section aria-label="Featured work" class="hm-band">
+<div class="hm-wrap">
+<a class="hm-row bx-r" href="research-food-agriculture.html#vitraya">
+<div class="hm-row-text"><h3>VITRAYA</h3><p class="hm-row-sub">A plant that makes its own light</p></div>
+<div class="hm-row-img"><img alt="VITRAYA, a purple autoluminescent flower" loading="lazy" src="assets/flower-purple.jpg"/></div>
+</a>
+<a class="hm-row bx-r" href="technology-ai.html#fedpsma">
+<div class="hm-row-text"><h3>FedPSMA</h3><p class="hm-row-sub">AI for medical imaging, trained without moving patient data</p></div>
+<div class="hm-row-img"><img alt="PET/CT scans from the FedPSMA study" loading="lazy" src="assets/home/fedpsma.jpg"/></div>
 </a>
 </div>
 </section>
 
-<section class="bx-next">
-<div class="container">
-<a class="bx-next-link" href="mission.html">
-<span class="bx-mono">Next</span>
-<span class="bx-next-title">Mission <span class="arr">→</span></span>
-</a>
+<!-- News -->
+<section class="hm-news">
+<div class="hm-wrap">
+<div class="hm-news-head bx-r">
+<h2>News &amp; Insights</h2>
+<a class="hm-link" href="newsroom.html"><span>All Articles</span><svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+</div>
+<div class="hm-feature bx-r">
+<div>
+<span class="hm-date">12/22/2026</span>
+<h3>대한민국 인재상 시상식…국무총리상에 서울과학고 김민재 군</h3>
+<p>Minjae Kim, co-founder and CTO of Asperitas, received the Prime Minister's Award at the 2026 Korea Talent Award.</p>
+<a class="hm-link" href="https://www.yna.co.kr/view/AKR20261221139000530" rel="noopener noreferrer" target="_blank"><span>Read More</span><svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+</div>
+<a aria-hidden="true" class="hm-feature-img" href="https://www.yna.co.kr/view/AKR20261221139000530" rel="noopener noreferrer" tabindex="-1" target="_blank"><img alt="" loading="lazy" src="assets/news/minjae.jpg"/></a>
+</div>
+</div>
+</section>
+
+<!-- Partners -->
+<section class="hm-partners">
+<div class="hm-wrap">
+<div class="hm-partners-head bx-r">Partners</div>
+<div class="hm-logos bx-r">
+<img alt="Korea Science Academy of KAIST" loading="lazy" src="assets/logo01.png"/>
+<img alt="KAIST" loading="lazy" src="assets/logo02.png"/>
+<img alt="Gyeonggi Science High School for the Gifted" loading="lazy" src="assets/gyeonggi.svg"/>
+<img alt="Seoul Science High School" loading="lazy" src="assets/seoul.png"/>
+</div>
 </div>
 </section>
 
@@ -676,78 +482,17 @@
 <script src="js/bx.js"></script>
 <script>
   (() => {
-    const { $, $$, reduceMotion } = window.BX;
-
-    // Hero: the film is veiled except where a light follows the pointer;
-    // with no pointer the light drifts slowly on its own.
-    const video = $('#hm-video');
-    if (video) {
-      video.muted = true;
-      video.defaultMuted = true;
-      video.controls = false;
-      const play = () => { if (video.paused) { const p = video.play(); if (p && p.catch) p.catch(() => {}); } };
-      ['loadeddata', 'canplay', 'pause', 'ended', 'stalled', 'suspend'].forEach(ev => video.addEventListener(ev, play));
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
-      ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(ev => window.addEventListener(ev, play, { passive: true }));
-      setInterval(play, 1500);
-      play();
-    }
-
-    const lit = $('#hm-media'), hero = $('#bx-hero');
-    if (lit && hero) {
-      let tx = 0.5, ty = 0.5, x = 0.5, y = 0.5, pointer = false, t0 = performance.now();
-      hero.addEventListener('pointermove', e => {
-        const r = hero.getBoundingClientRect();
-        tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; pointer = true;
-      });
-      hero.addEventListener('pointerleave', () => { pointer = false; });
-      const size = () => lit.style.setProperty('--mr', Math.round(Math.max(220, Math.min(window.innerWidth, 1600) * 0.24)) + 'px');
-      size(); window.addEventListener('resize', size);
-      (function tick(now) {
-        if (!pointer) {
-          const t = (now - t0) / 1000;
-          tx = 0.5 + Math.cos(t * 0.35) * 0.22; ty = 0.5 + Math.sin(t * 0.5) * 0.16;
-        }
-        const k = reduceMotion ? 1 : 0.08;
-        x += (tx - x) * k; y += (ty - y) * k;
-        lit.style.setProperty('--mx', (x * 100).toFixed(2) + '%');
-        lit.style.setProperty('--my', (y * 100).toFixed(2) + '%');
-        requestAnimationFrame(tick);
-      })(t0);
-    }
-
-    // Platform loop: steps through on its own while visible; click to choose.
-    const LOOP = [
-      ['Living species from the world\'s least-explored ecosystems, sourced through our own network and kept alive in our vivarium.', 'technology-biodiversity.html'],
-      ['Every organism becomes a permanent biological and genomic record.', 'technology-biodiversity.html'],
-      ['AI that turns biological information into scientific knowledge and points to what is worth building.', 'technology-ai.html'],
-      ['Designs built and tested in the lab, and carried into pharma, environment, food and agriculture. See where it goes below.', '#hm-apps']
-    ];
-    const loopEl = $('#hm-loop');
-    if (loopEl) {
-      const nodes = $$('.hm-node', loopEl), fill = $('#hm-loop-fill'), text = $('#hm-loop-text'), link = $('#hm-loop-link');
-      let cur = -1, timer = 0, visible = false, manual = false;
-      const set = i => {
-        if (i === cur) return;
-        cur = i;
-        nodes.forEach((n, j) => { n.classList.toggle('on', j === i); n.classList.toggle('done', j < i); n.setAttribute('aria-selected', j === i); });
-        fill.style.width = `calc(${i * 100 / nodes.length}% + 37px)`;
-        text.textContent = LOOP[i][0];
-        link.href = LOOP[i][1];
-        text.classList.remove('hm-swap'); void text.offsetWidth; text.classList.add('hm-swap');
-      };
-      const loop = () => {
-        clearTimeout(timer);
-        if (!visible || manual || reduceMotion) return;
-        timer = setTimeout(() => { set((cur + 1) % nodes.length); loop(); }, 3200);
-      };
-      nodes.forEach((n, i) => {
-        n.addEventListener('click', () => { manual = true; clearTimeout(timer); set(i); });
-        n.addEventListener('mouseenter', () => { if (manual) set(i); });
-      });
-      set(0);
-      new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; loop(); }), { threshold: 0.4 }).observe(loopEl);
-    }
+    // Keep the muted hero film playing (some browsers pause it on their own).
+    const video = document.getElementById('hm-video');
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.controls = false;
+    const play = () => { if (video.paused) { const p = video.play(); if (p && p.catch) p.catch(() => {}); } };
+    ['loadeddata', 'canplay', 'pause', 'ended', 'stalled', 'suspend'].forEach(ev => video.addEventListener(ev, play));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+    ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(ev => window.addEventListener(ev, play, { passive: true }));
+    play();
   })();
 </script>
 </body>
