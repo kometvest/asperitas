@@ -43,29 +43,6 @@ body.es-page ::selection { background: var(--es-gold); color: var(--es-ink); }
   transform: scaleX(0);
   pointer-events: none;
 }
-.es-pause {
-  position: fixed;
-  left: 20px;
-  bottom: 20px;
-  z-index: 50;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.7);
-  color: var(--es-ink);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-.es-pause:hover { background: var(--es-gold); }
-.es-pause svg { width: 12px; height: 12px; }
-.es-pause .i-play { display: none; }
-body.es-paused .es-pause .i-play { display: block; }
-body.es-paused .es-pause .i-pause { display: none; }
 body.es-paused *, body.es-paused *::before, body.es-paused *::after { animation-play-state: paused !important; }
 .es-side {
   position: fixed;
@@ -554,7 +531,6 @@ html:not(.es-js) .es-line > span { transform: none; }
   .es-tl-track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
   .es-tl-item { scroll-snap-align: start; }
   .es-tl-bar { display: none; }
-  .es-pause { left: 12px; bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .es-js .es-r { opacity: 1; transform: none; transition: none; }

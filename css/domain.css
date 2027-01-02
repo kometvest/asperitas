@@ -232,7 +232,7 @@ body.dt-page { background: var(--dm-grey); color: #010101; }
 .dt-note > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px 40px; }
 .dt-note h3 { font-size: 21px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 .dt-note p { font-size: 16px; line-height: 1.55; color: rgba(17, 17, 17, 0.72); }
-.dt-species { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+.dt-species { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
 .dt-sp-col { padding-top: 18px; border-top: 1px solid rgba(17, 17, 17, 0.2); }
 .dt-sp-col h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
 .dt-sp-sub { margin-top: 2px; font-size: 14px; color: rgba(17, 17, 17, 0.5); }
@@ -247,4 +247,44 @@ body.dt-page { background: var(--dm-grey); color: #010101; }
   .dt-note > div { grid-template-columns: 1fr; gap: 10px; }
   .dt-species { grid-template-columns: 1fr; }
   .dt-sec-lead { font-size: 17px; margin-bottom: 28px; }
+}
+
+/* Step cards with a photo */
+.dt-card-img { position: relative; height: 300px; margin: 8px 0 18px; overflow: hidden; }
+.dt-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.dt-card { min-width: 0; }
+.dt-feat { padding: 22px 18px 24px; }
+.dt-feat h3 { min-height: 0; }
+.dt-feat p { margin-top: 10px; }
+
+/* Rotatable structure */
+.dt-mol { margin: 0; }
+.dt-mol canvas { display: block; width: 100%; height: min(62vh, 560px); cursor: grab; touch-action: pan-y; }
+.dt-mol canvas:active { cursor: grabbing; }
+.dt-mol figcaption { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 24px; padding: 16px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.6); }
+.dt-mol figcaption span:first-child { color: #fff; }
+
+/* What came before */
+.dt-cases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.dt-case { display: flex; flex-direction: column; padding: 20px 18px 22px; background: #111110; color: #fff; }
+.dt-case-tag { font-size: 12px; color: var(--es-gold, #f4b942); }
+.dt-case h3 { margin-top: 14px; font-size: 19px; font-weight: 500; letter-spacing: -0.015em; }
+.dt-case-sp { margin-top: 2px; font-size: 13px; color: rgba(255, 255, 255, 0.5); }
+.dt-case > p:last-child { margin-top: 14px; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
+
+/* What comes out of it */
+.dt-outs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
+.dt-outs li { padding-top: 18px; border-top: 1px solid rgba(17, 17, 17, 0.2); }
+.dt-outs h3 { font-size: 19px; font-weight: 500; letter-spacing: -0.015em; }
+.dt-outs p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: rgba(17, 17, 17, 0.7); }
+
+@media (max-width: 1100px) {
+  .dt-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-outs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .dt-card-img { height: 220px; }
+  .dt-cases, .dt-outs { grid-template-columns: 1fr; }
+  .dt-mol figcaption { grid-template-columns: 1fr; gap: 8px; }
+  .dt-mol canvas { height: 56vh; }
 }

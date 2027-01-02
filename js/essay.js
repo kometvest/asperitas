@@ -2,7 +2,6 @@
  * Asperitas essays: scroll reveals, parallax, pinned timeline, and the
  * canvas / SVG motion graphics used by library-of-life.html and
  * build-the-library.html. Every module runs only if its element exists.
- * The round button bottom-left pauses all motion (body.es-paused).
  */
 (() => {
   document.documentElement.classList.add('es-js');
@@ -48,16 +47,9 @@
     return s;
   }
 
-  /* ---------- Pause ---------- */
-  const pauseBtn = $('.es-pause');
-  if (pauseBtn) {
-    if (reduce) document.body.classList.add('es-paused');
-    pauseBtn.addEventListener('click', () => {
-      const p = document.body.classList.toggle('es-paused');
-      pauseBtn.setAttribute('aria-label', p ? 'Play animations' : 'Pause animations');
-      pauseBtn.setAttribute('aria-pressed', String(p));
-    });
-  }
+  /* ---------- Motion ---------- */
+  /* Animation runs by default. Only a reduced-motion preference stops it. */
+  if (reduce) document.body.classList.add('es-paused');
 
   /* ---------- Reveals ---------- */
   const revIO = new IntersectionObserver(es => es.forEach(e => {

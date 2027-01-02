@@ -44,5 +44,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/pain-relief",
+      "destination": "/frog-chemistry",
+      "permanent": true
+    }
   ]
 }
