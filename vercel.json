@@ -50,6 +50,21 @@
       "source": "/pain-relief",
       "destination": "/frog-chemistry",
       "permanent": true
+    },
+    {
+      "source": "/context-labeling",
+      "destination": "/biological-data",
+      "permanent": true
+    },
+    {
+      "source": "/evidence-engine",
+      "destination": "/scientific-intelligence",
+      "permanent": true
+    },
+    {
+      "source": "/reasoning-intelligence",
+      "destination": "/gri",
+      "permanent": true
     }
   ]
 }

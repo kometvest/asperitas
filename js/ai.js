@@ -1,219 +1,135 @@
 /*
- * AI page. Context radial, layer highlight, DBTL cycle, the FedPSMA
- * held-out-domain selector and the figure viewer. FedPSMA values come from
- * the manuscript; nothing is simulated. Missing pieces are skipped.
+ * AI pages: the header statement that lights up as it scrolls, the learning
+ * loop on the index, and the small explainers on the detail pages (kinds of
+ * paper, a gene construct, inputs to predictions). Missing pieces are skipped.
  */
 (() => {
   'use strict';
-  const { $, $$ } = window.BX;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seenWatch = (el, fn, threshold = 0.3) => new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting)), { threshold }).observe(el);
 
-  const sgn = (v, d = 3) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
-  const num = (v, d = 3) => v.toFixed(d);
-  const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  const onSeen = (el, fn, threshold = 0.35) => {
-    const io = new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting)), { threshold });
-    io.observe(el);
-  };
-  const replay = n => { n.classList.remove('swap'); void n.offsetWidth; n.classList.add('swap'); };
-
-  /* ================= Context radial ================= */
-  const CONTEXT = [
-    'Species & evolutionary context', 'Genotype–phenotype relationship', 'Cellular & molecular environment',
-    'Experimental conditions', 'Gene expression & regulation', 'Protein structure & function',
-    'Interactions between components', 'Controls', 'Measurement methods',
-    'Statistical evidence', 'Environmental conditions', 'Limitations & uncertainty'
-  ];
-  function radial() {
-    const el = $('#ai-radial');
-    const list = $('#ai-radial-list');
-    if (list && !list.children.length) list.innerHTML = CONTEXT.map((c, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${esc(c)}</li>`).join('');
-    const W = el.clientWidth;
-    if (!W) return;
-    const H = Math.round(Math.min(620, Math.max(480, W * 0.48)));
-    const cx = W / 2, cy = H / 2;
-    const rx = Math.min(W * 0.31, 380), ry = H / 2 - 58;
-    let g = '';
-    CONTEXT.forEach((c, i) => {
-      const a = -Math.PI / 2 + i * (Math.PI * 2 / 12);
-      const cos = Math.cos(a), sin = Math.sin(a);
-      const x = cx + cos * rx, y = cy + sin * ry;
-      const sx = cx + cos * 92, sy = cy + sin * 60;
-      const anchor = Math.abs(cos) < 0.2 ? 'middle' : cos > 0 ? 'start' : 'end';
-      const tx = x + (anchor === 'middle' ? 0 : cos > 0 ? 16 : -16);
-      const ty = anchor === 'middle' ? y + (sin < 0 ? -16 : 42) : y + 5;
-      const d = i * 0.07;
-      g += `<g class="d">
-        <line class="spoke" style="transition-delay:${(0.1 + d).toFixed(2)}s" x1="${sx.toFixed(1)}" x2="${x.toFixed(1)}" y1="${sy.toFixed(1)}" y2="${y.toFixed(1)}"></line>
-        <circle class="node" style="transition-delay:${(0.6 + d).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5"></circle>
-        <text class="idx" style="transition-delay:${(0.7 + d).toFixed(2)}s" text-anchor="${anchor}" x="${tx.toFixed(1)}" y="${(ty - 18).toFixed(1)}">${String(i + 1).padStart(2, '0')}</text>
-        <text style="transition-delay:${(0.7 + d).toFixed(2)}s" text-anchor="${anchor}" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}">${esc(c)}</text>
-        <rect fill="transparent" height="48" width="270" x="${(anchor === 'start' ? x - 10 : anchor === 'end' ? x - 260 : x - 135).toFixed(1)}" y="${(anchor === 'middle' ? (sin < 0 ? y - 44 : y - 8) : y - 28).toFixed(1)}"></rect>
-      </g>`;
-    });
-    g += `<ellipse class="core-ring" cx="${cx}" cy="${cy}" rx="92" ry="60"></ellipse>
-      <ellipse class="core" cx="${cx}" cy="${cy}" rx="92" ry="60"></ellipse>
-      <text class="core-t" text-anchor="middle" x="${cx}" y="${cy - 2}">A scientific claim</text>
-      <text class="idx" text-anchor="middle" x="${cx}" y="${cy + 20}">DEPENDS ON</text>`;
-    el.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" width="${W}">${g}</svg>`;
+  /* ---------- Header statement: grey words turn white as the page scrolls ---------- */
+  const state = $('.ax-state');
+  if (state) {
+    const tail = $('[data-words]', state);
+    if (tail) {
+      tail.innerHTML = tail.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+      const words = $$('.w', tail);
+      const paint = () => {
+        const r = state.getBoundingClientRect(), vh = innerHeight;
+        const p = reduce ? 1 : clamp((vh * 0.92 - r.top) / (vh * 0.55));
+        const n = Math.round(p * words.length);
+        words.forEach((w, i) => w.classList.toggle('lit', i < n));
+      };
+      addEventListener('scroll', paint, { passive: true });
+      addEventListener('resize', paint);
+      paint();
+    }
   }
 
-  function stagger() {
-    $$('#ai-mech span').forEach((s, i) => { s.style.transitionDelay = `${(0.1 + i * 0.05).toFixed(2)}s`; });
+  /* ---------- The loop: a dot runs through the four areas, then back to the start ---------- */
+  const loop = $('.ax-loop-fig');
+  if (loop) {
+    const row = $('.ax-loop-row', loop), items = $$('li', row);
+    const svg = $('.ax-loop-svg', loop);
+    let fwd, ret, dot, L1 = 0, L2 = 0, xs = [], seen = false, t0 = 0, raf = 0;
+    const NS = 'http://www.w3.org/2000/svg';
+    const build = () => {
+      const box = loop.getBoundingClientRect();
+      if (!box.width || getComputedStyle(svg).display === 'none') return false;
+      xs = items.map(li => li.getBoundingClientRect().left - box.left);
+      const y = 0, x0 = xs[0], x1 = xs[xs.length - 1] + (box.width - xs[xs.length - 1]) * 0.75, yb = box.height - 8;
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      svg.innerHTML = '';
+      fwd = document.createElementNS(NS, 'path'); fwd.setAttribute('d', `M${x0} ${y} H${x1}`);
+      ret = document.createElementNS(NS, 'path'); ret.setAttribute('class', 'ret');
+      ret.setAttribute('d', `M${x1} ${y} V${yb - 12} Q${x1} ${yb} ${x1 - 12} ${yb} H${x0 + 12} Q${x0} ${yb} ${x0} ${yb - 12} V${y}`);
+      dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '4');
+      svg.append(fwd, ret, dot);
+      L1 = fwd.getTotalLength(); L2 = ret.getTotalLength();
+      return true;
+    };
+    const T1 = 9000, T2 = 3200;
+    const frame = now => {
+      raf = 0;
+      if (!seen || !dot) return;
+      if (!t0) t0 = now;
+      const t = (now - t0) % (T1 + T2);
+      let pt, x;
+      if (t < T1) { const k = t / T1; pt = fwd.getPointAtLength(k * L1); x = pt.x; }
+      else { const k = (t - T1) / T2; pt = ret.getPointAtLength(k * L2); x = -1; }
+      dot.setAttribute('cx', pt.x.toFixed(1)); dot.setAttribute('cy', pt.y.toFixed(1));
+      items.forEach((li, i) => li.classList.toggle('on', x >= xs[i] - 2 && (i === items.length - 1 || x < xs[i + 1] - 2)));
+      raf = requestAnimationFrame(frame);
+    };
+    const start = () => { if (!raf && seen && !reduce) raf = requestAnimationFrame(frame); };
+    if (build()) {
+      new ResizeObserver(() => build()).observe(loop);
+      if (reduce) items[0].classList.add('on');
+      seenWatch(loop, v => { seen = v; start(); }, 0.2);
+    }
   }
 
-  /* ================= Layer highlight ================= */
-  function layers() {
-    const cards = $$('#ai-layers > div');
-    const hl = l => cards.forEach(c => c.classList.toggle('on', c.dataset.l === l));
-    cards.forEach(n => {
-      n.addEventListener('mouseenter', () => hl(n.dataset.l));
-      n.addEventListener('mouseleave', () => hl(null));
-    });
-  }
-
-  /* ================= DBTL cycle ================= */
-  const DBTL = [
-    ['Design', 'Literature analysis, knowledge retrieval and hypothesis generation point to what is worth building.'],
-    ['Build', 'Design assistance and experimental planning for synthetic biology constructs.'],
-    ['Test', 'Experimental results, including controls and negative results, come back as data.'],
-    ['Learn', 'Every result updates the biological model for the next cycle.']
-  ];
-  function dbtl() {
-    const el = $('#ai-cycle');
-    const S = 440, c = S / 2, r = 168, gap = 0.09;
-    const pt = a => [c + Math.cos(a) * r, c + Math.sin(a) * r];
-    let g = '';
-    DBTL.forEach(([n], i) => {
-      const a0 = -Math.PI / 2 + i * Math.PI / 2 + gap, a1 = a0 + Math.PI / 2 - gap * 2;
-      const [x0, y0] = pt(a0), [x1, y1] = pt(a1);
-      const am = (a0 + a1) / 2;
-      const lx = c + Math.cos(am) * (r + 34), ly = c + Math.sin(am) * (r + 34);
-      g += `<path class="arc" d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}"></path>`;
-      g += `<text text-anchor="${Math.cos(am) > 0 ? 'start' : 'end'}" x="${lx.toFixed(1)}" y="${(ly + 6).toFixed(1)}">${n}</text>`;
-    });
-    g += `<text class="mid" id="ai-cyc-mid" text-anchor="middle" x="${c}" y="${c + 46}">D</text>`;
-    el.innerHTML = `<svg aria-label="Design, build, test, learn cycle" role="img" viewBox="-70 -10 ${S + 140} ${S + 20}">${g}</svg>`;
-    const arcs = $$('.arc', el);
-    const name = $('#ai-dbtl-name'), text = $('#ai-dbtl-text'), idx = $('#ai-dbtl-idx'), mid = $('#ai-cyc-mid');
-    let cur = -1, timer = 0, visible = false, manual = false;
+  /* ---------- A picker that cycles until someone picks ---------- */
+  function picker(root, btnSel, panelSel, every = 6500, onSet) {
+    const btns = $$(btnSel, root), panels = panelSel ? $$(panelSel, root) : [];
+    if (!btns.length) return;
+    let cur = 0, auto = !reduce, seen = false;
     const set = i => {
-      if (i === cur) return;
       cur = i;
-      arcs.forEach((a, j) => a.classList.toggle('on', j === i));
-      name.textContent = DBTL[i][0];
-      text.textContent = DBTL[i][1];
-      idx.textContent = `0${i + 1} / 04`;
-      mid.textContent = DBTL[i][0][0];
-      replay(name); replay(text);
+      btns.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', String(k === i)); });
+      panels.forEach((p, k) => p.classList.toggle('on', k === i));
+      if (onSet) onSet(i);
     };
-    const loop = () => {
-      clearTimeout(timer);
-      if (!visible || manual || reduce) return;
-      timer = setTimeout(() => { set((cur + 1) % 4); loop(); }, 3000);
-    };
-    arcs.forEach((a, i) => a.addEventListener('click', () => { manual = true; clearTimeout(timer); set(i); }));
-    set(0);
-    onSeen(el, v => { visible = v; loop(); });
-  }
-
-  /* ================= FedPSMA: held-out domain selector ================= */
-  const GAIN = [
-    { name: 'C1', sub: 'GE D690 · ¹⁸F', g: 0.057, lo: 0.019, base: 0.438, fed: 0.493 },
-    { name: 'C2', sub: 'GE D690 · ⁶⁸Ga', g: 0.009, lo: -0.023, base: 0.329, fed: 0.337 },
-    { name: 'C3', sub: 'TruePoint · ⁶⁸Ga', g: 0.050, lo: 0.021, base: 0.426, fed: 0.475 },
-    { name: 'C4', sub: 'mCT Flow · ¹⁸F', g: 0.054, lo: 0.034, base: 0.539, fed: 0.591 }
-  ];
-  function initLodo() {
-    const src = $('#ai-flow-src');
-    const out = $('#ai-flow-out');
-    const gainEl = $('#ai-lodo-gain');
-    const btns = $$('.ai-lodo-pick button');
-    let shown = 0.057, raf = 0;
-    const tile = d => `<div class="ai-tile">${d.name}<small>${d.sub}</small></div>`;
-    const set = k => {
-      const r = GAIN[k];
-      btns.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-selected', i === k); });
-      src.innerHTML = GAIN.filter((_, i) => i !== k).map(tile).join('');
-      out.innerHTML = `${r.name}<small>${r.sub}</small>`;
-      $('#ai-lodo-base').textContent = num(r.base);
-      $('#ai-lodo-fed').textContent = num(r.fed);
-      gainEl.classList.toggle('null', r.lo <= 0);
-      cancelAnimationFrame(raf);
-      const from = shown, to = r.g, t0 = performance.now();
-      (function tick(now) {
-        const p = Math.min(1, (now - t0) / 600);
-        shown = from + (to - from) * (1 - Math.pow(1 - p, 3));
-        gainEl.textContent = sgn(shown);
-        if (p < 1) raf = requestAnimationFrame(tick);
-      })(t0);
-    };
-    btns.forEach((b, i) => b.addEventListener('click', () => set(i)));
+    btns.forEach((b, i) => b.addEventListener('click', () => { auto = false; set(i); }));
+    seenWatch(root, v => { seen = v; });
+    setInterval(() => { if (auto && seen && !document.hidden) set((cur + 1) % btns.length); }, every);
     set(0);
   }
 
-  /* ================= Figures + viewer ================= */
-  function initFigures() {
-    const figs = $$('.ai-fig');
-    const lb = $('#ai-lb'), img = $('#ai-lb-img'), cap = $('#ai-lb-cap');
-    let cur = 0, last = null;
-    const show = i => {
-      cur = (i + figs.length) % figs.length;
-      const f = figs[cur];
-      img.classList.remove('show');
-      setTimeout(() => {
-        img.onload = () => img.classList.add('show');
-        img.src = $('img', f).getAttribute('src');
-        img.alt = f.dataset.title;
-        cap.innerHTML = `<b>${esc(f.dataset.title)}</b>${esc(f.dataset.cap)}`;
-        if (img.complete) img.classList.add('show');
-      }, lb.classList.contains('open') ? 220 : 0);
-    };
-    const open = i => {
-      last = document.activeElement;
-      show(i);
-      lb.classList.add('open');
-      lb.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      $('#ai-lb-close').focus({ preventScroll: true });
-    };
-    const close = () => {
-      lb.classList.remove('open');
-      lb.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      if (last) last.focus({ preventScroll: true });
-    };
-    figs.forEach((b, i) => b.addEventListener('click', () => open(i)));
-    $('#ai-lb-close').addEventListener('click', close);
-    $('#ai-lb-prev').addEventListener('click', () => show(cur - 1));
-    $('#ai-lb-next').addEventListener('click', () => show(cur + 1));
-    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('ai-lb-stage')) close(); });
-    document.addEventListener('keydown', e => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowRight') show(cur + 1);
-      if (e.key === 'ArrowLeft') show(cur - 1);
-    });
-  }
+  /* kinds of paper */
+  $$('.ad-types').forEach(root => picker(root, '.ad-types-list button', '.ad-type'));
 
-  function boot() {
-    const run = (sel, fn) => { if ($(sel)) fn(); };
-    run('#ai-radial', radial);
-    stagger();
-    layers();
-    run('#ai-cycle', dbtl);
-    run('#ai-lodo', initLodo);
-    run('#ai-lb', initFigures);
-    let rz, lastW = window.innerWidth;
-    window.addEventListener('resize', () => {
-      clearTimeout(rz);
-      rz = setTimeout(() => {
-        if (window.innerWidth === lastW) return;
-        lastW = window.innerWidth;
-        run('#ai-radial', radial);
-      }, 150);
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  /* gene construct */
+  $$('.ad-construct').forEach(root => {
+    const h = $('.ad-construct-txt h3', root), p = $('.ad-construct-txt p', root);
+    const parts = $$('.part', root);
+    parts.forEach(g => { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.dispatchEvent(new Event('click')); } }); });
+    picker(root, '.part', null, 5200, i => { h.textContent = parts[i].dataset.name; p.textContent = parts[i].dataset.text; });
+  });
+
+  /* inputs → predictions: every input feeds each prediction */
+  $$('.ad-io').forEach(root => {
+    const ins = $$('.ad-io-in li', root), outs = $$('.ad-io-out li', root), mid = $('.ad-io-mid', root);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    mid.appendChild(svg);
+    let paths = [], cur = 0, seen = false;
+    const draw = () => {
+      const m = mid.getBoundingClientRect();
+      if (!m.width || m.height < 100) { svg.innerHTML = ''; paths = []; return; }
+      svg.setAttribute('viewBox', `0 0 ${m.width} ${m.height}`);
+      const yc = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 - m.top; };
+      let html = '';
+      outs.forEach((o, j) => ins.forEach(i => {
+        const a = yc(i), b = yc(o), w = m.width;
+        html += `<path data-o="${j}" d="M0 ${a.toFixed(1)} C${(w * 0.5).toFixed(1)} ${a.toFixed(1)} ${(w * 0.5).toFixed(1)} ${b.toFixed(1)} ${w} ${b.toFixed(1)}"/>`;
+      }));
+      svg.innerHTML = html;
+      paths = $$('path', svg);
+      set(cur);
+    };
+    const set = j => {
+      cur = j;
+      outs.forEach((o, k) => o.classList.toggle('on', k === j));
+      paths.forEach(p => p.classList.toggle('on', +p.dataset.o === j));
+    };
+    new ResizeObserver(draw).observe(root);
+    seenWatch(root, v => { seen = v; });
+    outs.forEach((o, k) => o.addEventListener('mouseenter', () => set(k)));
+    if (!reduce) setInterval(() => { if (seen && !document.hidden && !root.matches(':hover')) set((cur + 1) % outs.length); }, 2400);
+    draw();
+  });
 })();

@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Reasoning Intelligence | Asperitas Inc.</title>
-<meta content="Asperitas captures how experienced scientists work through hard problems, as fifteen strategies a model can reuse." name="description"/>
-<link href="https://www.asperitas.bio/reasoning-intelligence" rel="canonical"/>
+<title>Scientific Intelligence | Asperitas Inc.</title>
+<meta content="AI that learns how researchers work: a scientific evidence engine, a network of research agents and GRI, a reasoning architecture for research decisions." name="description"/>
+<link href="https://www.asperitas.bio/scientific-intelligence" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Asperitas" property="og:site_name"/>
-<meta content="Reasoning Intelligence | Asperitas Inc." property="og:title"/>
-<meta content="Asperitas captures how experienced scientists work through hard problems, as fifteen strategies a model can reuse." property="og:description"/>
-<meta content="https://www.asperitas.bio/reasoning-intelligence" property="og:url"/>
-<meta content="https://www.asperitas.bio/assets/essays/magnifier.jpg" property="og:image"/>
+<meta content="Scientific Intelligence | Asperitas Inc." property="og:title"/>
+<meta content="AI that learns how researchers work: a scientific evidence engine, a network of research agents and GRI, a reasoning architecture for research decisions." property="og:description"/>
+<meta content="https://www.asperitas.bio/scientific-intelligence" property="og:url"/>
+<meta content="https://www.asperitas.bio/assets/essays/ai-library.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@asperitasbio" name="twitter:site"/>
-<meta content="Reasoning Intelligence | Asperitas Inc." name="twitter:title"/>
-<meta content="Asperitas captures how experienced scientists work through hard problems, as fifteen strategies a model can reuse." name="twitter:description"/>
-<meta content="https://www.asperitas.bio/assets/essays/magnifier.jpg" name="twitter:image"/>
+<meta content="Scientific Intelligence | Asperitas Inc." name="twitter:title"/>
+<meta content="AI that learns how researchers work: a scientific evidence engine, a network of research agents and GRI, a reasoning architecture for research decisions." name="twitter:description"/>
+<meta content="https://www.asperitas.bio/assets/essays/ai-library.jpg" name="twitter:image"/>
 <link href="css/style.css" rel="stylesheet"/>
 <link href="css/essay.css" rel="stylesheet"/>
 <link href="css/domain.css" rel="stylesheet"/>
+<link href="css/ai.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <script src="js/analytics.js"></script>
 </head>
@@ -42,14 +43,16 @@
 <div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
 <span class="company-panel-heading scramble-text">AI</span>
-<p class="company-panel-desc">AI that reads biological data and research papers to find what is worth building.</p>
+<p class="company-panel-desc">AI that learns how biology works, and how scientists find out.</p>
 </div>
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li><a href="context-labeling">Context Labeling</a></li>
-<li><a href="reasoning-intelligence">Reasoning Intelligence</a></li>
-<li><a href="evidence-engine">Evidence Engine</a></li>
+<li><a href="biological-data">Biological Data Infrastructure</a></li>
+<li><a href="biological-intelligence">Biological Intelligence</a></li>
+<li><a href="scientific-intelligence">Scientific Intelligence</a></li>
+<li><a href="gri">GRI</a></li>
+<li><a href="experimental-intelligence">Experimental Intelligence</a></li>
 <li><a href="fedpsma">FedPSMA</a></li>
 </ul>
 </div>
@@ -155,63 +158,44 @@
 <main class="dt-main">
 <section class="dt-hero">
 <a class="dt-kicker pe-i" href="technology-ai"><span aria-hidden="true">←</span> AI</a>
-<h1 class="dt-title es-lines"><span class="es-line"><span>Reasoning Intelligence</span></span></h1>
+<h1 class="dt-title es-lines"><span class="es-line"><span>Scientific Intelligence</span></span></h1>
 <div class="dt-intro">
-<p class="dt-lead es-r">How an expert decides</p>
-<div class="dt-intro-txt es-r"><p>We capture how experienced scientists work through hard problems, as strategies a machine can reuse.</p><p>The focus is the decision, not the fact: when a strategy applies, what it assumes, and how it fails. A good scientist switches strategy when one stops working. So should a model.</p></div>
+<p class="dt-lead es-r">Modeling the scientist</p>
+<div class="dt-intro-txt es-r"><p>An AI can know a great deal of biology and still be a poor researcher. Research is a series of decisions: which evidence to trust, which hypothesis to test first, which experiment to run and when to change course.</p><p>We are building AI that learns those decisions from how researchers actually work, and that shows the evidence behind every step.</p></div>
 </div>
 </section>
-<section class="dt-sec">
-<h2 class="dt-h2 es-r">How it works</h2>
-<div class="dt-steps"><article class="dt-card es-r" style="transition-delay:0.00s">
-<p class="dt-card-n">01</p>
-<canvas aria-hidden="true" data-dm-gfx="lines"></canvas>
-<h3>Observe</h3><p>Record how experts approach real research problems, step by step.</p>
-</article><article class="dt-card es-r" style="transition-delay:0.08s">
-<p class="dt-card-n">02</p>
-<canvas aria-hidden="true" data-dm-gfx="path"></canvas>
-<h3>Abstract</h3><p>Turn each move into a named strategy with the conditions where it works.</p>
-</article><article class="dt-card es-r" style="transition-delay:0.16s">
-<p class="dt-card-n">03</p>
-<canvas aria-hidden="true" data-dm-gfx="converge"></canvas>
-<h3>Reuse</h3><p>Give models the strategies, and the signals that say when to switch.</p>
-</article></div>
-</section>
-<section class="dt-state"><h2 class="es-lines"><span class="es-line"><span>Switch strategy</span></span><span class="es-line"><span>when one fails</span></span></h2></section>
 <section class="dt-sec dt-demo-sec">
-<h2 class="dt-h2 es-r">Fifteen strategies</h2>
-<div class="dt-demo"><figure class="es-fig es-graphic es-r" id="ai-strat">
-<ol class="ai-strat">
-<li>Decomposition</li><li>Hypothesis generation</li><li>Causal reasoning</li><li>Working backward &amp; forward</li><li>Constraint identification</li>
-<li>Structural analogy</li><li>Representation change</li><li>Counterexamples</li><li>Invariants</li><li>Uncertainty calibration</li>
-<li>Search-space reduction</li><li>Strategy switching</li><li>Failure analysis</li><li>Independent verification</li><li>Cross-domain transfer</li>
-</ol>
-<figcaption class="es-cap"><span>Fifteen strategies</span><span>The highlighted path is one way an expert might move through a problem</span></figcaption>
+<h2 class="dt-h2 es-r">Scientific Evidence Engine</h2>
+<p class="dt-sec-lead es-r">Built on our scientific RAG agent, the Evidence Engine searches papers, patents, biological databases and our own lab data. Finding a passage is not the same as supporting a claim, so retrieval, weighing and verification are separate steps, and every statement keeps its source.</p>
+<div class="dt-demo"><figure class="es-fig es-graphic es-r" id="ai-ev">
+<div class="ai-ev">
+<div class="ai-ev-col"><span class="es-mono">Retrieve</span><h4>Passages found</h4><ul><li>Paper A, figure 3</li><li>Patent B, claims</li><li>Dataset C, table 2</li></ul></div>
+<div class="ai-ev-col"><span class="es-mono">Weigh</span><h4>Evidence for each claim</h4><ul class="ai-ev-bars"><li><span>Shown directly</span><i style="--v:.92"></i></li><li><span>Shown in a related species</span><i style="--v:.58"></i></li><li><span>Inferred, not tested</span><i style="--v:.24"></i></li></ul></div>
+<div class="ai-ev-col"><span class="es-mono">Verify</span><h4>Answer, labeled</h4><ul class="ai-ev-tags"><li class="ok">Supported</li><li class="mid">Suggested</li><li class="no">Unverified</li></ul></div>
+</div>
+<figcaption class="es-cap"><span>Three separate steps</span><span>A hypothesis is never presented as a finding</span></figcaption>
 </figure></div>
 </section>
+<section class="dt-state"><h2 class="es-lines"><span class="es-line"><span>Evidence</span></span><span class="es-line"><span>before answers</span></span></h2></section>
 <section class="dt-sec">
-<h2 class="dt-h2 es-r">Features</h2>
-<div class="dt-feats"><article class="dt-feat es-r" style="transition-delay:0.00s">
-<h3>Decomposition</h3><p>Break a hard problem into parts that can be solved.</p>
-</article><article class="dt-feat es-r" style="transition-delay:0.06s">
-<h3>Causal reasoning</h3><p>Separate what causes an effect from what only comes with it.</p>
-</article><article class="dt-feat es-r" style="transition-delay:0.12s">
-<h3>Counterexamples</h3><p>Look for the case that would prove an idea wrong.</p>
-</article><article class="dt-feat es-r" style="transition-delay:0.18s">
-<h3>Independent verification</h3><p>Check an answer by a second, separate route.</p>
-</article></div>
+<h2 class="dt-h2 es-r">A network of research agents</h2>
+<p class="dt-sec-lead es-r">Beyond search and summaries, research work is split among agents with different jobs, much as it is in a lab team.</p>
+<div class="ad-roles"><article class="ad-role es-r" style="transition-delay:0.00s"><h3>Mechanism analysis</h3><p>Works out how a biological effect comes about.</p></article><article class="ad-role es-r" style="transition-delay:0.06s"><h3>Gap finding</h3><p>Finds the questions the literature leaves open.</p></article><article class="ad-role es-r" style="transition-delay:0.12s"><h3>Hypothesis generation</h3><p>Proposes explanations that can be tested.</p></article><article class="ad-role es-r" style="transition-delay:0.00s"><h3>Falsification</h3><p>Looks for the result that would prove an idea wrong.</p></article><article class="ad-role es-r" style="transition-delay:0.06s"><h3>Experiment design</h3><p>Turns a hypothesis into an experiment the lab can run.</p></article><article class="ad-role es-r" style="transition-delay:0.12s"><h3>Research direction</h3><p>Decides which line of work is worth pursuing next.</p></article></div>
 </section>
 <section class="dt-sec">
-<h2 class="dt-h2 es-r">Where it is used</h2>
-<div class="dt-plat">
-<figure class="dt-plat-img es-r"><img alt="Looking closely through a magnifying glass" loading="lazy" src="assets/essays/magnifier.jpg"/></figure>
-<ol class="dt-plat-list"><li class="es-r"><span class="n">01</span><h3>Choosing experiments</h3><p>Deciding which experiment will teach the most.</p></li><li class="es-r"><span class="n">02</span><h3>Reading failures</h3><p>Working out why a design did not behave as expected.</p></li><li class="es-r"><span class="n">03</span><h3>Weighing evidence</h3><p>Deciding when a claim is strong enough to build on.</p></li><li class="es-r"><span class="n">04</span><h3>Transferring ideas</h3><p>Carrying a solution from one field into another.</p></li></ol>
+<h2 class="dt-h2 es-r">Reasoning</h2>
+<div class="ad-feature es-r">
+<figure><img alt="Charles Darwin's 1837 notebook sketch of a tree of life, headed 'I think'" loading="lazy" src="assets/essays/ai-darwin.jpg"/></figure>
+<div class="ad-feature-txt"><h3>GRI</h3><p class="sub">General Reasoning Intelligence</p><p>The reasoning architecture at the core of Scientific Intelligence. GRI studies the strategies, problem-solving moves and decisions that hard scientific problems call for, and learns how researchers form, rank and revise hypotheses as evidence comes in.</p><a class="ax-btn" href="gri">Discover <svg aria-hidden="true" fill="none" viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
 </div>
 </section>
-
+<section class="dt-sec">
+<h2 class="dt-h2 es-r">What it reads</h2>
+<div class="dt-plat"><figure class="dt-plat-img es-r"><img alt="The Main Reading Room of the Library of Congress" loading="lazy" src="assets/essays/ai-library.jpg"/></figure><ul class="ad-list"><li class="es-r"><h3>Scientific papers</h3><p>Read claim by claim, with the context of each kept.</p></li><li class="es-r"><h3>Patents</h3><p>What has been built, and how.</p></li><li class="es-r"><h3>Biological databases</h3><p>Sequences, structures and pathways.</p></li><li class="es-r"><h3>Our lab data</h3><p>Including the experiments that failed.</p></li></ul></div>
+</section>
 <section class="dt-band">
 <h2 class="es-r">Work with us</h2>
-<p class="es-r">Research collaborations, species requests and questions about Reasoning Intelligence.</p>
+<p class="es-r">Research collaborations and questions about Scientific Intelligence.</p>
 <div class="dt-band-links es-r"><a class="dt-band-link" href="mailto:business@asperitas.bio">business@asperitas.bio <svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a><a class="dt-band-link" href="technology-ai">More in AI <svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a></div>
 </section>
 </main>
@@ -264,6 +248,7 @@
 <script src="js/main.js"></script>
 <script src="js/essay.js"></script>
 <script src="js/domain.js"></script>
+<script src="js/ai.js"></script>
 <script src="js/interact.js"></script>
 </body>
 </html>
