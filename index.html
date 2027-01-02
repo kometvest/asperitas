@@ -102,53 +102,58 @@
   .hm-hero-sub { animation-delay: 0.45s; }
   @keyframes hm-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-  /* ---------- Area cards ---------- */
-  .hm-cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    padding: 20px 32px 128px;
-    background: #000;
+  /* ---------- Area cards: text rises on hover, as on anduril.com ---------- */
+  .hm-cards { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 20px 32px 128px; background: #000; }
+  .hm-card { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 2px; background: #111; color: #fff; isolation: isolate; }
+  .hm-card-wide { grid-column: 1 / -1; aspect-ratio: auto; height: min(480px, 34vw); }
+  .hm-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.001); transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1), filter 0.8s ease; }
+  .hm-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.72) 100%); transition: opacity 0.6s ease; pointer-events: none; }
+  .hm-card::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.35); opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+  .hm-card-txt { position: absolute; left: 24px; right: 24px; bottom: 22px; z-index: 2; }
+  .hm-card h2 { font-size: 24px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-card-wide h2 { font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.03em; }
+  .hm-card-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.7s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-card-more p { overflow: hidden; min-height: 0; max-width: 420px; font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, 0.86); opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-card-more p::before { content: ''; display: block; height: 10px; }
+  .hm-card-arrow { position: absolute; top: 20px; right: 20px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #000; transform: scale(0.4) rotate(-45deg); opacity: 0; transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.3s ease; }
+  .hm-card:hover img, .hm-card:focus-visible img { transform: scale(1.06); }
+  .hm-card:hover::before, .hm-card:focus-visible::before { opacity: 1; }
+  .hm-card:hover .hm-card-more, .hm-card:focus-visible .hm-card-more { grid-template-rows: 1fr; }
+  .hm-card:hover .hm-card-more p, .hm-card:focus-visible .hm-card-more p { opacity: 1; transform: none; transition-delay: 0.08s; }
+  .hm-card:hover .hm-card-arrow, .hm-card:focus-visible .hm-card-arrow { transform: none; opacity: 1; }
+  .hm-card:focus-visible { outline: 2px solid #f4b942; outline-offset: 3px; }
+  .hm-cursor { position: fixed; left: 0; top: 0; z-index: 30; display: grid; place-items: center; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: #000; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; pointer-events: none; transform: translate3d(var(--x, -200px), var(--y, -200px), 0) scale(0); transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-cursor.on { transform: translate3d(var(--x), var(--y), 0) scale(1); }
+  @media (hover: hover) and (pointer: fine) { .hm-cards.has-cursor .hm-card { cursor: none; } }
+  @media (hover: none) {
+    .hm-card-more { grid-template-rows: 1fr; }
+    .hm-card-more p { opacity: 1; transform: none; }
+    .hm-card-arrow { opacity: 1; transform: none; width: 32px; height: 32px; }
+    .hm-cursor { display: none; }
   }
-  .hm-card {
-    position: relative;
-    display: block;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    border-radius: 2px;
-    background: #111;
-    color: #fff;
-  }
-  .hm-card-wide { grid-column: 1 / -1; aspect-ratio: auto; height: min(440px, 32vw); }
-  .hm-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
-  .hm-card:hover img { transform: scale(1.03); }
-  .hm-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.7) 100%);
-    pointer-events: none;
-  }
-  .hm-card-txt { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; }
-  .hm-card h2 { font-size: 24px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
-  .hm-card p { margin-top: 8px; max-width: 380px; font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, 0.78); }
 
-  /* ---------- Product rows ---------- */
-  .hm-band { background: #8e928f; color: #010101; padding: 48px 0 64px; }
-  .hm-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.37fr);
-    gap: 32px;
-    padding: 32px 0;
-    border-top: 1px solid rgba(1, 1, 1, 0.3);
-    color: inherit;
-  }
-  .hm-row-text { display: flex; flex-direction: column; justify-content: space-between; min-height: 100%; }
-  .hm-row h3 { font-size: clamp(40px, 3.9vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
-  .hm-row-sub { margin-top: 24px; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; }
-  .hm-row-img { aspect-ratio: 786 / 250; overflow: hidden; border-radius: 2px; background: #000; }
-  .hm-row-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
-  .hm-row:hover .hm-row-img img { transform: scale(1.03); }
+  /* ---------- Programs: rows open one at a time ---------- */
+  .hm-band { background: #8e928f; color: #010101; padding: 48px 0 72px; }
+  .hm-band-head { display: flex; justify-content: space-between; padding-bottom: 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; }
+  .hm-prog { display: block; border-top: 1px solid rgba(1, 1, 1, 0.3); color: inherit; }
+  .hm-prog:last-child { border-bottom: 1px solid rgba(1, 1, 1, 0.3); }
+  .hm-prog-head { display: grid; grid-template-columns: 60px minmax(0, 1fr) 200px 120px; align-items: baseline; gap: 20px; padding: 22px 0; }
+  .hm-prog-n { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .hm-prog h3 { font-size: clamp(28px, 3.1vw, 48px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), color 0.3s ease; }
+  .hm-prog-area { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; opacity: 0.7; }
+  .hm-prog-go { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; opacity: 0; transform: translateX(-10px); transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-prog-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-prog-inner { display: grid; grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1.37fr); gap: 20px; min-height: 0; overflow: hidden; }
+  .hm-prog-inner p { grid-column: 2; align-self: end; max-width: 360px; padding-bottom: 28px; font-size: 15px; line-height: 1.35; opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-prog-img { grid-column: 3; aspect-ratio: 786 / 280; margin-bottom: 28px; overflow: hidden; border-radius: 2px; background: #000; clip-path: inset(0 0 100% 0); transition: clip-path 0.9s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-prog-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12) translate3d(var(--px, 0), var(--py, 0), 0); transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-prog.is-on .hm-prog-body { grid-template-rows: 1fr; }
+  .hm-prog.is-on .hm-prog-inner p { opacity: 1; transform: none; transition-delay: 0.12s; }
+  .hm-prog.is-on .hm-prog-img { clip-path: inset(0 0 0 0); }
+  .hm-prog.is-on .hm-prog-img img { transform: scale(1.04) translate3d(var(--px, 0), var(--py, 0), 0); }
+  .hm-prog.is-on .hm-prog-go { opacity: 1; transform: none; }
+  .hm-prog.is-on h3 { transform: translateX(8px); }
+  .hm-prog:focus-visible { outline: 2px solid #010101; outline-offset: 4px; }
 
   /* ---------- Links ---------- */
   .hm-link {
@@ -187,6 +192,20 @@
   .hm-feature-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; background: #ddd; }
   .hm-feature-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 
+  .hm-rank { position: relative; display: grid !important; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 0 24px; padding: 28px; background: #0b0b0a !important; color: #fff; }
+  .hm-rank::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 40px 40px; pointer-events: none; }
+  .hm-rank-col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.25); }
+  .hm-rank .k { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+  .hm-rank .n { display: flex; align-items: baseline; gap: 6px; }
+  .hm-rank .n b { font-size: clamp(56px, 6.4vw, 104px); font-weight: 700; line-height: 0.86; letter-spacing: -0.06em; color: #f4b942; transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
+  .hm-rank .n i { font-style: normal; font-size: 18px; color: rgba(255, 255, 255, 0.55); }
+  .hm-rank .bar { height: 3px; background: rgba(255, 255, 255, 0.15); }
+  .hm-rank .bar span { display: block; height: 100%; width: 0; background: #f4b942; transition: width 1.4s cubic-bezier(0.19, 1, 0.22, 1) 0.3s; }
+  .hm-feature.in .hm-rank .bar span, .hm-feature.is-in .hm-rank .bar span, html:not(.bx-js) .hm-rank .bar span { width: var(--w); }
+  .hm-rank-foot { position: relative; grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 22px; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+  .hm-rank:hover .n b { transform: translateY(-4px); }
+  .hm-rank:hover .hm-rank-foot span:last-child { color: #fff; }
+  @media (max-width: 760px) { .hm-rank { aspect-ratio: 4 / 3 !important; padding: 18px; } }
   /* ---------- Partners ---------- */
   .hm-partners { background: #f1f0ea; color: #010101; padding: 64px 0 96px; }
   .hm-partners-head { padding-top: 24px; border-top: 1px solid rgba(1, 1, 1, 0.35); font-size: 12px; font-weight: 500; text-transform: uppercase; }
@@ -195,7 +214,10 @@
   .hm-logos img { height: 48px; width: auto; max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: 0.75; }
 
   @media (max-width: 1024px) {
+    .hm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hm-card-wide { height: 46vw; }
+    .hm-prog-head { grid-template-columns: 44px minmax(0, 1fr) 150px; }
+    .hm-prog-go { display: none; }
   }
   /* ---------- Essays (PT) ---------- */
   .hm-essays { display: grid; grid-template-columns: 1fr 1fr; }
@@ -221,14 +243,19 @@
     .hm-cards { grid-template-columns: 1fr; gap: 12px; padding: 12px 12px 80px; }
     .hm-card-wide { height: auto; aspect-ratio: 4 / 3; }
     .hm-card { aspect-ratio: 4 / 3; }
-    .hm-row, .hm-news-head, .hm-feature { grid-template-columns: 1fr; gap: 20px; }
-    .hm-row-img { aspect-ratio: 16 / 9; }
+    .hm-news-head, .hm-feature { grid-template-columns: 1fr; gap: 20px; }
+    .hm-prog-head { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+    .hm-prog-area { grid-column: 2; }
+    .hm-prog-inner { grid-template-columns: 1fr; gap: 14px; }
+    .hm-prog-inner p, .hm-prog-img { grid-column: 1; }
+    .hm-prog-inner p { padding-bottom: 0; }
+    .hm-prog-img { aspect-ratio: 16 / 9; }
     .hm-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
     .hm-logos img { height: 40px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hm-hero h1, .hm-hero-sub { animation: none; opacity: 1; }
-    .hm-card img, .hm-row-img img { transition: none; }
+    .hm-card img, .hm-prog-img img, .hm-prog-img, .hm-prog-body, .hm-card-more { transition: none; }
   }
 </style>
 <script src="js/analytics.js"></script>
@@ -249,18 +276,18 @@
 <li class="nav-item-dropdown vertical-item">
 <a class="nav-link" href="technology-ai">AI</a>
 <div class="vertical-panel">
-<div class="container vertical-panel-inner vertical-panel-inner-2col">
+<div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
 <span class="company-panel-heading scramble-text">AI</span>
 <p class="company-panel-desc">AI that reads biological data and research papers to find what is worth building.</p>
 </div>
-<div class="vertical-panel-col vertical-products-col static-visible">
+<div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
-<ul class="vertical-products-list">
-<li><a href="technology-ai#labeling"><span class="scramble-text">Context Labeling</span></a></li>
-<li><a href="technology-ai#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
-<li><a href="technology-ai#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
-<li><a href="technology-ai#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+<ul class="vertical-tech-list">
+<li><a href="context-labeling">Context Labeling</a></li>
+<li><a href="reasoning-intelligence">Reasoning Intelligence</a></li>
+<li><a href="evidence-engine">Evidence Engine</a></li>
+<li><a href="fedpsma">FedPSMA</a></li>
 </ul>
 </div>
 </div>
@@ -277,7 +304,7 @@
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li><a href="research-therapeutics#analgesics">Non-opioid Pain Relief</a></li>
+<li><a href="pain-relief">Non-opioid Pain Relief</a></li>
 </ul>
 </div>
 </div>
@@ -311,8 +338,8 @@
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li><a href="research-food-agriculture#vitraya">Autoluminescent Plant</a></li>
-<li><a href="research-food-agriculture#lunar">Lunar Regolith Cultivation</a></li>
+<li><a href="vitraya">Autoluminescent Plant</a></li>
+<li><a href="lunar-cultivation">Lunar Regolith Cultivation</a></li>
 </ul>
 </div>
 </div>
@@ -375,22 +402,37 @@
 
 <!-- What we work on -->
 <section aria-label="What we work on" class="hm-cards">
-<a class="hm-card hm-card-wide bx-r" href="technology-biodiversity"><img alt="Terrariums and plants on shelves in the Asperitas vivarium" src="assets/home/biodiversity.jpg"/><div class="hm-card-txt"><h2>Biodiversity</h2><p>Rare species, sourced through our own network and kept alive in our vivarium.</p></div></a>
-<a class="hm-card bx-r" href="research-therapeutics"><img alt="Poison dart frogs" loading="lazy" src="assets/ai-structure.png"/><div class="hm-card-txt"><h2>Pharma</h2><p>New medicines inspired by molecules that wild species already make.</p></div></a>
-<a class="hm-card bx-r" href="research-environment"><img alt="A culture plate held in a gloved hand" loading="lazy" src="assets/frog.jpg"/><div class="hm-card-txt"><h2>Environment</h2><p>Useful materials from seaweed and invasive water plants.</p></div></a>
-<a class="hm-card bx-r" href="research-food-agriculture"><img alt="An autoluminescent plant glowing in the dark" loading="lazy" src="assets/plant-blue.jpg"/><div class="hm-card-txt"><h2>Food &amp; Agriculture</h2><p>Plants and foods with traits nature already evolved.</p></div></a>
+<a class="hm-card hm-card-wide bx-r" href="technology-biodiversity"><img alt="Terrariums and plants on shelves in the Asperitas vivarium" src="assets/home/biodiversity.jpg"/><span aria-hidden="true" class="hm-card-arrow"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><div class="hm-card-txt"><h2>Biodiversity</h2><div class="hm-card-more"><p>Rare species, sourced through our own network across 32 countries and kept alive in our vivarium, so the same lineage can be studied again.</p></div></div></a>
+<a class="hm-card  bx-r" href="technology-ai"><img alt="A DNA sequencing instrument" loading="lazy" src="assets/essays/miseq.jpg"/><span aria-hidden="true" class="hm-card-arrow"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><div class="hm-card-txt"><h2>AI</h2><div class="hm-card-more"><p>Systems that read biology in context and show their evidence, from labelled literature to imaging models trained without moving patient data.</p></div></div></a>
+<a class="hm-card  bx-r" href="research-therapeutics"><img alt="Poison dart frogs" loading="lazy" src="assets/ai-structure.png"/><span aria-hidden="true" class="hm-card-arrow"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><div class="hm-card-txt"><h2>Pharma</h2><div class="hm-card-more"><p>Non-opioid pain relief, starting from the alkaloids poison frogs already make.</p></div></div></a>
+<a class="hm-card  bx-r" href="research-environment"><img alt="A kelp forest seen from below" loading="lazy" src="assets/essays/kelp-ci.jpg"/><span aria-hidden="true" class="hm-card-arrow"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><div class="hm-card-txt"><h2>Environment</h2><div class="hm-card-more"><p>Biopatch: a wound patch made from brown seaweed and invasive water plants.</p></div></div></a>
+<a class="hm-card  bx-r" href="research-food-agriculture"><img alt="An autoluminescent plant glowing in the dark" loading="lazy" src="assets/plant-blue.jpg"/><span aria-hidden="true" class="hm-card-arrow"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><div class="hm-card-txt"><h2>Food &amp; Agriculture</h2><div class="hm-card-more"><p>Plants that make their own light, and crops bred to grow in lunar soil.</p></div></div></a>
+<div aria-hidden="true" class="hm-cursor"><span>Explore</span></div>
 </section>
 
 <!-- Featured work -->
-<section aria-label="Featured work" class="hm-band">
+<section aria-label="Programs" class="hm-band">
 <div class="hm-wrap">
-<a class="hm-row bx-r" href="research-food-agriculture#vitraya">
-<div class="hm-row-text"><h3>VITRAYA</h3><p class="hm-row-sub">A plant that makes its own light</p></div>
-<div class="hm-row-img"><img alt="VITRAYA, a purple autoluminescent flower" loading="lazy" src="assets/flower-purple.jpg"/></div>
+<div class="hm-band-head"><span>Programs</span><span>05</span></div>
+<a class="hm-prog is-on" href="pain-relief">
+<div class="hm-prog-head"><span class="hm-prog-n">01</span><h3>Non-opioid Pain Relief</h3><span class="hm-prog-area">Pharma</span><span aria-hidden="true" class="hm-prog-go">Discover <svg viewBox="0 0 14 14" width="12" height="12"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div>
+<div class="hm-prog-body"><div class="hm-prog-inner"><p>Painkillers modelled on poison-frog alkaloids, without the pull of opioids</p><div class="hm-prog-img"><img alt="A strawberry poison dart frog on a leaf" loading="lazy" src="assets/essays/oophaga-zoo.jpg"/></div></div></div>
 </a>
-<a class="hm-row bx-r" href="technology-ai#fedpsma">
-<div class="hm-row-text"><h3>FedPSMA</h3><p class="hm-row-sub">AI for medical imaging, trained without moving patient data</p></div>
-<div class="hm-row-img"><img alt="PET/CT scans from the FedPSMA study" loading="lazy" src="assets/home/fedpsma.jpg"/></div>
+<a class="hm-prog" href="biopatch">
+<div class="hm-prog-head"><span class="hm-prog-n">02</span><h3>Biopatch</h3><span class="hm-prog-area">Environment</span><span aria-hidden="true" class="hm-prog-go">Discover <svg viewBox="0 0 14 14" width="12" height="12"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div>
+<div class="hm-prog-body"><div class="hm-prog-inner"><p>A wound patch made from seaweed that senses the load placed on it</p><div class="hm-prog-img"><img alt="Water hyacinth in flower" loading="lazy" src="assets/essays/hyacinth.jpg"/></div></div></div>
+</a>
+<a class="hm-prog" href="vitraya">
+<div class="hm-prog-head"><span class="hm-prog-n">03</span><h3>VITRAYA</h3><span class="hm-prog-area">Food &amp; Agriculture</span><span aria-hidden="true" class="hm-prog-go">Discover <svg viewBox="0 0 14 14" width="12" height="12"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div>
+<div class="hm-prog-body"><div class="hm-prog-inner"><p>A plant that makes its own light</p><div class="hm-prog-img"><img alt="VITRAYA, a purple autoluminescent flower" loading="lazy" src="assets/flower-purple.jpg"/></div></div></div>
+</a>
+<a class="hm-prog" href="lunar-cultivation">
+<div class="hm-prog-head"><span class="hm-prog-n">04</span><h3>Lunar Regolith Cultivation</h3><span class="hm-prog-area">Food &amp; Agriculture</span><span aria-hidden="true" class="hm-prog-go">Discover <svg viewBox="0 0 14 14" width="12" height="12"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div>
+<div class="hm-prog-body"><div class="hm-prog-inner"><p>Crops bred to root in the soil of the Moon</p><div class="hm-prog-img"><img alt="A bootprint in lunar soil from Apollo 11" loading="lazy" src="assets/essays/lunar-bootprint.jpg"/></div></div></div>
+</a>
+<a class="hm-prog" href="fedpsma">
+<div class="hm-prog-head"><span class="hm-prog-n">05</span><h3>FedPSMA</h3><span class="hm-prog-area">AI</span><span aria-hidden="true" class="hm-prog-go">Discover <svg viewBox="0 0 14 14" width="12" height="12"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div>
+<div class="hm-prog-body"><div class="hm-prog-inner"><p>AI for medical imaging, trained without moving patient data</p><div class="hm-prog-img"><img alt="PET/CT scans from the FedPSMA study" loading="lazy" src="assets/home/fedpsma.jpg"/></div></div></div>
 </a>
 </div>
 </section>
@@ -404,12 +446,16 @@
 </div>
 <div class="hm-feature bx-r">
 <div>
-<span class="hm-date">12/22/2026</span>
-<h3>대한민국 인재상 시상식…국무총리상에 서울과학고 김민재 군</h3>
-<p>Minjae Kim, co-founder and CTO of Asperitas, received the Prime Minister's Award at the 2026 Korea Talent Award.</p>
-<a class="hm-link" href="https://www.yna.co.kr/view/AKR20261221139000530" rel="noopener noreferrer" target="_blank"><span>Read More</span><svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+<span class="hm-date">01/02/2027 · Asperitas</span>
+<h3>Asperitas Ranked by Tracxn in Biodiversity Data and Synthetic Biology Platforms</h3>
+<p>Less than a year after incorporation, Asperitas appears in Tracxn's rankings of two sectors.</p>
+<a class="hm-link" href="news-tracxn-rankings-2026"><span>Read More</span><svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a>
 </div>
-<a aria-hidden="true" class="hm-feature-img" href="https://www.yna.co.kr/view/AKR20261221139000530" rel="noopener noreferrer" tabindex="-1" target="_blank"><img alt="" loading="lazy" src="assets/news/minjae.jpg"/></a>
+<a aria-label="Read: Asperitas ranked by Tracxn" class="hm-feature-img hm-rank" href="news-tracxn-rankings-2026">
+<span class="hm-rank-col"><span class="k">Biodiversity Specimen &amp; Genomic Data</span><span class="n"><b>20</b><i>/26</i></span><span class="bar"><span style="--w:26.9%"></span></span><span class="k">Nov 2026</span></span>
+<span class="hm-rank-col"><span class="k">Synthetic Biology Platforms</span><span class="n"><b>78</b><i>/86</i></span><span class="bar"><span style="--w:10.5%"></span></span><span class="k">Oct 2026</span></span>
+<span class="hm-rank-foot"><span>Tracxn sector rankings</span><span>Read the story ↗</span></span>
+</a>
 </div>
 </div>
 </section>
@@ -510,6 +556,41 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
     ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(ev => window.addEventListener(ev, play, { passive: true }));
     play();
+  })();
+</script>
+<script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    /* Cards: a round "Explore" cursor follows the pointer over the cards */
+    const grid = document.querySelector('.hm-cards'), cur = grid && grid.querySelector('.hm-cursor');
+    if (grid && cur && fine && !reduce) {
+      grid.classList.add('has-cursor');
+      let x = -200, y = -200, tx = x, ty = y, raf = 0;
+      const loop = () => { x += (tx - x) * 0.2; y += (ty - y) * 0.2; cur.style.setProperty('--x', x.toFixed(1) + 'px'); cur.style.setProperty('--y', y.toFixed(1) + 'px'); raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(loop) : 0; };
+      grid.querySelectorAll('.hm-card').forEach(c => {
+        c.addEventListener('pointerenter', e => { tx = x = e.clientX; ty = y = e.clientY; loop(); cur.classList.add('on'); });
+        c.addEventListener('pointerleave', () => cur.classList.remove('on'));
+        c.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+      });
+      window.addEventListener('scroll', () => cur.classList.remove('on'), { passive: true });
+    }
+    /* Programs: hover (or focus) opens a row; on touch the row nearest the middle of the screen opens */
+    const rows = Array.from(document.querySelectorAll('.hm-prog'));
+    const open = r => rows.forEach(x => x.classList.toggle('is-on', x === r));
+    rows.forEach(r => {
+      r.addEventListener('pointerenter', () => { if (fine) open(r); });
+      r.addEventListener('focus', () => open(r));
+      const img = r.querySelector('.hm-prog-img img');
+      if (fine && !reduce && img) {
+        r.addEventListener('pointermove', e => { const b = r.getBoundingClientRect(); img.style.setProperty('--px', (((e.clientX - b.left) / b.width) - 0.5) * -18 + 'px'); img.style.setProperty('--py', (((e.clientY - b.top) / b.height) - 0.5) * -10 + 'px'); });
+        r.addEventListener('pointerleave', () => { img.style.setProperty('--px', '0px'); img.style.setProperty('--py', '0px'); });
+      }
+    });
+    if (!fine && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) open(e.target); }), { rootMargin: '-45% 0px -45% 0px' });
+      rows.forEach(r => io.observe(r));
+    }
   })();
 </script>
 </body>

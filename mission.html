@@ -19,6 +19,7 @@
 <meta content="https://www.asperitas.bio/assets/essays/coral.jpg" name="twitter:image"/>
 <link href="css/style.css" rel="stylesheet"/>
 <link href="css/essay.css" rel="stylesheet"/>
+<link href="css/domain.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <script src="js/analytics.js"></script>
 </head>
@@ -38,18 +39,18 @@
 <li class="nav-item-dropdown vertical-item">
 <a class="nav-link" href="technology-ai">AI</a>
 <div class="vertical-panel">
-<div class="container vertical-panel-inner vertical-panel-inner-2col">
+<div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
 <span class="company-panel-heading scramble-text">AI</span>
 <p class="company-panel-desc">AI that reads biological data and research papers to find what is worth building.</p>
 </div>
-<div class="vertical-panel-col vertical-products-col static-visible">
+<div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
-<ul class="vertical-products-list">
-<li><a href="technology-ai#labeling"><span class="scramble-text">Context Labeling</span></a></li>
-<li><a href="technology-ai#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
-<li><a href="technology-ai#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
-<li><a href="technology-ai#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+<ul class="vertical-tech-list">
+<li><a href="context-labeling">Context Labeling</a></li>
+<li><a href="reasoning-intelligence">Reasoning Intelligence</a></li>
+<li><a href="evidence-engine">Evidence Engine</a></li>
+<li><a href="fedpsma">FedPSMA</a></li>
 </ul>
 </div>
 </div>
@@ -66,7 +67,7 @@
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li><a href="research-therapeutics#analgesics">Non-opioid Pain Relief</a></li>
+<li><a href="pain-relief">Non-opioid Pain Relief</a></li>
 </ul>
 </div>
 </div>
@@ -100,8 +101,8 @@
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li><a href="research-food-agriculture#vitraya">Autoluminescent Plant</a></li>
-<li><a href="research-food-agriculture#lunar">Lunar Regolith Cultivation</a></li>
+<li><a href="vitraya">Autoluminescent Plant</a></li>
+<li><a href="lunar-cultivation">Lunar Regolith Cultivation</a></li>
 </ul>
 </div>
 </div>
@@ -155,18 +156,23 @@
 <main class="es-main">
 
 <!-- 00 Cover -->
-<section class="es-cover is-dark" data-side="Mission|00">
-<div class="es-cover-art" aria-hidden="true"><canvas id="cover-field" data-named='["E. coli","Yeast","Thale cress","Fruit fly","Nematode","Zebrafish","Mouse"]'></canvas></div>
-<div class="es-pt es-r">00/<br/>04</div>
-<div class="es-cover-side">
-<div>
-<span class="es-mono es-r" style="display:block">Our mission</span>
-<p class="es-r">Every dot is a species. The gold ones are the few that biotechnology actually works with.</p>
-<p class="es-r">We are here for the rest.</p>
-</div>
+<section class="mi-cover" data-side="Mission|00">
+<div aria-hidden="true" class="mi-cover-bg"><img alt="" src="assets/essays/amazon.jpg"/></div>
+<div class="mi-cover-in">
+<span class="mi-kicker">Our mission</span>
+<h1 class="es-lines mi-title"><span class="es-line"><span>Unlocking biodiversity</span></span><span class="es-line"><span>for biotechnology.</span></span></h1>
+<div class="mi-cover-side">
+<p>Biotechnology runs on a handful of species. Nature has millions more, and almost none of them have been read.</p>
+<p>We are here for the rest.</p>
 <a aria-label="Start" class="es-arrow-link" href="#pt1"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
 </div>
-<h1 class="es-lines" style="font-size:clamp(48px,6.6vw,104px)"><span class="es-line"><span>Unlocking</span></span><span class="es-line"><span>Biodiversity</span></span><span class="es-line"><span>for Biotechnology.</span></span></h1>
+</div>
+<div class="mi-strip">
+<span class="mi-strip-k">Studied in depth</span>
+<div class="mi-strip-orgs"><span class="mi-org">E. coli</span><span class="mi-org">Yeast</span><span class="mi-org">Thale cress</span><span class="mi-org">Fruit fly</span><span class="mi-org">Nematode</span><span class="mi-org">Zebrafish</span><span class="mi-org">Mouse</span></div>
+<span class="mi-strip-k">Everything else</span>
+<div aria-hidden="true" class="mi-strip-rest"><span></span></div>
+</div>
 </section>
 
 <!-- 01 -->
@@ -306,12 +312,6 @@
 </section>
 
 
-<a class="es-next es-next--plain" href="newsroom">
-<span class="es-pt">Next</span>
-<span class="es-next-title">Newsroom →</span>
-<span class="es-next-links"><span class="es-more"><span>Latest news and insights</span></span></span>
-<span aria-hidden="true" class="es-next-arrow"><svg fill="none" viewBox="0 0 64 64"><path d="M8 32h46M36 14l18 18-18 18" stroke="currentColor" stroke-width="2"/></svg></span>
-</a>
 
 </main>
 
@@ -362,5 +362,6 @@
 </footer>
 <script src="js/main.js"></script>
 <script src="js/essay.js"></script>
+<script src="js/domain.js"></script>
 </body>
 </html>

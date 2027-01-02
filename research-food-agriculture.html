@@ -19,10 +19,11 @@
 <meta content="https://www.asperitas.bio/assets/flower-purple.jpg" name="twitter:image"/>
 <link href="css/style.css" rel="stylesheet"/>
 <link href="css/essay.css" rel="stylesheet"/>
+<link href="css/domain.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <script src="js/analytics.js"></script>
 </head>
-<body class="es-page rs-page">
+<body class="es-page dm-page page-dark-header">
 <header class="header">
 <div class="container header-container">
 <a class="logo-link" href="/">
@@ -38,18 +39,18 @@
 <li class="nav-item-dropdown vertical-item">
 <a class="nav-link" href="technology-ai">AI</a>
 <div class="vertical-panel">
-<div class="container vertical-panel-inner vertical-panel-inner-2col">
+<div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
 <span class="company-panel-heading scramble-text">AI</span>
 <p class="company-panel-desc">AI that reads biological data and research papers to find what is worth building.</p>
 </div>
-<div class="vertical-panel-col vertical-products-col static-visible">
+<div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
-<ul class="vertical-products-list">
-<li><a href="technology-ai#labeling"><span class="scramble-text">Context Labeling</span></a></li>
-<li><a href="technology-ai#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
-<li><a href="technology-ai#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
-<li><a href="technology-ai#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+<ul class="vertical-tech-list">
+<li><a href="context-labeling">Context Labeling</a></li>
+<li><a href="reasoning-intelligence">Reasoning Intelligence</a></li>
+<li><a href="evidence-engine">Evidence Engine</a></li>
+<li><a href="fedpsma">FedPSMA</a></li>
 </ul>
 </div>
 </div>
@@ -66,7 +67,7 @@
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li><a href="research-therapeutics#analgesics">Non-opioid Pain Relief</a></li>
+<li><a href="pain-relief">Non-opioid Pain Relief</a></li>
 </ul>
 </div>
 </div>
@@ -100,8 +101,8 @@
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li><a href="research-food-agriculture#vitraya">Autoluminescent Plant</a></li>
-<li><a href="research-food-agriculture#lunar">Lunar Regolith Cultivation</a></li>
+<li><a href="vitraya">Autoluminescent Plant</a></li>
+<li><a href="lunar-cultivation">Lunar Regolith Cultivation</a></li>
 </ul>
 </div>
 </div>
@@ -150,72 +151,64 @@
 </div>
 </header>
 <div aria-hidden="true" class="es-progress"></div>
+<div aria-hidden="true" class="es-side"></div>
 <button aria-label="Pause animations" aria-pressed="false" class="es-pause" type="button"><svg aria-hidden="true" class="i-pause" fill="none" viewBox="0 0 12 12"><path d="M3.5 1.5v9M8.5 1.5v9" stroke="currentColor" stroke-width="1.6"/></svg><svg aria-hidden="true" class="i-play" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
-<main class="rs-main">
-<section class="rs-hero">
-<p class="rs-kicker es-r">Food &amp; Agriculture</p>
-<h1 class="rs-title es-lines"><span class="es-line"><span>Plants with</span></span><span class="es-line"><span>new abilities</span></span></h1>
-<div class="rs-hero-row">
-<p class="rs-tag es-r">[ Research · Food &amp; Agriculture ]</p>
-<div class="rs-hero-desc es-r"><p>Plants that grow in harsh places, and plants with new traits such as their own light. Each trait starts in an organism that already has it.</p><ul class="rs-anchors"><li><a href="#vitraya">Autoluminescent Plant</a></li><li><a href="#lunar">Lunar Regolith Cultivation</a></li></ul></div>
-<a aria-label="Scroll down" class="rs-down" href="#rs-film"><svg aria-hidden="true" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+<main class="dm-main">
+<section class="dm-hero">
+<h1 class="dm-title es-lines"><span class="es-line"><span>Food &amp; Agriculture</span></span></h1>
+<div class="dm-hero-row">
+<p class="dm-tag pe-i">[FOOD &amp; AGRICULTURE]</p>
+<p class="dm-desc pe-i">A mushroom that glows already knows how to make light. Microbes that survive radiation already know how to repair their DNA. We move those instructions into plants instead of inventing them from scratch.</p>
+<a aria-label="Scroll down" class="dm-down pe-i" href="#dm-film"><svg aria-hidden="true" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
 </div>
 </section>
-
-<section class="rs-film" id="rs-film">
-<div class="rs-film-box">
-<video autoplay loop muted playsinline poster="assets/video/food-clover.jpg" preload="metadata"><source src="assets/video/food-clover.webm" type="video/webm"/></video>
-<button aria-label="Pause video" class="rs-vbtn" type="button"><span class="i-pause"></span></button>
-<p class="rs-film-cap">Oxalis leaves opening and closing, time-lapse</p>
-</div>
+<section class="dm-film" id="dm-film"><div class="dm-film-box"><video autoplay loop muted playsinline poster="assets/video/food-clover.jpg" preload="metadata"><source src="assets/video/food-clover.webm" type="video/webm"/></video><button aria-label="Pause video" class="dm-vbtn" type="button"><span class="i-pause"></span></button><p class="dm-film-cap">Oxalis leaves opening and closing, time-lapse</p></div></section>
+<section class="dm-cap">
+<h2 class="dm-h2 es-r">Approach</h2>
+<div aria-label="Approach" class="dm-tabs es-r" role="tablist"><button aria-selected="true" class="dm-tab on" data-i="0" role="tab" type="button">Find the trait<i></i></button><button aria-selected="false" class="dm-tab" data-i="1" role="tab" type="button">Read the pathway<i></i></button><button aria-selected="false" class="dm-tab" data-i="2" role="tab" type="button">Build the circuit<i></i></button><button aria-selected="false" class="dm-tab" data-i="3" role="tab" type="button">Grow and test<i></i></button></div>
+<div class="dm-panel es-r"><div class="dm-slide on" data-i="0">
+<p class="dm-slide-n">01 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">Find the trait</p><p class="dm-slide-p">Start with an organism that already has the ability we want: light from a fungus, stress tolerance from an extremophile.</p></div>
+<figure class="dm-slide-img"><img alt="Bioluminescent mushrooms, Mycena" loading="lazy" src="assets/essays/mycena.jpg"/></figure>
+</div><div class="dm-slide" data-i="1">
+<p class="dm-slide-n">02 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">Read the pathway</p><p class="dm-slide-p">Work out which genes and enzymes produce the trait, and what the plant already makes that the pathway can use.</p></div>
+<figure class="dm-slide-img"><img alt="Glowing fungus in the dark" loading="lazy" src="assets/essays/fungus-glow.jpg"/></figure>
+</div><div class="dm-slide" data-i="2">
+<p class="dm-slide-n">03 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">Build the circuit</p><p class="dm-slide-p">Write those genes into the plant as a synthetic genetic circuit, tuned so the plant stays healthy.</p></div>
+<figure class="dm-slide-img"><img alt="Seeds stored in a seed bank" loading="lazy" src="assets/essays/seedbank.jpg"/></figure>
+</div><div class="dm-slide" data-i="3">
+<p class="dm-slide-n">04 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">Grow and test</p><p class="dm-slide-p">Grow the new lines and measure the trait, then feed what we learn into the next design.</p></div>
+<figure class="dm-slide-img"><img alt="A Petri dish in a laboratory" loading="lazy" src="assets/essays/petri.jpg"/></figure>
+</div></div>
 </section>
-
-<section class="rs-why">
-<div class="rs-why-grid">
-<h2 class="rs-h2 es-lines"><span class="es-line"><span>Why start with nature</span></span></h2>
-<div class="rs-why-txt es-r"><p>A mushroom that glows already knows how to make light from a molecule every plant has. Microbes that survive radiation already know how to repair their DNA.</p><p>We move those instructions into plants, instead of inventing them from scratch.</p></div>
-</div>
-<figure class="rs-flow es-r" data-rs-flow="">
-<p class="rs-flow-h">How a trait moves into a plant</p>
-<ol style="--n:4"><li><span class="n">01</span><span class="t">Organism with the trait</span></li><li><span class="n">02</span><span class="t">Pathway genes</span></li><li><span class="n">03</span><span class="t">Plant genome</span></li><li><span class="n">04</span><span class="t">New plant</span></li></ol>
-<span aria-hidden="true" class="rs-flow-line"><i></i></span>
-</figure>
-<figure class="rs-gfx es-r">
-<canvas aria-hidden="true" data-rs-gfx="glow"></canvas>
-<figcaption><span>A plant that makes its own light</span><span>Move over the leaves to brighten them</span></figcaption>
-</figure>
-</section>
-
-<section class="rs-products" aria-label="Research">
-<article class="rs-prod" id="vitraya" data-rs="0">
-<figure class="rs-prod-img es-r"><img alt="VITRAYA, an autoluminescent plant glowing in the dark" loading="lazy" src="assets/flower-purple.jpg"/></figure>
-<div class="rs-prod-meta">
-<div class="rs-prod-l es-r"><p class="rs-code">[01]</p></div>
-<div class="rs-prod-r es-r"><h2>Autoluminescent Plant</h2><p>VITRAYA is a plant that glows on its own, all the time, using light-making genes found in nature. No chemicals or batteries needed. We are also learning how to choose the colour of the light rather than accept it.</p></div>
-</div>
-</article>
-<article class="rs-prod" id="lunar" data-rs="1">
-<figure class="rs-prod-img es-r"><img alt="Plants grown in the Veggie system aboard the International Space Station" loading="lazy" src="assets/essays/rs-veggie.jpg"/></figure>
-<div class="rs-prod-meta">
-<div class="rs-prod-l es-r"><p class="rs-code">[02]</p></div>
-<div class="rs-prod-r es-r"><h2>Lunar Regolith Cultivation</h2><p>Tougher plants that can grow under low gravity and high radiation, using genes from organisms that survive in the harshest places on Earth.</p></div>
-</div>
-</article>
-</section>
-
-<nav aria-label="Research on this page" class="rs-pill"><a data-rs="0" href="#vitraya">Autoluminescent Plant</a><a data-rs="1" href="#lunar">Lunar Regolith Cultivation</a></nav>
-
-<section class="rs-brief">
-<a class="rs-brief-row es-r" href="assets/docs/asperitas-food-agriculture.pdf" rel="noopener" target="_blank"><span class="rs-tag">Technical brief</span><b>Food &amp; Agriculture at Asperitas</b><span class="rs-pdf">PDF ↗</span></a>
-</section>
-
-<a class="es-next" href="mission">
-<span class="es-pt">Next</span>
-<span class="es-next-title">Mission →</span>
-<span class="es-next-links"><span class="es-more"><span>Why biodiversity, and why now</span></span></span>
-<span class="es-next-img"><img alt="" loading="lazy" src="assets/essays/coral.jpg"/></span>
+<section class="dm-state"><h2 class="es-lines"><span class="es-line"><span>Plants with</span></span><span class="es-line"><span>new abilities</span></span></h2></section>
+<section class="dm-progs-sec">
+<h2 class="dm-h2 es-r">Research</h2>
+<div class="dm-progs n2"><a class="dm-prog es-r" href="vitraya">
+<div class="dm-prog-head"><h3>Autoluminescent Plant</h3><span class="dm-prog-sub">VITRAYA</span></div>
+<div class="dm-prog-media"><img alt="VITRAYA, a purple autoluminescent flower" loading="lazy" src="assets/flower-purple.jpg"/></div>
+<dl class="dm-specs"><div><dt>Trait</dt><dd>Continuous visible light</dd></div><div><dt>Source</dt><dd>Fungal bioluminescence pathway</dd></div><div><dt>Approach</dt><dd>Synthetic genetic circuit in planta, computational enzyme tuning</dd></div><div><dt>Shown at</dt><dd>SEED 2026 (AIChE), SynBioBeta 2026</dd></div></dl>
+<span class="dm-discover"><span>Discover</span><svg aria-hidden="true" fill="none" viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg></span>
 </a>
-
+<a class="dm-prog es-r" href="lunar-cultivation">
+<div class="dm-prog-head"><h3>Lunar Regolith Cultivation</h3></div>
+<div class="dm-prog-media"><img alt="Plants grown in the Veggie system aboard the International Space Station" loading="lazy" src="assets/essays/rs-veggie.jpg"/></div>
+<dl class="dm-specs"><div><dt>Trait</dt><dd>Growth under low gravity and high radiation</dd></div><div><dt>Source</dt><dd>Genes from extremophile organisms</dd></div><div><dt>Approach</dt><dd>Stress-tolerance circuits in plants</dd></div><div><dt>Goal</dt><dd>Crops for lunar soil</dd></div></dl>
+<span class="dm-discover"><span>Discover</span><svg aria-hidden="true" fill="none" viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg></span>
+</a></div>
+</section>
+<section class="dm-acc-sec">
+<h2 class="dm-h2 es-r">Work with us</h2>
+<div class="dm-acc es-r"><div class="dm-acc-row"><button aria-expanded="false" class="dm-acc-btn" type="button"><span aria-hidden="true" class="dm-plus"></span><span class="dm-acc-t">Research collaborations</span></button>
+<div class="dm-acc-body"><div><p>We work with plant scientists, space agriculture groups and designers. Write to us with the question you want to answer.</p><a class="dm-acc-link" href="mailto:business@asperitas.bio">business@asperitas.bio <svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a></div></div></div>
+<div class="dm-acc-row"><button aria-expanded="false" class="dm-acc-btn" type="button"><span aria-hidden="true" class="dm-plus"></span><span class="dm-acc-t">Why start with nature</span></button>
+<div class="dm-acc-body"><div><p>Evolution has already solved many of the problems we want plants to handle. Borrowing a working pathway is faster and safer than designing one from nothing.</p></div></div></div>
+<div class="dm-acc-row"><button aria-expanded="false" class="dm-acc-btn" type="button"><span aria-hidden="true" class="dm-plus"></span><span class="dm-acc-t">Species for research</span></button>
+<div class="dm-acc-body"><div><p>Fungi, plants and microbes from our collection can be requested for research.</p><a class="dm-acc-link" href="technology-biodiversity#request">Request a species <svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a></div></div></div></div>
+</section>
 </main>
 
 <footer class="footer">
@@ -265,5 +258,6 @@
 </footer>
 <script src="js/main.js"></script>
 <script src="js/essay.js"></script>
+<script src="js/domain.js"></script>
 </body>
 </html>

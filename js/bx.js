@@ -58,6 +58,8 @@
     if (e.persisted) document.body.classList.add('page-transition-hidden', 'bx-ready');
   });
 
+  const escHTML = c => c.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
   /* ---------- Letters + fit ---------- */
   function splitLetters() {
     let delay = 0.25;
@@ -65,7 +67,7 @@
       const text = el.textContent.trim();
       if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', text);
       el.innerHTML = text.split('').map(c => {
-        const html = c === ' ' ? '&nbsp;' : c;
+        const html = c === ' ' ? '&nbsp;' : escHTML(c);
         const out = `<span class="ch" aria-hidden="true"><span style="transition-delay:${delay.toFixed(3)}s">${html}</span></span>`;
         delay += 0.045;
         return out;
@@ -190,7 +192,7 @@
     if (reduceMotion) return;
     scrubs = $$('.bx-scrub');
     scrubs.forEach(el => {
-      el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+      el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${escHTML(w)}</span>`).join(' ');
       el._w = $$('.w', el);
     });
   }

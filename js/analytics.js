@@ -3,7 +3,7 @@
  *
  * Microsoft Clarity (heatmaps of where people click and scroll, and where they
  * leave) loads only after the visitor accepts analytics cookies. Every first
- * visit gets a bar along the bottom of the page (Accept / Decline / Settings);
+ * visit gets a small specimen-label card bottom left (Accept / Decline / Settings);
  * the choice is kept in localStorage for a year.
  * Anything with [data-cookie-settings] (footer, privacy policy) reopens it.
  *
@@ -45,55 +45,64 @@
     if (loaded && typeof window.clarity === 'function') window.clarity('consent', false);
   }
 
+  var F = 'Helvetica,Arial,sans-serif', M = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
   var CSS = '' +
-    '.ck{position:fixed;left:0;right:0;bottom:0;z-index:99990;background:#0b0d0c;color:#fff;' +
-    'border-top:1px solid rgba(255,255,255,.14);font-family:Helvetica,Arial,sans-serif;' +
-    'transform:translateY(100%);transition:transform .8s cubic-bezier(.19,1,.22,1);}' +
-    '.ck.on{transform:none;}' +
-    '.ck::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:#f4b942;' +
-    'transform-origin:0 50%;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.19,1,.22,1) .2s;}' +
-    '.ck.on::before{transform:scaleX(1);}' +
-    '.ck-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;padding:28px 32px 30px;}' +
-    '.ck-k{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#f4b942;}' +
-    '.ck-k i{width:8px;height:8px;border-radius:50%;background:#f4b942;}' +
-    '.ck h2{margin:12px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:#fff;}' +
-    '.ck p{margin:8px 0 0;max-width:640px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.7);}' +
-    '.ck p a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4);}' +
-    '.ck p a:hover{text-decoration-color:#f4b942;}' +
-    '.ck-row{display:flex;gap:8px;align-items:center;}' +
-    '.ck-row button{height:44px;padding:0 22px;border-radius:0;font:500 13px/1 Helvetica,Arial,sans-serif;letter-spacing:.04em;' +
+    '.ck{position:fixed;left:24px;bottom:24px;z-index:99990;width:min(440px,calc(100vw - 48px));background:#f1f0ea;color:#010101;' +
+    'border:1px solid #010101;box-shadow:0 24px 60px rgba(0,0,0,.28);font-family:' + F + ';' +
+    'opacity:0;transform:translateY(40px) rotate(-1.5deg);transform-origin:0 100%;' +
+    'transition:opacity .6s ease,transform .9s cubic-bezier(.19,1,.22,1);}' +
+    '.ck.on{opacity:1;transform:none;}' +
+    '.ck-top{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid #010101;' +
+    'font:500 10px/1.2 ' + M + ';letter-spacing:.08em;text-transform:uppercase;}' +
+    '.ck-top b{font-weight:500;color:#8a6a1c;}' +
+    '.ck-body{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:18px 14px 16px;}' +
+    '.ck-fern{width:64px;height:96px;}' +
+    '.ck-fern path{fill:none;stroke:#010101;stroke-width:1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;' +
+    'transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1);}' +
+    '.ck.on .ck-fern path{stroke-dashoffset:0;}' +
+    '.ck-fern path:nth-child(n+2){transition-delay:.35s;}' +
+    '.ck-fern path:nth-child(n+6){transition-delay:.6s;}' +
+    '.ck h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:#010101;}' +
+    '.ck p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:rgba(1,1,1,.72);}' +
+    '.ck p a{color:#010101;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(1,1,1,.35);}' +
+    '.ck p a:hover{text-decoration-color:#010101;}' +
+    '.ck-data{margin:0 14px;border-top:1px solid #010101;}' +
+    '.ck-data div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px dashed rgba(1,1,1,.35);font-size:12.5px;}' +
+    '.ck-data dt{font:500 10px/1.6 ' + M + ';letter-spacing:.06em;text-transform:uppercase;color:rgba(1,1,1,.6);}' +
+    '.ck-data dd{margin:0;}' +
+    '.ck-row{display:flex;gap:8px;align-items:center;padding:14px;}' +
+    '.ck-row button,.ck-save button{height:40px;padding:0 18px;border-radius:0;font:600 12px/1 ' + F + ';letter-spacing:.06em;' +
     'text-transform:uppercase;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease;}' +
-    '.ck-set{background:none;border:0;color:rgba(255,255,255,.7);padding:0 14px!important;}' +
-    '.ck-set:hover{color:#fff;}' +
+    '.ck-set{margin-right:auto;background:none;border:0;color:#010101;padding:0 2px!important;}' +
     '.ck-set span{display:inline-block;margin-left:8px;transition:transform .4s cubic-bezier(.19,1,.22,1);}' +
     '.ck.open .ck-set span{transform:rotate(45deg);}' +
-    '.ck-no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);}' +
-    '.ck-no:hover{border-color:#fff;}' +
-    '.ck-yes{background:#fff;color:#0b0d0c;border:1px solid #fff;}' +
-    '.ck-yes:hover{background:#f4b942;border-color:#f4b942;}' +
+    '.ck-no{background:transparent;color:#010101;border:1px solid #010101;}' +
+    '.ck-no:hover{background:#010101;color:#f1f0ea;}' +
+    '.ck-yes{background:#010101;color:#f1f0ea;border:1px solid #010101;}' +
+    '.ck-yes:hover{background:#f4b942;border-color:#f4b942;color:#010101;}' +
     '.ck-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.19,1,.22,1);}' +
     '.ck.open .ck-panel{grid-template-rows:1fr;}' +
     '.ck-panel>div{overflow:hidden;}' +
-    '.ck-opts{margin:0 32px;border-top:1px solid rgba(255,255,255,.14);}' +
-    '.ck-opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1);}' +
-    '.ck-opt b{display:block;font-size:15px;font-weight:500;}' +
-    '.ck-opt span{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.6);}' +
-    '.ck-always{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);}' +
-    '.ck-tg{position:relative;width:46px;height:26px;border:1px solid rgba(255,255,255,.4);background:none;cursor:pointer;padding:0;}' +
-    '.ck-tg i{position:absolute;left:3px;top:3px;width:18px;height:18px;background:rgba(255,255,255,.6);transition:transform .35s cubic-bezier(.19,1,.22,1),background .25s ease;}' +
-    '.ck-tg[aria-checked="true"]{border-color:#f4b942;}' +
+    '.ck-opts{margin:0 14px;border-top:1px solid #010101;}' +
+    '.ck-opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px dashed rgba(1,1,1,.35);}' +
+    '.ck-opt b{display:block;font-size:13.5px;font-weight:600;}' +
+    '.ck-opt span{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:rgba(1,1,1,.65);}' +
+    '.ck-always{font:500 10px/1 ' + M + ';letter-spacing:.06em;text-transform:uppercase;color:rgba(1,1,1,.6);}' +
+    '.ck-tg{position:relative;width:44px;height:24px;border:1px solid #010101;background:none;cursor:pointer;padding:0;}' +
+    '.ck-tg i{position:absolute;left:3px;top:3px;width:16px;height:16px;background:rgba(1,1,1,.35);transition:transform .35s cubic-bezier(.19,1,.22,1),background .25s ease;}' +
+    '.ck-tg[aria-checked="true"]{background:#010101;}' +
     '.ck-tg[aria-checked="true"] i{transform:translateX(20px);background:#f4b942;}' +
-    '.ck-save{display:flex;justify-content:flex-end;padding:18px 0 26px;}' +
-    '.ck-save button{height:44px;padding:0 22px;border:1px solid #fff;background:#fff;color:#0b0d0c;font:500 13px/1 Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;}' +
-    '.ck-save button:hover{background:#f4b942;border-color:#f4b942;}' +
-    '.ck button:focus-visible{outline:2px solid #f4b942;outline-offset:2px;}' +
+    '.ck-save{display:flex;justify-content:flex-end;padding:12px 0 14px;}' +
+    '.ck-save button{border:1px solid #010101;background:#010101;color:#f1f0ea;}' +
+    '.ck-save button:hover{background:#f4b942;border-color:#f4b942;color:#010101;}' +
+    '.ck button:focus-visible,.ck a:focus-visible{outline:2px solid #f4b942;outline-offset:2px;}' +
     'button[data-cookie-settings]{background:none;border:0;padding:0;cursor:pointer;font:inherit;}' +
     '.footer-legal-links button[data-cookie-settings]{font-size:13px;line-height:inherit;color:rgba(255,255,255,.55);transition:color .2s ease;}' +
     '.footer-legal-links button[data-cookie-settings]:hover{color:#fff;}' +
-    '@media (max-width:768px){.ck-in{grid-template-columns:1fr;padding:22px 20px 20px;gap:18px}.ck h2{font-size:19px}' +
-    '.ck-row{flex-wrap:wrap}.ck-row .ck-no,.ck-row .ck-yes{flex:1}.ck-set{order:3;width:100%;text-align:left;padding:0!important;height:36px!important}' +
-    '.ck-opts{margin:0 20px}}' +
-    '@media (prefers-reduced-motion:reduce){.ck,.ck::before,.ck-panel{transition:none}}';
+    '@media (max-width:560px){.ck{left:12px;bottom:12px;width:calc(100vw - 24px)}.ck-body{grid-template-columns:44px 1fr;gap:12px}.ck-fern{width:44px;height:70px}' +
+    '.ck h2{font-size:18px}.ck-data div{grid-template-columns:84px 1fr}.ck-row{flex-wrap:wrap}.ck-row .ck-no,.ck-row .ck-yes{flex:1}' +
+    '.ck-set{order:3;width:100%;text-align:left;height:32px!important}}' +
+    '@media (prefers-reduced-motion:reduce){.ck,.ck-panel,.ck-fern path{transition:none}.ck-fern path{stroke-dashoffset:0}}';
 
   var el = null;
   function close() {
@@ -125,23 +134,25 @@
     el.setAttribute('aria-live', 'polite');
     el.setAttribute('aria-label', 'Cookie consent');
     el.innerHTML =
-      '<div class="ck-in"><div>' +
-      '<span class="ck-k"><i></i>Cookies</span>' +
-      '<h2>Help us improve this site</h2>' +
-      '<p>We would like to use analytics cookies to see which pages people read and where they leave. ' +
-      'They are never used for advertising, and you can change your mind at any time. ' +
+      '<div class="ck-top"><span>Asperitas collection</span><b>Cookies &middot; No. 001</b></div>' +
+      '<div class="ck-body"><svg aria-hidden="true" class="ck-fern" viewBox="0 0 64 96"><path pathLength="1" d="M32 94C32 70 31 40 34 6"/><path pathLength="1" d="M32 78C24 74 16 74 8 70"/><path pathLength="1" d="M32 78C40 74 48 73 56 68"/><path pathLength="1" d="M32 62C25 58 18 57 11 52"/><path pathLength="1" d="M32 62C39 57 46 55 53 50"/><path pathLength="1" d="M33 46C27 42 21 40 16 35"/><path pathLength="1" d="M33 46C39 41 44 38 49 33"/><path pathLength="1" d="M33 30C29 27 25 24 22 20"/><path pathLength="1" d="M33 30C37 26 41 23 44 18"/></svg><div>' +
+      '<h2>A note on cookies</h2>' +
+      '<p>With your permission we use analytics cookies to see which pages people read and where they leave, so we can improve the site. ' +
       '<a href="privacy-policy#cookies">Privacy Policy</a></p>' +
-      '</div><div class="ck-row">' +
-      '<button aria-expanded="false" class="ck-set" type="button">Settings<span aria-hidden="true">+</span></button>' +
-      '<button class="ck-no" type="button">Decline</button>' +
-      '<button class="ck-yes" type="button">Accept all</button>' +
       '</div></div>' +
+      '<dl class="ck-data"><div><dt>Type</dt><dd>Analytics (Microsoft Clarity)</dd></div>' +
+      '<div><dt>Purpose</dt><dd>Improving this site</dd></div><div><dt>Advertising</dt><dd>Never</dd></div></dl>' +
       '<div class="ck-panel"><div><div class="ck-opts">' +
-      '<div class="ck-opt"><div><b>Strictly necessary</b><span>Remembers your cookie choice. The site cannot work without it.</span></div><span class="ck-always">Always on</span></div>' +
-      '<div class="ck-opt"><div><b>Analytics</b><span>Microsoft Clarity: anonymous heatmaps of clicks and scrolling, used only to improve the site.</span></div>' +
+      '<div class="ck-opt"><div><b>Strictly necessary</b><span>Remembers your cookie choice.</span></div><span class="ck-always">Always on</span></div>' +
+      '<div class="ck-opt"><div><b>Analytics</b><span>Anonymous heatmaps of clicks and scrolling.</span></div>' +
       '<button aria-checked="' + analytics + '" aria-label="Analytics cookies" class="ck-tg" role="switch" type="button"><i></i></button></div>' +
       '<div class="ck-save"><button type="button">Save choices</button></div>' +
-      '</div></div></div>';
+      '</div></div></div>' +
+      '<div class="ck-row">' +
+      '<button aria-expanded="false" class="ck-set" type="button">Settings<span aria-hidden="true">+</span></button>' +
+      '<button class="ck-no" type="button">Decline</button>' +
+      '<button class="ck-yes" type="button">Accept</button>' +
+      '</div>';
     var tg = el.querySelector('.ck-tg'), set = el.querySelector('.ck-set');
     set.addEventListener('click', function () {
       var o = el.classList.toggle('open');

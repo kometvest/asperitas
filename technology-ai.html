@@ -4,25 +4,26 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>AI | Asperitas Inc.</title>
-<meta content="Asperitas AI research and development: biological context labeling, general reasoning intelligence, a scientific evidence engine, and FedPSMA." name="description"/>
+<meta content="Asperitas AI: biological context labeling, reasoning intelligence, a scientific evidence engine, and FedPSMA federated learning for medical imaging." name="description"/>
 <link href="https://www.asperitas.bio/technology-ai" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Asperitas" property="og:site_name"/>
 <meta content="AI | Asperitas Inc." property="og:title"/>
-<meta content="Asperitas AI research and development: biological context labeling, general reasoning intelligence, a scientific evidence engine, and FedPSMA." property="og:description"/>
+<meta content="Asperitas AI: biological context labeling, reasoning intelligence, a scientific evidence engine, and FedPSMA federated learning for medical imaging." property="og:description"/>
 <meta content="https://www.asperitas.bio/technology-ai" property="og:url"/>
 <meta content="https://www.asperitas.bio/assets/essays/bgi.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@asperitasbio" name="twitter:site"/>
 <meta content="AI | Asperitas Inc." name="twitter:title"/>
-<meta content="Asperitas AI research and development: biological context labeling, general reasoning intelligence, a scientific evidence engine, and FedPSMA." name="twitter:description"/>
+<meta content="Asperitas AI: biological context labeling, reasoning intelligence, a scientific evidence engine, and FedPSMA federated learning for medical imaging." name="twitter:description"/>
 <meta content="https://www.asperitas.bio/assets/essays/bgi.jpg" name="twitter:image"/>
 <link href="css/style.css" rel="stylesheet"/>
 <link href="css/essay.css" rel="stylesheet"/>
+<link href="css/domain.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <script src="js/analytics.js"></script>
 </head>
-<body class="es-page page-dark-header">
+<body class="es-page dm-page page-dark-header">
 <header class="header">
 <div class="container header-container">
 <a class="logo-link" href="/">
@@ -38,18 +39,18 @@
 <li class="nav-item-dropdown vertical-item">
 <a class="nav-link" href="technology-ai">AI</a>
 <div class="vertical-panel">
-<div class="container vertical-panel-inner vertical-panel-inner-2col">
+<div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
 <span class="company-panel-heading scramble-text">AI</span>
 <p class="company-panel-desc">AI that reads biological data and research papers to find what is worth building.</p>
 </div>
-<div class="vertical-panel-col vertical-products-col static-visible">
+<div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
-<ul class="vertical-products-list">
-<li><a href="technology-ai#labeling"><span class="scramble-text">Context Labeling</span></a></li>
-<li><a href="technology-ai#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
-<li><a href="technology-ai#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
-<li><a href="technology-ai#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+<ul class="vertical-tech-list">
+<li><a href="context-labeling">Context Labeling</a></li>
+<li><a href="reasoning-intelligence">Reasoning Intelligence</a></li>
+<li><a href="evidence-engine">Evidence Engine</a></li>
+<li><a href="fedpsma">FedPSMA</a></li>
 </ul>
 </div>
 </div>
@@ -66,7 +67,7 @@
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li><a href="research-therapeutics#analgesics">Non-opioid Pain Relief</a></li>
+<li><a href="pain-relief">Non-opioid Pain Relief</a></li>
 </ul>
 </div>
 </div>
@@ -100,8 +101,8 @@
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li><a href="research-food-agriculture#vitraya">Autoluminescent Plant</a></li>
-<li><a href="research-food-agriculture#lunar">Lunar Regolith Cultivation</a></li>
+<li><a href="vitraya">Autoluminescent Plant</a></li>
+<li><a href="lunar-cultivation">Lunar Regolith Cultivation</a></li>
 </ul>
 </div>
 </div>
@@ -152,260 +153,74 @@
 <div aria-hidden="true" class="es-progress"></div>
 <div aria-hidden="true" class="es-side"></div>
 <button aria-label="Pause animations" aria-pressed="false" class="es-pause" type="button"><svg aria-hidden="true" class="i-pause" fill="none" viewBox="0 0 12 12"><path d="M3.5 1.5v9M8.5 1.5v9" stroke="currentColor" stroke-width="1.6"/></svg><svg aria-hidden="true" class="i-play" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
-<main class="es-main">
-
-<!-- Cover -->
-<section class="es-cover is-dark" data-side="Introduction|AI">
-<div class="es-cover-art" aria-hidden="true"><canvas id="cover-graph"></canvas></div>
-<div class="es-pt es-r">AI—00/<br/>05</div>
-<div class="es-cover-side">
-<div>
-<span class="es-mono es-r" style="display:block">Technology doc.</span>
-<p class="es-r">Biology has more data than anyone can read. Most of it loses its meaning the moment it leaves the lab.</p>
-<p class="es-r">We build AI that keeps the context, reasons like a scientist and shows its evidence.</p>
-</div>
-<a aria-label="Start reading" class="es-arrow-link" href="#vision"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
-</div>
-<h1 class="es-lines"><span class="es-line"><span>Synthetic</span></span><span class="es-line"><span>Bio AI</span></span></h1>
-</section>
-
-<!-- Vision -->
-<section class="es-sec" id="vision" data-side="Vision|AI.0">
-<div class="es-wrap">
-<h2 class="es-h2 es-lines"><span class="es-line"><span>Turning information</span></span><span class="es-line"><span>into knowledge</span></span></h2>
-<div class="es-body es-r">
-<p>Our AI is research infrastructure: a set of systems that turns biological information into scientific knowledge and, eventually, into biotechnology. It is built around two kinds of intelligence.</p>
-</div>
-<div class="es-gap s"></div>
-<div class="ai-duo">
-<div class="ai-duo-card es-r"><span class="es-mono">01</span><h3>Biological intelligence</h3><p>Understanding biology in its context: mechanistic, experimental and evolutionary. Which organism, which conditions, which experiment.</p></div>
-<div class="ai-duo-card es-r"><span class="es-mono">02</span><h3>Reasoning intelligence</h3><p>Working a scientific problem through: forming hypotheses, weighing evidence and checking the answer before anything is built.</p></div>
-</div>
-<div class="es-gap s"></div>
-<ol class="ai-index es-r">
-<li><a href="#labeling"><span>01</span>Biological Context Labeling<em>Scientific literature as AI-ready data, with its context intact</em></a></li>
-<li><a href="#gri"><span>02</span>Reasoning Intelligence<em>How experts solve problems, made reusable</em></a></li>
-<li><a href="#evidence"><span>03</span>Evidence Engine<em>Every answer tied to the evidence behind it</em></a></li>
-<li><a href="#discovery"><span>04</span>AI for Synthetic Biology<em>From biological data to designs worth building</em></a></li>
-<li><a href="#fedpsma"><span>05</span>FedPSMA<em>Federated learning for medical imaging</em></a></li>
-</ol>
+<main class="dm-main">
+<section class="dm-hero">
+<h1 class="dm-title es-lines"><span class="es-line"><span>AI</span></span></h1>
+<div class="dm-hero-row">
+<p class="dm-tag pe-i">[AI]</p>
+<p class="dm-desc pe-i">Biology has more data than anyone can read, and most of it loses its meaning the moment it leaves the lab. We build AI that keeps the context, reasons like a scientist and shows its evidence.</p>
+<a aria-label="Scroll down" class="dm-down pe-i" href="#dm-film"><svg aria-hidden="true" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
 </div>
 </section>
-
-<!-- 01 Labeling -->
-<section class="es-part photo" id="labeling" data-side="Context labeling|AI.1">
-<div aria-hidden="true" class="es-part-bg" data-speed="0.35"><img alt="" src="assets/essays/herbarium.jpg" style="object-position:50% 40%"/></div>
-<div class="es-pt">AI—01/<br/>05</div>
-<div class="es-part-name">Synthetic Bio AI</div>
-<div class="es-part-big vert" aria-hidden="true">01</div>
-<p class="es-part-tag es-r">A result in biology only holds under its conditions</p>
-<h2 class="es-part-h1 es-lines"><span class="es-line"><span>Biological Context</span></span><span class="es-line"><span>Labeling</span></span></h2>
-<a aria-label="Read section 1" class="es-arrow-link" href="#s1"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+<section class="dm-film" id="dm-film"><div class="dm-film-box"><img alt="Rows of DNA sequencers" src="assets/essays/bgi.jpg"/><p class="dm-film-cap">Rows of DNA sequencers</p></div></section>
+<section class="dm-cap">
+<h2 class="dm-h2 es-r">Two kinds of intelligence</h2>
+<div aria-label="Two kinds of intelligence" class="dm-tabs es-r" role="tablist"><button aria-selected="true" class="dm-tab on" data-i="0" role="tab" type="button">Biological intelligence<i></i></button><button aria-selected="false" class="dm-tab" data-i="1" role="tab" type="button">Reasoning intelligence<i></i></button><button aria-selected="false" class="dm-tab" data-i="2" role="tab" type="button">Evidence<i></i></button><button aria-selected="false" class="dm-tab" data-i="3" role="tab" type="button">From data to designs<i></i></button></div>
+<div class="dm-panel es-r"><div class="dm-slide on" data-i="0">
+<p class="dm-slide-n">01 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">Biological intelligence</p><p class="dm-slide-p">Understanding biology in its context: which organism, which conditions, which experiment. A result only holds under the conditions it was found.</p></div>
+<figure class="dm-slide-img"><img alt="Pressed plant specimens in a herbarium" loading="lazy" src="assets/essays/herbarium.jpg"/></figure>
+</div><div class="dm-slide" data-i="1">
+<p class="dm-slide-n">02 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">Reasoning intelligence</p><p class="dm-slide-p">Working a scientific problem through: forming hypotheses, weighing evidence and checking the answer before anything is built.</p></div>
+<figure class="dm-slide-img"><img alt="Looking closely through a magnifying glass" loading="lazy" src="assets/essays/magnifier.jpg"/></figure>
+</div><div class="dm-slide" data-i="2">
+<p class="dm-slide-n">03 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">Evidence</p><p class="dm-slide-p">Every answer arrives with its sources, the conditions they hold under and how strongly they support it.</p></div>
+<figure class="dm-slide-img"><img alt="Students using binoculars outdoors" loading="lazy" src="assets/essays/binoculars.jpg"/></figure>
+</div><div class="dm-slide" data-i="3">
+<p class="dm-slide-n">04 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">From data to designs</p><p class="dm-slide-p">The model learns from the species we keep, the literature and our own lab results, including the experiments that failed.</p></div>
+<figure class="dm-slide-img"><img alt="A DNA sequencer" loading="lazy" src="assets/essays/miseq.jpg"/></figure>
+</div></div>
 </section>
-
-<section class="es-sec" id="s1" data-side="Context labeling|AI.1">
-<div class="es-wrap">
-<div class="es-two">
-<h2 class="es-h2 es-lines"><span class="es-line"><span>Keep the</span></span><span class="es-line"><span>conditions</span></span></h2>
-<div class="es-col es-r">
-<p>A finding in biology is only true for a particular species, cell, assay and set of controls. Most datasets strip that away. We turn the scientific literature into data that keeps it.</p>
-<p>Labeling keeps the context attached to every claim, so a model learns not only what was shown, but under which conditions it was shown.</p>
-</div>
-</div>
-<div class="es-gap s"></div>
-<figure class="es-fig ai-label es-graphic es-r" id="ai-label">
-<div class="ai-label-paper">
-<p class="es-mono ai-label-src">Sentence <b class="ai-label-n">1</b> / 3</p>
-<p class="ai-label-text" aria-live="polite"></p>
-<ul class="ai-label-key">
-<li data-k="org">Organism</li><li data-k="gene">Gene</li><li data-k="cond">Condition</li><li data-k="meas">Measurement</li><li data-k="assay">Assay</li>
-</ul>
-</div>
-<script type="application/json">[
-[["In ",""],["Mycena chlorophos","org"],[", expression of ",""],["the luciferase gene","gene"],[" rose ",""],["in darkness at 25 °C","cond"],[", measured as ",""],["light output per gram","meas"],[" in a ",""],["luminometer assay","assay"],[".",""]],
-[["Skin extracts of ",""],["Dendrobates tinctorius","org"],[" raised ",""],["in captivity on fruit flies","cond"],[" showed ",""],["almost no alkaloids","meas"],[" by ",""],["mass spectrometry","assay"],[", unlike wild frogs.",""]],
-[["Knocking down ",""],["MDM2","gene"],[" in ",""],["A549 lung cancer cells","org"],[" changed ",""],["cell survival","meas"],[" after ",""],["doxorubicin treatment","cond"],[" in a ",""],["viability assay","assay"],[".",""]]
-]</script>
-<figcaption class="es-cap"><span><b>[FIG.1]</b>A sentence, labeled</span><span>Each claim keeps its organism, gene, conditions, measurement and assay</span></figcaption>
-</figure>
-</div>
-</section>
-
-<!-- 02 Reasoning -->
-<section class="es-part sand" id="gri" data-side="Reasoning intelligence|AI.2">
-<div class="es-pt">AI—02/<br/>05</div>
-<div class="es-part-name">Synthetic Bio AI</div>
-<div class="es-part-big vert" aria-hidden="true">02</div>
-<p class="es-part-tag es-r">How an expert actually solves a hard problem</p>
-<h2 class="es-part-h1 es-lines"><span class="es-line"><span>General Reasoning</span></span><span class="es-line"><span>Intelligence</span></span></h2>
-<a aria-label="Read section 2" class="es-arrow-link" href="#s2"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
-</section>
-
-<section class="es-sec" id="s2" data-side="Reasoning intelligence|AI.2">
-<div class="es-wrap">
-<div class="es-two">
-<h2 class="es-h2 es-lines"><span class="es-line"><span>How an expert</span></span><span class="es-line"><span>decides</span></span></h2>
-<div class="es-col es-r">
-<p>We capture how experienced scientists work through hard problems, as strategies a machine can reuse.</p>
-<p>The focus is the decision, not the fact: when a strategy applies, what it assumes, and how it fails. A good scientist switches strategy when one stops working. So should a model.</p>
-</div>
-</div>
-<div class="es-gap s"></div>
-<figure class="es-fig es-graphic es-r" id="ai-strat">
-<ol class="ai-strat">
-<li>Decomposition</li><li>Hypothesis generation</li><li>Causal reasoning</li><li>Working backward &amp; forward</li><li>Constraint identification</li>
-<li>Structural analogy</li><li>Representation change</li><li>Counterexamples</li><li>Invariants</li><li>Uncertainty calibration</li>
-<li>Search-space reduction</li><li>Strategy switching</li><li>Failure analysis</li><li>Independent verification</li><li>Cross-domain transfer</li>
-</ol>
-<figcaption class="es-cap"><span><b>[FIG.2]</b>Fifteen strategies</span><span>The highlighted path is one way an expert might move through a problem</span></figcaption>
-</figure>
-</div>
-</section>
-
-<!-- 03 Evidence -->
-<section class="es-part photo" id="evidence" data-side="Evidence engine|AI.3">
-<div aria-hidden="true" class="es-part-bg" data-speed="0.35"><img alt="" src="assets/essays/magnifier.jpg" style="object-position:50% 50%"/></div>
-<div class="es-pt">AI—03/<br/>05</div>
-<div class="es-part-name">Synthetic Bio AI</div>
-<div class="es-part-big vert" aria-hidden="true">03</div>
-<p class="es-part-tag es-r">Finding a passage is not the same as supporting a claim</p>
-<h2 class="es-part-h1 es-lines"><span class="es-line"><span>Scientific RAG &amp;</span></span><span class="es-line"><span>Evidence Engine</span></span></h2>
-<a aria-label="Read section 3" class="es-arrow-link" href="#s3"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
-</section>
-
-<section class="es-sec dark" id="s3" data-side="Evidence engine|AI.3">
-<div class="es-wrap">
-<div class="es-two">
-<h2 class="es-h2 es-lines"><span class="es-line"><span>Every statement</span></span><span class="es-line"><span>carries its weight</span></span></h2>
-<div class="es-col es-r">
-<p>Retrieval, evidence and verification are kept as separate steps. Every answer arrives with its sources, the conditions they hold under, and how strongly they support it.</p>
-<p>A hypothesis is never presented as a finding. What cannot be checked is marked as such.</p>
-</div>
-</div>
-<div class="es-gap s"></div>
-<figure class="es-fig es-graphic es-r" id="ai-ev">
-<div class="ai-ev">
-<div class="ai-ev-col"><span class="es-mono">Step 1 · Retrieve</span><h4>Passages found</h4><ul><li>Paper A, figure 3</li><li>Paper B, methods</li><li>Dataset C, table 2</li></ul></div>
-<div class="ai-ev-col"><span class="es-mono">Step 2 · Weigh</span><h4>Evidence for each claim</h4><ul class="ai-ev-bars"><li><span>Shown directly</span><i style="--v:.92"></i></li><li><span>Shown in a related species</span><i style="--v:.58"></i></li><li><span>Inferred, not tested</span><i style="--v:.24"></i></li></ul></div>
-<div class="ai-ev-col"><span class="es-mono">Step 3 · Verify</span><h4>Answer, labeled</h4><ul class="ai-ev-tags"><li class="ok">Supported</li><li class="mid">Suggested</li><li class="no">Unverified</li></ul></div>
-</div>
-<figcaption class="es-cap"><span><b>[FIG.3]</b>Three separate steps</span><span>Knowledge, reasoning and evidence in one system</span></figcaption>
-</figure>
-<div class="es-gap s"></div>
-<div class="ai-duo ai-duo-3">
-<div class="ai-duo-card es-r"><span class="es-mono">Context labeling</span><p>How biological information is represented.</p></div>
-<div class="ai-duo-card es-r"><span class="es-mono">Reasoning intelligence</span><p>How a problem is worked through.</p></div>
-<div class="ai-duo-card es-r"><span class="es-mono">Evidence engine</span><p>What supports each step, and how strongly.</p></div>
-</div>
-</div>
-</section>
-
-<!-- 04 AI for synthetic biology -->
-<section class="es-part photo" id="discovery" data-side="AI for synthetic biology|AI.4">
-<div aria-hidden="true" class="es-part-bg" data-speed="0.35"><img alt="" src="assets/essays/bgi.jpg" style="object-position:50% 50%"/></div>
-<div class="es-pt">AI—04/<br/>05</div>
-<div class="es-part-name">Synthetic Bio AI</div>
-<div class="es-part-big vert" aria-hidden="true">04</div>
-<p class="es-part-tag es-r">A model built on what nature has already solved</p>
-<h2 class="es-part-h1 es-lines"><span class="es-line"><span>From Biodiversity</span></span><span class="es-line"><span>Data to Designs</span></span></h2>
-<a aria-label="Read section 4" class="es-arrow-link" href="#s4"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
-</section>
-
-<section class="es-sec" id="s4" data-side="AI for synthetic biology|AI.4">
-<div class="es-wrap">
-<div class="es-two">
-<div class="es-cycle es-graphic es-r" id="cycle">
-<svg aria-label="A cycle of four steps: design, build, test, learn." role="img"></svg>
-<script type="application/json">[{"t":"Design","d":"The model proposes a trait and the DNA to build it"},{"t":"Build","d":"We write the DNA into a microbe or a plant"},{"t":"Test","d":"We measure what the cell actually makes"},{"t":"Learn","d":"Results, including failures, train the next design"}]</script>
-</div>
-<div class="es-col es-r">
-<p>Nature has already run billions of experiments. Our model learns from them: the traits of the organisms in our collection, the scientific literature, and the results from our own lab, including the experiments that failed.</p>
-<p>Each of those sources feeds every turn of the design, build, test and learn cycle. Because the trait comes from a species we keep, we can always go back to the source and ask a better question.</p>
-</div>
-</div>
-<div class="es-gap"></div>
-<figure class="es-fig wide es-r">
-<div class="es-media"><img alt="Sequencing room with rows of DNA sequencers" data-scale="1.08" data-speed="0.1" loading="lazy" src="assets/essays/miseq.jpg"/></div>
-<figcaption class="es-cap"><span><b>[FIG.4]</b>Reading genomes at scale</span><span>Sequence data is one of the sources the model learns from</span></figcaption>
-</figure>
-</div>
-</section>
-
-<!-- 05 FedPSMA -->
-<section class="es-part night" id="fedpsma" data-side="FedPSMA|AI.5">
-<div class="es-pt">AI—05/<br/>05</div>
-<div class="es-part-name">Synthetic Bio AI</div>
-<div class="es-part-big vert" aria-hidden="true">05</div>
-<p class="es-part-tag es-r">Can a model work where it has never been trained?</p>
-<h2 class="es-part-h1 es-lines" style="color:#fff"><span class="es-line"><span>FedPSMA</span></span></h2>
-<a aria-label="Read section 5" class="es-arrow-link" href="#s5" style="color:#fff"><svg aria-hidden="true" class="es-arrow" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
-</section>
-
-<section class="es-sec dark" id="s5" data-side="FedPSMA|AI.5">
-<div class="es-wrap">
-<div class="es-two">
-<h2 class="es-h2 es-lines"><span class="es-line"><span>Learning without</span></span><span class="es-line"><span>moving the data</span></span></h2>
-<div class="es-col es-r">
-<p>Hospitals cannot simply pool patient scans, and a model trained at one hospital often fails at the next, because scanners and tracers differ. Federated learning trains one model across separate sites while the data stays where it is.</p>
-<p>We tested it on PSMA PET/CT lesion segmentation: training across three imaging domains and evaluating on a fourth held out entirely.</p>
-</div>
-</div>
-<div class="es-gap s"></div>
-<figure class="es-fig es-graphic es-r" id="ai-lodo">
-<div class="ai-lodo">
-<div class="ai-lodo-left">
-<p class="es-mono">Choose the held-out domain</p>
-<div class="ai-lodo-tabs" role="tablist"></div>
-<div class="ai-lodo-flow" aria-hidden="true"></div>
-</div>
-<div class="ai-lodo-right">
-<p class="es-mono">Dice gain on the unseen domain</p>
-<p class="ai-lodo-gain">+0.000</p>
-<div class="ai-lodo-bars">
-<div><span>Single-domain</span><i class="b"></i><b class="bv">0.000</b></div>
-<div><span>Federated</span><i class="f"></i><b class="fv">0.000</b></div>
-</div>
-</div>
-</div>
-<script type="application/json">[
-{"name":"C1","sub":"GE D690 · ¹⁸F","g":0.057,"base":0.438,"fed":0.493},
-{"name":"C2","sub":"GE D690 · ⁶⁸Ga","g":0.009,"base":0.329,"fed":0.337},
-{"name":"C3","sub":"TruePoint · ⁶⁸Ga","g":0.050,"base":0.426,"fed":0.475},
-{"name":"C4","sub":"mCT Flow · ¹⁸F","g":0.054,"base":0.539,"fed":0.591}
-]</script>
-<figcaption class="es-cap"><span><b>[FIG.5]</b>Leave one domain out</span><span>Federated training against single-domain models, with no data leaving its source</span></figcaption>
-</figure>
-<div class="es-gap s"></div>
-<div class="es-two">
-<div class="es-r"><div class="es-count"><span>10</span><small> of 12</small></div><p class="es-mono" style="margin-top:10px">Runs with a positive gain</p></div>
-<div class="es-r"><div class="es-count"><span>3</span><small> of 4</small></div><p class="es-mono" style="margin-top:10px">Held-out domains improved</p></div>
-</div>
-<div class="es-gap"></div>
-<div class="es-two">
-<figure class="es-fig es-r">
-<div class="ai-figbox"><img alt="Dice scores across training regimes and evaluation domains" loading="lazy" src="assets/research/fedpsma/fig-04.png"/></div>
-<figcaption class="es-cap"><span><b>[FIG.6]</b>No penalty for federating</span><span>On domains it had seen, the federated model matched centralized training</span></figcaption>
-</figure>
-<figure class="es-fig es-r">
-<div class="ai-figbox"><img alt="Expert annotation compared with centralized and federated predictions" loading="lazy" src="assets/research/fedpsma/fig-08.jpg"/></div>
-<figcaption class="es-cap"><span><b>[FIG.7]</b>Representative images</span><span>Expert annotation, centralized and federated predictions</span></figcaption>
-</figure>
-</div>
-<div class="es-gap s"></div>
-<div class="ai-links es-r">
-<a href="https://github.com/kometvest/PSMA-PET-CT" rel="noopener" target="_blank"><span class="es-mono">Code</span><b>github.com/kometvest/PSMA-PET-CT ↗</b></a>
-<a href="assets/docs/asperitas-ai.pdf" rel="noopener" target="_blank"><span class="es-mono">Technical brief</span><b>AI research at Asperitas · PDF ↗</b></a>
-</div>
-</div>
-</section>
-
-<a class="es-next" href="research-therapeutics">
-<span class="es-pt">Next</span>
-<span class="es-next-title">Pharma →</span>
-<span class="es-next-links"><span class="es-more"><span>Medicines from molecules nature already makes</span></span></span>
-<span class="es-next-img"><img alt="" loading="lazy" src="assets/video/pharma-frogs.jpg"/></span>
+<section class="dm-state"><h2 class="es-lines"><span class="es-line"><span>Turning information</span></span><span class="es-line"><span>into knowledge</span></span></h2></section>
+<section class="dm-progs-sec">
+<h2 class="dm-h2 es-r">Systems</h2>
+<div class="dm-progs n4"><a class="dm-prog es-r" href="context-labeling">
+<div class="dm-prog-head"><h3>Context Labeling</h3></div>
+<div class="dm-prog-media"><canvas aria-hidden="true" data-dm-gfx="lines"></canvas></div>
+<dl class="dm-specs"><div><dt>Input</dt><dd>Scientific papers and datasets</dd></div><div><dt>Output</dt><dd>Claims labeled with organism, gene, condition, measurement and assay</dd></div><div><dt>Used for</dt><dd>Training data that keeps its context</dd></div></dl>
+<span class="dm-discover"><span>Discover</span><svg aria-hidden="true" fill="none" viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg></span>
 </a>
-
+<a class="dm-prog es-r" href="reasoning-intelligence">
+<div class="dm-prog-head"><h3>Reasoning Intelligence</h3></div>
+<div class="dm-prog-media"><canvas aria-hidden="true" data-dm-gfx="path"></canvas></div>
+<dl class="dm-specs"><div><dt>Input</dt><dd>How experienced scientists solve hard problems</dd></div><div><dt>Output</dt><dd>Fifteen reusable problem-solving strategies</dd></div><div><dt>Used for</dt><dd>Models that switch strategy when one fails</dd></div></dl>
+<span class="dm-discover"><span>Discover</span><svg aria-hidden="true" fill="none" viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg></span>
+</a>
+<a class="dm-prog es-r" href="evidence-engine">
+<div class="dm-prog-head"><h3>Evidence Engine</h3></div>
+<div class="dm-prog-media"><canvas aria-hidden="true" data-dm-gfx="bars"></canvas></div>
+<dl class="dm-specs"><div><dt>Input</dt><dd>A scientific question</dd></div><div><dt>Output</dt><dd>Answers labeled supported, suggested or unverified</dd></div><div><dt>Used for</dt><dd>Decisions that can be traced to their sources</dd></div></dl>
+<span class="dm-discover"><span>Discover</span><svg aria-hidden="true" fill="none" viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg></span>
+</a>
+<a class="dm-prog es-r" href="fedpsma">
+<div class="dm-prog-head"><h3>FedPSMA</h3></div>
+<div class="dm-prog-media"><canvas aria-hidden="true" data-dm-gfx="sites"></canvas></div>
+<dl class="dm-specs"><div><dt>Input</dt><dd>PSMA PET/CT scans held at separate sites</dd></div><div><dt>Output</dt><dd>One lesion-segmentation model, no data moved</dd></div><div><dt>Used for</dt><dd>Medical imaging that works at the next hospital</dd></div></dl>
+<span class="dm-discover"><span>Discover</span><svg aria-hidden="true" fill="none" viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg></span>
+</a></div>
+</section>
+<section class="dm-acc-sec">
+<h2 class="dm-h2 es-r">Work with us</h2>
+<div class="dm-acc es-r"><div class="dm-acc-row"><button aria-expanded="false" class="dm-acc-btn" type="button"><span aria-hidden="true" class="dm-plus"></span><span class="dm-acc-t">Research collaborations</span></button>
+<div class="dm-acc-body"><div><p>We work with labs and hospitals on biological text mining, reasoning models and privacy-preserving medical imaging.</p><a class="dm-acc-link" href="mailto:business@asperitas.bio">business@asperitas.bio <svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a></div></div></div>
+<div class="dm-acc-row"><button aria-expanded="false" class="dm-acc-btn" type="button"><span aria-hidden="true" class="dm-plus"></span><span class="dm-acc-t">Open code</span></button>
+<div class="dm-acc-body"><div><p>The FedPSMA experiments are published with their code.</p><a class="dm-acc-link" href="https://github.com/kometvest/PSMA-PET-CT" rel="noopener noreferrer" target="_blank">github.com/kometvest/PSMA-PET-CT <svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a></div></div></div>
+<div class="dm-acc-row"><button aria-expanded="false" class="dm-acc-btn" type="button"><span aria-hidden="true" class="dm-plus"></span><span class="dm-acc-t">How AI connects to the collection</span></button>
+<div class="dm-acc-body"><div><p>Because every trait comes from a species we keep and have recorded, a model can always be checked against the living organism.</p><a class="dm-acc-link" href="technology-biodiversity">Biodiversity <svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a></div></div></div></div>
+</section>
 </main>
 
 <footer class="footer">
@@ -455,5 +270,6 @@
 </footer>
 <script src="js/main.js"></script>
 <script src="js/essay.js"></script>
+<script src="js/domain.js"></script>
 </body>
 </html>

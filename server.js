@@ -14,6 +14,7 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.webp': 'image/webp',
+  '.webm': 'video/webm',
   '.mp4': 'video/mp4',
   '.pdf': 'application/pdf',
   '.json': 'application/json',
@@ -26,7 +27,10 @@ const server = http.createServer((req, res) => {
 
   // Normalize URL path
   // Clean URLs, as on Vercel (cleanUrls): /mission serves mission.html
-  let urlPath = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
+  let urlPath;
+  try { urlPath = decodeURIComponent(req.url.split('?')[0].split('#')[0]); }
+  catch (e) { res.writeHead(400); return res.end('Bad request'); }
+  if (urlPath.includes('\0')) { res.writeHead(400); return res.end('Bad request'); }
   if (urlPath.endsWith('.html') && urlPath !== '/404.html') {
     res.writeHead(308, { Location: urlPath.replace(/\/index\.html$/, '/').replace(/\.html$/, '') });
     return res.end();
@@ -38,22 +42,30 @@ const server = http.createServer((req, res) => {
     filePath += '.html';
   }
 
+  // Serve only files inside this folder, and never dotfiles such as .git
+  const ROOT_DIR = path.resolve(__dirname);
+  const abs = path.resolve(ROOT_DIR, filePath);
+  if ((abs !== ROOT_DIR && !abs.startsWith(ROOT_DIR + path.sep)) || abs.split(path.sep).some(part => part.startsWith('.') && part.length > 1)) {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    return res.end('Not found');
+  }
+  filePath = abs;
   const extname = String(path.extname(filePath)).toLowerCase();
   const contentType = MIME_TYPES[extname] || 'application/octet-stream';
 
   fs.readFile(filePath, (error, content) => {
     if (error) {
       if (error.code === 'ENOENT') {
-        fs.readFile('./404.html', (err404, content404) => {
+        fs.readFile(path.join(ROOT_DIR, '404.html'), (err404, content404) => {
           res.writeHead(404, { 'Content-Type': 'text/html' });
           res.end(content404 || '<h1>404 Not Found</h1>', 'utf-8');
         });
       } else {
         res.writeHead(500);
-        res.end(`Server Error: ${error.code} ..\n`);
+        res.end('Server error');
       }
     } else {
-      res.writeHead(200, { 'Content-Type': contentType });
+      res.writeHead(200, { 'Content-Type': contentType, 'X-Content-Type-Options': 'nosniff' });
       res.end(content, 'utf-8');
     }
   });

@@ -499,8 +499,9 @@
     const target = i => {
       const cw = box.clientWidth || 1, ch = box.clientHeight || 1, ar = ch / cw, mob = cw < 769;
       if (i < 0) return mob ? { cx: 590, cy: M.h * 0.5 + 0.1 * 700 * ar, w: 700 } : { cx: M.w * 0.5, cy: M.h * 0.5 - 0.02 * M.w * ar, w: M.w * 1.02 };
-      const s = steps[i], p = pts[i], w = s.span / 360 * M.w * (mob ? 1.25 : 2.1), hh = w * ar;
-      return { cx: p[0] + w * (mob ? 0 : 0.12), cy: p[1] + hh * (mob ? 0.17 : 0), w };
+      // zoom far enough that the country sits in its surroundings, centred between the title and the photo card
+      const s = steps[i], p = pts[i], w = Math.max(s.span / 360 * M.w * (mob ? 2.4 : 3.6), M.w * (mob ? 0.12 : 0.15)), hh = w * ar;
+      return { cx: p[0] + w * (mob ? 0 : 0.06), cy: p[1] + hh * (mob ? 0.04 : -0.04), w };
     };
     let cur = null, tgt = null, idx = -2, raf = 0;
     const draw = () => {
@@ -903,7 +904,7 @@
     const species = [];
     const ref = 'ASP-RQ-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 900) + 100);
     $('#rq-ref').textContent = ref;
-    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     const val = n => {
       const list = rq.querySelectorAll('[name="' + n + '"]');
       if (!list.length) return '';
@@ -913,17 +914,66 @@
     const drawChips = () => {
       chips.innerHTML = species.map((s, i) => '<span class="es-chip">' + esc(s) + '<button type="button" aria-label="Remove ' + esc(s) + '" data-i="' + i + '">×</button></span>').join('');
     };
+    /* receipt: values type in, the paper feeds further out of the slot as lines are filled */
+    const receipt = $('.es-receipt'), paper = $('#rq-paper'), list = out('species');
+    const today = new Date();
+    $('#rq-date').textContent = today.getFullYear() + '.' + String(today.getMonth() + 1).padStart(2, '0') + '.' + String(today.getDate()).padStart(2, '0');
+    const bar = $('#rq-bar');
+    if (bar) {
+      let seed = 0; for (const c of ref) seed = (seed * 31 + c.charCodeAt(0)) % 9973;
+      const stops = []; let x = 0;
+      while (x < 100) {
+        seed = (seed * 57 + 13) % 9973;
+        const w = 0.5 + (seed % 4) * 0.55;
+        stops.push('#141412 ' + x.toFixed(2) + '%', '#141412 ' + (x + w).toFixed(2) + '%', 'transparent ' + (x + w).toFixed(2) + '%');
+        x += w + 0.6 + (seed % 3) * 0.5;
+        stops.push('transparent ' + x.toFixed(2) + '%');
+      }
+      bar.style.background = 'linear-gradient(90deg,' + stops.join(',') + ')';
+    }
+    let printT = 0;
+    const printing = () => { if (!receipt) return; receipt.classList.add('printing'); clearTimeout(printT); printT = setTimeout(() => receipt.classList.remove('printing'), 700); };
+    const typeIn = (el, v) => {
+      if (!el || el.dataset.v === v) return;
+      el.dataset.v = v; clearInterval(el._t); el.classList.remove('typing');
+      if (!v || reduce) { el.textContent = v; return; }
+      let n = 0; el.textContent = ''; el.classList.add('typing'); printing();
+      el._t = setInterval(() => {
+        n += Math.max(1, Math.ceil(v.length / 14)); el.textContent = v.slice(0, n);
+        if (n >= v.length) { clearInterval(el._t); el.classList.remove('typing'); }
+      }, 28);
+    };
+    const okMail = () => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'));
+    const feed = () => {
+      if (!paper) return;
+      const filled = $$('.rc-line b', paper).filter(b => b.dataset.v).length + species.length * 1.2;
+      const ready = species.length > 0 && okMail();
+      const full = paper.offsetHeight, share = ready ? 1 : Math.min(0.9, 0.42 + filled * 0.065);
+      paper.parentNode.style.height = Math.round(full * share) + 'px';
+      $('#rq-count').textContent = String(species.length);
+      $('#rq-status').textContent = ready ? 'Ready to send' : 'Draft';
+    };
     const F = { need: 'need', qty: 'qty', stage: 'stage', purpose: 'purpose', dest: 'dest', time: 'time' };
     const sync = () => {
-      Object.keys(F).forEach(k => { const el = out(k), v = val(F[k]); if (el) { el.textContent = v || '—'; el.classList.toggle('set', !!v); } });
-      const sp = out('species'); sp.textContent = species.join(', ') || '—'; sp.classList.toggle('set', species.length > 0);
-      const who = [val('name'), val('org')].filter(Boolean).join(' · '), wo = out('who'); wo.textContent = who || '—'; wo.classList.toggle('set', !!who);
+      Object.keys(F).forEach(k => typeIn(out(k), val(F[k])));
+      const keys = species.join('|');
+      if (list.dataset.v !== keys) {
+        const before = (list.dataset.v || '').split('|').filter(Boolean);
+        list.dataset.v = keys;
+        list.innerHTML = species.length
+          ? species.map(s => '<li' + (before.indexOf(s) >= 0 ? ' class="rc-old"' : '') + '><span>' + esc(s) + '</span></li>').join('')
+          : '<li class="rc-empty">Add a species to begin</li>';
+        if (species.length > before.length) printing();
+      }
+      typeIn(out('who'), [val('name'), val('org')].filter(Boolean).join(' · '));
+      feed();
     };
     const add = s => { s = s.trim(); if (s && species.indexOf(s) < 0) { species.push(s); drawChips(); sync(); } };
     spIn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(spIn.value); spIn.value = ''; } });
     spIn.addEventListener('blur', () => { if (spIn.value.trim()) { add(spIn.value); spIn.value = ''; } });
     chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { species.splice(+b.dataset.i, 1); drawChips(); sync(); } });
     rq.addEventListener('input', sync); rq.addEventListener('change', sync); sync();
+    window.addEventListener('resize', feed);
     $$('[data-request]').forEach(b => b.addEventListener('click', () => {
       add(b.dataset.request);
       rq.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -938,7 +988,7 @@
         'Life stage: ' + (val('stage') || '-'), 'Purpose: ' + (val('purpose') || '-'), 'Destination: ' + (val('dest') || '-'), 'Timeline: ' + (val('time') || '-'), '',
         'Name: ' + (val('name') || '-'), 'Organization: ' + (val('org') || '-'), 'Email: ' + email, '', val('notes')];
       location.href = 'mailto:business@asperitas.bio?subject=' + encodeURIComponent('Species request ' + ref) + '&body=' + encodeURIComponent(lines.join('\n'));
-      $('#rq-done').hidden = false;
+      $('#rq-done').hidden = false; feed();
     });
   }
 

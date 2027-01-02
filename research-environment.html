@@ -19,10 +19,11 @@
 <meta content="https://www.asperitas.bio/assets/video/env-algae.jpg" name="twitter:image"/>
 <link href="css/style.css" rel="stylesheet"/>
 <link href="css/essay.css" rel="stylesheet"/>
+<link href="css/domain.css" rel="stylesheet"/>
 <link href="assets/logo-square-white.png" rel="icon" type="image/png"/>
 <script src="js/analytics.js"></script>
 </head>
-<body class="es-page rs-page">
+<body class="es-page dm-page page-dark-header">
 <header class="header">
 <div class="container header-container">
 <a class="logo-link" href="/">
@@ -38,18 +39,18 @@
 <li class="nav-item-dropdown vertical-item">
 <a class="nav-link" href="technology-ai">AI</a>
 <div class="vertical-panel">
-<div class="container vertical-panel-inner vertical-panel-inner-2col">
+<div class="container vertical-panel-inner">
 <div class="vertical-panel-col vertical-panel-desc">
 <span class="company-panel-heading scramble-text">AI</span>
 <p class="company-panel-desc">AI that reads biological data and research papers to find what is worth building.</p>
 </div>
-<div class="vertical-panel-col vertical-products-col static-visible">
+<div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
-<ul class="vertical-products-list">
-<li><a href="technology-ai#labeling"><span class="scramble-text">Context Labeling</span></a></li>
-<li><a href="technology-ai#gri"><span class="scramble-text">Reasoning Intelligence</span></a></li>
-<li><a href="technology-ai#evidence"><span class="scramble-text">Evidence Engine</span></a></li>
-<li><a href="technology-ai#fedpsma"><span class="scramble-text">FedPSMA</span></a></li>
+<ul class="vertical-tech-list">
+<li><a href="context-labeling">Context Labeling</a></li>
+<li><a href="reasoning-intelligence">Reasoning Intelligence</a></li>
+<li><a href="evidence-engine">Evidence Engine</a></li>
+<li><a href="fedpsma">FedPSMA</a></li>
 </ul>
 </div>
 </div>
@@ -66,7 +67,7 @@
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li><a href="research-therapeutics#analgesics">Non-opioid Pain Relief</a></li>
+<li><a href="pain-relief">Non-opioid Pain Relief</a></li>
 </ul>
 </div>
 </div>
@@ -100,8 +101,8 @@
 <div class="vertical-panel-col">
 <span class="company-panel-label scramble-text">Research</span>
 <ul class="vertical-tech-list">
-<li><a href="research-food-agriculture#vitraya">Autoluminescent Plant</a></li>
-<li><a href="research-food-agriculture#lunar">Lunar Regolith Cultivation</a></li>
+<li><a href="vitraya">Autoluminescent Plant</a></li>
+<li><a href="lunar-cultivation">Lunar Regolith Cultivation</a></li>
 </ul>
 </div>
 </div>
@@ -150,65 +151,58 @@
 </div>
 </header>
 <div aria-hidden="true" class="es-progress"></div>
+<div aria-hidden="true" class="es-side"></div>
 <button aria-label="Pause animations" aria-pressed="false" class="es-pause" type="button"><svg aria-hidden="true" class="i-pause" fill="none" viewBox="0 0 12 12"><path d="M3.5 1.5v9M8.5 1.5v9" stroke="currentColor" stroke-width="1.6"/></svg><svg aria-hidden="true" class="i-play" viewBox="0 0 12 12"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
-<main class="rs-main">
-<section class="rs-hero">
-<p class="rs-kicker es-r">Environment</p>
-<h1 class="rs-title es-lines"><span class="es-line"><span>Materials from</span></span><span class="es-line"><span>what grows</span></span><span class="es-line"><span>too much</span></span></h1>
-<div class="rs-hero-row">
-<p class="rs-tag es-r">[ Research · Environment ]</p>
-<div class="rs-hero-desc es-r"><p>Seaweed and invasive water plants are plentiful, cheap and often a nuisance. We turn them into useful materials, and build sensors into those materials so they can report on where they are used.</p><ul class="rs-anchors"><li><a href="#biopatch">Biopatch</a></li></ul></div>
-<a aria-label="Scroll down" class="rs-down" href="#rs-film"><svg aria-hidden="true" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
+<main class="dm-main">
+<section class="dm-hero">
+<h1 class="dm-title es-lines"><span class="es-line"><span>Environment</span></span></h1>
+<div class="dm-hero-row">
+<p class="dm-tag pe-i">[ENVIRONMENT]</p>
+<p class="dm-desc pe-i">Seaweed and invasive water plants are plentiful, cheap and often a nuisance. We turn them into useful materials, and build sensors into those materials so they can report how they are used.</p>
+<a aria-label="Scroll down" class="dm-down pe-i" href="#dm-film"><svg aria-hidden="true" fill="none" viewBox="0 0 29 29"><path d="M14.5 2v24M4 16l10.5 10.5L25 16" stroke="currentColor" stroke-width="1.5"/></svg></a>
 </div>
 </section>
-
-<section class="rs-film" id="rs-film">
-<div class="rs-film-box">
-<video autoplay loop muted playsinline poster="assets/video/env-algae.jpg" preload="metadata"><source src="assets/video/env-algae.webm" type="video/webm"/></video>
-<button aria-label="Pause video" class="rs-vbtn" type="button"><span class="i-pause"></span></button>
-<p class="rs-film-cap">Algae blooms off the coast of Argentina, seen from orbit</p>
-</div>
+<section class="dm-film" id="dm-film"><div class="dm-film-box"><video autoplay loop muted playsinline poster="assets/video/env-algae.jpg" preload="metadata"><source src="assets/video/env-algae.webm" type="video/webm"/></video><button aria-label="Pause video" class="dm-vbtn" type="button"><span class="i-pause"></span></button><p class="dm-film-cap">Algae blooms off the coast of Argentina, seen from orbit</p></div></section>
+<section class="dm-cap">
+<h2 class="dm-h2 es-r">Approach</h2>
+<div aria-label="Approach" class="dm-tabs es-r" role="tablist"><button aria-selected="true" class="dm-tab on" data-i="0" role="tab" type="button">Raw material<i></i></button><button aria-selected="false" class="dm-tab" data-i="1" role="tab" type="button">Invasive plants<i></i></button><button aria-selected="false" class="dm-tab" data-i="2" role="tab" type="button">Enzymes<i></i></button><button aria-selected="false" class="dm-tab" data-i="3" role="tab" type="button">Sensing<i></i></button></div>
+<div class="dm-panel es-r"><div class="dm-slide on" data-i="0">
+<p class="dm-slide-n">01 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">Raw material</p><p class="dm-slide-p">Brown seaweed grows fast without fresh water or fertiliser, and its alginate turns into a soft, strong gel.</p></div>
+<figure class="dm-slide-img"><img alt="Kelp forest, Channel Islands" loading="lazy" src="assets/essays/kelp-ci.jpg"/></figure>
+</div><div class="dm-slide" data-i="1">
+<p class="dm-slide-n">02 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">Invasive plants</p><p class="dm-slide-p">Water hyacinth spreads across rivers and lakes faster than it can be cleared. We use it as an ingredient instead of waste.</p></div>
+<figure class="dm-slide-img"><img alt="Water hyacinth, Eichhornia crassipes" loading="lazy" src="assets/essays/hyacinth.jpg"/></figure>
+</div><div class="dm-slide" data-i="2">
+<p class="dm-slide-n">03 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">Enzymes</p><p class="dm-slide-p">An enzyme, alginate lyase, cuts alginate into short sugars with antioxidant activity, so the material does more than hold its shape.</p></div>
+<figure class="dm-slide-img"><img alt="Culture plates in a laboratory" loading="lazy" src="assets/essays/petri-dishes.jpg"/></figure>
+</div><div class="dm-slide" data-i="3">
+<p class="dm-slide-n">04 / 04</p>
+<div class="dm-slide-txt"><p class="dm-slide-k">Sensing</p><p class="dm-slide-p">A thin, flexible layer turns every stretch and bend of the material into a signal that can be read.</p></div>
+<figure class="dm-slide-img"><img alt="Plant tissue culture in a laboratory" loading="lazy" src="assets/essays/tissue-culture.jpg"/></figure>
+</div></div>
 </section>
-
-<section class="rs-why">
-<div class="rs-why-grid">
-<h2 class="rs-h2 es-lines"><span class="es-line"><span>Why these plants</span></span></h2>
-<div class="rs-why-txt es-r"><p>Brown seaweed makes alginate, a sugar that turns into a soft, strong gel. Invasive water plants grow faster than they can be cleared.</p><p>Using them as raw material takes pressure off the places they crowd, and gives a product a low-cost, renewable source.</p></div>
-</div>
-<figure class="rs-flow es-r" data-rs-flow="">
-<p class="rs-flow-h">From nuisance to material</p>
-<ol style="--n:5"><li><span class="n">01</span><span class="t">Seaweed &amp; invasive plants</span></li><li><span class="n">02</span><span class="t">Extract</span></li><li><span class="n">03</span><span class="t">Gel material</span></li><li><span class="n">04</span><span class="t">Built-in sensor</span></li><li><span class="n">05</span><span class="t">Wound patch</span></li></ol>
-<span aria-hidden="true" class="rs-flow-line"><i></i></span>
-</figure>
-<figure class="rs-gfx es-r">
-<canvas aria-hidden="true" data-rs-gfx="gel"></canvas>
-<figcaption><span>A gel that reports its own strain</span><span>Move across the patch to stretch it</span></figcaption>
-</figure>
+<section class="dm-state"><h2 class="es-lines"><span class="es-line"><span>Turn a nuisance</span></span><span class="es-line"><span>into a material</span></span></h2></section>
+<section class="dm-progs-sec">
+<h2 class="dm-h2 es-r">Research</h2>
+<div class="dm-progs n1"><a class="dm-prog es-r" href="biopatch">
+<div class="dm-prog-head"><h3>Biopatch</h3></div>
+<div class="dm-prog-media"><img alt="Kelp forest" loading="lazy" src="assets/essays/kelp.jpg"/></div>
+<dl class="dm-specs"><div><dt>Source</dt><dd>Brown algae and water hyacinth</dd></div><div><dt>Material</dt><dd>Alginate hydrogel</dd></div><div><dt>Function</dt><dd>Protects the wound, limits cell damage, reports strain</dd></div><div><dt>Use</dt><dd>Wound care</dd></div></dl>
+<span class="dm-discover"><span>Discover</span><svg aria-hidden="true" fill="none" viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg></span>
+</a></div>
 </section>
-
-<section class="rs-products" aria-label="Research">
-<article class="rs-prod" id="biopatch" data-rs="0">
-<figure class="rs-prod-img es-r"><img alt="Kelp forest, Channel Islands" loading="lazy" src="assets/essays/kelp-ci.jpg"/></figure>
-<div class="rs-prod-meta">
-<div class="rs-prod-l es-r"><p class="rs-code">[01]</p></div>
-<div class="rs-prod-r es-r"><h2>Biopatch</h2><p>A soft wound patch made from seaweed and an invasive water plant. Seaweed alginate gives the gel its strength and stretch, the water-plant extract helps protect cells, and a built-in sensor shows how the patch is being stretched as the wound moves.</p><a class="rs-btn" href="biopatch">Discover<span aria-hidden="true">→</span></a></div>
-</div>
-</article>
+<section class="dm-acc-sec">
+<h2 class="dm-h2 es-r">Work with us</h2>
+<div class="dm-acc es-r"><div class="dm-acc-row"><button aria-expanded="false" class="dm-acc-btn" type="button"><span aria-hidden="true" class="dm-plus"></span><span class="dm-acc-t">Research collaborations</span></button>
+<div class="dm-acc-body"><div><p>We work with groups in materials science, wound care and aquatic ecology. Write to us with the problem you want to solve.</p><a class="dm-acc-link" href="mailto:business@asperitas.bio">business@asperitas.bio <svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a></div></div></div>
+<div class="dm-acc-row"><button aria-expanded="false" class="dm-acc-btn" type="button"><span aria-hidden="true" class="dm-plus"></span><span class="dm-acc-t">Where the biomass comes from</span></button>
+<div class="dm-acc-body"><div><p>Seaweed and invasive water plants are gathered where they are abundant. Using them takes pressure off the waterways they crowd.</p></div></div></div>
+<div class="dm-acc-row"><button aria-expanded="false" class="dm-acc-btn" type="button"><span aria-hidden="true" class="dm-plus"></span><span class="dm-acc-t">Species for research</span></button>
+<div class="dm-acc-body"><div><p>Algae and plants from our collection can be requested for research.</p><a class="dm-acc-link" href="technology-biodiversity#request">Request a species <svg aria-hidden="true" fill="none" height="10" viewBox="0 0 10 10" width="10"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg></a></div></div></div></div>
 </section>
-
-
-
-<section class="rs-brief">
-<a class="rs-brief-row es-r" href="assets/docs/asperitas-environment.pdf" rel="noopener" target="_blank"><span class="rs-tag">Technical brief</span><b>Environment at Asperitas</b><span class="rs-pdf">PDF ↗</span></a>
-</section>
-
-<a class="es-next" href="research-food-agriculture">
-<span class="es-pt">Next</span>
-<span class="es-next-title">Food &amp; Agriculture →</span>
-<span class="es-next-links"><span class="es-more"><span>Plants that glow, and plants for harsh places</span></span></span>
-<span class="es-next-img"><img alt="" loading="lazy" src="assets/flower-purple.jpg"/></span>
-</a>
-
 </main>
 
 <footer class="footer">
@@ -258,5 +252,6 @@
 </footer>
 <script src="js/main.js"></script>
 <script src="js/essay.js"></script>
+<script src="js/domain.js"></script>
 </body>
 </html>
