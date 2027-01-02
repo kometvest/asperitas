@@ -26,10 +26,10 @@
     .ar { background: #fff; color: #010101; padding-bottom: 140px; }
     .ar-wrap { padding: 0 32px; }
     .ar-head { padding-top: 152px; max-width: 1120px; }
-    .ar-back { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(1, 1, 1, 0.6); transition: color 0.2s ease; }
+    .ar-back { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: rgba(1, 1, 1, 0.6); transition: color 0.2s ease; }
     .ar-back:hover { color: #010101; }
     .ar-title { margin-top: 28px; font-family: var(--font-title); font-size: clamp(30px, 3.4vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
-    .ar-meta { display: flex; gap: 24px; margin-top: 28px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+    .ar-meta { display: flex; gap: 24px; margin-top: 28px; font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
     .ar-meta span + span { color: rgba(1, 1, 1, 0.55); }
     .ar-hero { margin: 48px 32px 0; aspect-ratio: 21 / 9; overflow: hidden; border-radius: 2px; background: #111; }
     .ar-hero img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.8s cubic-bezier(0.19, 1, 0.22, 1); }
@@ -40,7 +40,7 @@
     .ar-side-title { max-width: 380px; font-size: 17px; font-weight: 500; line-height: 1.25; }
     .ar-progress { height: 1px; margin: 24px 0; background: rgba(1, 1, 1, 0.15); }
     .ar-progress span { display: block; height: 100%; width: var(--p, 0%); background: #010101; }
-    .ar-share-h { font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(1, 1, 1, 0.55); }
+    .ar-share-h { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: rgba(1, 1, 1, 0.55); }
     .ar-share { display: flex; gap: 10px; margin-top: 14px; }
     .ar-share a, .ar-share button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(1, 1, 1, 0.25); border-radius: 50%; background: none; color: #010101; font: inherit; font-size: 12px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
     .ar-share a:hover, .ar-share button:hover { background: #010101; color: #fff; border-color: #010101; }
@@ -60,7 +60,7 @@
     .ar-body li a:hover { text-decoration: underline; }
     .ar-note { padding-top: 20px; border-top: 1px solid rgba(1, 1, 1, 0.15); font-size: 13px; line-height: 1.5; color: rgba(1, 1, 1, 0.6); }
     .ar-facts { margin: 44px 0 0; padding: 28px; background: #0b0b0a; color: #fff; border-radius: 2px; }
-    .ar-facts figcaption { font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+    .ar-facts figcaption { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, 0.6); }
     .ar-facts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 22px; }
     .ar-fact { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
     .ar-fact .k { font-size: 12px; line-height: 1.4; color: rgba(255, 255, 255, 0.6); }
@@ -262,20 +262,20 @@
 <figure class="ar-facts ar-r">
 <figcaption>At a glance</figcaption>
 <div class="ar-facts-grid">
-<div class="ar-fact"><span class="k">Sector</span><span class="v">Biodiversity Specimen and Genomic Data Provision</span><span class="rank"><b data-count="20">20</b><i>/ 26</i></span><span class="k">Active competitors, as of November 2026</span><span class="meter"><span style="--w:26.9%"></span></span><span class="k">Tracxn Score 18 / 100</span></div>
-<div class="ar-fact"><span class="k">Sector</span><span class="v">Synthetic Biology Platforms</span><span class="rank"><b data-count="78">78</b><i>/ 86</i></span><span class="k">Competitors, as of October 2026</span><span class="meter"><span style="--w:10.5%"></span></span><span class="k">Tracxn Score 16 / 100</span></div>
+<div class="ar-fact"><span class="k">Sector</span><span class="v">Biodiversity Specimen and Genomic Data Provision</span><span class="rank"><b data-count="20">20</b><i>/ 26</i></span><span class="k">Active competitors, as of November 2026</span><span class="meter"><span style="--w:26.9%"></span></span></div>
+<div class="ar-fact"><span class="k">Sector</span><span class="v">Synthetic Biology Platforms</span><span class="rank"><b data-count="78">78</b><i>/ 86</i></span><span class="k">Competitors, as of October 2026</span><span class="meter"><span style="--w:10.5%"></span></span></div>
 </div>
 </figure>
 
 <h2>What Tracxn measures</h2>
-<p>Tracxn keeps profiles of private companies and groups them into sectors by what they do. Within each sector, companies are ordered by the Tracxn Score, a proprietary score out of 100 that the platform calculates for the companies it tracks. A position in a ranking therefore shows how a company compares with the others Tracxn has placed in the same sector on a given date, and it changes as Tracxn's data changes.</p>
+<p>Tracxn keeps profiles of private companies and groups them into sectors by what they do. Within each sector, Tracxn orders the companies by its own assessment of each one. A position in a ranking therefore shows how a company compares with the others Tracxn has placed in the same sector on a given date, and it changes as Tracxn's data changes.</p>
 
 <h2>Biodiversity Specimen and Genomic Data Provision</h2>
 <p>Tracxn classifies Asperitas as a company based in Newark, Delaware, founded in 2026, that provides biological specimens and genomic data from natural ecosystems.</p>
 <p>That is the foundation of the company. Most of biotechnology is built on fewer than a dozen model organisms. Asperitas works from the rest. It sources species through a supply network that reaches 32 countries, keeps them alive and breeding in its vivarium in Daejeon, Korea, and records every animal against its origin and lineage. Sampling is non-lethal, so the same lineage can be sequenced and studied again as research questions change.</p>
 <p>The collection is built around amphibians and reptiles, from poison dart frogs and Madagascan frogs to geckos and chameleons, with fish, birds and mammals alongside them. Each animal becomes a dataset: genome and transcriptome sequencing, profiling of skin secretions, and standardised phenotype imaging, linked to a tissue and DNA biobank.</p>
 
-<figure class="ar-img ar-r"><img alt="Poison dart frogs in a breeding enclosure at Asperitas" loading="lazy" src="assets/ai-structure.png"/><figcaption>Poison dart frogs in the Asperitas collection.</figcaption></figure>
+<figure class="ar-img ar-r"><img alt="A yellow-banded poison dart frog on a branch" loading="lazy" src="assets/essays/news-leucomelas.jpg"/><figcaption>A yellow-banded poison dart frog (Dendrobates leucomelas). Poison frogs are at the core of the collection.</figcaption></figure>
 
 <h2>Synthetic Biology Platforms</h2>
 <p>In its synthetic biology ranking, Tracxn describes Asperitas as a US-based developer of a synthetic biology platform for the genomic analysis of natural diversity.</p>
@@ -290,13 +290,13 @@
 
 <h2>What comes next</h2>
 <p>Rankings like these are one of the ways investors, partners and researchers find companies in a field. For a company less than a year old, appearing in both lists means that both halves of its work can already be seen from outside, and compared with the companies working on the same problems.</p>
-<p>The positions and scores reflect a company at its very beginning, and there is a long way to climb in both lists. Asperitas will keep growing the collection, publishing its research and opening its data to partners.</p>
+<p>The positions reflect a company at its very beginning, and there is a long way to climb in both lists. Asperitas will keep growing the collection, publishing its research and opening its data to partners.</p>
 <p>Research institutions, pharmaceutical and biotechnology companies and conservation organisations can request species, data or a collaboration at <a href="mailto:business@asperitas.bio">business@asperitas.bio</a>.</p>
 
 <h2>About Asperitas</h2>
 <p>Asperitas Inc. finds useful traits in the world's least-studied species, decodes them with AI, and engineers them into medicines, materials and crops. The company was founded in 2026 and is incorporated in Delaware.</p>
 
-<p class="ar-note">Rankings and scores are Tracxn data as of October 2026 (Synthetic Biology Platforms) and November 2026 (Biodiversity Specimen and Genomic Data Provision). Tracxn is a trademark of its owner; Asperitas is not affiliated with Tracxn.</p>
+<p class="ar-note">Rankings are Tracxn data as of October 2026 (Synthetic Biology Platforms) and November 2026 (Biodiversity Specimen and Genomic Data Provision). Tracxn is a trademark of its owner; Asperitas is not affiliated with Tracxn.</p>
 
       </article>
     </div>
@@ -381,5 +381,6 @@
       });
     })();
   </script>
+<script src="js/interact.js"></script>
 </body>
 </html>

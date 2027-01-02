@@ -234,7 +234,7 @@
         ctx.beginPath(); ctx.arc(x, y, 5 + k * 22, 0, 6.283); ctx.stroke();
         ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(x, y, 4, 0, 6.283); ctx.fill();
         if (pin[2] && w > 700) {
-          ctx.font = '500 11px ui-monospace, Menlo, monospace'; ctx.fillStyle = '#fff';
+          ctx.font = '500 12px Helvetica, Arial, sans-serif'; ctx.fillStyle = '#fff';
           const right = pin[3] === 'l';
           ctx.textAlign = right ? 'right' : 'left'; ctx.fillText(pin[2], x + (right ? -12 : 12), y - 10 + (pin[4] || 0)); ctx.textAlign = 'left';
         }
@@ -467,7 +467,7 @@
     for (const k in M.hi) h += `<path class="og-c${k === 'KOR' ? ' og-kor' : ''}" data-id="${k}" d="${M.hi[k]}"/>`;
     h += '<g class="og-arcs">' + pts.map((p, i) => `<path pathLength="1" data-i="${i}" d="${arc(p, hub)}"/>`).join('') + '</g>';
     h += '<g class="og-pins">' + pts.map((p, i) => `<g data-i="${i}"${steps[i].soon ? ' class="soon"' : ''}><circle class="ring" cx="${p[0]}" cy="${p[1]}"/><circle class="dot" cx="${p[0]}" cy="${p[1]}"/></g>`).join('');
-    h += `<g class="hub"><circle class="ring" cx="${hub[0]}" cy="${hub[1]}"/><circle class="dot" cx="${hub[0]}" cy="${hub[1]}"/><text text-anchor="end" x="${hub[0]}" y="${hub[1]}">DAEJEON · ASPERITAS</text></g></g>`;
+    h += `<g class="hub"><circle class="ring" cx="${hub[0]}" cy="${hub[1]}"/><circle class="dot" cx="${hub[0]}" cy="${hub[1]}"/><text text-anchor="end" x="${hub[0]}" y="${hub[1]}">Daejeon</text></g></g>`;
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('aria-hidden', 'true');
     svg.innerHTML = h;
@@ -702,7 +702,7 @@
         }
         const tx = w * 0.12 + p * w * 0.76; ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(tx, y - 26, 9, 0, 6.283); ctx.fill();
         ctx.strokeStyle = GOLD; ctx.beginPath(); ctx.moveTo(tx, y - 17); ctx.lineTo(tx, y - 6); ctx.stroke();
-        ctx.font = '500 11px ui-monospace, Menlo, monospace'; ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillText('GENE ON', 16, h - 16); ctx.fillStyle = GOLD; ctx.fillText('OFF, AND STAYS OFF', w - 150, h - 16);
+        ctx.font = '500 12px Helvetica, Arial, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillText('Gene on', 16, h - 16); ctx.fillStyle = GOLD; ctx.fillText('Off, and stays off', w - 150, h - 16);
       } else if (kind === 'lunar') {
         const cx = w / 2, cy = h * 0.62, r = Math.min(w, h) * 0.5;
         for (let a = 0; a < 360; a += 3) for (let rr = 8; rr < r; rr += 9) {
@@ -787,12 +787,12 @@
           const p = P(l.a, rad(D) + 5), on = l === hot;
           ctx.fillStyle = on ? GOLD : 'rgba(1,1,1,0.3)'; ctx.beginPath(); ctx.arc(p[0], p[1], on ? 4.5 : 1.5, 0, 6.2832); ctx.fill();
         }
-        ctx.font = '500 11px ui-monospace, Menlo, monospace'; ctx.textBaseline = 'middle';
+        ctx.font = '500 12px Helvetica, Arial, sans-serif'; ctx.textBaseline = 'middle';
         nodes.filter(n => n.d === 1).forEach((n, i) => {
           const a = n.a + rot, p = [cx + Math.cos(a) * (rad(D) + 22), cy + Math.sin(a) * (rad(D) + 22)];
           const on = hot && hot.clade === i;
           ctx.fillStyle = on ? INK : 'rgba(1,1,1,0.42)'; ctx.textAlign = Math.cos(a) >= 0 ? 'left' : 'right';
-          if (!narrow || on) ctx.fillText((CL[i] || '').toUpperCase(), p[0], p[1]);
+          if (!narrow || on) ctx.fillText((CL[i] || ''), p[0], p[1]);
         });
         ctx.textAlign = 'left';
       }
@@ -886,13 +886,13 @@
         ctx.fillStyle = 'rgba(255,255,255,' + (0.09 + near * 0.55 + tw * 0.05) + ')';
         ctx.beginPath(); ctx.arc(p.x, p.y, 1.1 + near * 1.4, 0, 6.2832); ctx.fill();
       }
-      ctx.font = '500 11px ui-monospace, Menlo, monospace'; ctx.textBaseline = 'middle';
+      ctx.font = '500 12px Helvetica, Arial, sans-serif'; ctx.textBaseline = 'middle';
       pts.filter(p => p.name).forEach((p, i) => {
         const k = (t * 0.5 + i * 0.19) % 1;
         ctx.strokeStyle = 'rgba(244,185,66,' + ((1 - k) * 0.9) + ')'; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(p.x, p.y, 4 + k * 16, 0, 6.2832); ctx.stroke();
         ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, 6.2832); ctx.fill();
-        if (w > 700) { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillText(p.name.toUpperCase(), p.x + 10, p.y); }
+        if (w > 700) { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillText(p.name, p.x + 10, p.y); }
       });
     });
   }
@@ -1030,11 +1030,11 @@
         if (p.k >= 1) { pulses.splice(i, 1); continue; }
         ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(lerp(p.a.x, p.b.x, p.k) * w, lerp(p.a.y, p.b.y, p.k) * h, 2.2, 0, 6.283); ctx.fill();
       }
-      ctx.font = '500 11px ui-monospace, Menlo, monospace';
+      ctx.font = '500 12px Helvetica, Arial, sans-serif';
       for (const n of nodes) {
         ctx.fillStyle = n.l ? GOLD : 'rgba(255,255,255,0.55)';
         ctx.beginPath(); ctx.arc(n.x * w, n.y * h, n.r, 0, 6.283); ctx.fill();
-        if (n.l) { ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillText(n.l.toUpperCase(), n.x * w + 8, n.y * h + 4); }
+        if (n.l) { ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillText(n.l, n.x * w + 8, n.y * h + 4); }
       }
     });
   }
@@ -1204,8 +1204,8 @@
         };
         ctx.lineWidth = 1;
         for (let j = 0; j <= ROWS; j++) for (let i = 0; i <= COLS; i++) { if (i < COLS) seg(at(i, j), at(i + 1, j)); if (j < ROWS) seg(at(i, j), at(i, j + 1)); }
-        ctx.font = '500 11px ui-monospace, Menlo, monospace'; ctx.fillStyle = 'rgba(255,255,255,0.7)';
-        ctx.fillText('SENSOR · STRAIN ' + (strain * 0.9).toFixed(1) + '%', padX, padY - 18);
+        ctx.font = '500 12px Helvetica, Arial, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.fillText('Strain ' + (strain * 0.9).toFixed(1) + '%', padX, padY - 18);
         ctx.fillStyle = GOLD; ctx.fillRect(padX, h - padY + 18, (w - padX * 2) * clamp(strain / 12), 2);
         ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(padX + (w - padX * 2) * clamp(strain / 12), h - padY + 18, (w - padX * 2) * (1 - clamp(strain / 12)), 2);
       });
