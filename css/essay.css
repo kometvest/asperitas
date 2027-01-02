@@ -1193,3 +1193,14 @@ body.es-paused .og-pins .ring { animation: none; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ca-hero-bg img { animation: none; } }
 
+
+/* Numbered notes used in the conservation section */
+.es-rungs { margin: 0; padding: 0; list-style: none; }
+.es-rungs li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--es-line); transition: border-color 0.4s ease; }
+.es-rungs li:last-child { border-bottom: 1px solid var(--es-line); }
+.es-rungs li .n { font-size: 13px; color: var(--es-gray); padding-top: 3px; }
+.es-rungs li h3 { font-size: 19px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; }
+.es-rungs li p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--es-gray); }
+.es-sec.dark .es-rungs li { border-color: rgba(255, 255, 255, 0.16); }
+.es-sec.dark .es-rungs li p, .es-sec.dark .es-rungs li .n { color: rgba(255, 255, 255, 0.62); }
+.es-rungs li:hover { border-color: var(--es-gold); }

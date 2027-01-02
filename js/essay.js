@@ -144,7 +144,8 @@
     const from = parseFloat(el.textContent) || 0, suf = el.dataset.suffix || '', t0 = performance.now(), dur = reduce ? 0 : 1400;
     (function step(now) {
       const p = dur ? clamp((now - t0) / dur) : 1, e = 1 - Math.pow(1 - p, 3);
-      el.textContent = (from + (to - from) * e).toFixed(el.dataset.dec || 0) + suf;
+      const v = (from + (to - from) * e).toFixed(el.dataset.dec || 0);
+      el.textContent = (el.dataset.sep ? Number(v).toLocaleString('en-US') : v) + suf;
       if (p < 1) requestAnimationFrame(step);
     })(t0);
   }
