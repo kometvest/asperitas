@@ -40,7 +40,7 @@
   const lum = c => { const m = c.match(/\d+(\.\d+)?/g); if (!m || (m[3] !== undefined && +m[3] === 0)) return null; return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; };
   const bgOf = el => { for (let n = el; n && n !== document.documentElement; n = n.parentElement) { const l = lum(getComputedStyle(n).backgroundColor); if (l !== null) return l; } return 1; };
   if (fine && !reduce) {
-    $$('.dt-card, .dt-feat, .ai-duo-card, .es-card, .es-lineage, .es-office, .es-product, .es-swap-item, .st-cat-tile, .st-tile, .dm-slide, .ld-card, .ca-team a').forEach(el => {
+    $$('.dt-card, .dt-feat, .ai-duo-card, .es-card, .es-lineage, .es-office, .es-product, .es-swap-item, .st-cat-tile, .st-tile, .dm-slide, .ca-team a').forEach(el => {
       el.classList.add('ix-lit');
       if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
       const sh = document.createElement('span');
