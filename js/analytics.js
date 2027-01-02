@@ -99,6 +99,7 @@
     'button[data-cookie-settings]{background:none;border:0;padding:0;cursor:pointer;font:inherit;}' +
     '.footer-legal-links button[data-cookie-settings]{font-size:13px;line-height:inherit;color:rgba(255,255,255,.55);transition:color .2s ease;}' +
     '.footer-legal-links button[data-cookie-settings]:hover{color:#fff;}' +
+    '@media (max-width:480px){.footer-legal-links button[data-cookie-settings]{font-size:12px}}' +
     '@media (max-width:560px){.ck{left:12px;bottom:12px;width:calc(100vw - 24px)}.ck-body{grid-template-columns:44px 1fr;gap:12px}.ck-fern{width:44px;height:70px}' +
     '.ck h2{font-size:18px}.ck-data div{grid-template-columns:84px 1fr}.ck-row{flex-wrap:wrap}.ck-row .ck-no,.ck-row .ck-yes{flex:1}' +
     '.ck-set{order:3;width:100%;text-align:left;height:32px!important}}' +
